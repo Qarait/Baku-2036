@@ -38,8 +38,8 @@
           "plan"
         ]
       ],
-      "thesis": "The only zone stacking four value-raisers at once: funded metro, a brownfield-to-premium transformation (a stigma discount being recaptured in real time), waterfront, and Master Plan priority. Transit premiums historically form before stations open — the entry window is before ~2029.",
-      "risk": "Premium new-build supply is concentrated here; if delivery outruns absorption mid-decade, rents lag prices and yields compress before the metro bails values out.",
+      "thesis": "White City is redeveloping former industrial land along the waterfront. The Green Line plan includes a station here that could shorten some commutes.",
+      "risk": "The opening date and walking route to the station matter. If many new flats become available together, landlords may have to compete for tenants.",
       "act": "For units within about 800 m of the planned Y stations, how do resale prices for completed or nearly finished homes compare with off-plan prices?"
     },
     "tr": {
@@ -69,8 +69,8 @@
           "plan"
         ]
       ],
-      "thesis": "Burası eskiden \"Kara Şehir\"di — fabrika ve petrol kiri. Devlet temizledi, şimdi lüks konut yükseliyor ve metro buraya geliyor (4 yeni istasyon). Böyle yerler metro açılmadan ÖNCE pahalanır; fırsat penceresi 2029’dan önce kapanır.",
-      "risk": "Burada herkes lüks bina dikiyor. Bir ara daire sayısı alıcıyı aşabilir; o dönemde kiralar fiyatlara yetişemez. Metro açılınca toparlar ama birkaç yıl sabır gerekebilir.",
+      "thesis": "White City’de kıyıdaki eski sanayi arazileri yeniden düzenleniyor. Yeşil Hat planında yer alan istasyon bazı yolculukları kısaltabilir.",
+      "risk": "İstasyonun açılış tarihi ve istasyona yürüyerek ulaşım önemli. Çok sayıda yeni daire aynı anda kiraya çıkarsa ev sahipleri kiracı bulmakta zorlanabilir.",
       "act": "Planlanan Y istasyonlarına yaklaşık 800 m mesafede bitmiş veya tamamlanmak üzere olan dairelerin ikinci el fiyatları ile projeden satış fiyatları arasında ne kadar fark var?"
     },
     "entry": "$2,500–4,000/m² new-build",
@@ -96,7 +96,7 @@
         "plan"
       ]
     ],
-    "risk": "Premium new-build supply is concentrated here; if delivery outruns absorption mid-decade, rents lag prices and yields compress before the metro bails values out.",
+    "risk": "The opening date and walking route to the station matter. If many new flats become available together, landlords may have to compete for tenants.",
     "act": "For units within about 800 m of the planned Y stations, how do resale prices for completed or nearly finished homes compare with off-plan prices?",
     "dd": {
       "en": [
@@ -122,6 +122,7 @@
     ],
     "mint": 120000,
     "kind": "apt",
+    "yieldBasis": "gross",
     "reasons": [
       {
         "ll": [
@@ -251,12 +252,12 @@
         ],
         [
           "2030s",
-          "Growth moderates as the district matures into an established business address",
+          "If offices open, compare vacancy rates and signed rents in nearby buildings.",
           "plan"
         ]
       ],
-      "thesis": "The designated future business district, still entered at roughly half of Sabail prices, with the city’s strongest redevelopment churn converting land scarcity directly into per-m² appreciation.",
-      "risk": "Redevelopment compensation disputes and construction disruption are constant; buildings not selected for renewal can stagnate next to those that boom.",
+      "thesis": "The state transport programme includes new Purple Line stations. For a flat in New Yasamal, the key question is how the planned stops would change the trip to work.",
+      "risk": "Station openings can slip. Nearby construction may restrict street access, so check the route to existing public transport.",
       "act": "Compare rents in post-2015 buildings near B-4 and 8 Noyabr with rents for ground-floor shops on widened main roads. How much shop demand depends on planned offices?"
     },
     "tr": {
@@ -282,12 +283,12 @@
         ],
         [
           "2030’lar",
-          "Bölge yerleşik bir iş adresine dönüştükçe büyüme yavaşlıyor",
+          "Ofisler açılırsa yakındaki binaların boşluk oranlarını ve sözleşmelerdeki kiraları karşılaştırın.",
           "plan"
         ]
       ],
-      "thesis": "Şehrin yeni iş merkezi burada kuruluyor ve fiyatlar hâlâ merkezin (Sabail) yaklaşık yarısı. Eski binalar yıkılıp yerine yenileri dikiliyor — bu döngü fiyatları sürekli yukarı itiyor.",
-      "risk": "Sürekli inşaat demek gürültü ve belirsizlik demek. Sizin bina yenileme listesine girmezse, yan parsel değerlenirken sizinki yerinde sayabilir.",
+      "thesis": "Devletin ulaşım programında Mor Hat için yeni istasyonlar yer alıyor. Yeni Yasamal’daki bir daire için önemli olan, planlanan durakların işe gidiş süresini nasıl değiştireceği.",
+      "risk": "İstasyonların açılışı gecikebilir. Yakındaki inşaatlar sokaklara erişimi kısıtlayabilir. Mevcut toplu taşıma duraklarına giden yolu kontrol edin.",
       "act": "B-4 ve 8 Noyabr yakınında 2015 sonrasında yapılan binalardaki kiralarla genişletilen ana caddelerdeki zemin kat dükkân kiralarını karşılaştırın. Dükkânlara talep planlanan ofislere ne kadar bağlı?"
     },
     "entry": "$1,500–2,500/m²",
@@ -309,11 +310,11 @@
       ],
       [
         "2030s",
-        "Growth moderates as the district matures into an established business address",
+        "If offices open, compare vacancy rates and signed rents in nearby buildings.",
         "plan"
       ]
     ],
-    "risk": "Redevelopment compensation disputes and construction disruption are constant; buildings not selected for renewal can stagnate next to those that boom.",
+    "risk": "Station openings can slip. Nearby construction may restrict street access, so check the route to existing public transport.",
     "act": "Compare rents in post-2015 buildings near B-4 and 8 Noyabr with rents for ground-floor shops on widened main roads. How much shop demand depends on planned offices?",
     "dd": {
       "en": [
@@ -339,6 +340,7 @@
     ],
     "mint": 70000,
     "kind": "apt",
+    "yieldBasis": "gross",
     "reasons": [
       {
         "ll": [
@@ -423,7 +425,7 @@
       "inv": [
         [
           "2025",
-          "Established high-demand area; use dated market benchmarks rather than an unsupported fastest-riser claim",
+          "Local apartment sale prices for this period are undocumented in the atlas.",
           "done"
         ],
         [
@@ -438,12 +440,12 @@
         ],
         [
           "2030s",
-          "Convergence toward established-center growth rates",
+          "Check whether rents near the redevelopment sites keep pace with other central districts.",
           "plan"
         ]
       ],
-      "thesis": "The strongest first-half-of-decade compounder: center adjacency, deep rental demand, and active renewal make it an established, liquid market. The AQP report provides dated context, not proof that commercial property led the city in 2025.",
-      "risk": "Momentum names mean revert; by ~2030 most of the redevelopment premium is likely captured, so late entries buy the mature district at frontier expectations.",
+      "thesis": "The master plan covers redevelopment of former industrial sites in parts of Narimanov. The AQP market report gives citywide figures, leaving local price changes unmeasured.",
+      "risk": "A flat may be far from the proposed works. Check recent sale prices and rents agreed in similar buildings on nearby streets.",
       "act": "How do rents and vacancies compare for shops and homes on streets undergoing renewal? What would you check again around 2030?"
     },
     "tr": {
@@ -454,7 +456,7 @@
       "inv": [
         [
           "2025",
-          "Talebi yüksek, yerleşik bir bölge; desteklenmeyen en hızlı yükselen iddiası yerine tarihli piyasa karşılaştırmaları kullanılmalı",
+          "Atlas bu döneme ait yerel daire satış fiyatlarını belgelemiyor.",
           "done"
         ],
         [
@@ -469,19 +471,19 @@
         ],
         [
           "2030’lar",
-          "Yerleşik merkez büyüme oranlarına yakınsama",
+          "Dönüşüm alanlarına yakın kiraların diğer merkez ilçelerdeki kiralara göre nasıl değiştiğine bakın.",
           "plan"
         ]
       ],
-      "thesis": "Merkeze bitişikliği, güçlü kiracı talebi ve yenilenme potansiyeli bu bölgeyi öne çıkarıyor. AQP raporu tarihli piyasa bağlamı sunuyor; şehir lideri %20 artışı kanıtlamıyor.",
-      "risk": "Hızlı çıkan bir gün yavaşlar. 2030 civarında bu yükselişin büyük kısmı bitmiş olabilir; geç girenin eline büyüme değil, sadece pahalı bir daire kalır.",
+      "thesis": "İmar planı, Nərimanov’un bazı kesimlerindeki eski sanayi alanlarının dönüşümünü kapsıyor. AQP raporu Bakü geneli için veri sunuyor. Nərimanov’daki fiyat değişimini bu verilerden ölçemeyiz.",
+      "risk": "Bir daire planlanan çalışmalardan uzakta kalabilir. Yakın sokaklardaki benzer binaların son satış fiyatlarını ve kira sözleşmelerindeki tutarları karşılaştırın.",
       "act": "Yenilenen sokaklarda dükkân ve konutların kira bedelleri ve boş kalma süreleri nasıl farklılaşıyor? 2030 civarında neleri yeniden kontrol ederdiniz?"
     },
     "entry": "~$3,200/m² (5,525 AZN)",
     "inv": [
       [
         "2025",
-        "Established high-demand area; use dated market benchmarks rather than an unsupported fastest-riser claim",
+        "Local apartment sale prices for this period are undocumented in the atlas.",
         "done"
       ],
       [
@@ -496,11 +498,11 @@
       ],
       [
         "2030s",
-        "Convergence toward established-center growth rates",
+        "Check whether rents near the redevelopment sites keep pace with other central districts.",
         "plan"
       ]
     ],
-    "risk": "Momentum names mean revert; by ~2030 most of the redevelopment premium is likely captured, so late entries buy the mature district at frontier expectations.",
+    "risk": "A flat may be far from the proposed works. Check recent sale prices and rents agreed in similar buildings on nearby streets.",
     "act": "How do rents and vacancies compare for shops and homes on streets undergoing renewal? What would you check again around 2030?",
     "dd": {
       "en": [
@@ -526,6 +528,7 @@
     ],
     "mint": 90000,
     "kind": "apt",
+    "yieldBasis": "gross",
     "reasons": [
       {
         "ll": [
@@ -615,12 +618,12 @@
         ],
         [
           "2026–36",
-          "Essentially no land supply: value defended by absolute scarcity",
+          "Check local building restrictions before estimating the supply of new housing.",
           "done"
         ]
       ],
-      "thesis": "Prime, priced-in, slow — the portfolio’s bond. Total return is dominated by rental yield on tourist, corporate and diplomatic demand, not capital growth.",
-      "risk": "Opportunity cost: capital parked here forgoes the redevelopment corridors’ upside; heritage rules limit what an owner can change.",
+      "thesis": "Sabail includes central streets and a protected area. The citywide market report gives only broad context for pricing a flat in this district.",
+      "risk": "Heritage rules may limit renovations. Check the building’s status, required permits and repair costs before estimating rental income.",
       "act": "For homes near the Boulevard, compare short and long lets after vacancies and costs. Is short-term letting permitted in the building?"
     },
     "tr": {
@@ -636,12 +639,12 @@
         ],
         [
           "2026–36",
-          "Neredeyse hiç arsa arzı yok: değer mutlak kıtlıkla korunuyor",
+          "Yeni konut arzını tahmin etmeden önce yerel yapılaşma kısıtlamalarını kontrol edin.",
           "done"
         ]
       ],
-      "thesis": "Şehrin en pahalı, en sağlam yeri. Ama iyi haberlerin hepsi çoktan fiyata girmiş — büyük değer artışı beklemeyin. Buranın kazancı kiradır: turist, şirket, diplomat derken kiracı hiç eksilmez.",
-      "risk": "Paranızı buraya bağlarsanız hızlı büyüyen bölgelerin kazancını kaçırırsınız. Ayrıca tarihi bölge kuralları yüzünden binada her istediğinizi yapamazsınız.",
+      "thesis": "Səbail’de merkezî caddeler ve koruma altındaki bir alan bulunuyor. Bakü geneline ait piyasa raporu, buradaki bir dairenin fiyatı için yalnızca genel bir fikir veriyor.",
+      "risk": "Koruma kuralları tadilatı sınırlayabilir. Kira gelirini hesaplarken binanın koruma durumunu, gerekli izinleri ve onarım giderlerini kontrol edin.",
       "act": "Bulvara yakın dairelerde boş kalma sürelerini ve giderleri hesaba katarak kısa ve uzun dönemli kira gelirlerini karşılaştırın. Binada kısa dönemli kiralamaya izin var mı?"
     },
     "entry": "~$4,700/m² (8,012 AZN) — city ceiling",
@@ -653,11 +656,11 @@
       ],
       [
         "2026–36",
-        "Essentially no land supply: value defended by absolute scarcity",
+        "Check local building restrictions before estimating the supply of new housing.",
         "done"
       ]
     ],
-    "risk": "Opportunity cost: capital parked here forgoes the redevelopment corridors’ upside; heritage rules limit what an owner can change.",
+    "risk": "Heritage rules may limit renovations. Check the building’s status, required permits and repair costs before estimating rental income.",
     "act": "For homes near the Boulevard, compare short and long lets after vacancies and costs. Is short-term letting permitted in the building?",
     "dd": {
       "en": [
@@ -683,6 +686,7 @@
     ],
     "mint": 150000,
     "kind": "apt",
+    "yieldBasis": "gross",
     "reasons": [
       {
         "ll": [
@@ -783,8 +787,8 @@
           "plan"
         ]
       ],
-      "thesis": "The cheapest entry on any corridor where funded rail is already running — the premium doesn’t depend on a promise, only on infill catching up to infrastructure that exists.",
-      "risk": "Western Baku’s industrial fringe character fades slowly; quality of nearby stock varies street by street.",
+      "thesis": "Khojasan already has a working Purple Line depot. The metro expansion framework treats the line extension as a separate project.",
+      "risk": "An address near the depot can still be a long walk from a passenger entrance. Check the route and current service before counting on the extension.",
       "act": "Is the terminus within a 10-minute walk? Check rents and vacancy periods for small flats used by commuters."
     },
     "tr": {
@@ -809,8 +813,8 @@
           "plan"
         ]
       ],
-      "thesis": "Metro burada ÇALIŞIYOR — vaat değil, gerçek. Buna rağmen fiyatlar hâlâ çok ucuz (~1.100 $/m²). Çevre doldukça bu fark kapanacak; siz farka değil, zamana yatırım yapıyorsunuz.",
-      "risk": "Bölge eski sanayi çeperi; bir sokak güzel, öbürü bakımsız olabilir. Almadan önce sokağı mutlaka yürüyün.",
+      "thesis": "Xocəsən’de Mor Hat’ın tren deposu faal. Metro genişleme planında hattın uzatılması ayrı bir proje olarak ele alınıyor.",
+      "risk": "Depoya yakın bir adresten istasyonun yolcu girişine yürümek uzun sürebilir. Hattın uzatılmasına bel bağlamadan önce yürüyüş yolunu ve mevcut seferleri kontrol edin.",
       "act": "Son durağa yürüyerek 10 dakikada ulaşılabiliyor mu? İşe gidip gelenlerin kiraladığı küçük dairelerde kira bedellerini ve boş kalma sürelerini inceleyin."
     },
     "entry": "~$1,100/m²",
@@ -831,7 +835,7 @@
         "plan"
       ]
     ],
-    "risk": "Western Baku’s industrial fringe character fades slowly; quality of nearby stock varies street by street.",
+    "risk": "An address near the depot can still be a long walk from a passenger entrance. Check the route and current service before counting on the extension.",
     "act": "Is the terminus within a 10-minute walk? Check rents and vacancy periods for small flats used by commuters.",
     "dd": {
       "en": [
@@ -857,6 +861,7 @@
     ],
     "mint": 40000,
     "kind": "apt",
+    "yieldBasis": "gross",
     "reasons": [
       {
         "ll": [
@@ -949,7 +954,7 @@
       "inv": [
         [
           "2026–29",
-          "New Baku–Sumgayit main road under the Master Plan reprices interchange land",
+          "The proposed Baku–Sumgayit road could change access to plots near interchanges.",
           "fund"
         ],
         [
@@ -963,8 +968,8 @@
           "plan"
         ]
       ],
-      "thesis": "Reliable corridor growth with one discipline: buy dirt, not concrete. Junction-adjacent land roughly doubles or better; generic towers face the peninsula’s worst oversupply risk.",
-      "risk": "Developer oversupply can stall apartment prices for years mid-decade; documentation quality on older plots varies.",
+      "thesis": "Khirdalan is on the Absheron Circular Railway. For commuters in Masazir and Saray, reaching the station can make a substantial difference to the whole trip.",
+      "risk": "Peak traffic can offset time saved by rail. For plots, verify the registered land use and whether residential construction is permitted.",
       "act": "For land within about 1 km of a confirmed interchange on the new road, verify the title (çıxarış) and actual road access. For off-plan flats, check the delivery terms."
     },
     "tr": {
@@ -975,7 +980,7 @@
       "inv": [
         [
           "2026–29",
-          "Master Plan kapsamındaki yeni Bakü–Sumgayıt ana yolu, kavşak arazilerini yeniden fiyatlıyor",
+          "Önerilen Bakü–Sumgayıt yolu, kavşakların yakınındaki arsalara erişimi değiştirebilir.",
           "fund"
         ],
         [
@@ -989,15 +994,15 @@
           "plan"
         ]
       ],
-      "thesis": "Bakü’ye ev alamayan buraya taşınıyor — talep garanti. Ama tek bir kural var: bina değil, ARSA alın. Yeni Bakü–Sumgayıt yolunun kavşaklarına yakın arsalar en az ikiye katlar; sıradan daireler ise bolluktan değer kaybedebilir.",
-      "risk": "Müteahhitler durmadan blok dikiyor; bir noktada daire alıcıdan çok olur ve fiyatlar yıllarca yerinde sayar. Eski arsalarda tapu sorunları da çıkabiliyor.",
+      "thesis": "Xırdalan, Abşeron çevre demiryolu hattı üzerinde. Masazır ve Saray’dan işe gidenler için istasyona ulaşım süresi toplam yolculuğu önemli ölçüde etkileyebilir.",
+      "risk": "Yoğun saatlerde trafik, trenle kazanılan zamanı azaltabilir. Arsalar için tapudaki kullanım türünü ve konut yapımına izin verilip verilmediğini kontrol edin.",
       "act": "Yeni yolun kesinleşmiş kavşaklarına yaklaşık 1 km mesafedeki arsaların tapusunu (çıxarış) ve yol bağlantısını doğrulayın. Projeden satılan dairelerin teslim koşullarını inceleyin."
     },
     "entry": "$400–700/m² new-build",
     "inv": [
       [
         "2026–29",
-        "New Baku–Sumgayit main road under the Master Plan reprices interchange land",
+        "The proposed Baku–Sumgayit road could change access to plots near interchanges.",
         "fund"
       ],
       [
@@ -1011,7 +1016,7 @@
         "plan"
       ]
     ],
-    "risk": "Developer oversupply can stall apartment prices for years mid-decade; documentation quality on older plots varies.",
+    "risk": "Peak traffic can offset time saved by rail. For plots, verify the registered land use and whether residential construction is permitted.",
     "act": "For land within about 1 km of a confirmed interchange on the new road, verify the title (çıxarış) and actual road access. For off-plan flats, check the delivery terms.",
     "dd": {
       "en": [
@@ -1039,6 +1044,7 @@
     ],
     "mint": 18000,
     "kind": "apt",
+    "yieldBasis": "gross",
     "reasons": [
       {
         "ll": [
@@ -1134,12 +1140,12 @@
         ],
         [
           "2028–36",
-          "Seafront (Sahil Park) upgrades consolidate the local premium strip",
+          "Check how proposed improvements near Sahil Park would affect public access to the seafront.",
           "plan"
         ]
       ],
-      "thesis": "The only frontier zone where jobs, rail, and a forming premium all exist today. Functions increasingly as Baku’s satellite city, compressing the commute discount through the decade.",
-      "risk": "Industrial-legacy pollution perception caps the ceiling on some micro-locations; check the parcel’s specific environmental history.",
+      "thesis": "Sumgayit Industrial Park reports permanent jobs in the city. Whether those workers rent on the seafront depends in part on the commute from each building.",
+      "risk": "Distance from industrial sites and past land use vary along the coast. Check the parcel’s environmental history and rents in nearby occupied buildings.",
       "act": "Do comparable apartments cost more on the seafront than inland? For land within 1 km of a rail station, check the route to the platform."
     },
     "tr": {
@@ -1160,12 +1166,12 @@
         ],
         [
           "2028–36",
-          "Sahil şeridi (Sahil Park) iyileştirmeleri yerel prim kuşağını pekiştiriyor",
+          "Sahil Park yakınında önerilen düzenlemelerin kıyıya erişimi nasıl etkileyeceğini kontrol edin.",
           "plan"
         ]
       ],
-      "thesis": "İş var (fabrikalar, teknopark), tren geliyor (hat çiftleniyor), deniz kenarı da var — bu üçü başka hiçbir ucuz bölgede bir arada yok. Sumgayıt giderek Bakü’nün yatak şehri oluyor; yol kısaldıkça fiyat farkı kapanacak.",
-      "risk": "Şehrin eski sanayi ünü bazı sokaklarda fiyatı hep baskılar. Alacağınız parselin çevre geçmişini özellikle sorun.",
+      "thesis": "Sumqayıt Sanayi Parkı şehirde kalıcı istihdam sağladığını bildiriyor. Çalışanların sahilde ev kiralama kararında binadan işe ulaşım süresi etkili olabilir.",
+      "risk": "Sanayi tesislerine uzaklık ve arazinin geçmişte nasıl kullanıldığı kıyı boyunca değişir. Parselin çevre geçmişini ve yakındaki binalarda fiilen ödenen kiraları kontrol edin.",
       "act": "Sahil Park çevresindeki dairelerle iç kesimlerdeki benzer daireler arasında fiyat farkı var mı? Tren istasyonlarına 1 km mesafedeki arsalar için perona giden yolu kontrol edin."
     },
     "entry": "$410–650/m² ($530–650 at Sahil Park)",
@@ -1182,11 +1188,11 @@
       ],
       [
         "2028–36",
-        "Seafront (Sahil Park) upgrades consolidate the local premium strip",
+        "Check how proposed improvements near Sahil Park would affect public access to the seafront.",
         "plan"
       ]
     ],
-    "risk": "Industrial-legacy pollution perception caps the ceiling on some micro-locations; check the parcel’s specific environmental history.",
+    "risk": "Distance from industrial sites and past land use vary along the coast. Check the parcel’s environmental history and rents in nearby occupied buildings.",
     "act": "Do comparable apartments cost more on the seafront than inland? For land within 1 km of a rail station, check the route to the platform.",
     "dd": {
       "en": [
@@ -1212,6 +1218,7 @@
     ],
     "mint": 22000,
     "kind": "apt",
+    "yieldBasis": "gross",
     "reasons": [
       {
         "ll": [
@@ -1306,8 +1313,8 @@
           "plan"
         ]
       ],
-      "thesis": "A consolidated weekend-home market fed by Baku wealth; waterfront and near-water plots capture nearly all the appreciation.",
-      "risk": "Inland houses track little better than inflation; liquidity is seasonal and thin.",
+      "thesis": "Novkhani has rail access and lies along the northern road improvement route. Compare the trip from the station to the plot and the walk to the shore.",
+      "risk": "Summer inquiries may overstate year-round demand. Check off-season occupancy and recent sales of plots with similar beach access.",
       "act": "For plots near the water, verify the title. Do recent sales suggest demand from second-home buyers or from commuters?"
     },
     "tr": {
@@ -1327,8 +1334,8 @@
           "plan"
         ]
       ],
-      "thesis": "Bakülülerin hafta sonu evi pazarı. Değer artışının neredeyse hepsi suya yakın arsalarda; içerideki evler pek kazandırmaz.",
-      "risk": "İç kesimde ev, enflasyondan ancak biraz iyi gider. Satmak isteyince alıcı bulmak da mevsime bağlı — yazın kolay, kışın zor.",
+      "thesis": "Novxanı’ya trenle ulaşılabiliyor. Yerleşim, kuzeydeki yol iyileştirme güzergâhında. İstasyondan arsaya ulaşımı ve kıyıya yürüyüş süresini karşılaştırın.",
+      "risk": "Yaz aylarındaki ilgi, yıl boyu talebi olduğundan yüksek gösterebilir. Sezon dışı doluluğu ve plaja benzer erişimi olan arsaların son satışlarını inceleyin.",
       "act": "Suya yakın arsaların tapusunu doğrulayın. Son alıcılar yazlık mı arıyordu, yoksa her gün işe gidip gelmek için mi burayı seçti?"
     },
     "entry": "~$800–1,200 near water",
@@ -1344,7 +1351,7 @@
         "plan"
       ]
     ],
-    "risk": "Inland houses track little better than inflation; liquidity is seasonal and thin.",
+    "risk": "Summer inquiries may overstate year-round demand. Check off-season occupancy and recent sales of plots with similar beach access.",
     "act": "For plots near the water, verify the title. Do recent sales suggest demand from second-home buyers or from commuters?",
     "dd": {
       "en": [
@@ -1471,12 +1478,12 @@
         ],
         [
           "2030s",
-          "Belt consolidates into the peninsula’s premium leisure address",
+          "Compare year-round use of resort facilities with seasonal visitor numbers.",
           "plan"
         ]
       ],
-      "thesis": "A branded international price anchor dropped on a locally-priced shore. Village-by-village repricing outward from the resort makes this plausibly the peninsula’s second price pole by 2036.",
-      "risk": "The most oil-cycle-sensitive zone on the map — leisure wealth demand evaporates first in a downturn. Long-run Caspian sea-level decline is the structural wildcard.",
+      "thesis": "Sea Breeze reports completed resort development. A tram to Pirshagi is in the transport programme, and its opening date remains uncertain.",
+      "risk": "Resort amenities and rental terms may differ from those in nearby villages. Check which facilities a property can use and what tenants pay outside summer.",
       "act": "Compare similar plots or villas inside Sea Breeze and in the neighbouring villages. Which resort amenities can residents outside the gates use?"
     },
     "tr": {
@@ -1497,12 +1504,12 @@
         ],
         [
           "2030’lar",
-          "Kuşak, yarımadanın premium tatil adresi olarak pekişiyor",
+          "Tesislerin yıl boyu kullanımını sezonluk ziyaretçi sayılarıyla karşılaştırın.",
           "plan"
         ]
       ],
-      "thesis": "Sea Breeze burada dev bir tatil şehri kuruyor ve çevre köylerin fiyatını tek tek yukarı çekiyor. 2036’ya kadar burası Bakü merkezden sonra yarımadanın en pahalı ikinci yeri olabilir.",
-      "risk": "Buranın parası keyif parası — petrol kötü giderse insanların ilk vazgeçtiği şey yazlık olur. Bir de Hazar’ın suyu yavaş yavaş çekiliyor; plaja güvenen yerler için uzun vadeli bir soru işareti.",
+      "thesis": "Sea Breeze, tatil kompleksinin bazı bölümlerini tamamladığını bildiriyor. Pirşağı’ya uzanacak tramvay hattı ulaşım programında yer alıyor. Açılış tarihi henüz kesinleşmedi.",
+      "risk": "Tesis içindeki olanaklar ve kira koşulları çevre köylerden farklı olabilir. Mülkün hangi hizmetlerden yararlanabildiğini ve yaz dışında ödenen kiraları kontrol edin.",
       "act": "Sea Breeze içindeki benzer arsa veya villalarla komşu köylerdekilerin fiyatlarını karşılaştırın. Tesis dışında yaşayanlar hangi olanaklardan yararlanabiliyor?"
     },
     "entry": "~$1,000–1,800 near shore",
@@ -1519,11 +1526,11 @@
       ],
       [
         "2030s",
-        "Belt consolidates into the peninsula’s premium leisure address",
+        "Compare year-round use of resort facilities with seasonal visitor numbers.",
         "plan"
       ]
     ],
-    "risk": "The most oil-cycle-sensitive zone on the map — leisure wealth demand evaporates first in a downturn. Long-run Caspian sea-level decline is the structural wildcard.",
+    "risk": "Resort amenities and rental terms may differ from those in nearby villages. Check which facilities a property can use and what tenants pay outside summer.",
     "act": "Compare similar plots or villas inside Sea Breeze and in the neighbouring villages. Which resort amenities can residents outside the gates use?",
     "dd": {
       "en": [
@@ -1669,8 +1676,8 @@
           "plan"
         ]
       ],
-      "thesis": "The best risk-adjusted corridor outside the city: sub-centre status, airport adjacency, dacha prestige, and the one asset peninsula supply cannot reproduce — villa land.",
-      "risk": "The circular line is the plan’s least-funded element; slippage to the 2040s flattens the back half of the story.",
+      "thesis": "The master plan identifies Mardakan as a regional centre. Restoring the railway could improve connections to Baku for some parts of the corridor.",
+      "risk": "Rail timing is uncertain. For a villa plot, verify current road access, utility connections and building permissions at the parcel.",
       "act": "How would the costs and resale prospects of titled villa plots on established streets compare with apartments over 10 years?"
     },
     "tr": {
@@ -1695,8 +1702,8 @@
           "plan"
         ]
       ],
-      "thesis": "Devlet burayı resmî \"alt merkez\" ilan etti: yol, su, hizmet — hepsi geliyor. Havalimanına yakın, eskiden beri itibarlı yazlık bölgesi. En önemlisi: villa arsası çoğaltılamaz — kimse yeni arsa üretemez, o yüzden en sağlam değerlenen şey arsadır.",
-      "risk": "Buraya söz verilen çevre metro hattı, planın parası en belirsiz kısmı. 2040’lara sarkarsa kazancın ikinci yarısı zayıflar.",
+      "thesis": "İmar planı Mərdəkan’ı bölgesel merkez olarak tanımlıyor. Demiryolunun yeniden açılması, güzergâhın bazı kesimlerinden Bakü’ye ulaşımı kolaylaştırabilir.",
+      "risk": "Demiryolunun ne zaman açılacağı belirsiz. Villa arsası için mevcut yol bağlantısını, altyapı hizmetlerini ve parselde yapılaşma izinlerini doğrulayın.",
       "act": "Yerleşik sokaklardaki tapulu villa arsalarıyla dairelerin 10 yıllık maliyetleri ve yeniden satış imkânları nasıl farklılaşabilir?"
     },
     "entry": "~$800–1,400; villa land varies",
@@ -1717,7 +1724,7 @@
         "plan"
       ]
     ],
-    "risk": "The circular line is the plan’s least-funded element; slippage to the 2040s flattens the back half of the story.",
+    "risk": "Rail timing is uncertain. For a villa plot, verify current road access, utility connections and building permissions at the parcel.",
     "act": "How would the costs and resale prospects of titled villa plots on established streets compare with apartments over 10 years?",
     "dd": {
       "en": [
@@ -1849,8 +1856,8 @@
           "plan"
         ]
       ],
-      "thesis": "The dark horse: an HBU rewrite of semi-industrial land replaying White City’s stigma-reversal playbook. Remediated parcels may jump discontinuously; Mohammadi is a nearby access case, but the cited road source does not measure a property-price effect.",
-      "risk": "Remediation is slow and uneven; unremediated land stays discounted indefinitely. Monitor cleanup certificates, not listings.",
+      "thesis": "Rail and road links already serve the airport corridor. The master plan identifies services near the airport as a priority, which could matter for sites with direct access.",
+      "risk": "Former industrial sites may require cleanup. Verify prior use, soil assessments and permission for the intended activity before estimating site costs.",
       "act": "Check the parcel’s elevation and distance from lake edges and known contamination. Verify the title and cadastral district because some parcels cross district boundaries."
     },
     "tr": {
@@ -1875,8 +1882,8 @@
           "plan"
         ]
       ],
-      "thesis": "Sürpriz aday. Havalimanı çevresinde eski petrol arazileri temizlendikçe White City’deki dönüşüm tekrarlanabilir. Yakındaki Məhəmmədli doğrulanmış bir ulaşım örneğidir; ancak kaynakta mülk fiyatı etkisi ölçülmemiştir.",
-      "risk": "Temizlik (ıslah) yavaş ve düzensiz gidiyor. Temizlenmeyen arsa yıllarca ucuz kalır. İlanlara değil, resmî temizlik belgelerine bakın.",
+      "thesis": "Havalimanı çevresinde karayolu ve demiryolu bağlantıları mevcut. İmar planında havalimanı yakınındaki hizmet sektörüne öncelik verilmesi, doğrudan ulaşılabilen parseller için önemli olabilir.",
+      "risk": "Eski sanayi arazilerinde temizlik gerekebilir. Maliyeti hesaplarken önceki arazi kullanımını, toprak incelemelerini ve amaçlanan faaliyet için gereken izinleri kontrol edin.",
       "act": "Parselin yüksekliğini, göl kıyılarına ve bilinen kirli alanlara uzaklığını kontrol edin. Bazı parseller ilçe sınırlarını aştığı için tapuyu ve kayıtlı olduğu kadastro bölgesini doğrulayın."
     },
     "entry": "$400–600/m²",
@@ -1897,7 +1904,7 @@
         "plan"
       ]
     ],
-    "risk": "Remediation is slow and uneven; unremediated land stays discounted indefinitely. Monitor cleanup certificates, not listings.",
+    "risk": "Former industrial sites may require cleanup. Verify prior use, soil assessments and permission for the intended activity before estimating site costs.",
     "act": "Check the parcel’s elevation and distance from lake edges and known contamination. Verify the title and cadastral district because some parcels cross district boundaries.",
     "dd": {
       "en": [
@@ -2024,8 +2031,8 @@
           "plan"
         ]
       ],
-      "thesis": "The live natural experiment: one completed road is a verified access catalyst, but its property-price effect is not measured in the cited source. Two more catalysts (airport city, north-coast axis) are still ahead at a $20–25/m² entry.",
-      "risk": "Rule one is documentation: much local land carries municipal-only papers. Beyukshor Lake pollution discounts the southern margins; broker froth inflates asking prices; the settlement straddles Absheron/Sabunchu rayon lines.",
+      "thesis": "The Böyükşor–Pirshagi road opened in November 2024 and serves the wider Mohammadi area. The opening announcement gives no evidence of changes in local sale prices.",
+      "risk": "Road access alone says little about a plot’s legal status. Confirm the registered district, title deed and permitted use, especially near the Absheron–Sabunchu boundary.",
       "act": "Are plots on the higher northern side within about 1 km of the highway or Kurdakhani road? Verify full title (çıxarış) and the seller’s ownership in the registry. What would a 5–10 year wait cost?"
     },
     "tr": {
@@ -2050,8 +2057,8 @@
           "plan"
         ]
       ],
-      "thesis": "Canlı örnek: yeni yol doğrulanmış bir ulaşım katalizörüdür, ancak kaynakta mülk fiyatı etkisi ölçülmemiştir. Yanına havalimanı şehri ve kuzey sahil yolu katalizörleri geliyor; giriş hâlâ çok ucuz (arsa ~20–25 $/m²).",
-      "risk": "BİR NUMARALI KURAL: TAPU. Buradaki arazilerin çoğunda sadece belediye kâğıdı var — o kâğıt sizi korumaz. Göl (Böyükşor) tarafı kirli, uzak durun. Emlakçılar fiyat şişiriyor; pazarlıkta gerçek tapulu satışları ölçü alın. Köy iki rayonun sınırında — kaydın hangisinde olduğu önemli.",
+      "thesis": "Böyükşor–Pirşağı yolu Kasım 2024’te açıldı ve Məhəmmədli çevresine hizmet veriyor. Açılış duyurusunda bölgedeki satış fiyatlarının nasıl değiştiğine dair veri yok.",
+      "risk": "Yola erişim, arsanın hukuki durumunu göstermez. Özellikle Abşeron–Sabunçu sınırında parselin hangi ilçeye kayıtlı olduğunu, tapusunu ve izin verilen kullanımını doğrulayın.",
       "act": "Köyün kuzeyindeki yüksek arsaların otoyola veya Kürdəxanı yoluna uzaklığı yaklaşık 1 km mi? Tapunun (çıxarış) tam olduğunu ve satıcının malik olduğunu devlet sicilinden (ASAN) doğrulayın. 5–10 yıl beklemenin maliyeti ne olur?"
     },
     "entry": "~$20–25/m² peripheral land; houses 55–77k AZN",
@@ -2072,7 +2079,7 @@
         "plan"
       ]
     ],
-    "risk": "Rule one is documentation: much local land carries municipal-only papers. Beyukshor Lake pollution discounts the southern margins; broker froth inflates asking prices; the settlement straddles Absheron/Sabunchu rayon lines.",
+    "risk": "Road access alone says little about a plot’s legal status. Confirm the registered district, title deed and permitted use, especially near the Absheron–Sabunchu boundary.",
     "act": "Are plots on the higher northern side within about 1 km of the highway or Kurdakhani road? Verify full title (çıxarış) and the seller’s ownership in the registry. What would a 5–10 year wait cost?",
     "dd": {
       "en": [
@@ -2208,8 +2215,8 @@
           "plan"
         ]
       ],
-      "thesis": "The sleeper: coastal land suppressed by fixable problems. When sub-centre infrastructure lands, the cheapest coast near the center reprices fast — potentially the early 2030s’ fastest riser.",
-      "risk": "Back-loaded by design: little happens before ~2030, and the thesis leans on infrastructure that can slip.",
+      "thesis": "The state programme includes restoring the Yeni Surakhani–Hovsan railway for passenger service. The benefit to a coastal address depends on the trip to the station.",
+      "risk": "Passenger service could start later than planned. Check today’s bus connections, drainage and utility provision on the street.",
       "act": "Has the station site been officially confirmed or a utility contract signed? How would a delay affect the property?"
     },
     "tr": {
@@ -2234,8 +2241,8 @@
           "plan"
         ]
       ],
-      "thesis": "Uyuyan dev: merkeze 25 km içindeki EN UCUZ deniz kenarı. Neden ucuz? Altyapı eksik ve eski arıtma tesisi kötü ün bırakmış — ama ikisi de düzeltilebilir sorunlar. Devlet altyapıyı getirince fiyat hızla toparlar.",
-      "risk": "2030’a kadar burada pek bir şey olmayabilir. Sabırsız paranın yeri değil; planlar gecikirse bekleyiş uzar.",
+      "thesis": "Devlet programı, Yeni Suraxanı–Hövsan demiryolunun yolcu taşımacılığına yeniden açılmasını öngörüyor. Kıyıdaki bir ev için bunun sağlayacağı fayda istasyona ulaşım süresine bağlı.",
+      "risk": "Yolcu seferleri planlanandan geç başlayabilir. Sokaktaki mevcut otobüs bağlantılarını, yağmur suyu tahliyesini ve altyapı hizmetlerini kontrol edin.",
       "act": "İstasyonun yeri resmen kesinleşti mi veya bir altyapı sözleşmesi imzalandı mı? Gecikme mülkü nasıl etkileyebilir?"
     },
     "entry": "$500–800/m² — cheapest coast within 25km",
@@ -2256,7 +2263,7 @@
         "plan"
       ]
     ],
-    "risk": "Back-loaded by design: little happens before ~2030, and the thesis leans on infrastructure that can slip.",
+    "risk": "Passenger service could start later than planned. Check today’s bus connections, drainage and utility provision on the street.",
     "act": "Has the station site been officially confirmed or a utility contract signed? How would a delay affect the property?",
     "dd": {
       "en": [
@@ -2376,8 +2383,8 @@
           "plan"
         ]
       ],
-      "thesis": "The near half of the east-coast bet — closest cheap coast to White City’s rising price pole.",
-      "risk": "Industrial adjacency persists longest here; micro-location matters more than in Hovsan.",
+      "thesis": "The master plan links Zikh and Hovsan as a local centre and identifies work around Zikh Lake. Road and rail access could affect how easily residents reach jobs.",
+      "risk": "The lake works are still a planning priority. Check proximity to industrial sites and heavy traffic at the specific address.",
       "act": "Is the plot on the coastal side of the highway? How close are active industrial sites?"
     },
     "tr": {
@@ -2397,8 +2404,8 @@
           "plan"
         ]
       ],
-      "thesis": "Hovsan’ın küçük kardeşi — hızla pahalanan White City’ye en yakın ucuz kıyı burası.",
-      "risk": "Sanayi komşuluğu en uzun burada sürer; hangi sokakta olduğunuz her şeyi belirler.",
+      "thesis": "İmar planı Zığ ve Hövsan’ı yerel merkez olarak birlikte ele alıyor ve Zığ Gölü çevresinde çalışmalar öngörüyor. Karayolu ve demiryolu bağlantıları işe ulaşımı etkileyebilir.",
+      "risk": "Göl çevresindeki çalışmalar planın öncelikleri arasında. Adresin sanayi tesislerine ve yoğun araç trafiğine ne kadar yakın olduğunu yerinde kontrol edin.",
       "act": "Arsa otoyolun deniz tarafında mı? Faaliyetteki sanayi tesisleri ne kadar yakın?"
     },
     "entry": "$500–700/m²",
@@ -2414,7 +2421,7 @@
         "plan"
       ]
     ],
-    "risk": "Industrial adjacency persists longest here; micro-location matters more than in Hovsan.",
+    "risk": "The lake works are still a planning priority. Check proximity to industrial sites and heavy traffic at the specific address.",
     "act": "Is the plot on the coastal side of the highway? How close are active industrial sites?",
     "dd": {
       "en": [
@@ -2541,8 +2548,8 @@
           "done"
         ]
       ],
-      "thesis": "The frontier tier’s safest ticket: unspectacular, low-variance proximity spillover.",
-      "risk": "No headline catalyst of its own; returns depend on the city simply continuing to grow this way.",
+      "thesis": "The plan identifies Lokbatan as a local centre in southwest Baku. Proposed rail and ring-road links could change how residents reach the city.",
+      "risk": "The timetable for new links is uncertain. Test the current commute at rush hour and compare rents near existing transport stops.",
       "act": "For lower-priced flats, how much rental income would remain after vacancies and upkeep over a longer holding period?"
     },
     "tr": {
@@ -2562,8 +2569,8 @@
           "done"
         ]
       ],
-      "thesis": "Heyecansız ama güvenli: şehir güneybatıya büyüdükçe burası kendiliğinden değerlenir. Sürprizi yok, hayal kırıklığı da.",
-      "risk": "Kendine ait büyük bir projesi yok; kazanç, şehrin bu yönde büyümeye devam etmesine bağlı.",
+      "thesis": "İmar planı Lökbatan’ı Bakü’nün güneybatısında yerel merkez olarak tanımlıyor. Önerilen demiryolu ve çevre yolu bağlantıları şehir merkezine ulaşımı değiştirebilir.",
+      "risk": "Yeni bağlantıların takvimi belirsiz. Yoğun saatlerde bugünkü yolculuk süresini ölçün ve mevcut durakların yakınındaki kiraları karşılaştırın.",
       "act": "Düşük fiyatlı dairelerde boş kalma süreleri ve bakım giderleri hesaba katıldığında uzun vadede ne kadar kira geliri kalabilir?"
     },
     "entry": "~$400/m²",
@@ -2579,7 +2586,7 @@
         "done"
       ]
     ],
-    "risk": "No headline catalyst of its own; returns depend on the city simply continuing to grow this way.",
+    "risk": "The timetable for new links is uncertain. Test the current commute at rush hour and compare rents near existing transport stops.",
     "act": "For lower-priced flats, how much rental income would remain after vacancies and upkeep over a longer holding period?",
     "dd": {
       "en": [
@@ -2643,22 +2650,22 @@
         "nameEn": "ASAN xıdmət",
         "nameTr": "ASAN xıdmət",
         "status": "open",
-        "en": "ASAN xıdmət is now nearby. New public services make Lokbatan easier to live in, and local prices rise as demand grows.",
-        "tr": "ASAN xıdmət artık yakında. Yeni kamu hizmetleri Lökbatan'ı yaşam için daha kolay hale getirir; talep arttıkça yerel fiyatlar yükselir."
+        "en": "Check the walking route to the service centre from the property.",
+        "tr": "Mülkten hizmet merkezine yürüyüş güzergâhını kontrol edin."
       },
       {
         "nameEn": "McDonald's",
         "nameTr": "McDonald's",
         "status": "building",
-        "en": "A new McDonald's is being built nearby. New food places bring more activity and help local prices rise.",
-        "tr": "Yakında yeni bir McDonald's inşa ediliyor. Yeni yeme-içme yerleri hareketlilik getirir ve yerel fiyatları yükseltir."
+        "en": "Check the opening date and nearby traffic at meal times.",
+        "tr": "Açılış tarihini ve yemek saatlerinde çevredeki trafiği kontrol edin."
       },
       {
         "nameEn": "KFC",
         "nameTr": "KFC",
         "status": "building",
-        "en": "A new KFC is being built nearby. New food places bring more activity and help local prices rise.",
-        "tr": "Yakında yeni bir KFC inşa ediliyor. Yeni yeme-içme yerleri hareketlilik getirir ve yerel fiyatları yükseltir."
+        "en": "Visit nearby homes in the evening to check delivery traffic and noise.",
+        "tr": "Teslimat trafiğini ve gürültüyü değerlendirmek için akşam saatlerinde yakındaki evleri ziyaret edin."
       }
     ],
     "scenarioFactors": [
@@ -2734,8 +2741,8 @@
           "plan"
         ]
       ],
-      "thesis": "A different asset class on a different clock: the trade-route land bank. Commercial/industrial land near the port appreciates years ahead of housing.",
-      "risk": "Binary on jobs materializing; most of the payoff may sit beyond 2036.",
+      "thesis": "The port handles cargo and the free zone has announced industrial projects. Warehouse demand depends on freight activity, while housing demand depends on where workers settle.",
+      "risk": "Port activity alone cannot establish housing demand. Check how many workers live locally and whether the parcel has the zoning and services its intended use requires.",
       "act": "For plots near the port and free zone gates, verify commercial or industrial zoning. What separate evidence is there for local apartment demand?"
     },
     "tr": {
@@ -2760,8 +2767,8 @@
           "plan"
         ]
       ],
-      "thesis": "Bu bambaşka bir oyun: liman ve serbest bölge büyüyor ama insanlar henüz taşınmıyor. Önce depolar ve iş yerleri değerlenir; evler yıllar sonra gelir. Arsa alıp bekleme sabrı olana göre.",
-      "risk": "Her şey işlerin gerçekten buraya gelmesine bağlı. Kazancın çoğu 2036’dan SONRAYA bile kalabilir.",
+      "thesis": "Liman yük taşımacılığına hizmet veriyor. Serbest bölge sanayi projeleri açıkladı. Depo talebi yük trafiğine, konut talebi ise çalışanların nerede yaşadığına bağlı.",
+      "risk": "Limanın iş hacmi tek başına konut talebini göstermez. Çalışanların ne kadarının bölgede yaşadığını ve parselin imar durumu ile altyapısının amaçlanan kullanıma uygunluğunu kontrol edin.",
       "act": "Liman ve serbest bölge girişlerine yakın arsaların ticaret veya sanayi imarını doğrulayın. Bölgedeki konut talebini ayrıca hangi veriler destekliyor?"
     },
     "entry": "~$300/m² and below",
@@ -2782,7 +2789,7 @@
         "plan"
       ]
     ],
-    "risk": "Binary on jobs materializing; most of the payoff may sit beyond 2036.",
+    "risk": "Port activity alone cannot establish housing demand. Check how many workers live locally and whether the parcel has the zoning and services its intended use requires.",
     "act": "For plots near the port and free zone gates, verify commercial or industrial zoning. What separate evidence is there for local apartment demand?",
     "dd": {
       "en": [

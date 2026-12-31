@@ -501,13 +501,15 @@ test('reduced motion keeps the scenario result final and announces only that fin
 test('data freshness and year slider explanation are clear in both languages', async ({ page }) => {
   await page.goto('./?cache=e2e-clarity#z=whitecity&y=2026&lang=en');
   await waitForMap(page);
-  await expect(page.locator('#dataFreshness')).toContainText('Data checked');
+  await expect(page.locator('#dataFreshness')).toContainText('Map checked');
+  await expect(page.locator('#dataFreshness')).toContainText('Prices undated');
   await expect(page.locator('#dataFreshness')).toContainText('Scenario baseline');
   await page.locator('#accordion-time .accordion-summary').click();
   await expect(page.locator('.year-slider-hint')).toContainText('circles grow');
   await engage(page);
   await page.locator('#langTr').click();
-  await expect(page.locator('#dataFreshness')).toContainText('Veriler');
+  await expect(page.locator('#dataFreshness')).toContainText('Harita kontrolü');
+  await expect(page.locator('#dataFreshness')).toContainText('Fiyat tarihi bilinmiyor');
   await expect(page.locator('.year-slider-hint')).toContainText('daireler');
 });
 
@@ -525,7 +527,7 @@ test('zone selection shows JSON-backed content and proof cards', async ({ page }
   await page.goto('./?cache=e2e-zone#z=whitecity&y=2026&lang=en');
   await waitForMap(page);
   await expect(page.locator('#zoneBrief')).toBeVisible();
-  await expect(page.locator('#zoneBrief')).toContainText('$2,500–4,000/m² new-build');
+  await expect(page.locator('#zoneBrief')).toContainText('$2,500–$4,000 / m²');
   await expect(page.locator('#zoneBrief')).toContainText('+35% scenario');
   await expect(page.locator('#zoneBrief')).toContainText('How sure is this?');
   await expect(page.locator('#zoneBrief')).toContainText('Project sources');
@@ -555,6 +557,7 @@ test('market-context factors stay visibly unknown instead of implying a local pr
     await page.goto(`./?cache=e2e-release2-unknown-${zoneId}#z=${zoneId}&y=2026&lang=en`);
     await waitForMap(page);
     await expect(page.locator('#factorLedger')).toContainText('Evidence gap');
+    await expect(page.locator('.evidence-status')).toHaveText('Citywide report · 2026-05-01');
     await expect(page.locator('.factor-card[data-factor-role="unknown"]')).toContainText('citywide context');
     await expect(page.locator('.factor-card[data-factor-role="unknown"]')).not.toContainText('fastest-rising');
   }
@@ -615,8 +618,8 @@ test('mobile selected place starts concise and can reveal full details', async (
 
   await expect(page.locator('#v2ZoneDrawer')).toHaveClass(/is-collapsed/);
   await expect(page.locator('#zoneQuickSummary')).toBeVisible();
-  await expect(page.locator('#zoneQuickSummary')).toContainText('Current price');
-  await expect(page.locator('#zoneQuickSummary')).toContainText('$2,500–4,000/m² new-build');
+  await expect(page.locator('#zoneQuickSummary')).toContainText('Illustrative price');
+  await expect(page.locator('#zoneQuickSummary')).toContainText('$2,500–$4,000 / m²');
   await expect(page.locator('#zoneQuickSummary')).toContainText('Price change under this scenario');
   await expect(page.locator('#zoneQuickSummary')).toContainText('+35%');
   await expect(page.locator('#zoneQuickSummary')).toContainText('Main risk');
@@ -727,7 +730,7 @@ test('English tool copy preserves punctuation and square-metre units', async ({ 
   const response = await request.get('./data/content.json');
   const content = await response.json();
   expect(content.en.sections.time.title).toBe('Watch the decade: 2026–2036');
-  expect(content.en.sections.deal.description).toBe('Enter an asking price and size for a plain-words comparison with the area’s rough range.');
+  expect(content.en.sections.deal.description).toBe('Enter the asking price and size to compare the listing’s price per m² with an illustrative range.');
   expect(content.en.sections.deal.whatThisMeans).toBe('A low price can reflect the property’s condition, location or legal status.');
   expect(content.en.sections.sources.description).toBe('Understand where the map comes from and what it can—and cannot—tell you.');
   expect(content.en.labels.size).toBe('Size (m²)');
@@ -1158,7 +1161,9 @@ test('a valid seventeenth zone still hydrates the investment layer', async ({ pa
   await page.goto('./?cache=e2e-seventeenth-zone');
   await waitForMap(page);
   await page.locator('#accordion-deal .accordion-summary').click();
-  await expect(page.locator('#dealZone option')).toHaveCount(17);
+  await expect(page.locator('#dealZone')).toHaveValue('');
+  await expect(page.locator('#dealZone option:enabled')).toHaveCount(17);
+  await expect(page.locator('#buyerComparison')).toBeHidden();
 });
 
 test('an empty zone payload surfaces localized validation copy and logs its diagnostic', async ({ page }) => {
@@ -1261,7 +1266,7 @@ test('Turkish entry fallback remains valid UTF-8 when content omits it', async (
   });
   await page.goto('./?cache=e2e-tr-entry-fallback#z=whitecity&lang=tr');
   await waitForMap(page);
-  await expect(page.locator('#zoneBrief')).toContainText('Bugünkü giriş');
+  await expect(page.locator('#zoneBrief')).toContainText('Örnek fiyat');
   await expect(page.locator('#zoneBrief')).not.toContainText('Bug?nk? giri?');
 });
 
@@ -1273,7 +1278,8 @@ test('city snapshot exposes the current project and evidence status totals', asy
   await expect(story).toHaveAttribute('data-done-projects', '14');
   await expect(story).toHaveAttribute('data-funded-projects', '10');
   await expect(story).toHaveAttribute('data-planned-projects', '23');
-  await expect(story).toHaveAttribute('data-operational-evidence', '9');
+  // The two references to the AQP market report are not built projects.
+  await expect(story).toHaveAttribute('data-operational-evidence', '7');
   await expect(story).toHaveAttribute('data-contracted-evidence', '2');
   await expect(story).toHaveAttribute('data-programmed-evidence', '6');
   await expect(story).toHaveAttribute('data-private-plan-evidence', '2');
@@ -1660,8 +1666,8 @@ test('shortlist comparison uses localized criteria in Turkish', async ({ page })
   const comparison = page.locator('#shortlistComparison');
   await expect(comparison).toBeVisible();
   await expect(page.locator('#accordion-shortlist')).toContainText('Aynı bilgileri kayıtlı en fazla üç yer için karşılaştırın');
-  for (const label of ['Kaba giriş aralığı', 'Mülk türü', 'Ana fırsat', 'Ana risk', 'Kanıt durumu', 'Kritik bağımlılık', 'Senaryo duyarlılığı']) await expect(comparison).toContainText(label);
-  await expect(comparison).not.toContainText('Rough entry range');
+  for (const label of ['Örnek fiyat aralığı', 'Mülk türü', 'Ana fırsat', 'Ana risk', 'Kanıt durumu', 'Kritik bağımlılık', 'Senaryo duyarlılığı']) await expect(comparison).toContainText(label);
+  await expect(comparison).not.toContainText('Illustrative price range');
   await expect(comparison).not.toContainText('Main risk');
 });
 
@@ -1720,4 +1726,135 @@ test('cash purchase separates nominal profits from losses in real dollars and pr
   await page.locator('#dealCheck').click();
   await expect(page.locator('#dealAnnualCash')).toHaveText('-$1,000');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+test('Mohammadi shows one land price range in the brief and shortlist in both languages', async ({ page }) => {
+  await page.goto('./?cache=e2e-market-range#z=mohammadi&lang=en');
+  await waitForMap(page);
+  await page.locator('#zoneBrief [data-zone-star]').click();
+  await page.locator('#accordion-shortlist .accordion-summary').click();
+
+  for (const language of ['en', 'tr']) {
+    if (language === 'tr') {
+      await engage(page);
+      await page.locator('#langTr').click();
+    }
+    await expect(page.locator('html')).toHaveAttribute('lang', language);
+    for (const selector of ['#zoneDetailContent', '#shortlistComparison']) {
+      const section = page.locator(selector);
+      await expect(section).toBeVisible();
+      await expect(section).toContainText('$15–$35 / m²');
+      await expect(section).not.toContainText(/20\s*[–-]\s*\$?25/);
+    }
+  }
+});
+
+test('the deal checker compares the asking price per m² against inclusive land range endpoints', async ({ page }) => {
+  await page.goto('./?cache=e2e-market-endpoints#z=mohammadi&lang=en');
+  await waitForMap(page);
+  await page.locator('#accordion-deal .accordion-summary').click();
+  const reference = page.locator('#dealReference');
+  await expect(reference).toContainText('$15–$35 / m²');
+  await expect(reference).toContainText(/land/i);
+  await page.locator('#dealArea').fill('100');
+  for (const [perM2, position] of [[14, 'below'], [15, 'within'], [35, 'within'], [36, 'above']]) {
+    await page.locator('#dealPrice').fill(String(perM2 * 100));
+    await page.locator('#dealCheck').click();
+    await expect(page.locator('#dealResult')).toContainText('$' + perM2 + ' / m²');
+    await expect(page.locator('#dealResult')).toContainText(position + ' the');
+  }
+});
+
+test('invalid or missing prices leave cash flows available without an invented range or budget match', async ({ page }) => {
+  await page.route('**/data/zones.json*', async route => {
+    const response = await route.fetch();
+    const zones = await response.json();
+    const whiteCity = zones.find(zone => zone.id === 'whitecity');
+    whiteCity.med = [4000, 2500];
+    delete whiteCity.mint;
+    delete zones.find(zone => zone.id === 'yasamal').med;
+    await route.fulfill({ response, json: zones });
+  });
+  await page.goto('./?cache=e2e-market-unknown#z=whitecity&lang=en&market=flat');
+  await waitForMap(page);
+  await page.locator('#accordion-deal .accordion-summary').click();
+  await page.locator('#dealPrice').fill('60000');
+  await page.locator('#dealArea').fill('100');
+  for (const zoneId of ['whitecity', 'yasamal']) {
+    await page.locator('#dealZone').selectOption(zoneId);
+    await page.locator('#dealCheck').click();
+    await expect(page.locator('#dealReference')).toContainText('No price range');
+    await expect(page.locator('#dealResult')).not.toContainText(/(below|above|within) the/i);
+    await expect(page.locator('#dealSale')).toHaveText('$60,000');
+  }
+  await page.locator('#accordion-planner .accordion-summary').click();
+  await page.locator('#budgetRange').press('End');
+  await expect(page.locator('#plannerResults')).not.toContainText('White City');
+  await expect(page.locator('#plannerUnknown')).toContainText('White City');
+});
+
+test('buyer examples separate asking and sale samples by area and never change the scenario', async ({ page }) => {
+  await page.goto('./?cache=e2e-comparables#z=whitecity&lang=en&market=flat');
+  await waitForMap(page);
+  await page.locator('#accordion-deal .accordion-summary').click();
+  await page.locator('#dealPrice').fill('210000');
+  await page.locator('#dealArea').fill('70');
+  await page.locator('#dealCheck').click();
+  const summary = page.locator('#sampleSummary');
+  const prices = page.locator('[data-unit-price]');
+  await prices.nth(0).fill('3000');
+  await prices.nth(1).fill('1999.50');
+  await expect(summary).toContainText('at least 3');
+  await prices.nth(2).fill('2500');
+  await expect(summary).toContainText('this month or a past month');
+  await page.locator('#sampleMonth').fill('2025-02');
+  await expect(summary).toContainText('Asking prices · 2025-02 · 3 examples');
+  await expect(summary).toContainText('Median $2,500 / m²');
+  await expect(summary).toContainText('+20%');
+  await prices.nth(3).fill('0');
+  await expect(summary).toContainText('positive USD');
+  await prices.nth(3).fill('2700');
+  await expect(summary).toContainText('Median $2,600 / m²');
+  await page.locator('#sampleBasis').selectOption('sale');
+  await expect(prices.first()).toHaveValue('');
+  await expect(page.locator('#sampleMonth')).toHaveValue('');
+  await expect(summary).not.toContainText('$2,600');
+  await page.locator('#sampleMonth').fill('2025-03');
+  for (const [i, p] of ['1700', '2200', '2600'].entries()) await prices.nth(i).fill(p);
+  await expect(summary).toContainText('Completed sales · 2025-03 · 3 examples');
+  await expect(summary).toContainText('Median $2,200');
+  await expect(page.locator('#dealSale')).toHaveText('$210,000');
+  await page.locator('#dealZone').selectOption('mohammadi');
+  await expect(prices.first()).toHaveValue('');
+  await page.locator('#dealZone').selectOption('whitecity');
+  await expect(summary).toContainText('Median $2,200');
+  await page.locator('#sampleBasis').selectOption('asking');
+  await expect(summary).toContainText('Median $2,600');
+  await engage(page);
+  await page.locator('#langTr').click();
+  await expect(summary).toContainText('İlan fiyatları · 2025-02 · 4 emsal');
+  await expect(summary).toContainText('Medyan $2.600');
+  await page.locator('#dealPrice').fill('182000');
+  await expect(summary).toContainText('farkı %0');
+  expect(page.url()).not.toContain('1999.50');
+  expect(await page.evaluate(() => JSON.stringify([localStorage, sessionStorage]))).not.toContain('1999.50');
+  await page.reload();
+  await waitForMap(page);
+  await expect(prices.first()).toHaveValue('');
+});
+
+test('market sources distinguish review dates from pricing evidence and suppress bare land yields', async ({ page }) => {
+  await page.goto('./?cache=e2e-price-source#z=bilgah&lang=en');
+  await waitForMap(page);
+  await expect(page.locator('.brief-metrics')).toContainText('Unavailable');
+  await expect(page.locator('#zoneBrief .market-context')).toContainText('No verified local sales data');
+  await page.locator('#accordion-sources .accordion-summary').click();
+  const method = page.locator('.market-methodology');
+  await expect(method).toContainText('no observation period or sample size');
+  await expect(method).toContainText('asking prices from completed sales');
+  await expect(method).toContainText('Baku-wide context');
+  await engage(page);
+  await page.locator('#langTr').click();
+  await expect(method).toContainText('Fiyat aralıklarının kaynağı');
+  await expect(page.locator('.brief-metrics')).toContainText('Veri yok');
 });

@@ -15,6 +15,23 @@ test('WebKit loads the map without browser errors', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test('WebKit fits Turkish property examples on mobile and restores the draft after a scenario change', async ({ page }) => {
+  await page.goto('./tr/?cache=webkit-examples#z=mohammadi');
+  await waitForMap(page);
+  const deal = page.locator('#accordion-deal .accordion-summary');
+  await deal.click();
+  await expect(page.locator('#dealReference')).toContainText('$15–$35 / m²');
+  await page.locator('#sampleMonth').fill('2025-09');
+  const prices = page.locator('[data-unit-price]');
+  for (const [i, p] of ['25', '20', '19'].entries()) await prices.nth(i).fill(p);
+  await expect(page.locator('#sampleSummary')).toContainText('Medyan $20 / m²');
+  await page.locator('#accordion-scenarios .accordion-summary').click();
+  await page.locator('#scenarioMarket').selectOption('crash');
+  await deal.click();
+  await expect(page.locator('#sampleSummary')).toContainText('Medyan $20 / m²');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
 test('WebKit allows page scrolling to start over the mobile map', async ({ page }) => {
   await page.goto('./?cache=webkit-mobile-map-scroll#y=2026&lang=en');
   await waitForMap(page);

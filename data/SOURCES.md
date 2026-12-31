@@ -1,4 +1,24 @@
-# Baku 2036 v2 data sources
+# Baku 2036 data sources
+
+## Prices, budgets and rental yields
+
+The original atlas supplies the illustrative ranges and budget assumptions in `zones.json`. The archived [v1 atlas](../v1/index.html) defines them as `MED`, `MINT` and `KIND`. The repository documents no observation period, sample size or distinction between asking prices and completed sales for these ranges. The public site has no live listing or transaction feed.
+
+| Zone field | Meaning and limits |
+| --- | --- |
+| `med` | Lower and upper editorial estimates in USD per m². The planner uses their arithmetic midpoint. There is no observed median sale price behind this calculation. |
+| `kind` | The range applies to an apartment (`apt`) or land (`land`). A plot and a finished home require separate comparisons. The planner converts land area to sot using 1 sot = 100 m². |
+| `mint` | An illustrative entry threshold in USD for budget filtering. It gives no assurance that a property or a plot of the estimated size is available at that price. |
+| `en.now`, `tr.now`, `entry` | Legacy summaries may mention a single price, a different range, another property type or an amount in AZN. They supply no independent price observations. Use `med` with `kind` for consistent comparisons. |
+| `en.yield`, `tr.yield`, `yieldBasis` | Legacy rental assumptions have no verified rent sample or observation period. The public app shows an illustrative yield only for apartments with an explicit gross basis. A resort rental example cannot establish a yield for bare land. The listing calculator takes a user-supplied annual gross yield. |
+
+If a price range is missing, reversed, nonpositive or assigned to an unknown property type, the atlas skips the comparison. The budget planner requires both a valid range and a positive entry threshold. Cash flow calculations and personal comparisons remain independent of the atlas estimates.
+
+The [May 2026 Azerbaijan Chamber of Appraisers (AQP) report](https://aqp.gov.az/bazar-tehlili/may-2026) provides Baku-wide context in the Narimanov and Sabail briefs. It cannot substantiate either district’s price range, rental yield or relative performance. The evidence review dates record when project and background sources were checked. Neither those dates nor the scenario baseline establishes when the price estimates were observed.
+
+The separate research workflow uses synthetic fixtures to test validation and reporting. The public atlas does not use those fixtures, raw observations, private files or research reports to set prices or yields.
+
+## Geography and project evidence
 
 - `admin-absheron.geojson` is the canonical filtered derivative of the official IDDA open-data GeoJSON “Regions of Azerbaijan”, created in April 2025 and updated in July 2025. It contains Baku city rayons plus Absheron, Khizi and Sumqayit context polygons. `admin-absheron-5dp.geojson` is a deterministic five-decimal coordinate derivative of that file used by the optimized preview map; it preserves feature order, properties, and closed polygon topology within a maximum 1.5 m coordinate displacement.
 - `metro.json` uses built station and route geometry retrieved from OpenStreetMap via Overpass on 2026-08-13. Planned extensions are explicitly labeled as the Baku 2036 scenario layer and should be verified against official project documents before a purchase.

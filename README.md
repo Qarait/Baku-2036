@@ -6,6 +6,14 @@ The site is a static GitHub Pages app. MapLibre, PMTiles, the map style, glyph r
 
 The vector source is Geofabrik's Shortbread extract of OpenStreetMap data. Map data is © OpenStreetMap contributors and © Geofabrik GmbH and is distributed under the Open Database License 1.0. Verify title (`çıxarış`), cadastral rayon, zoning, and infrastructure status before any purchase.
 
+## Market data and listing comparisons
+
+Prices in the atlas are undated editorial ranges in USD/m². The original figures have no recorded sample size or observation dates. The map and project review dates do not establish how recent these prices are. See [data sources and limitations](data/SOURCES.md).
+
+Select an area, open **Check a real listing** and enter the asking price and size. **Compare your own examples** accepts three to six prices per m² from similar properties in the same area and month. Choose asking prices or completed sales and keep the property type, condition and area measurement comparable. The tool reports the count, month, median, range and the percentage difference between your asking price per m² and that median. It cannot verify your inputs or determine whether the sample represents the area.
+
+The browser keeps each area's asking prices and sales separate in memory. A reload clears the examples. They never enter the URL, local storage, the public dataset or the scenario calculation. The research fixtures are synthetic and stay outside the published site.
+
 ## Investment assumptions
 
 Select a zone and open **What if the world changes?** to compare hypothetical USD price changes from 2026 to 2036. These are stress tests. The atlas has no transaction-based calibration or probabilities for these cases. Project documents establish neither the size nor the direction of price changes.

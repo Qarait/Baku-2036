@@ -19,7 +19,7 @@
       search: 'Search a place\u2026',
       searchLabel: 'Search Baku and Absheron places', showMe: '\u25b6 Show me (1 minute)',
       year: 'Drag to see the future',
-      dataChecked: 'Data checked', projectStatus: 'Project status checked', scenarioBaseline: 'Scenario baseline',
+      dataChecked: 'Map checked', projectStatus: 'Projects checked', scenarioBaseline: 'Scenario baseline', pricesUndated: 'Prices undated',
       skip: 'Skip map', layers: 'Layers',
       rayons: 'District borders', areas: 'Investment spots', metro: 'Metro', heat: 'Price changes by area',
       rayonBoundary: 'District borders', approxArea: 'Investment spots', metroLegend: 'Mapped stations · Baku 2036 scenario routes (dashed until their scenario year)', evidenceLegend: 'How sure is this?', builtLegend: 'Already built', contractedLegend: 'Being built now', programmedLegend: 'Government plan', privateLegend: 'Company promise',
@@ -41,7 +41,7 @@
       search: 'Bir yer aray\u0131n\u2026',
       searchLabel: 'Bak\u00fc ve Ab\u015feron yerlerini aray\u0131n', showMe: '\u25b6 Göster (1 dakika)',
       year: 'Geleceği görmek için sürükleyin',
-      dataChecked: 'Veriler kontrol edildi', projectStatus: 'Proje durumu kontrol edildi', scenarioBaseline: 'Senaryo ba\u015flang\u0131c\u0131',
+      dataChecked: 'Harita kontrolü', projectStatus: 'Proje kontrolü', scenarioBaseline: 'Senaryo başlangıcı', pricesUndated: 'Fiyat tarihi bilinmiyor',
       skip: 'Haritay\u0131 ge\u00e7', layers: 'Katmanlar',
       rayons: 'İlçe sınırları', areas: 'Yatırım noktaları', metro: 'Metro', heat: 'Bölgelere göre fiyat değişimi',
       rayonBoundary: 'İlçe sınırları', approxArea: 'Yatırım noktaları', metroLegend: 'Haritalanan istasyonlar · Bakü 2036 senaryo hatları (senaryo yılına kadar kesik)', evidenceLegend: 'Ne kadar emin olabiliriz?', builtLegend: 'Zaten yapıldı', contractedLegend: 'Şimdi yapılıyor', programmedLegend: 'Devlet planı', privateLegend: 'Şirket sözü',
@@ -97,6 +97,19 @@
     });
   }
 
+  // These are editorial USD/m² bounds. Missing prices should disable only the
+  // affected comparisons, leaving the map and the buyer's own inputs usable.
+  function validPrice(value) {
+    return Number.isFinite(value) && value > 0 && value <= Number.MAX_SAFE_INTEGER;
+  }
+
+  function zonePriceRange(zone) {
+    const bounds = zone.med;
+    if (!['apt', 'land'].includes(zone.kind) || !Array.isArray(bounds) ||
+        bounds.length !== 2 || !bounds.every(validPrice) || bounds[0] > bounds[1]) return null;
+    return bounds;
+  }
+
   function hydrateZones(atlasZones) {
     if (!Array.isArray(atlasZones)) throw zoneValidationError('expected an array');
     if (!atlasZones.length) throw zoneValidationError('expected at least 1 zone; received 0');
@@ -113,6 +126,8 @@
       return {
         ...zone,
         id,
+        med: zonePriceRange(zone),
+        mint: validPrice(zone.mint) ? zone.mint : null,
         tier: zone.tier === 'est' ? 'established' : (zone.tier === 'fr' ? 'frontier' : zone.tier),
         coords: [coords[0], coords[1]],
         radius: Number(zone.radius) || 10
@@ -217,12 +232,16 @@
     return profile ? zones.filter(zone => profile.zones.includes(zone.id)) : zones;
   }
 
+  function hasBudgetData(zone) {
+    return zone.med !== null && zone.mint !== null;
+  }
+
   function plannerReachableZones(budget) {
-    return plannerZones().filter(zone => Number(zone.mint || 0) <= budget);
+    return plannerZones().filter(zone => hasBudgetData(zone) && zone.mint <= budget);
   }
 
   function plannerOutOfReachZones(budget) {
-    return plannerZones().filter(zone => Number(zone.mint || 0) > budget);
+    return plannerZones().filter(zone => hasBudgetData(zone) && zone.mint > budget);
   }
 
   function renderDataFreshness() {
@@ -231,15 +250,9 @@
     if (!host || !meta?.checked) return;
     const dates = meta.checked[state.lang] || meta.checked.en;
     const u = tr();
-    host.textContent = [u.dataChecked + ': ' + dates.data, u.projectStatus + ': ' + dates.projectStatus, u.scenarioBaseline + ': ' + dates.scenarioBaseline].join(' · ');
+    host.textContent = [u.dataChecked + ' ' + dates.data, u.projectStatus + ' ' + dates.projectStatus, u.scenarioBaseline + ' ' + dates.scenarioBaseline, u.pricesUndated].join(' · ');
     host.dataset.revision = meta.revision || '';
     host.hidden = false;
-  }
-
-  function zoneTierLabel(zone) {
-    const ui = atlasCopy().ui || {};
-    const key = zone.tier === 'hot' ? 'hot' : zone.tier === 'established' ? 'est' : 'fr';
-    return ui.tier?.[key] || (zone.tier === 'hot' ? 'High-conviction' : zone.tier === 'established' ? 'Established / income' : 'Frontier');
   }
 
   function statusLabel(status) {
@@ -256,14 +269,21 @@
     return fallback[status] || labels[status] || status;
   }
 
+  function isCitywideMarketReport(zone, item) {
+    return zone.scenarioFactors.some(factor => factor.id === 'market-context-only' && factor.evidenceIds.includes(item.id));
+  }
+
   function renderEvidence(zone) {
     const labels = atlasCopy().labels || {};
     const items = Array.isArray(zone.evidence) ? zone.evidence : [];
     const safeUrl = item => /^https?:\/\//i.test(String(item.url || '')) ? item.url : '#';
     const localized = item => state.lang === 'tr' ? (item.claimTr || item.claim) : item.claim;
     const localizedMeaning = item => state.lang === 'tr' ? (item.investmentMeaningTr || item.investmentMeaning) : item.investmentMeaning;
+    const status = item => isCitywideMarketReport(zone, item)
+      ? (state.lang === 'tr' ? 'Şehir geneli raporu' : 'Citywide report') + ' · ' + item.sourceDate
+      : evidenceStatusLabel(item.status);
     const cards = items.map(item => '<article class="evidence-card evidence-' + escapeHtml(item.status) + '">' +
-      '<div class="evidence-card-head"><span class="evidence-status">' + escapeHtml(evidenceStatusLabel(item.status)) + '</span><span class="evidence-confidence">' + escapeHtml((labels.confidence || 'Confidence') + ': ' + (labels[item.confidence] || item.confidence)) + '</span></div>' +
+      '<div class="evidence-card-head"><span class="evidence-status">' + escapeHtml(status(item)) + '</span><span class="evidence-confidence">' + escapeHtml((labels.confidence || 'Confidence') + ': ' + (labels[item.confidence] || item.confidence)) + '</span></div>' +
       '<p class="evidence-claim">' + escapeHtml(localized(item)) + '</p>' +
       '<p class="evidence-meaning"><strong>' + escapeHtml(labels.investmentMeaning || 'What it may mean for property') + '</strong> ' + escapeHtml(localizedMeaning(item)) + '</p>' +
       '<div class="evidence-meta"><span>' + escapeHtml(item.source) + '</span><span>' + escapeHtml((labels.checked || 'Checked') + ' ' + item.checkedAt) + '</span><a href="' + escapeHtml(safeUrl(item)) + '" target="_blank" rel="noopener">' + escapeHtml(labels.readSource || 'Read source') + '</a></div>' +
@@ -559,7 +579,7 @@
         yearProgress: progress,
         radius: Math.max(5, z.radius * (1 + progress * growth / 100)),
         scenarioOpacity: Math.max(.28, Math.min(.65, .22 + growth / 500)),
-        dim: Boolean((profile && !profile.zones.includes(z.id)) || (budget !== null && budget < Number(z.mint || 0)))
+        dim: Boolean((profile && !profile.zones.includes(z.id)) || (budget !== null && (!hasBudgetData(z) || budget < z.mint)))
       });
     });
   }
@@ -626,6 +646,7 @@
         else if (status === 'plan') snapshot.plannedProjects += 1;
       }
       for (const item of zone.evidence || []) {
+        if (isCitywideMarketReport(zone, item)) continue;
         if (item.status === 'operational') snapshot.operationalEvidence += 1;
         else if (item.status === 'contracted') snapshot.contractedEvidence += 1;
         else if (item.status === 'programmed') snapshot.programmedEvidence += 1;
@@ -913,6 +934,18 @@
     return items.length + ' ' + sourceWord + ' · ' + (labels[confidence] || confidence);
   }
 
+  function marketRange(zone) {
+    if (!zone.med) return state.lang === 'tr' ? 'Fiyat aralığı yok' : 'No price range';
+    return zone.med.map(formatUnitPrice).join('–') + ' / m²';
+  }
+
+  function marketContext() {
+    const note = state.lang === 'tr'
+      ? 'Fiyat tarihi ve örnek sayısı bilinmiyor. Doğrulanmış yerel satış verisi yok.'
+      : 'Price date and sample size unknown. No verified local sales data.';
+    return '<p class="market-context">' + note + '</p>';
+  }
+
   function renderZoneDrawer(zoneId) {
     const host = $('zoneBrief');
     const zone = zones.find(item => item.id === zoneId);
@@ -936,22 +969,25 @@
     const starred = Boolean(state.shortlist[zone.id]);
     const risk = detail.risk || zone.risk || (state.lang === 'tr' ? 'Ana risk belirtilmedi.' : 'Main risk not specified.');
     const caseName = scenarioOptionLabel(ui, 'market', state.scenarios.market);
+    const price = escapeHtml(marketRange(zone));
+    const yieldText = zone.kind === 'apt' && zone.yieldBasis === 'gross' && detail.yield
+      ? detail.yield : (language === 'tr' ? 'Veri yok' : 'Unavailable');
     const scenarioInsight = '<p class="scenario-insight"><strong>' + escapeHtml(caseName) + ' · 2026–2036 USD</strong><br>' +
       escapeHtml(labels.scenarioInsight) + '</p>';
     const compactHtml =
       '<div id="zoneQuickSummary" class="zone-quick-summary" data-zone-id="' + escapeHtml(zone.id) + '" aria-label="' + escapeHtml(labels.quickSummary || (state.lang === 'tr' ? 'Kısa özet' : 'Quick summary')) + '">' +
-        '<div class="quick-fact"><small>' + escapeHtml(labels.currentPrice || (state.lang === 'tr' ? 'Bugünkü fiyat' : 'Current price')) + '</small><strong>' + escapeHtml(detail.now || '—') + '</strong></div>' +
+        '<div class="quick-fact"><small>' + escapeHtml(labels.currentPrice) + '</small><strong>' + price + '</strong></div>' +
         '<div class="quick-fact"><small>' + escapeHtml(labels.possibleUpside || (state.lang === 'tr' ? 'Bu senaryoda olası artış' : 'Possible upside under this scenario')) + '</small><strong>' + escapeHtml(scenarioProjection(zone)) + '</strong></div>' +
         '<div class="quick-fact quick-fact-wide"><small>' + escapeHtml(labels.mainRisk || (state.lang === 'tr' ? 'Ana risk' : 'Main risk')) + '</small><p>' + escapeHtml(risk) + '</p></div>' +
         '<div class="quick-fact"><small>' + escapeHtml(labels.evidenceStrength || (state.lang === 'tr' ? 'Kanıt gücü' : 'Evidence strength')) + '</small><strong>' + escapeHtml(zoneEvidenceStrength(zone)) + '</strong></div>' +
       '</div>' +
-      scenarioInsight;
+      marketContext() + scenarioInsight;
     const detailHtml =
       '<div id="zoneDetailContent" class="zone-detail-content" data-zone-id="' + escapeHtml(zone.id) + '">' +
-      '<div class="brief-metrics"><div class="brief-metric"><small>' + escapeHtml(ui.entry || (state.lang === 'tr' ? 'Bugünkü giriş' : 'Entry today')) + '</small><strong>' + escapeHtml(detail.now || '—') + '</strong></div>' +
+      '<div class="brief-metrics"><div class="brief-metric"><small>' + escapeHtml(ui.entry || labels.currentPrice) + '</small><strong>' + price + '</strong></div>' +
       '<div class="brief-metric"><small>' + escapeHtml(ui.scen || (state.lang === 'tr' ? '2036 senaryosu' : '2036 scenario')) + '</small><strong>' + escapeHtml(scenarioProjection(zone)) + '</strong></div>' +
-      '<div class="brief-metric"><small>' + escapeHtml(state.lang === 'tr' ? 'Kira getirisi' : 'Rental yield') + '</small><strong>' + escapeHtml(detail.yield || '—') + '</strong></div></div>' +
-      scenarioInsight +
+      '<div class="brief-metric"><small>' + escapeHtml(ui.yld) + '</small><strong>' + escapeHtml(yieldText) + '</strong></div></div>' +
+      marketContext() + scenarioInsight +
       '<div class="brief-section"><h4>' + escapeHtml(labels.whatHappening || 'What is happening?') + '</h4><div class="brief-projects">' + projectHtml + '</div></div>' +
       renderLocalPlaces(zone) +
       renderEvidence(zone) +
@@ -964,7 +1000,7 @@
       '<button type="button" class="drawer-action" data-open-tool="accordion-deal">' + escapeHtml(labels.check || 'Check it') + '</button></div>' +
       '</div>';
     host.innerHTML =
-      '<div class="brief-head" data-zone-id="' + escapeHtml(zone.id) + '"><h3>' + escapeHtml(state.lang === 'tr' ? zone.nameTr : zone.nameEn) + '</h3><span class="brief-tier">' + escapeHtml(zoneTierLabel(zone)) + '</span></div>' +
+      '<div class="brief-head" data-zone-id="' + escapeHtml(zone.id) + '"><h3>' + escapeHtml(state.lang === 'tr' ? zone.nameTr : zone.nameEn) + '</h3><span class="brief-tier">' + escapeHtml(comparisonPropertyType(zone)) + '</span></div>' +
       (state.drawerCollapsed && isMobileViewport() ? compactHtml : detailHtml);
     host.hidden = false;
     host.querySelector('[data-zone-star]')?.addEventListener('click', event => toggleShortlist(event.currentTarget.dataset.zoneStar));
@@ -1241,9 +1277,10 @@
   function plannerBuyingText(zone, budget) {
     const content = atlasCopy();
     const labels = content.labels || {};
-    if (budget < Number(zone.mint || 0)) return (labels.plannerBelowEntry || 'Below rough entry point') + ' (' + formatMoney(zone.mint) + ')';
-    const range = zone.med || [500, 1000];
-    const mid = (Number(range[0]) + Number(range[1])) / 2;
+    if (!zone.med) return marketRange(zone);
+    if (!zone.mint) return state.lang === 'tr' ? 'Giriş tutarı bilinmiyor' : 'Entry cost unknown';
+    if (budget < zone.mint) return (labels.plannerBelowEntry || 'Below rough entry point') + ' (' + formatMoney(zone.mint) + ')';
+    const mid = (zone.med[0] + zone.med[1]) / 2;
     if (zone.kind === 'land') {
       const ui = atlasCopy().ui || {};
       return String(ui.plannerLandEstimate || 'Roughly __N__ sot at a rough midpoint estimate; not a guaranteed purchasable plot').replace('__N__', (budget / (mid * 100)).toFixed(1));
@@ -1255,16 +1292,28 @@
     return '$' + Math.round(Number(value) || 0).toLocaleString(state.lang === 'tr' ? 'tr-TR' : 'en-US');
   }
 
+  function formatUnitPrice(value) {
+    return '$' + value.toLocaleString(state.lang, { maximumFractionDigits: 2 });
+  }
+
   function plannerListHtml(budget, candidateZones = plannerReachableZones(budget)) {
-    return candidateZones.slice().sort((a, b) => Number(a.mint || 0) - Number(b.mint || 0)).map(zone => '<div class="zone-result"><strong>' + escapeHtml(state.lang === 'tr' ? zone.nameTr : zone.nameEn) + '</strong><small>' + escapeHtml(plannerBuyingText(zone, budget)) + '</small></div>').join('');
+    return candidateZones.slice().sort((a, b) => (a.mint ?? Infinity) - (b.mint ?? Infinity)).map(zone => {
+      const name = state.lang === 'tr' ? zone.nameTr : zone.nameEn;
+      const reference = zone.med ? escapeHtml(marketRange(zone)) + '<br>' : '';
+      return '<div class="zone-result"><strong>' + escapeHtml(name) + '</strong><small>' + reference + escapeHtml(plannerBuyingText(zone, budget)) + '</small></div>';
+    }).join('');
   }
 
   function plannerOutOfReachHtml(budget) {
     const outOfReach = plannerOutOfReachZones(budget);
-    if (!outOfReach.length) return '';
+    const unknown = plannerZones().filter(zone => !hasBudgetData(zone));
     const ui = atlasCopy().ui || {};
     const title = state.profile ? (ui.plannerAboveBudget || 'Profile matches above this budget') : (ui.plannerAboveBudgetAny || 'Other zones above this budget');
-    return '<div id="plannerOutOfReach" class="planner-unreachable"><h4>' + escapeHtml(title) + '</h4><div class="zone-result-list">' + plannerListHtml(budget, outOfReach) + '</div></div>';
+    const group = (id, heading, items) => items.length
+      ? '<div id="' + id + '" class="planner-unreachable"><h4>' + escapeHtml(heading) + '</h4><div class="zone-result-list">' + plannerListHtml(budget, items) + '</div></div>'
+      : '';
+    return group('plannerOutOfReach', title, outOfReach) +
+      group('plannerUnknown', state.lang === 'tr' ? 'Bütçe karşılaştırması için veri yetersiz' : 'Insufficient data for a budget comparison', unknown);
   }
 
   function renderPlanner() {
@@ -1279,7 +1328,7 @@
 
   // A new map pick takes precedence over a manually chosen area. Other
   // redraws (including language and scenario changes) keep the listing.
-  const dealDraft = { selection: null, zoneId: null, price: '', area: '', costs: {}, checked: false };
+  const dealDraft = { selection: null, zoneId: '', price: '', area: '', costs: {}, checked: false };
 
   const DEAL_COST_FIELDS = [
     ['Inflation', 'Annual USD inflation (%)', 'Yıllık USD enflasyonu (%)', 100],
@@ -1347,6 +1396,98 @@
     return state.lang === 'tr' ? 'Bir bölge seçin' : 'Choose an area';
   }
 
+  // A buyer's examples live in memory for this page only. Asking and sale
+  // prices are separate samples, even when they describe the same zone.
+  const samples = new Map();
+
+  function renderDealReferences() {
+    const zone = zones.find(item => item.id === $('dealZone').value);
+    const reference = $('dealReference');
+    const comparison = $('buyerComparison');
+    const turkish = state.lang === 'tr';
+    reference.hidden = !zone;
+    comparison.hidden = !zone || !['apt', 'land'].includes(zone.kind);
+    reference.innerHTML = zone
+      ? '<strong>' + escapeHtml(atlasCopy().labels.currentPrice) + ' · ' + escapeHtml(marketRange(zone)) + '</strong> · ' + escapeHtml(comparisonPropertyType(zone)) + marketContext()
+      : '';
+    comparison.innerHTML = '';
+    if (comparison.hidden) return;
+
+    if (!samples.has(zone.id)) samples.set(zone.id, { basis: 'asking', asking: {}, sale: {} });
+    const group = samples.get(zone.id);
+    const sample = group[group.basis];
+    const basis = turkish ? ['İlan fiyatları', 'Gerçekleşen satışlar'] : ['Asking prices', 'Completed sales'];
+    const help = turkish
+      ? 'Aynı ay, konum ve türden 3–6 benzer mülk seçin. Her birini yalnızca bir kez girin. Net ve brüt alanları karıştırmayın.'
+      : 'Use 3–6 similar properties from the same month, area and property type. Count each once and use a consistent floor or land area measure.';
+    const privacy = turkish
+      ? 'Bu bilgiler yalnızca bu sekmede kalır. Sayfa yenilenince silinir.'
+      : 'These examples stay in this tab and clear on reload.';
+    const fields = Array.from({ length: 6 }, (_, i) =>
+      '<label>' + (turkish ? 'Mülk ' : 'Property ') + (i + 1) + '<input type="number" inputmode="decimal" autocomplete="off" min="0.01" step="0.01" data-unit-price="' + i +
+      '" value="' + escapeHtml(sample[i] || '') + '"></label>').join('');
+    const month = new Date().toISOString().slice(0, 7);
+    comparison.innerHTML = '<h3>' + (turkish ? 'Kendi emsallerinizi karşılaştırın' : 'Compare your own examples') + '</h3>' +
+      '<p><strong>' + escapeHtml(turkish ? zone.nameTr : zone.nameEn) + ' · ' + escapeHtml(comparisonPropertyType(zone)) + '</strong></p><p>' + help + '</p>' +
+      '<div class="sample-controls"><label>' + (turkish ? 'Fiyat türü' : 'Price type') +
+      '<select id="sampleBasis"><option value="asking">' + basis[0] + '</option><option value="sale">' + basis[1] + '</option></select></label>' +
+      '<label>' + (turkish ? 'Fiyat ayı' : 'Price month') + '<input type="month" id="sampleMonth" max="' + month +
+      '" placeholder="YYYY-MM" autocomplete="off" value="' + escapeHtml(sample.month || '') + '"></label></div>' +
+      '<fieldset><legend>' + (turkish ? 'Birim fiyatlar' : 'Unit prices') + ' (USD / m²)</legend><div class="sample-grid">' + fields + '</div></fieldset>' +
+      '<div id="sampleSummary" role="status"></div><p>' + privacy + '</p>';
+    $('sampleBasis').value = group.basis;
+    $('sampleBasis').addEventListener('change', event => {
+      group.basis = event.target.value;
+      renderDealReferences();
+      $('sampleBasis').focus({ preventScroll: true });
+    });
+    $('sampleMonth').addEventListener('input', event => {
+      sample.month = event.target.value;
+      updateSampleSummary();
+    });
+    comparison.querySelectorAll('[data-unit-price]').forEach(input => input.addEventListener('input', () => {
+      sample[input.dataset.unitPrice] = input.value;
+      updateSampleSummary();
+    }));
+    updateSampleSummary();
+  }
+
+  function updateSampleSummary() {
+    const summary = $('sampleSummary');
+    if (!summary) return;
+    const turkish = state.lang === 'tr';
+    const month = $('sampleMonth');
+    const inputs = Array.from($('buyerComparison').querySelectorAll('[data-unit-price]'));
+    const sample = inputs.filter(input => input.value !== '').map(input => input.valueAsNumber);
+    if (inputs.some(input => !input.validity.valid) || !sample.every(validPrice)) {
+      summary.textContent = turkish ? 'Pozitif USD tutarlarını en fazla iki ondalık basamakla girin.' : 'Use positive USD prices with up to two decimal places.';
+      return;
+    }
+    if (sample.length < 3) {
+      summary.textContent = turkish ? 'Medyan için en az 3 fiyat girin.' : 'Enter at least 3 prices for a sample median.';
+      return;
+    }
+    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month.value) || month.value > month.max || !month.validity.valid) {
+      summary.textContent = turkish ? 'Bu ayı veya geçmiş bir ayı seçin (YYYY-MM).' : 'Select this month or a past month (YYYY-MM).';
+      return;
+    }
+    sample.sort((a, b) => a - b);
+    const midpoint = Math.floor(sample.length / 2);
+    const median = sample.length % 2 ? sample[midpoint] : (sample[midpoint - 1] + sample[midpoint]) / 2;
+    const price = $('dealPrice').valueAsNumber;
+    const area = $('dealArea').valueAsNumber;
+    const unitAsk = validPrice(price) && validPrice(area) ? price / area : null;
+    const basis = $('sampleBasis').selectedOptions[0].textContent;
+    const context = [basis, month.value, sample.length + (turkish ? ' emsal' : ' examples')].join(' · ');
+    const range = formatUnitPrice(sample[0]) + '–' + formatUnitPrice(sample.at(-1)) + ' / m²';
+    const difference = validPrice(unitAsk) ? formatScenarioPercent(100 * (unitAsk / median - 1), true) : null;
+    const note = turkish ? 'Bu küçük örneklem bölgeyi temsil etmeyebilir.' : 'This small sample may not represent the area.';
+    summary.innerHTML = '<span>' + escapeHtml(context) + '</span><strong>' + (turkish ? 'Medyan ' : 'Median ') +
+      formatUnitPrice(median) + ' / m²</strong><span>' + range + '</span>' +
+      (difference ? '<b>' + (turkish ? 'İlanınızın medyandan farkı ' : 'Your asking price vs. median ') + difference + '</b>' : '') +
+      '<span>' + note + '</span>';
+  }
+
   function renderDealChecker() {
     const content = atlasCopy();
     const labels = content.labels || {};
@@ -1362,12 +1503,13 @@
     const zoneOptions = prompt + zones.map(zone => '<option value="' + escapeHtml(zone.id) + '"' + (zone.id === dealDraft.zoneId ? ' selected' : '') + '>' + escapeHtml(state.lang === 'tr' ? zone.nameTr : zone.nameEn) + '</option>').join('');
     return '<div class="tool-grid"><div class="tool-card"><h3>' + escapeHtml(ui.dealT || content.sections.deal.title) + '</h3><p>' + escapeHtml(ui.dealSub || content.sections.deal.description) + '</p>' +
       '<label>' + escapeHtml(ui.dZone || 'Area') + '<select id="dealZone">' + zoneOptions + '</select></label>' +
+      '<div id="dealReference"></div>' +
       '<label>' + escapeHtml(labels.price || ui.dPrice || 'Asking price (USD)') + '<input id="dealPrice" value="' + escapeHtml(dealDraft.price) + '" type="number" step="any" min="0" inputmode="decimal" placeholder="' + escapeHtml(labels.priceExample || 'e.g. 85000') + '"></label>' +
       '<label>' + escapeHtml(labels.size || ui.dArea || 'Size (m²)') + '<input id="dealArea" value="' + escapeHtml(dealDraft.area) + '" type="number" step="any" min="1" inputmode="decimal" placeholder="' + escapeHtml(labels.sizeExample || 'e.g. 70') + '"></label>' +
       renderDealCosts() +
       '<div class="tool-actions"><button type="button" class="primary-action" id="dealCheck">' + escapeHtml(labels.check || ui.dGo || 'Check it') + '</button></div>' +
       '<div id="dealResult" class="tool-result" aria-live="polite"></div></div>' +
-      '<div class="tool-card"><h3>' + escapeHtml(labels.howToRead || 'How to read it') + '</h3><p>' + escapeHtml(content.sections.deal.whatThisMeans) + '</p><div class="tool-note">' + escapeHtml(ui.dCaveat || labels.noAdvice) + '</div></div></div>';
+      '<div class="tool-card"><section id="buyerComparison"></section><h3>' + escapeHtml(labels.howToRead || 'How to read it') + '</h3><p>' + escapeHtml(content.sections.deal.whatThisMeans) + '</p><div class="tool-note">' + escapeHtml(ui.dCaveat || labels.noAdvice) + '</div></div></div>';
   }
 
   function editDeal(event) {
@@ -1378,6 +1520,8 @@
     dealDraft.area = $('dealArea').value;
     dealDraft.checked = false;
     $('dealResult').textContent = '';
+    if (event.target.id === 'dealZone') renderDealReferences();
+    else updateSampleSummary();
   }
 
   function checkDeal() {
@@ -1415,21 +1559,25 @@
       return;
     }
     dealDraft.checked = true;
-    const range = zone.med || [500, 1000];
-    let verdict = ui.dFair || 'That is within the rough range for this area.';
-    if (perM2 < range[0]) verdict = ui.dGood || 'That is below the usual range for this area.';
-    if (perM2 > range[1]) verdict = ui.dHigh || 'That is above the rough range for this area.';
+    const range = zone.med;
+    let verdict = marketRange(zone);
+    if (range) {
+      verdict = ui.dFair;
+      if (perM2 < range[0]) verdict = ui.dGood;
+      if (perM2 > range[1]) verdict = ui.dHigh;
+    }
     const market = scenarioOptionLabel(ui, 'market', state.scenarios.market);
-    output.innerHTML = '<div class="year-story"><strong>' + escapeHtml(formatMoney(perM2) + ' / m²') + '</strong>' + escapeHtml(verdict) +
+    output.innerHTML = '<div class="year-story"><strong>' + escapeHtml(formatUnitPrice(perM2) + ' / m²') + '</strong>' + escapeHtml(verdict) +
       '<p id="dealScenario">' + escapeHtml(market) + ' · 2026–2036 · ' + formatScenarioPercent(growth, true) + ' USD</p>' +
       renderDealCashFlows(flows, costs) + '</div>';
   }
 
   function comparisonPropertyType(zone) {
     const labels = atlasCopy().labels || {};
+    if (!['apt', 'land'].includes(zone.kind)) return state.lang === 'tr' ? 'Tür bilinmiyor' : 'Type unknown';
     return zone.kind === 'land'
-      ? (labels.comparisonLand || (state.lang === 'tr' ? 'Arazi / villa arsası' : 'Land / villa plot'))
-      : (labels.comparisonApartment || (state.lang === 'tr' ? 'Daire / yeni yapı' : 'Apartment / new-build'));
+      ? (labels.comparisonLand || (state.lang === 'tr' ? 'Arsa' : 'Land'))
+      : (labels.comparisonApartment || (state.lang === 'tr' ? 'Daire' : 'Apartment'));
   }
 
   function comparisonDependency(zone) {
@@ -1453,7 +1601,7 @@
     const labels = content.labels || {};
     const detail = zone[state.lang] || zone.en;
     return [
-      ['entry', labels.comparisonEntry || (state.lang === 'tr' ? 'Kaba giriş aralığı' : 'Rough entry range'), detail.now || zone.entry || '—'],
+      ['entry', labels.comparisonEntry || labels.currentPrice, marketRange(zone)],
       ['type', labels.comparisonType || (state.lang === 'tr' ? 'Mülk türü' : 'Property type'), comparisonPropertyType(zone)],
       ['opportunity', labels.comparisonOpportunity || (state.lang === 'tr' ? 'Ana fırsat' : 'Main opportunity'), detail.thesis || detail.act || '—'],
       ['risk', labels.comparisonRisk || (state.lang === 'tr' ? 'Ana risk' : 'Main risk'), detail.risk || zone.risk || '—'],
@@ -1506,8 +1654,9 @@
     const content = atlasCopy();
     const labels = content.labels || {};
     const sourceSection = content.sections.sources || {};
+    const priceSources = '<section class="market-methodology"><h3>' + escapeHtml(sourceSection.marketTitle) + '</h3><p>' + escapeHtml(sourceSection.marketBody) + '</p></section>';
     const methodology = '<section class="scenario-methodology"><h3>' + escapeHtml(sourceSection.scenarioMethodTitle || 'How the scenario calculation works') + '</h3><p>' + escapeHtml(sourceSection.scenarioMethodBody || 'Each case applies price shocks to the whole terminal value. The result is illustrative.') + '</p></section>';
-    return '<div class="source-list">' + evidenceLegend() + '<p><strong>' + escapeHtml(labels.geography || 'Geography') + ':</strong> ' + escapeHtml(labels.geographyNote || 'Baku and Absheron rayon polygons, local PMTiles basemap, and the offline place gazetteer in data/.') + '</p><p><strong>' + escapeHtml(labels.projects || 'Projects') + ':</strong> ' + escapeHtml(labels.projectsNote || 'Built, funded, planned, and scenario-only labels are kept separate in the shared zone briefs. Planned lines and sensitivities must be verified before any purchase.') + '</p><p><strong>' + escapeHtml(labels.howToReadCircles || 'How to read the circles') + ':</strong> ' + escapeHtml(sourceSection.whatThisMeans) + '</p>' + methodology + '<div class="disclaimer-box">' + escapeHtml(content.disclaimer) + '</div></div>';
+    return '<div class="source-list">' + evidenceLegend() + '<p><strong>' + escapeHtml(labels.geography || 'Geography') + ':</strong> ' + escapeHtml(labels.geographyNote || 'Baku and Absheron rayon polygons, local PMTiles basemap, and the offline place gazetteer in data/.') + '</p><p><strong>' + escapeHtml(labels.projects || 'Projects') + ':</strong> ' + escapeHtml(labels.projectsNote || 'Built, funded, planned, and scenario-only labels are kept separate in the shared zone briefs. Planned lines and sensitivities must be verified before any purchase.') + '</p><p><strong>' + escapeHtml(labels.howToReadCircles || 'How to read the circles') + ':</strong> ' + escapeHtml(sourceSection.whatThisMeans) + '</p>' + priceSources + methodology + '<div class="disclaimer-box">' + escapeHtml(content.disclaimer) + '</div></div>';
   }
 
   function setAccordion(sectionId, forceOpen = false) {
@@ -1608,6 +1757,7 @@
     $('dealArea')?.addEventListener('input', editDeal);
     $('dealCosts')?.addEventListener('input', editDeal);
     $('dealCheck')?.addEventListener('click', checkDeal);
+    renderDealReferences();
     if (dealDraft.checked) checkDeal();
     $('accordion-shortlist-body')?.addEventListener('change', event => {
       const zoneId = event.target.dataset.shortlistAmount;
@@ -2094,7 +2244,7 @@
   }
 
   async function loadData() {
-    const [admin, metro, places, zonesData, content] = await Promise.all(['data/admin-absheron-5dp.geojson', 'data/metro.json', 'data/places.json', 'data/zones.json?rev=market-cases-1', 'data/content.json?rev=market-cases-1'].map(path => fetch(path).then(response => { if (!response.ok) throw new Error(path); return response.json(); })));
+    const [admin, metro, places, zonesData, content] = await Promise.all(['data/admin-absheron-5dp.geojson', 'data/metro.json', 'data/places.json', 'data/zones.json?rev=price-sources-1', 'data/content.json?rev=price-sources-1'].map(path => fetch(path).then(response => { if (!response.ok) throw new Error(path); return response.json(); })));
     validateAdminData(admin);
     validateMetroData(metro);
     validatePlacesData(places);
