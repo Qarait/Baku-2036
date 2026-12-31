@@ -1,7 +1,6 @@
 (function () {
   'use strict';
 
-  const BBOX = [[49.25, 39.88], [50.38, 40.72]];
   const CENTRE = [49.841, 40.373];
   // Match unmarked points only within the innermost distance ring.
   const NEARBY_ZONE_KM = 2;
@@ -18,7 +17,7 @@
       subtitle: 'Explore what could change in Baku and test both gains and losses.',
       search: 'Search a place\u2026',
       searchLabel: 'Search Baku and Absheron places', showMe: '\u25b6 Show me (1 minute)',
-      year: 'Drag to see the future',
+      year: 'Map year',
       dataChecked: 'Map checked', projectStatus: 'Projects checked', scenarioBaseline: 'Scenario baseline', pricesUndated: 'Prices undated',
       skip: 'Skip map', layers: 'Layers',
       rayons: 'District borders', areas: 'Investment spots', metro: 'Metro', heat: 'Price changes by area',
@@ -28,7 +27,7 @@
       emptyIntro: 'Or tap anywhere to find out where you are.',
       guidanceChooseLabel: 'Start here', guidanceChooseText: 'Search for a place or tap the map.',
       guidanceSelectedLabel: 'Next', guidanceSelectedText: 'Review the evidence and main risk before comparing this place.',
-      administrative: 'District', investment: 'Investment spot', nearestMetro: 'Nearest metro (straight line — walking is a bit longer)', centralBaku: 'Central Baku', airport: 'Airport', coordinates: 'Coordinates',
+      administrative: 'District', investment: 'Investment spot', nearestMetro: 'Nearest metro (straight line)', centralBaku: 'Central Baku', airport: 'Airport', coordinates: 'Coordinates',
       outsideCoverage: 'No investment spot within ' + NEARBY_ZONE_KM + ' km. Select a map circle to see its prices and risks.',
       unknownDistrict: 'District unavailable',
       noRayon: 'That’s the sea', noZone: 'No nearby spot', noMetro: 'No station nearby',
@@ -40,7 +39,7 @@
       subtitle: 'Bakü’de nelerin değişebileceğini inceleyin, kazanç ve kayıp senaryolarını deneyin.',
       search: 'Bir yer aray\u0131n\u2026',
       searchLabel: 'Bak\u00fc ve Ab\u015feron yerlerini aray\u0131n', showMe: '\u25b6 Göster (1 dakika)',
-      year: 'Geleceği görmek için sürükleyin',
+      year: 'Harita yılı',
       dataChecked: 'Harita kontrolü', projectStatus: 'Proje kontrolü', scenarioBaseline: 'Senaryo başlangıcı', pricesUndated: 'Fiyat tarihi bilinmiyor',
       skip: 'Haritay\u0131 ge\u00e7', layers: 'Katmanlar',
       rayons: 'İlçe sınırları', areas: 'Yatırım noktaları', metro: 'Metro', heat: 'Bölgelere göre fiyat değişimi',
@@ -50,7 +49,7 @@
       emptyIntro: 'Ya da nerede olduğunuzu öğrenmek için haritada herhangi bir yere dokunun.',
       guidanceChooseLabel: 'Buradan başlayın', guidanceChooseText: 'Bir yer arayın veya haritaya dokunun.',
       guidanceSelectedLabel: 'Sıradaki adım', guidanceSelectedText: 'Bu yeri karşılaştırmadan önce kanıtları ve ana riski inceleyin.',
-      administrative: 'İlçe', investment: 'Yatırım noktası', nearestMetro: 'En yakın metro (kuş uçuşu — yürüyüş biraz daha uzun)', centralBaku: 'Bakü merkezi', airport: 'Havalimanı', coordinates: 'Koordinatlar',
+      administrative: 'İlçe', investment: 'Yatırım noktası', nearestMetro: 'En yakın metro (kuş uçuşu)', centralBaku: 'Bakü merkezi', airport: 'Havalimanı', coordinates: 'Koordinatlar',
       outsideCoverage: NEARBY_ZONE_KM + ' km içinde yatırım noktası yok. Fiyatları ve riskleri görmek için haritada bir daire seçin.',
       unknownDistrict: 'İlçe bilgisi yok',
       noRayon: 'Burası deniz', noZone: 'Yakında yatırım noktası yok', noMetro: 'Yakında istasyon yok',
@@ -350,7 +349,7 @@
     if (state.shortlist[zoneId]) delete state.shortlist[zoneId];
     else state.shortlist[zoneId] = true;
     writeLocalObject('baku2036-v2-shortlist', state.shortlist);
-    renderZoneDrawer(zoneId);
+    if (state.selected?.zone?.zone?.id === zoneId) renderPanel();
     renderShortlist();
   }
 
@@ -488,7 +487,9 @@
 
   const $ = id => document.getElementById(id);
   const tr = () => copy[state.lang];
-  const isMobileViewport = () => window.matchMedia('(max-width: 760px)').matches;
+  const mobileViewport = window.matchMedia('(max-width: 760px)');
+  const coarsePointer = window.matchMedia('(pointer: coarse)');
+  const isMobileViewport = () => mobileViewport.matches;
   function renderNextAction() {
     const host = $('nextAction');
     if (!host) return;
@@ -509,7 +510,9 @@
     if (!host) return;
     host.classList.toggle('error', kind === 'error');
     host.dataset.status = kind;
+    $('showMe').disabled = kind !== 'ready';
     host.textContent = message;
+    if (!$('searchResults').hidden) renderSearchResults($('placeSearch').value);
     if (kind === 'error') {
       const retry = document.createElement('button');
       retry.id = 'retryData'; retry.type = 'button'; retry.className = 'retry-data';
@@ -571,7 +574,7 @@
       const growth = scenarioGrowth(z);
       return pointFeature(z.coords, {
         id: z.id,
-        labelEn: z.nameEn.replace(/[\u2013\u2014]/g, '-'),
+        label: (state.lang === 'tr' ? z.nameTr : z.nameEn).replace(/[\u2013\u2014]/g, '-'),
         tier: z.tier,
         color: COLORS[z.tier],
         growthPct: growth,
@@ -774,6 +777,8 @@
     visibility('admin-water-mask', state.admin);
     visibility('admin-ocean-mask', state.admin);
     visibility('admin-label', state.admin);
+    state.map.setLayoutProperty('admin-label', 'text-field', state.lang === 'tr'
+      ? ['coalesce', ['get', 'nameAz'], ['get', 'nameEn']] : ['get', 'nameEn']);
     visibility('investment-zones', state.investments);
     visibility('investment-labels', state.investments);
     visibility('metro-halo', state.metro);
@@ -797,7 +802,7 @@
         basemap: {
           type: 'vector',
           url: PMTILES_URL,
-          attribution: '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · processed by <a href="https://download.geofabrik.de/" target="_blank" rel="noopener">Geofabrik</a>'
+          attribution: '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <a href="https://download.geofabrik.de/" target="_blank" rel="noopener">Geofabrik</a>'
         },
         admin: { type: 'geojson', data: data?.admin || empty },
         'admin-labels': { type: 'geojson', data: adminLabelFeatures(data?.admin) },
@@ -829,7 +834,7 @@
         { id: 'city-events-active', type: 'circle', source: 'city-events', filter: ['==', ['get', 'phase'], 'active'], paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, 4.6, 12, 7.2], 'circle-color': COLORS.hot, 'circle-opacity': .86, 'circle-stroke-color': '#fffdf8', 'circle-stroke-width': 1.2, 'circle-stroke-opacity': .95 } },
         { id: 'heat-layer', type: 'circle', source: 'heat', layout: { visibility: 'none' }, paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, ['*', ['get', 'radius'], .45], 11, ['get', 'radius'], 14, ['*', ['get', 'radius'], 1.25]], 'circle-color': ['get', 'color'], 'circle-opacity': .24, 'circle-blur': .82 } },
         { id: 'investment-zones', type: 'circle', source: 'investment-zones', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, ['*', ['get', 'radius'], .55], 11, ['get', 'radius'], 14, ['*', ['get', 'radius'], 1.45]], 'circle-radius-transition': { duration: SCENARIO_ANIMATION_DURATION, delay: 0 }, 'circle-color': ['get', 'color'], 'circle-opacity': ['case', ['get', 'dim'], .12, ['get', 'scenarioOpacity']], 'circle-opacity-transition': { duration: SCENARIO_ANIMATION_DURATION, delay: 0 }, 'circle-stroke-color': ['get', 'color'], 'circle-stroke-width': 1.5, 'circle-stroke-opacity': ['case', ['get', 'dim'], .28, .9] } },
-        { id: 'investment-labels', type: 'symbol', source: 'investment-zones', layout: { 'text-field': ['get', 'labelEn'], 'text-font': ['noto_sans_bold'], 'text-size': 10, 'text-anchor': 'top', 'text-offset': [0, 1.2], 'text-allow-overlap': false }, paint: { 'text-color': '#27333c', 'text-opacity': ['case', ['get', 'dim'], .28, 1], 'text-halo-color': '#fffdf8', 'text-halo-width': 2, 'text-halo-blur': ['case', ['get', 'dim'], .4, 0] } },
+        { id: 'investment-labels', type: 'symbol', source: 'investment-zones', layout: { 'text-field': ['get', 'label'], 'text-font': ['noto_sans_bold'], 'text-size': 10, 'text-anchor': 'top', 'text-offset': [0, 1.2], 'text-allow-overlap': false }, paint: { 'text-color': '#27333c', 'text-opacity': ['case', ['get', 'dim'], .28, 1], 'text-halo-color': '#fffdf8', 'text-halo-width': 2, 'text-halo-blur': ['case', ['get', 'dim'], .4, 0] } },
         { id: 'rings', type: 'line', source: 'rings', paint: { 'line-color': '#214a69', 'line-width': 1.2, 'line-dasharray': [2, 2], 'line-opacity': .72 } },
         { id: 'click-point', type: 'circle', source: 'click-point', paint: { 'circle-radius': 6, 'circle-color': '#fffdf8', 'circle-stroke-color': '#183b58', 'circle-stroke-width': 2 } },
       ]
@@ -892,10 +897,15 @@
       waterHit ? null : nearestZone(coords);
     const station = stationFeature ? { station: metroStations().find(s => s.id === stationFeature.properties.id), distance: 0 } : nearestStation(coords);
     const event = cityEventFeature ? cityEventFeature.properties : (options.includeNearbyEvent ? nearestCityEvent(coords) : null);
-    if (!options.place) $('placeSearch').value = '';
+    if (!options.place && $('searchResults').hidden) $('placeSearch').value = '';
     state.selected = { coords, place: options.place, explicitZone, admin: adminFeature?.properties || (waterHit ? null : findAdministrativeProperties(coords)), waterHit, zone: nearbyZone, station, event };
     state.drawerCollapsed = Boolean(nearbyZone) && isMobileViewport();
+    $('v2ZoneDrawer').scrollTop = 0;
     renderPanel();
+    // Opening the full drawer can cover a pin tapped below the empty panel.
+    if (point && !isMobileViewport() && point.x + 12 > $('v2Map').clientWidth - state.map.getPadding().right) {
+      state.map.panTo(coords, { duration: reducedMotion ? 0 : 300 });
+    }
     if (state.data) renderAllContent();
     updateSelectionGeometry();
     updateHash();
@@ -905,11 +915,9 @@
     const zone = zones.find(z => z.id === id);
     if (!zone || !state.ready) return;
     pauseCityStory();
-    if (!state.map.getLayoutProperty('investment-zones', 'visibility') || state.map.getLayoutProperty('investment-zones', 'visibility') !== 'none') {
-      state.map.flyTo({ center: zone.coords, zoom: Math.max(11, state.map.getZoom()), duration: reducedMotion ? 0 : 700, essential: true });
-    }
+    state.map.flyTo({ center: zone.coords, zoom: Math.max(11, state.map.getZoom()), duration: reducedMotion ? 0 : 700, essential: true });
     identifyLocation({ lng: zone.coords[0], lat: zone.coords[1] }, null, { zone });
-    if (announce) $('v2ZoneDrawer').focus({ preventScroll: true });
+    if (announce) revealSelection();
   }
 
   function updateSelectionGeometry() {
@@ -948,9 +956,15 @@
 
   function renderZoneDrawer(zoneId) {
     const host = $('zoneBrief');
+    // Keep one set of location facts for both standalone pins and area briefs.
+    // Move them out of the old brief before replacing its contents.
+    const facts = $('locationFacts');
+    if (host.contains(facts)) host.before(facts);
     const zone = zones.find(item => item.id === zoneId);
-    if (!host || !zone || !state.selected) {
-      if (host) { host.hidden = true; host.innerHTML = ''; delete host.dataset.zoneId; }
+    if (!zone || !state.selected) {
+      host.hidden = true;
+      host.replaceChildren();
+      delete host.dataset.zoneId;
       return;
     }
     host.dataset.zoneId = zone.id;
@@ -974,6 +988,9 @@
       ? detail.yield : (language === 'tr' ? 'Veri yok' : 'Unavailable');
     const scenarioInsight = '<p class="scenario-insight"><strong>' + escapeHtml(caseName) + ' · 2026–2036 USD</strong><br>' +
       escapeHtml(labels.scenarioInsight) + '</p>';
+    const actions =
+      '<div class="drawer-actions"><button type="button" class="drawer-action' + (starred ? ' starred' : '') + '" aria-pressed="' + starred + '" data-zone-star="' + escapeHtml(zone.id) + '">' + escapeHtml(starred ? (labels.remove || 'Remove from shortlist') : (labels.add || 'Add to shortlist')) + '</button>' +
+      '<button type="button" class="drawer-action" data-open-tool="accordion-deal">' + escapeHtml(state.lang === 'tr' ? 'Fiyatı kontrol et' : 'Check price') + '</button></div>';
     const compactHtml =
       '<div id="zoneQuickSummary" class="zone-quick-summary" data-zone-id="' + escapeHtml(zone.id) + '" aria-label="' + escapeHtml(labels.quickSummary || (state.lang === 'tr' ? 'Kısa özet' : 'Quick summary')) + '">' +
         '<div class="quick-fact"><small>' + escapeHtml(labels.currentPrice) + '</small><strong>' + price + '</strong></div>' +
@@ -981,13 +998,13 @@
         '<div class="quick-fact quick-fact-wide"><small>' + escapeHtml(labels.mainRisk || (state.lang === 'tr' ? 'Ana risk' : 'Main risk')) + '</small><p>' + escapeHtml(risk) + '</p></div>' +
         '<div class="quick-fact"><small>' + escapeHtml(labels.evidenceStrength || (state.lang === 'tr' ? 'Kanıt gücü' : 'Evidence strength')) + '</small><strong>' + escapeHtml(zoneEvidenceStrength(zone)) + '</strong></div>' +
       '</div>' +
-      marketContext() + scenarioInsight;
+      actions + marketContext() + scenarioInsight;
     const detailHtml =
       '<div id="zoneDetailContent" class="zone-detail-content" data-zone-id="' + escapeHtml(zone.id) + '">' +
       '<div class="brief-metrics"><div class="brief-metric"><small>' + escapeHtml(ui.entry || labels.currentPrice) + '</small><strong>' + price + '</strong></div>' +
       '<div class="brief-metric"><small>' + escapeHtml(ui.scen || (state.lang === 'tr' ? '2036 senaryosu' : '2036 scenario')) + '</small><strong>' + escapeHtml(scenarioProjection(zone)) + '</strong></div>' +
       '<div class="brief-metric"><small>' + escapeHtml(ui.yld) + '</small><strong>' + escapeHtml(yieldText) + '</strong></div></div>' +
-      marketContext() + scenarioInsight +
+      actions + marketContext() + scenarioInsight +
       '<div class="brief-section"><h4>' + escapeHtml(labels.whatHappening || 'What is happening?') + '</h4><div class="brief-projects">' + projectHtml + '</div></div>' +
       renderLocalPlaces(zone) +
       renderEvidence(zone) +
@@ -996,18 +1013,20 @@
       '<div class="brief-section"><h4>' + escapeHtml(labels.riskQuestion || 'What could go wrong?') + '</h4><p>' + escapeHtml(risk) + '</p></div>' +
       '<div class="brief-section"><h4>' + escapeHtml(labels.nextStep || 'A sensible next step') + '</h4><p>' + escapeHtml(detail.act || zone.act || '') + '</p></div>' +
       '<div class="brief-section"><h4>' + escapeHtml(labels.checklist || 'Before you buy here') + '</h4><div class="brief-checklist">' + checklistHtml + '</div></div>' +
-      '<div class="drawer-actions"><button type="button" class="drawer-action' + (starred ? ' starred' : '') + '" data-zone-star="' + escapeHtml(zone.id) + '">' + escapeHtml(starred ? (labels.remove || 'Remove from shortlist') : (labels.add || 'Add to shortlist')) + '</button>' +
-      '<button type="button" class="drawer-action" data-open-tool="accordion-deal">' + escapeHtml(labels.check || 'Check it') + '</button></div>' +
       '</div>';
+    const zoneName = language === 'tr' ? zone.nameTr : zone.nameEn;
+    const heading = $('panelTitle').textContent === zoneName
+      ? (language === 'tr' ? 'Fiyat ve görünüm' : 'Price and outlook') : zoneName;
     host.innerHTML =
-      '<div class="brief-head" data-zone-id="' + escapeHtml(zone.id) + '"><h3>' + escapeHtml(state.lang === 'tr' ? zone.nameTr : zone.nameEn) + '</h3><span class="brief-tier">' + escapeHtml(comparisonPropertyType(zone)) + '</span></div>' +
+      '<div class="brief-head" data-zone-id="' + escapeHtml(zone.id) + '"><h3>' + escapeHtml(heading) + '</h3><span class="brief-tier">' + escapeHtml(comparisonPropertyType(zone)) + '</span></div>' +
       (state.drawerCollapsed && isMobileViewport() ? compactHtml : detailHtml);
+    host.querySelector('.brief-section')?.before(facts);
     host.hidden = false;
-    host.querySelector('[data-zone-star]')?.addEventListener('click', event => toggleShortlist(event.currentTarget.dataset.zoneStar));
-    host.querySelector('[data-open-tool]')?.addEventListener('click', event => {
-      setAccordion(event.currentTarget.dataset.openTool);
-      document.getElementById(event.currentTarget.dataset.openTool)?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+    host.querySelector('[data-zone-star]')?.addEventListener('click', event => {
+      toggleShortlist(event.currentTarget.dataset.zoneStar);
+      host.querySelector('[data-zone-star]')?.focus({ preventScroll: true });
     });
+    host.querySelector('[data-open-tool]')?.addEventListener('click', event => showTool(event.currentTarget.dataset.openTool));
     host.querySelectorAll('[data-check-key]').forEach(input => input.addEventListener('change', event => {
       writeLocalObject(event.currentTarget.dataset.checkKey, { done: event.currentTarget.checked });
     }));
@@ -1015,7 +1034,11 @@
 
   function renderPanel() {
     const u = tr();
-    $('panelKicker').textContent = u.kicker;
+    const turkish = state.lang === 'tr';
+    $('panelKicker').textContent = state.selected ? u.kicker : (turkish ? 'BAKÜ’YÜ KEŞFEDİN' : 'EXPLORE BAKU');
+    $('selectionJump').hidden = !state.selected;
+    $('areaPicker').hidden = Boolean(state.selected) || !state.ready;
+    updateMapKey();
     $('closeDetails').textContent = u.closeDetails;
     $('collapseDetails').textContent = u.collapseDetails;
     $('showDetails').textContent = u.showDetails;
@@ -1041,7 +1064,18 @@
       $('v2ZoneDrawer').classList.remove('is-collapsed');
       delete $('v2ZoneDrawer').dataset.zoneId;
       $('panelTitle').textContent = u.emptyTitle;
+      $('panelIntro').hidden = false;
+      $('panelNote').hidden = false;
       $('panelIntro').textContent = u.emptyIntro;
+      if (state.ready) {
+        const name = zone => turkish ? zone.nameTr : zone.nameEn;
+        const areas = [...zones].sort((a, b) => name(a).localeCompare(name(b), state.lang));
+        $('browseLabel').textContent = turkish ? 'Yatırım bölgeleri' : 'Investment areas';
+        const prompt = turkish ? areas.length + ' bölgeden birini seçin' : 'Browse all ' + areas.length + ' areas';
+        const placeholder = new Option(prompt, '', true, true);
+        placeholder.disabled = true;
+        $('browseZones').replaceChildren(placeholder, ...areas.map(zone => new Option(name(zone), zone.id)));
+      }
       $('panelGrid').hidden = true;
       $('panelDetailsTitle').hidden = true;
       $('clearSelection').hidden = true;
@@ -1073,7 +1107,8 @@
     const stationName = station ? (state.lang === 'tr' ? station.nameTr : station.nameEn) + ' · ' + formatDistance(selected.station.distance) : u.noMetro;
     const placeName = selected.place && (state.lang === 'tr' ? selected.place.nameTr : selected.place.nameEn);
     $('panelTitle').textContent = placeName || zoneName;
-    if (placeName) $('placeSearch').value = placeName;
+    $('selectionJump').textContent = (turkish ? 'Ayrıntılar · ' : 'View · ') + (placeName || (selectedZone ? zoneName : adminName));
+    if (placeName && $('searchResults').hidden) $('placeSearch').value = placeName;
     const eventLabel = selectedCityEventLabel(selected.event);
     $('panelIntro').textContent = [adminName, state.year, eventLabel].filter(Boolean).join(' · ');
     $('rayonMetric').textContent = adminName;
@@ -1100,42 +1135,142 @@
     renderZoneDrawer(selected.zone?.zone?.id);
     $('zoneBrief').hidden = !selectedZone || (collapsed && !isMobileViewport());
   }
+
+  const placeTypes = {
+    'investment-zone': ['Investment spot', 'Yatırım noktası'], city: ['City', 'Şehir'], town: ['Town', 'Kasaba'],
+    village: ['Village', 'Köy'], suburb: ['Suburb', 'Semt'], neighbourhood: ['Neighbourhood', 'Mahalle'],
+    settlement: ['Settlement', 'Yerleşim'], hamlet: ['Hamlet', 'Mezra'], locality: ['Locality', 'Mevki'],
+    square: ['Square', 'Meydan'], state: ['Region', 'Bölge'], center: ['City centre', 'Şehir merkezi'],
+    airport: ['Airport', 'Havalimanı'], resort: ['Resort', 'Tatil beldesi'], port: ['Port', 'Liman']
+  };
+  const searchAliases = {
+    whitecity: ['Ağ Şəhər', 'Ag Sheher', 'Xatai'], yasamal: ['Yeni Yasamal'],
+    sabail: ['Sabayil'], airport: ['Havalimanı', 'Havaalanı'], alat: ['Alyat'],
+    khirdalan: ['Xırdalan'], mardakan: ['Mərdəkan', 'Şüvəlan'], zikh: ['Zığ', 'Zigh']
+  };
+  const searchName = place => state.lang === 'tr' ? place.nameTr : place.nameEn;
+  function searchType(place) {
+    const names = placeTypes[place.type] || ['Place', 'Yer'];
+    return names[state.lang === 'tr' ? 1 : 0];
+  }
+  function searchKey(value) {
+    return String(value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/ı/g, 'i').replace(/ə/g, 'e').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  }
   function searchPlaces(query) {
-    const needle = String(query || '').trim().toLocaleLowerCase();
+    const needle = searchKey(query);
     if (!needle || !state.ready) return [];
-    return state.data.places.filter(place => [place.nameEn, place.nameTr, place.type].some(value => String(value || '').toLocaleLowerCase().includes(needle))).sort((a, b) => {
-      const aStarts = String(a.nameEn).toLocaleLowerCase().startsWith(needle) ? 0 : 1;
-      const bStarts = String(b.nameEn).toLocaleLowerCase().startsWith(needle) ? 0 : 1;
-      return aStarts - bStarts || a.nameEn.localeCompare(b.nameEn);
-    }).slice(0, 8);
+    // An atlas anchor and the zone at its exact coordinates are one result.
+    // Retain the anchor's place link and leave nearby settlements independent.
+    const places = [...state.data.places];
+    for (const { id, coords, nameEn, nameTr } of zones) {
+      const index = places.findIndex(place => place.type === 'investment-zone' && place.coords[0] === coords[0] && place.coords[1] === coords[1]);
+      const anchor = places[index];
+      const spot = { id: anchor?.id || id, type: 'investment-zone', zoneId: id, coords, nameEn, nameTr, anchor };
+      if (anchor) places[index] = spot;
+      else places.push(spot);
+    }
+    const matches = [];
+    for (const place of places) {
+      const names = [place.nameEn, place.nameTr];
+      if (place.zoneId) names.push(place.zoneId, ...(searchAliases[place.zoneId] || []));
+      if (place.anchor) names.push(place.anchor.nameEn, place.anchor.nameTr);
+      const keys = names.map(searchKey);
+      let score = -1;
+      if (keys.includes(needle)) score = 0;
+      else if (keys.some(key => key.startsWith(needle))) score = 1;
+      else if (keys.some(key => key.includes(needle))) score = 2;
+      else if (searchKey(searchType(place)).includes(needle)) score = 3;
+      if (score >= 0) matches.push({ place, score });
+    }
+    return matches.sort((a, b) => a.score - b.score || Number(!!b.place.zoneId) - Number(!!a.place.zoneId) ||
+      searchName(a.place).localeCompare(searchName(b.place), state.lang)).slice(0, 8).map(match => match.place);
+  }
+
+  function closeSearch() {
+    $('searchResults').hidden = true;
+    $('searchResults').replaceChildren();
+    $('placeSearch').setAttribute('aria-expanded', 'false');
+    $('placeSearch').removeAttribute('aria-activedescendant');
+    $('searchStatus').textContent = '';
   }
 
   function renderSearchResults(query) {
+    closeSearch();
+    if (!query.trim()) return;
     const results = $('searchResults');
     const matches = searchPlaces(query);
-    results.innerHTML = '';
-    if (!String(query || '').trim()) { results.hidden = true; return; }
     results.hidden = false;
+    $('placeSearch').setAttribute('aria-expanded', 'true');
     if (!matches.length) {
-      const empty = document.createElement('div'); empty.className = 'search-result'; empty.textContent = tr().searchEmpty; results.appendChild(empty); return;
+      const message = !state.ready ? ($('mapStatus').dataset.status === 'error' ? tr().error : tr().loading) :
+        (state.lang === 'tr' ? 'Aramanızla eşleşen yer bulunamadı.' : tr().searchEmpty);
+      const empty = document.createElement('div');
+      empty.className = 'search-result';
+      empty.setAttribute('aria-hidden', 'true');
+      empty.textContent = message;
+      results.appendChild(empty);
+      $('searchStatus').textContent = message;
+      return;
     }
-    matches.forEach(place => {
+    $('searchStatus').textContent = state.lang === 'tr' ? matches.length + ' sonuç gösteriliyor.' :
+      matches.length + (matches.length === 1 ? ' result shown.' : ' results shown.');
+    matches.forEach((place, index) => {
       const button = document.createElement('button');
       button.type = 'button'; button.className = 'search-result'; button.setAttribute('role', 'option');
-      button.innerHTML = `<span><strong>${escapeHtml(state.lang === 'tr' ? place.nameTr : place.nameEn)}</strong><small>${escapeHtml(place.type)}</small></span><small>${place.coords[1].toFixed(3)}, ${place.coords[0].toFixed(3)}</small>`;
+      button.tabIndex = -1;
+      button.id = 'place-option-' + index;
+      button.setAttribute('aria-selected', 'false');
+      button.innerHTML = `<span><strong>${escapeHtml(searchName(place))}</strong><small>${escapeHtml(searchType(place))}</small></span><small>${place.coords[1].toFixed(3)}, ${place.coords[0].toFixed(3)}</small>`;
+      button.addEventListener('mousedown', event => event.preventDefault());
       button.addEventListener('click', () => { choosePlace(place); });
       results.appendChild(button);
     });
   }
 
+  function handleSearchKey(event) {
+    if (event.isComposing) return;
+    const input = event.currentTarget;
+    const results = $('searchResults');
+    if (event.key === 'Tab') { closeSearch(); return; }
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      closeSearch();
+      return;
+    }
+    const arrow = event.key === 'ArrowDown' || event.key === 'ArrowUp';
+    if (arrow && results.hidden) renderSearchResults(input.value);
+    if (results.hidden || (!arrow && event.key !== 'Enter')) return;
+    event.preventDefault();
+    const options = Array.from(results.querySelectorAll('[role="option"]'));
+    if (!options.length) return;
+    const index = options.findIndex(option => option.getAttribute('aria-selected') === 'true');
+    if (event.key === 'Enter') { (options[index] || options[0]).click(); return; }
+    const next = event.key === 'ArrowDown' ? (index + 1) % options.length : (index <= 0 ? options.length : index) - 1;
+    options[index]?.setAttribute('aria-selected', 'false');
+    options[next].setAttribute('aria-selected', 'true');
+    input.setAttribute('aria-activedescendant', options[next].id);
+    options[next].scrollIntoView({ block: 'nearest' });
+  }
+
   function escapeHtml(value) { return String(value).replace(/[&<>'"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[character])); }
 
   function choosePlace(place, focus = true) {
-    $('placeSearch').value = state.lang === 'tr' ? place.nameTr : place.nameEn;
-    $('searchResults').hidden = true;
+    // A deep link may finish loading after the visitor has started typing.
+    const pendingQuery = !focus && !$('searchResults').hidden ? $('placeSearch').value : '';
+    if (!pendingQuery) closeSearch();
+    if (place.zoneId && !place.anchor) {
+      selectZone(place.zoneId, false);
+      $('placeSearch').value = searchName(place);
+      if (focus) revealSelection();
+      return;
+    }
+    place = place.anchor || place;
     state.map.flyTo({ center: place.coords, zoom: Math.max(12, state.map.getZoom()), duration: reducedMotion ? 0 : 700, essential: true });
     identifyLocation({ lng: place.coords[0], lat: place.coords[1] }, null, { place });
-    if (focus) $('v2ZoneDrawer').focus({ preventScroll: true });
+    $('placeSearch').value = pendingQuery || searchName(place);
+    if (focus) revealSelection();
   }
 
   function accordionShell(id, section, body) {
@@ -1155,7 +1290,8 @@
     if (videoLink) {
       videoLink.setAttribute('href', videoHref);
       const videoLabelNode = $('howToVideoLabel');
-      if (videoLabelNode) videoLabelNode.textContent = videoLabel;
+      videoLink.setAttribute('aria-label', videoLabel);
+      if (videoLabelNode) videoLabelNode.textContent = state.lang === 'tr' ? 'Video · 20 sn' : 'Video · 20 sec';
     }
     $('v2HowTo').innerHTML = '<h2 id="howToTitle">' + escapeHtml(how.title) + '</h2><div><p>' + escapeHtml(how.intro) + '</p><div class="howto-steps">' +
       (how.steps || []).map((step, index) => '<div class="howto-step"><b>' + (index + 1) + '</b><span>' + escapeHtml(step) + '</span></div>').join('') + '</div></div>';
@@ -1300,7 +1436,10 @@
     return candidateZones.slice().sort((a, b) => (a.mint ?? Infinity) - (b.mint ?? Infinity)).map(zone => {
       const name = state.lang === 'tr' ? zone.nameTr : zone.nameEn;
       const reference = zone.med ? escapeHtml(marketRange(zone)) + '<br>' : '';
-      return '<div class="zone-result"><strong>' + escapeHtml(name) + '</strong><small>' + reference + escapeHtml(plannerBuyingText(zone, budget)) + '</small></div>';
+      const action = state.lang === 'tr' ? 'Haritada göster' : 'View on map';
+      return '<button type="button" class="zone-result" data-pick-zone="' + escapeHtml(zone.id) + '"><strong>' +
+        escapeHtml(name) + '<span>' + action + ' ↗</span></strong><small>' + reference +
+        escapeHtml(plannerBuyingText(zone, budget)) + '</small></button>';
     }).join('');
   }
 
@@ -1614,20 +1753,41 @@
   function comparisonPlaceHtml(zone, mobile = false) {
     const content = atlasCopy();
     const name = state.lang === 'tr' ? zone.nameTr : zone.nameEn;
-    return '<div class="' + (mobile ? 'comparison-mobile-place' : 'comparison-place') + '" data-zone-id="' + escapeHtml(zone.id) + '"><strong>' + escapeHtml(name) + '</strong><label><span class="sr-only">' + escapeHtml(content.labels.amount || 'Amount') + '</span><input type="number" min="0" placeholder="' + escapeHtml(content.labels.amount || 'Amount') + '" data-shortlist-amount="' + escapeHtml(zone.id) + '" value="' + (Number(state.shortlistAmounts[zone.id]) || '') + '"></label></div>';
+    const amount = Number(state.shortlistAmounts[zone.id]);
+    const remove = state.lang === 'tr' ? 'Kaldır' : 'Remove';
+    const label = (content.labels.amount || 'Amount') + ' (USD)';
+    return '<div class="' + (mobile ? 'comparison-mobile-place' : 'comparison-place') + '" data-zone-id="' + escapeHtml(zone.id) + '">' +
+      '<strong>' + escapeHtml(name) + '</strong><label>' + escapeHtml(label) + '<span class="sr-only"> · ' + escapeHtml(name) + '</span>' +
+      '<input type="number" inputmode="decimal" min="0" step="0.01" data-shortlist-amount="' + escapeHtml(zone.id) + '" value="' + (Number.isFinite(amount) && amount >= 0 ? amount : '') + '"></label>' +
+      '<button type="button" class="text-button" data-shortlist-remove="' + escapeHtml(zone.id) + '">' + remove + '<span class="sr-only"> · ' + escapeHtml(name) + '</span></button></div>';
   }
 
-  function renderShortlist() {
+  function renderShortlist(totalOnly = false) {
     const body = $('accordion-shortlist-body');
     if (!body) return;
     const content = atlasCopy();
     const ids = Object.keys(state.shortlist).filter(id => zones.some(zone => zone.id === id));
+    $('savedCount').textContent = String(ids.length);
+    $('savedCount').hidden = !ids.length;
     if (!ids.length) {
-      body.innerHTML = '<div class="shortlist-empty">' + escapeHtml(content.labels.noData || 'Star a place on the map and it will appear here.') + '</div>';
+      state.shortlistPage = 1;
+      const help = state.lang === 'tr' ? 'Kısa listeniz boş. Haritadan bir yer seçip “Kısa listeye ekle” düğmesine basın.' : 'Your shortlist is empty. Select a place on the map and choose “Add to shortlist”.';
+      body.innerHTML = '<div class="shortlist-empty" tabindex="-1">' + help + '</div>';
       return;
     }
-    const total = ids.reduce((sum, id) => sum + (Number(state.shortlistAmounts[id]) || 0), 0);
-    const comparisonZones = ids.slice(0, 3).map(id => zones.find(zone => zone.id === id));
+    const total = ids.reduce((sum, id) => {
+      const amount = Number(state.shortlistAmounts[id]);
+      return sum + (Number.isFinite(amount) && amount > 0 ? amount : 0);
+    }, 0);
+    if (totalOnly) {
+      $('shortlistTotal').textContent = formatUnitPrice(total);
+      return;
+    }
+    const pageSize = 3;
+    const pageCount = Math.ceil(ids.length / pageSize);
+    state.shortlistPage = Math.min(state.shortlistPage || 1, pageCount);
+    const start = (state.shortlistPage - 1) * pageSize;
+    const comparisonZones = ids.slice(start, start + pageSize).map(id => zones.find(zone => zone.id === id));
     const fields = comparisonZones[0] ? comparisonFields(comparisonZones[0]).map(field => ({ key: field[0], label: field[1] })) : [];
     const desktopHeader = '<div class="comparison-row comparison-header"><span class="comparison-label" aria-hidden="true"></span>' + comparisonZones.map(zone => comparisonPlaceHtml(zone)).join('') + '</div>';
     const desktopRows = fields.map(field => '<div class="comparison-row" data-comparison-criterion="' + escapeHtml(field.key) + '"><strong class="comparison-label">' + escapeHtml(field.label) + '</strong>' + comparisonZones.map(zone => {
@@ -1639,10 +1799,18 @@
       const value = comparisonFields(zone).find(item => item[0] === field.key)?.[2] || '—';
       return '<div class="comparison-value" data-zone-id="' + escapeHtml(zone.id) + '"><strong>' + escapeHtml(name) + '</strong><span>' + escapeHtml(value) + '</span></div>';
     }).join('') + '</div></section>').join('');
-    const overflow = ids.length > comparisonZones.length
-      ? '<p class="comparison-overflow">' + escapeHtml(content.labels.comparisonOverflow || (state.lang === 'tr' ? 'İlk üç kayıtlı yer gösteriliyor; diğer kayıtlı yerler kısa listenizde kalır.' : 'Showing the first three saved places; other saved places remain on your shortlist.')) + '</p>'
-      : '';
-    body.innerHTML = '<div class="tool-card"><p>' + escapeHtml(content.labels.saved || 'Saved on this device') + ' · ' + escapeHtml(content.labels.total || 'Total') + ': ' + escapeHtml(formatMoney(total)) + '</p><p class="comparison-intro">' + escapeHtml(content.labels.comparisonIntro || (state.lang === 'tr' ? 'Aynı bilgileri kayıtlı en fazla üç yer için karşılaştırın. Genel puan veya kazanan hesaplanmaz.' : 'Compare the same facts across up to three saved places. No overall score or winner is calculated.')) + '</p><div id="shortlistComparison" class="shortlist-comparison" style="--comparison-count:' + comparisonZones.length + '"><div class="comparison-desktop" role="table">' + desktopHeader + desktopRows + '</div><div class="comparison-mobile"><div class="comparison-mobile-places">' + comparisonZones.map(zone => comparisonPlaceHtml(zone, true)).join('') + '</div>' + mobileRows + '</div></div>' + overflow + '<div class="tool-note">' + escapeHtml(content.labels.noAdvice || 'Not financial advice') + '</div></div>';
+    const turkish = state.lang === 'tr';
+    const count = ids.length + (turkish ? ' yer' : ids.length === 1 ? ' place' : ' places');
+    const summary = '<p class="shortlist-summary"><span>' + escapeHtml(content.labels.saved) + ' · ' + count + '</span>' +
+      '<strong>' + escapeHtml(content.labels.total) + ' <output id="shortlistTotal">' + formatUnitPrice(total) + '</output></strong></p>';
+    const pager = pageCount > 1 ? '<div class="shortlist-pages">' +
+      '<button type="button" class="secondary-action" data-shortlist-page="-1" aria-controls="shortlistComparison" aria-describedby="shortlistPageInfo"' + (start ? '' : ' disabled') + '>' + (turkish ? 'Önceki' : 'Previous') + '</button>' +
+      '<span id="shortlistPageInfo">' + (turkish ? 'Sayfa ' : 'Page ') + state.shortlistPage + ' / ' + pageCount + '</span>' +
+      '<button type="button" class="secondary-action" data-shortlist-page="1" aria-controls="shortlistComparison" aria-describedby="shortlistPageInfo"' + (state.shortlistPage === pageCount ? ' disabled' : '') + '>' + (turkish ? 'Sonraki' : 'Next') + '</button></div>' : '';
+    body.innerHTML = '<div class="tool-card">' + summary + '<p class="comparison-intro">' + escapeHtml(content.labels.comparisonIntro) + '</p>' + pager +
+      '<div id="shortlistComparison" class="shortlist-comparison" style="--comparison-count:' + comparisonZones.length + '"><div class="comparison-desktop" role="table">' + desktopHeader + desktopRows +
+      '</div><div class="comparison-mobile"><div class="comparison-mobile-places">' + comparisonZones.map(zone => comparisonPlaceHtml(zone, true)).join('') + '</div>' + mobileRows + '</div></div>' +
+      '<div class="tool-note">' + escapeHtml(content.labels.noAdvice || 'Not financial advice') + '</div></div>';
   }
 
   function evidenceLegend() {
@@ -1659,6 +1827,55 @@
     return '<div class="source-list">' + evidenceLegend() + '<p><strong>' + escapeHtml(labels.geography || 'Geography') + ':</strong> ' + escapeHtml(labels.geographyNote || 'Baku and Absheron rayon polygons, local PMTiles basemap, and the offline place gazetteer in data/.') + '</p><p><strong>' + escapeHtml(labels.projects || 'Projects') + ':</strong> ' + escapeHtml(labels.projectsNote || 'Built, funded, planned, and scenario-only labels are kept separate in the shared zone briefs. Planned lines and sensitivities must be verified before any purchase.') + '</p><p><strong>' + escapeHtml(labels.howToReadCircles || 'How to read the circles') + ':</strong> ' + escapeHtml(sourceSection.whatThisMeans) + '</p>' + priceSources + methodology + '<div class="disclaimer-box">' + escapeHtml(content.disclaimer) + '</div></div>';
   }
 
+  function localizeNavigation() {
+    const turkish = state.lang === 'tr';
+    const names = turkish
+      ? { map: 'Harita', scenarios: 'Senaryo', planner: 'Bütçe', shortlist: 'Liste', deal: 'Fiyat' }
+      : { map: 'Map', scenarios: 'Scenarios', planner: 'Budget', shortlist: 'Shortlist', deal: 'Check price' };
+    $('atlasNav').setAttribute('aria-label', turkish ? 'Harita ve araçlar' : 'Map and tools');
+    $('atlasNav').querySelectorAll('[data-tool]').forEach(button => {
+      button.querySelector('span').textContent = names[button.dataset.tool];
+    });
+    const mapActions = turkish
+      ? { 'zoom-in': 'Yakınlaştır', 'zoom-out': 'Uzaklaştır', reset: 'Tüm bölgeleri göster' }
+      : { 'zoom-in': 'Zoom in', 'zoom-out': 'Zoom out', reset: 'Show all Baku and Absheron' };
+    $('mapToolbar').setAttribute('aria-label', turkish ? 'Harita kontrolleri' : 'Map controls');
+    $('mapToolbar').querySelectorAll('[data-action]').forEach(button => {
+      button.title = mapActions[button.dataset.action];
+      button.setAttribute('aria-label', button.title);
+    });
+    $('langEn')?.setAttribute('aria-pressed', String(!turkish));
+    $('langTr')?.setAttribute('aria-pressed', String(turkish));
+    $('v2Map').setAttribute('aria-label', turkish ? 'Etkileşimli Bakü ve Abşeron haritası' : 'Interactive Baku and Absheron map');
+    $('v2Content').setAttribute('aria-label', turkish ? 'Bakü 2036 araçları' : 'Baku 2036 tools');
+  }
+
+  function showTool(id) {
+    const target = $(id);
+    if (!target?.querySelector('.accordion-summary')) return;
+    setAccordion(id, true);
+    target.querySelector('.accordion-summary').focus({ preventScroll: true });
+    target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  function revealSelection() {
+    const panel = $('v2ZoneDrawer');
+    panel.scrollTop = 0;
+    panel.focus({ preventScroll: true });
+    if (isMobileViewport() || panel.getBoundingClientRect().top < $('atlasNav').getBoundingClientRect().bottom) {
+      panel.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+    }
+  }
+
+  function syncNavigation() {
+    const onMap = $('mapShell').getBoundingClientRect().bottom > $('atlasNav').getBoundingClientRect().bottom;
+    const activeTool = onMap ? 'map' : state.openAccordion?.replace('accordion-', '');
+    for (const button of $('atlasNav').querySelectorAll('[data-tool]')) {
+      if (button.dataset.tool === activeTool) button.setAttribute('aria-current', 'location');
+      else button.removeAttribute('aria-current');
+    }
+  }
+
   function setAccordion(sectionId, forceOpen = false) {
     const target = sectionId ? document.getElementById(sectionId) : null;
     document.querySelectorAll('.v2-accordion').forEach(article => {
@@ -1668,6 +1885,7 @@
       if (button) button.setAttribute('aria-expanded', String(open));
     });
     state.openAccordion = target && target.classList.contains('open') ? sectionId : null;
+    syncNavigation();
   }
 
   function updatePlannerResults() {
@@ -1752,6 +1970,10 @@
     }
     $('budgetRange')?.addEventListener('input', event => setBudget(event.target.value));
     $('profileSelect')?.addEventListener('change', event => setProfile(event.target.value));
+    $('accordion-planner-body')?.addEventListener('click', event => {
+      const pick = event.target.closest('[data-pick-zone]');
+      if (pick) selectZone(pick.dataset.pickZone);
+    });
     $('dealZone')?.addEventListener('change', editDeal);
     $('dealPrice')?.addEventListener('input', editDeal);
     $('dealArea')?.addEventListener('input', editDeal);
@@ -1759,12 +1981,39 @@
     $('dealCheck')?.addEventListener('click', checkDeal);
     renderDealReferences();
     if (dealDraft.checked) checkDeal();
-    $('accordion-shortlist-body')?.addEventListener('change', event => {
-      const zoneId = event.target.dataset.shortlistAmount;
-      if (!zoneId) return;
-      state.shortlistAmounts[zoneId] = Number(event.target.value) || 0;
+    const shortlist = $('accordion-shortlist-body');
+    shortlist?.addEventListener('input', event => {
+      const input = event.target;
+      const zoneId = input.dataset.shortlistAmount;
+      if (!zoneId || !input.validity.valid) return;
+      if (input.value === '') delete state.shortlistAmounts[zoneId];
+      else state.shortlistAmounts[zoneId] = input.valueAsNumber;
       writeLocalObject('baku2036-v2-shortlist-amounts', state.shortlistAmounts);
-      renderShortlist();
+      shortlist.querySelectorAll('[data-shortlist-amount]').forEach(other => {
+        if (other !== input && other.dataset.shortlistAmount === zoneId) other.value = input.value;
+      });
+      renderShortlist(true);
+    });
+    shortlist?.addEventListener('change', event => {
+      const input = event.target;
+      const zoneId = input.dataset.shortlistAmount;
+      if (zoneId && !input.validity.valid) input.value = state.shortlistAmounts[zoneId] ?? '';
+    });
+    shortlist?.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      if (button.dataset.shortlistPage) {
+        state.shortlistPage += Number(button.dataset.shortlistPage);
+        renderShortlist();
+        const sameDirection = shortlist.querySelector('[data-shortlist-page="' + button.dataset.shortlistPage + '"]:enabled');
+        (sameDirection || shortlist.querySelector('[data-shortlist-page]:enabled')).focus();
+      } else if (button.dataset.shortlistRemove) {
+        const selector = button.closest('.comparison-mobile') ? '.comparison-mobile [data-shortlist-remove]' : '.comparison-desktop [data-shortlist-remove]';
+        const position = Array.from(shortlist.querySelectorAll(selector)).indexOf(button);
+        toggleShortlist(button.dataset.shortlistRemove);
+        const remaining = shortlist.querySelectorAll(selector);
+        (remaining[Math.min(position, remaining.length - 1)] || shortlist.querySelector('.shortlist-empty')).focus();
+      }
     });
   }
 
@@ -1812,6 +2061,8 @@
     else if (state.hashPoint) params.set('pin', state.hashPoint.join(','));
     else if (state.hashZone) params.set('z', state.hashZone);
     params.set('y', String(state.year)); params.set('lang', state.lang); params.set('heat', state.heat ? '1' : '0'); params.set('metro', state.metro ? '1' : '0');
+    if (!state.admin) params.set('admin', '0');
+    if (!state.investments) params.set('investments', '0');
     for (const key of Object.keys(SCENARIO_DEFAULTS)) params.set(key, state.scenarios[key]);
     history.replaceState(null, '', `${location.pathname}${location.search}#${params.toString()}`);
   }
@@ -1824,6 +2075,8 @@
     const year = Number(params.get('y')); if (Number.isInteger(year) && year >= 2026 && year <= 2036) state.year = year;
     if (params.get('heat') === '1' || params.get('heat') === '0') state.heat = params.get('heat') === '1';
     if (params.get('metro') === '1' || params.get('metro') === '0') state.metro = params.get('metro') === '1';
+    state.admin = params.get('admin') !== '0';
+    state.investments = params.get('investments') !== '0';
     for (const key of Object.keys(SCENARIO_DEFAULTS)) state.scenarios[key] = scenarioOption(key, params.get(key));
     state.hashZone = params.get('z');
     state.hashPlace = params.get('place');
@@ -1837,11 +2090,21 @@
     if (fixedLanguage) lang = fixedLanguage;
     if (!copy[lang]) return;
     state.lang = lang;
+    syncMapGestures();
     const u = tr();
     document.documentElement.lang = lang === 'tr' ? 'tr' : 'en';
-    $('appTitle').textContent = u.title; $('appSubtitle').textContent = u.subtitle; $('showMe').textContent = u.showMe || (state.lang === 'tr' ? '\u25b6 Göster (1 dakika)' : '\u25b6 Show me (1 minute)'); $('placeSearch').placeholder = u.search; $('searchLabel').textContent = u.searchLabel; $('yearLabel').textContent = u.year; $('skipMap').textContent = u.skip; $('layersToggle').textContent = u.layers || (state.lang === 'tr' ? 'Katmanlar' : 'Layers');
-    $('rayonLegend').textContent = u.rayonBoundary; $('areaLegend').textContent = u.approxArea; $('metroLegend').textContent = u.metroLegend;
-    $('evidenceLegend').textContent = u.evidenceLegend; $('builtLegend').textContent = u.builtLegend; $('contractedLegend').textContent = u.contractedLegend; $('programmedLegend').textContent = u.programmedLegend; $('privateLegend').textContent = u.privateLegend;
+    closeSearch();
+    $('searchResults').setAttribute('aria-label', lang === 'tr' ? 'Arama sonuçları' : 'Search results');
+    const selectedSpot = state.selected?.explicitZone;
+    if (selectedSpot && [selectedSpot.nameEn, selectedSpot.nameTr].includes($('placeSearch').value)) {
+      $('placeSearch').value = searchName(selectedSpot);
+    }
+    $('appTitle').textContent = u.title; $('appSubtitle').textContent = u.subtitle; $('showMe').textContent = lang === 'tr' ? 'Harita turu · 1 dk' : 'Map tour · 1 min';
+    $('showMe').setAttribute('aria-label', u.showMe);
+    $('placeSearch').placeholder = u.search; $('searchLabel').textContent = u.searchLabel; $('yearLabel').textContent = u.year; $('skipMap').textContent = u.skip; $('layersToggle').textContent = u.layers || (state.lang === 'tr' ? 'Katmanlar' : 'Layers');
+    localizeNavigation();
+    updateMapKey();
+    if (state.ready) setMapStatus('ready', u.ready);
     $('clearSelection').textContent = u.clear;
     $('langEn')?.classList.toggle('active', lang === 'en'); $('langTr')?.classList.toggle('active', lang === 'tr');
     document.querySelector('[data-layer="admin"]').textContent = u.rayons; document.querySelector('[data-layer="investments"]').textContent = u.areas; document.querySelector('[data-layer="metro"]').textContent = u.metro; document.querySelector('[data-layer="heat"]').textContent = u.heat;
@@ -1881,15 +2144,33 @@
     if (!['admin', 'investments', 'metro', 'heat'].includes(layer)) return;
     state[layer] = !state[layer];
     const button = document.querySelector(`[data-layer="${layer}"]`); button.classList.toggle('active', state[layer]); button.setAttribute('aria-pressed', String(state[layer]));
-    updateLayers(); updateHash();
+    updateLayers(); updateMapKey(); updateHash();
   }
 
+  function updateMapKey() {
+    const langTr = state.lang === 'tr';
+    const key = (id, active, text) => {
+      $(id).parentElement.hidden = !active;
+      $(id).textContent = text;
+    };
+    key('rayonLegend', state.admin, tr().rayonBoundary);
+    key('areaLegend', state.investments, langTr
+      ? 'Editoryal değerlendirme · Turuncu güçlü aday, mavi oturmuş, yeşil yeni yükselen. Boyut yıla ve senaryoya bağlıdır.'
+      : 'Editorial ratings · Orange for high conviction, blue for established, green for frontier. Size varies by year and scenario.');
+    key('metroLegend', state.metro, tr().metroLegend);
+    key('heatLegend', state.heat, langTr
+      ? 'Fiyat değişimi · Kırmızı düşüş, gri yatay, mavi ve yeşil artış'
+      : 'Price change · Red for loss, gray for flat, blue to green for gains');
+    key('ringLegend', state.selected, langTr ? 'Seçilen noktaya 2, 5 ve 10 km uzaklık' : 'Rings at 2, 5 and 10 km from your selection');
+    $('eventsLegend').textContent = langTr
+      ? 'Küçük turuncu noktalar · Dolu olanlar seçilen yıla kadar, boş olanlar daha sonraki senaryo olaylarını gösterir.'
+      : 'Small orange dots mark scenario events. Filled dots are through the selected year. Outlined dots are later.';
+  }
 
   function setEngaged(value = true) {
     state.engaged = Boolean(value);
     document.body.classList.toggle('engaged', state.engaged);
     document.querySelectorAll('.quiet-controls').forEach(element => element.classList.toggle('is-visible', state.engaged));
-
   }
 
   function toggleLayerMenu(force) {
@@ -2102,13 +2383,64 @@
   }
 
   function installControls() {
+    let mapObserver;
+    new ResizeObserver(() => {
+      mapObserver?.disconnect();
+      mapObserver = new IntersectionObserver(syncNavigation, {
+        rootMargin: '-' + $('atlasNav').offsetHeight + 'px 0px 0px'
+      });
+      mapObserver.observe($('mapShell'));
+    }).observe($('atlasNav'));
+    $('atlasNav').addEventListener('click', event => {
+      const button = event.target.closest('[data-tool]');
+      if (!button) return;
+      if (button.dataset.tool === 'map') {
+        window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+        $('mapShell').focus({ preventScroll: true });
+      } else {
+        showTool('accordion-' + button.dataset.tool);
+      }
+    });
+    $('selectionJump').addEventListener('click', revealSelection);
+    $('browseZones').addEventListener('change', event => selectZone(event.target.value));
+    coarsePointer.addEventListener('change', syncMapGestures);
+    mobileViewport.addEventListener('change', () => {
+      syncMapGestures();
+      if (state.ready && state.selected) {
+        state.drawerCollapsed = Boolean(state.selected.zone) && isMobileViewport();
+        renderPanel();
+      }
+      state.map?.resize();
+    });
     $('showMe')?.addEventListener('click', startCityStory); $('layersToggle')?.addEventListener('click', () => toggleLayerMenu());
-    document.addEventListener('keydown', event => { if (event.key === 'Escape') { toggleLayerMenu(false); finishCityStory(); finishTour(); } });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || event.defaultPrevented) return;
+      if (!$('layerMenu').hidden) {
+        toggleLayerMenu(false);
+        $('layersToggle').focus({ preventScroll: true });
+      } else {
+        finishCityStory();
+        finishTour();
+      }
+    });
+    const closeLayersOutside = event => {
+      if (!$('layerMenu').hidden && !$('mapToolbar').contains(event.target)) toggleLayerMenu(false);
+    };
+    document.addEventListener('pointerdown', closeLayersOutside);
+    document.addEventListener('focusin', closeLayersOutside);
     document.querySelectorAll('.quiet-controls').forEach(element => element.addEventListener('focusin', () => setEngaged(true)));
     $('langEn')?.addEventListener('click', () => { setEngaged(true); setLanguage('en'); }); $('langTr')?.addEventListener('click', () => { setEngaged(true); setLanguage('tr'); });
     $('yearSelect').addEventListener('focus', () => setEngaged(true)); $('yearSelect').addEventListener('change', event => { setEngaged(true); stopTimeMachine(); pauseCityStory(); setYear(event.target.value); });
-    $('placeSearch').addEventListener('focus', () => setEngaged(true)); $('placeSearch').addEventListener('input', event => { pauseCityStory(); renderSearchResults(event.target.value); });
-    $('placeSearch').addEventListener('keydown', event => { if (event.key === 'Escape') { $('searchResults').hidden = true; event.target.blur(); } if (event.key === 'Enter') { const first = searchPlaces(event.target.value)[0]; if (first) choosePlace(first); } });
+    $('placeSearch').addEventListener('focus', () => setEngaged(true));
+    $('placeSearch').addEventListener('input', event => {
+      if (state.timeTimer) stopTimeMachine();
+      pauseCityStory();
+      renderSearchResults(event.target.value);
+    });
+    $('placeSearch').addEventListener('click', event => {
+      if ($('searchResults').hidden) renderSearchResults(event.target.value);
+    });
+    $('placeSearch').addEventListener('keydown', handleSearchKey);
     const clearSelection = () => { pauseCityStory(); state.selected = null; $('placeSearch').value = ''; renderPanel(); if (state.data) renderAllContent(); updateSelectionGeometry(); updateHash(); $('v2ZoneDrawer').focus({ preventScroll: true }); };
     const collapseDetails = () => { if (!state.selected) return; state.drawerCollapsed = true; renderPanel(); $('showDetails').focus({ preventScroll: true }); };
     const showDetails = () => { if (!state.selected) return; state.drawerCollapsed = false; renderPanel(); $('collapseDetails').focus({ preventScroll: true }); };
@@ -2120,14 +2452,56 @@
       const action = button.dataset.action;
       if (action === 'zoom-in') state.map.zoomIn({ duration: reducedMotion ? 0 : 220 });
       if (action === 'zoom-out') state.map.zoomOut({ duration: reducedMotion ? 0 : 220 });
-      if (action === 'reset') state.map.fitBounds(BBOX, { padding: 44, duration: reducedMotion ? 0 : 500 });
+      if (action === 'reset') showAllZones(reducedMotion ? 0 : 500);
     }));
     document.querySelectorAll('[data-layer]').forEach(button => button.addEventListener('click', () => toggleLayer(button.dataset.layer)));
-    document.addEventListener('click', event => { if (!event.target.closest('.search-box') && !event.target.closest('.search-results')) $('searchResults').hidden = true; });
+    const dismissSearch = event => {
+      if (!$('searchResults').hidden && !event.target.closest('.place-lookup')) closeSearch();
+    };
+    document.addEventListener('pointerdown', dismissSearch);
+    document.addEventListener('click', dismissSearch);
+    document.addEventListener('focusin', dismissSearch);
+  }
+
+  function syncMapGestures() {
+    const gestures = state.map?.cooperativeGestures;
+    if (!gestures) return;
+    const active = isMobileViewport() || coarsePointer.matches;
+    if (active && !gestures.isEnabled()) gestures.enable();
+    if (!active && gestures.isEnabled()) gestures.disable();
+    // MapLibre constructs the help overlay each time cooperative gestures are enabled.
+    const help = $('v2Map').querySelector('.maplibregl-mobile-message');
+    if (help) help.textContent = state.lang === 'tr'
+      ? 'Haritayı hareket ettirmek için iki parmağınızı kullanın'
+      : 'Use two fingers to move the map';
+  }
+
+  // Persistent padding keeps all camera operations centered in the unobscured map.
+  function syncMapPadding(map) {
+    const rect = $('v2Map').getBoundingClientRect();
+    const panel = $('v2ZoneDrawer').getBoundingClientRect();
+    const right = isMobileViewport() ? 0 : Math.max(0, Math.round(rect.right - panel.left));
+    if (map.getPadding().right !== right) map.setPadding({ right });
+  }
+
+  let showingAllZones = false;
+  function showAllZones(duration = 0) {
+    if (!state.ready) return;
+    const lngs = zones.map(zone => zone.coords[0]);
+    const lats = zones.map(zone => zone.coords[1]);
+    const bounds = [[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]];
+    const rect = $('v2Map').getBoundingClientRect();
+    const toolbarBottom = $('layersToggle').getBoundingClientRect().bottom - rect.top;
+    const padding = {
+      top: Math.min(rect.height / 3, Math.max(32, toolbarBottom + 25)),
+      right: 30, bottom: isMobileViewport() ? 84 : 58, left: 30
+    };
+    state.map.fitBounds(bounds, { padding, duration, linear: true }, { overview: true });
+    showingAllZones = true;
   }
 
   function installMap(maplibregl) {
-    const runtimeReady = window.pmtiles && typeof window.pmtiles.Protocol === 'function' && maplibregl && typeof maplibregl.Map === 'function' && typeof maplibregl.NavigationControl === 'function' && typeof maplibregl.addProtocol === 'function';
+    const runtimeReady = window.pmtiles && typeof window.pmtiles.Protocol === 'function' && maplibregl && typeof maplibregl.Map === 'function' && typeof maplibregl.addProtocol === 'function';
     if (!runtimeReady || state.map) {
       if (!runtimeReady) reportMapFailure();
       return;
@@ -2136,8 +2510,22 @@
     state.overlaysReady = false;
     state.ready = false;
     const protocol = new window.pmtiles.Protocol(); maplibregl.addProtocol('pmtiles', protocol.tile);
-    const map = new maplibregl.Map({ container: 'v2Map', style: createStyle(), center: [49.86, 40.42], zoom: 9.6, minZoom: 8, maxZoom: 15.4, dragRotate: false, pitchWithRotate: false, cooperativeGestures: isMobileViewport(), locale: state.lang === 'tr' ? { 'CooperativeGesturesHandler.MobileHelpText': 'Haritayı hareket ettirmek için iki parmağınızı kullanın' } : undefined, attributionControl: { compact: true } });
+    const map = new maplibregl.Map({
+      container: 'v2Map', style: createStyle(), center: [49.86, 40.42], zoom: 9.6,
+      minZoom: 6, maxZoom: 15.4, dragRotate: false, pitchWithRotate: false,
+      cooperativeGestures: isMobileViewport() || coarsePointer.matches,
+      attributionControl: { compact: true }
+    });
     state.map = map;
+    syncMapGestures();
+    syncMapPadding(map);
+    // Resize an overview to fit. Keep the current center and zoom after exploring.
+    map.on('movestart', event => { if (event.originalEvent) showingAllZones = false; });
+    map.on('zoomstart', event => { if (!event.overview) showingAllZones = false; });
+    map.on('resize', () => {
+      syncMapPadding(map);
+      if (showingAllZones && !state.selected) showAllZones();
+    });
     let mapFailed = false;
     const isBasemapFailure = event => {
       const detail = event?.error || event;
@@ -2157,7 +2545,6 @@
     map.on('error', event => {
       if (!state.ready || isBasemapFailure(event)) handleMapFailure(event);
     });
-    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
     let mapVisible = false;
     map.on('render', () => {
       if (mapFailed || state.ready || state.dataError || mapVisible) return;
@@ -2195,7 +2582,7 @@
       state.map.jumpTo({ center: state.hashPoint, zoom: 12 });
       identifyLocation({ lng, lat }, null);
     } else if (state.hashZone) selectZone(state.hashZone, false);
-    else state.map.fitBounds(BBOX, { padding: 50, duration: 0 });
+    else showAllZones();
     state.hashPlace = state.hashPoint = state.hashZone = null;
     updateHash();
   }
@@ -2259,6 +2646,7 @@
     renderDataFreshness();
     loadLocalState();
     renderAllContent();
+    for (const button of $('atlasNav').querySelectorAll('[aria-controls]')) button.disabled = false;
     installOverlayData();
   }
 
@@ -2271,6 +2659,7 @@
     state.overlaysReady = false;
     state.ready = false;
     renderNextAction();
+    for (const button of $('atlasNav').querySelectorAll('[aria-controls]')) button.disabled = true;
     setLanguage(state.lang); setMapStatus('loading', tr().loading);
     try {
       const [data] = await Promise.all([loadData(), waitForMapRuntime()]);
@@ -2292,6 +2681,13 @@
   window.toggleLayerMenu = toggleLayerMenu;
   if (new URLSearchParams(location.search).get('testHooks') === '1') {
     window.__V3TestHooks = {
+      getMapView: () => ({
+        zoom: state.map.getZoom(),
+        zones: zones.map(({ id, coords }) => {
+          const { x, y } = state.map.project(coords);
+          return { id, x, y };
+        })
+      }),
       getLayerFeatures: async () => ({
         investments: (await state.map.getSource('investment-zones').getData()).features.map(feature => feature.properties),
         heat: (await state.map.getSource('heat').getData()).features.map(feature => feature.properties)

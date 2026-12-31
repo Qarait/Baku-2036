@@ -46,16 +46,31 @@ test('WebKit allows page scrolling to start over the mobile map', async ({ page 
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
 });
 
-test('WebKit reveals essential controls after a real map tap', async ({ page }) => {
+test('WebKit can reach the map controls before tapping and open the selected place', async ({ page }) => {
   await page.goto('./?cache=webkit-map-engagement#y=2026&lang=en');
   await waitForMap(page);
   await expect(page.locator('body')).not.toHaveClass(/engaged/);
 
+  for (const id of ['placeSearch', 'yearSelect', 'langTr', 'layersToggle']) {
+    const control = page.locator('#' + id);
+    await expect(control).toBeInViewport();
+    await control.click({ trial: true });
+  }
+  await expect(page.locator('body')).not.toHaveClass(/engaged/);
   const map = page.locator('#v2Map canvas');
   const box = await map.boundingBox();
   await map.click({ position: { x: box.width / 2, y: box.height / 2 } });
 
   await expect(page.locator('body')).toHaveClass(/engaged/);
+  const jump = page.locator('#selectionJump');
+  await expect(jump).toBeInViewport();
+  const credits = await page.locator('.maplibregl-ctrl-attrib').boundingBox();
+  const boxJump = await jump.boundingBox();
+  expect(boxJump.y + boxJump.height).toBeLessThanOrEqual(credits.y);
+  await jump.click();
+  await expect(page.locator('#v2ZoneDrawer')).toBeFocused();
+  await expect(page.locator('#panelTitle')).toBeInViewport();
+  await page.locator('[data-tool="map"]').click();
   await page.locator('#placeSearch').click();
   await expect(page.locator('#placeSearch')).toBeFocused();
   await page.locator('#layersToggle').click();

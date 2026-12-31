@@ -6,6 +6,12 @@ The site is a static GitHub Pages app. MapLibre, PMTiles, the map style, glyph r
 
 The vector source is Geofabrik's Shortbread extract of OpenStreetMap data. Map data is © OpenStreetMap contributors and © Geofabrik GmbH and is distributed under the Open Database License 1.0. Verify title (`çıxarış`), cadastral rayon, zoning, and infrastructure status before any purchase.
 
+## Exploring the map
+
+Search for a place or use **Browse all 16 areas**. The search results distinguish settlements from investment areas. Use the arrow keys and Enter to choose a result, or Escape to dismiss the list. On a phone, tap a spot and then **View** to read its summary. Under **Layers**, the map key follows the visible overlays. A copied URL includes the selection, year, language, scenarios and layer settings.
+
+The navigation bar links to **Scenarios**, **Budget**, **Shortlist** and **Check price**. Choose **View on map** in the budget results to inspect an area. The shortlist compares three places per page and totals amounts across all pages. Saved places and amounts stay in the same browser.
+
 ## Market data and listing comparisons
 
 Prices in the atlas are undated editorial ranges in USD/m². The original figures have no recorded sample size or observation dates. The map and project review dates do not establish how recent these prices are. See [data sources and limitations](data/SOURCES.md).

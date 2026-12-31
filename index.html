@@ -40,20 +40,28 @@
   <div id="app">
     <header class="topbar">
       <div class="brand">
-        <span class="eyebrow">BAKU 2036</span>
-        <h1 id="appTitle">Understand Baku property</h1>
-        <p id="appSubtitle">Explore what could change in Baku and test both gains and losses.</p><button type="button" id="showMe" class="show-me">▶ Show me (1 minute)</button>
-        <a id="howToVideoLink" class="howto-video-link top-howto-video-link" href="how-to.html?lang=en" target="_blank" rel="noopener"><span class="howto-video-icon" aria-hidden="true">▶</span><span id="howToVideoLabel">Watch how to use the map · 20 sec</span></a>
+        <div class="brand-copy">
+          <span class="eyebrow">BAKU 2036</span>
+          <h1 id="appTitle">Understand Baku property</h1>
+          <p id="appSubtitle">Explore what could change in Baku and test both gains and losses.</p>
+        </div>
+        <div class="intro-links">
+          <button type="button" id="showMe" class="show-me" aria-label="▶ Show me (1 minute)">Map tour · 1 min</button>
+          <a id="howToVideoLink" class="howto-video-link top-howto-video-link" href="how-to.html?lang=en" target="_blank" rel="noopener"><span id="howToVideoLabel">Video · 20 sec</span></a>
+        </div>
       </div>
       <div class="top-actions quiet-controls" id="topControls">
-        <label class="search-box" for="placeSearch">
-          <span class="search-icon" aria-hidden="true">⌕</span>
-          <span class="sr-only" id="searchLabel">Search Baku and Absheron places</span>
-          <input id="placeSearch" type="search" autocomplete="off" spellcheck="false" placeholder="Search a place…">
-        </label>
-        <div id="searchResults" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+        <div class="place-lookup">
+          <label class="search-box" for="placeSearch">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <span class="sr-only" id="searchLabel">Search Baku and Absheron places</span>
+            <input id="placeSearch" type="search" role="combobox" aria-controls="searchResults" aria-expanded="false" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Search a place…">
+          </label>
+          <div id="searchResults" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+          <span id="searchStatus" class="sr-only" role="status"></span>
+        </div>
         <div class="year-control">
-          <label for="yearSelect" id="yearLabel">Drag to see the future</label>
+          <label for="yearSelect" id="yearLabel">Map year</label>
           <select id="yearSelect" aria-labelledby="yearLabel">
             <option value="2026">2026</option>
             <option value="2027">2027</option>
@@ -75,7 +83,15 @@
       </div>
     </header>
 
-    <main class="map-shell">
+    <nav class="atlas-nav" id="atlasNav" aria-label="Map and tools">
+      <button type="button" data-tool="map" aria-current="location"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg><span>Map</span></button>
+      <button type="button" data-tool="scenarios" aria-controls="accordion-scenarios"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v16h16M7 14l4-5 4 3 6-8M16 4h5v5"/></svg><span>Scenarios</span></button>
+      <button type="button" data-tool="planner" aria-controls="accordion-planner"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 8V3L5 5a2 2 0 0 0 0 4h16v12H5a2 2 0 0 1-2-2V7m18 6h-5v4h5"/></svg><span>Budget</span></button>
+      <button type="button" data-tool="shortlist" aria-controls="accordion-shortlist"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5z"/></svg><span>Shortlist</span><b id="savedCount" hidden></b></button>
+      <button type="button" data-tool="deal" aria-controls="accordion-deal"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8m-8 5h1m3 0h1m3 0h.2M8 15h1m3 0h1m3 0v3m-8 0h1m3 0h1"/></svg><span>Check price</span></button>
+    </nav>
+
+    <main class="map-shell" id="mapShell" tabindex="-1">
       <div class="map-stage">
         <a class="skip-map" href="#v2ZoneDrawer" id="skipMap">Skip map</a>
         <div id="v2Map" aria-label="Interactive Baku and Absheron map"></div>
@@ -83,7 +99,7 @@
         <div class="map-toolbar quiet-controls" id="mapToolbar" aria-label="Map controls">
           <button type="button" class="map-button" data-action="zoom-in" aria-label="Zoom in">+</button>
           <button type="button" class="map-button" data-action="zoom-out" aria-label="Zoom out">−</button>
-          <button type="button" class="map-button" data-action="reset" aria-label="Show all Baku and Absheron">⌂</button>
+          <button type="button" class="map-button" data-action="reset" aria-label="Show all Baku and Absheron"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><circle cx="12" cy="12" r="3"/></svg></button>
           <span class="toolbar-rule" aria-hidden="true"></span>
           <button type="button" class="map-button layers-toggle" id="layersToggle" aria-expanded="false" aria-controls="layerMenu">Layers</button>
           <div id="layerMenu" class="layer-menu" hidden>
@@ -91,24 +107,19 @@
             <button type="button" class="map-button layer-button active" data-layer="investments" aria-pressed="true">Investment spots</button>
             <button type="button" class="map-button layer-button active" data-layer="metro" aria-pressed="true">Metro</button>
             <button type="button" class="map-button layer-button" data-layer="heat" aria-pressed="false">Price changes by area</button>
+            <div class="map-legend" id="mapLegend">
+              <span><i class="legend-swatch rayon-swatch"></i><span id="rayonLegend">District borders</span></span>
+              <span><i class="legend-swatch area-swatch"></i><span id="areaLegend">Investment spots</span></span>
+              <span><i class="legend-swatch metro-swatch"></i><span id="metroLegend">Metro routes</span></span>
+              <span hidden><i class="legend-swatch heat-swatch"></i><span id="heatLegend"></span></span>
+              <span hidden><i class="legend-swatch ring-swatch"></i><span id="ringLegend"></span></span>
+              <span><i class="legend-swatch events-swatch"></i><span id="eventsLegend"></span></span>
+            </div>
           </div>
         </div>
-
-        <div class="map-legend quiet-controls" id="mapLegend">
-          <span><i class="legend-swatch rayon-swatch"></i><span id="rayonLegend">District borders</span></span>
-          <span><i class="legend-swatch area-swatch"></i><span id="areaLegend">Investment spots</span></span>
-          <span><i class="legend-swatch metro-swatch"></i><span id="metroLegend">Mapped stations · Baku 2036 scenario routes (dashed until their scenario year)</span></span>
-          <span class="legend-heading" id="evidenceLegend">How sure is this?</span>
-          <span><i class="legend-swatch status-operational"></i><span id="builtLegend">Already built</span></span>
-          <span><i class="legend-swatch status-contracted"></i><span id="contractedLegend">Being built now</span></span>
-          <span><i class="legend-swatch status-programmed"></i><span id="programmedLegend">Government plan</span></span>
-          <span><i class="legend-swatch status-private"></i><span id="privateLegend">Company promise</span></span>
-        </div>
-
+        <button type="button" id="selectionJump" aria-controls="v2ZoneDrawer" hidden></button>
         <div class="map-status" id="mapStatus" role="status" aria-live="polite">Loading map data…</div>
-        <div class="data-freshness" id="dataFreshness" hidden></div>
         <div id="cityStoryHost" class="city-story-host"></div>
-        <div class="attribution-note" id="attributionNote">Map data <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · processed by <a href="https://download.geofabrik.de/" target="_blank" rel="noopener">Geofabrik</a> · administrative polygons: official Azerbaijan open data · places and built metro: OpenStreetMap</div>
       </div>
 
       <aside id="v2ZoneDrawer" class="info-panel" aria-labelledby="panelTitle" tabindex="-1">
@@ -127,22 +138,29 @@
           <span id="nextActionLabel" class="next-action-label">Start here</span>
           <p id="nextActionText" class="next-action-text">Search for a place or tap the map.</p>
         </div>
-        <h3 class="panel-section-title" id="panelDetailsTitle" hidden>Location details</h3>
-        <div class="panel-grid" id="panelGrid" hidden>
-          <div class="metric"><span id="rayonMetricLabel">District</span><strong id="rayonMetric">—</strong></div>
-          <div class="metric"><span id="zoneMetricLabel">Investment spot</span><strong id="zoneMetric">—</strong></div>
-          <div class="metric"><span id="stationMetricLabel">Nearest metro (straight line — walking is a bit longer)</span><strong id="stationMetric">—</strong></div>
-          <div class="metric"><span id="centreMetricLabel">Central Baku</span><strong id="centreMetric">—</strong></div>
-          <div class="metric"><span id="airportMetricLabel">Airport</span><strong id="airportMetric">—</strong></div>
-          <div class="metric"><span id="coordinateMetricLabel">Coordinates</span><strong id="coordinateMetric">—</strong></div>
+        <label id="areaPicker" hidden><span id="browseLabel">Browse areas</span><select id="browseZones"></select></label>
+        <div id="locationFacts">
+          <h3 class="panel-section-title" id="panelDetailsTitle" hidden>Location details</h3>
+          <div class="panel-grid" id="panelGrid" hidden>
+            <div class="metric"><span id="rayonMetricLabel">District</span><strong id="rayonMetric">—</strong></div>
+            <div class="metric"><span id="zoneMetricLabel">Investment spot</span><strong id="zoneMetric">—</strong></div>
+            <div class="metric"><span id="stationMetricLabel">Nearest metro (straight line)</span><strong id="stationMetric">—</strong></div>
+            <div class="metric"><span id="centreMetricLabel">Central Baku</span><strong id="centreMetric">—</strong></div>
+            <div class="metric"><span id="airportMetricLabel">Airport</span><strong id="airportMetric">—</strong></div>
+            <div class="metric"><span id="coordinateMetricLabel">Coordinates</span><strong id="coordinateMetric">—</strong></div>
+          </div>
+          <p class="panel-note" id="panelNote">District borders show official administrative geography. Investment spots are approximate, not property boundaries.</p>
         </div>
-        <p class="panel-note" id="panelNote">District borders show official administrative geography. Investment spots are approximate, not property boundaries.</p>
         <div id="zoneBrief" class="zone-brief" hidden></div>
         <button type="button" id="showDetails" class="panel-toggle panel-review" aria-controls="zoneBrief" aria-expanded="false" hidden>Review evidence and risk</button>
         <button type="button" id="clearSelection" class="text-button" hidden>Clear selection</button>
         </div>
       </aside>
     </main>
+    <div class="map-notes">
+      <div class="data-freshness" id="dataFreshness" hidden></div>
+      <div class="attribution-note" id="attributionNote"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <a href="https://download.geofabrik.de/" target="_blank" rel="noopener">Geofabrik</a></div>
+    </div>
 
     <section id="v2HowTo" class="v2-howto" aria-labelledby="howToTitle"></section>
     <section id="v2Content" class="v2-content" aria-label="Baku 2036 tools">
@@ -154,9 +172,9 @@
       <article id="accordion-shortlist" class="v2-accordion"></article>
       <h2 id="tool-group-verify" class="tool-group-title" data-tool-group="verify">Verify</h2>
       <article id="accordion-deal" class="v2-accordion"></article>
-      <article id="accordion-sources" class="v2-accordion"></article>
+      <article id="accordion-sources" class="v2-accordion">How sure is this?</article>
     </section>
   </div>
-  <script src="v3.js?rev=price-sources-1"></script>
+  <script src="v3.js?rev=map-tools-1"></script>
 </body>
 </html>

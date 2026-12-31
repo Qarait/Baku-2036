@@ -1333,17 +1333,32 @@ test('click-to-identify returns a district and metro distance', async ({ page })
   await expect(page.locator('#stationMetric')).toHaveText(/\d+(\.\d+)?\s*(m|km)/);
 });
 
-test('first map click reveals essential controls for pointer users', async ({ page }) => {
+test('essential controls work from the first screen and a tap links to place details', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('./?cache=e2e-map-engagement#y=2026&lang=en');
   await waitForMap(page);
   await expect(page.locator('body')).not.toHaveClass(/engaged/);
 
+  for (const id of ['placeSearch', 'yearSelect', 'langTr', 'layersToggle']) {
+    const control = page.locator('#' + id);
+    await expect(control).toBeInViewport();
+    await control.click({ trial: true });
+  }
+  await expect(page.locator('body')).not.toHaveClass(/engaged/);
   const map = page.locator('#v2Map canvas');
   const box = await map.boundingBox();
   await map.click({ position: { x: box.width / 2, y: box.height / 2 } });
 
   await expect(page.locator('body')).toHaveClass(/engaged/);
+  const jump = page.locator('#selectionJump');
+  await expect(jump).toBeInViewport();
+  const credits = await page.locator('.maplibregl-ctrl-attrib').boundingBox();
+  const boxJump = await jump.boundingBox();
+  expect(boxJump.y + boxJump.height).toBeLessThanOrEqual(credits.y);
+  await jump.click();
+  await expect(page.locator('#v2ZoneDrawer')).toBeFocused();
+  await expect(page.locator('#panelTitle')).toBeInViewport();
+  await page.locator('[data-tool="map"]').click();
   await page.locator('#placeSearch').click();
   await expect(page.locator('#placeSearch')).toBeFocused();
   await page.locator('#layersToggle').click();
@@ -1857,4 +1872,324 @@ test('market sources distinguish review dates from pricing evidence and suppress
   await page.locator('#langTr').click();
   await expect(method).toContainText('Fiyat aralıklarının kaynağı');
   await expect(page.locator('.brief-metrics')).toContainText('Veri yok');
+});
+
+test('the selected zone stays centered and gesture guidance follows the viewport and language', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./?cache=e2e-map-resize&testHooks=1#z=whitecity&lang=en');
+  await waitForMap(page);
+  const help = page.locator('#v2Map .maplibregl-mobile-message');
+  await expect(help).toHaveText('Use two fingers to move the map');
+  await expect(page.locator('#zoneQuickSummary')).toBeVisible();
+  await page.locator('#langTr').click();
+  await expect(help).toContainText('iki parmağınızı kullanın');
+  await page.locator('[data-action="zoom-in"]').click();
+  const zoom = await page.evaluate(() => window.__V3TestHooks.getMapView().zoom);
+
+  await page.setViewportSize({ width: 1024, height: 600 });
+  await expect(help).toHaveCount(0);
+  await expect(page.locator('#zoneDetailContent')).toBeVisible();
+  await expect.poll(() => page.evaluate(() => {
+    const rect = document.querySelector('#v2Map').getBoundingClientRect();
+    const drawer = document.querySelector('#v2ZoneDrawer').getBoundingClientRect();
+    const pin = window.__V3TestHooks.getMapView().zones.find(zone => zone.id === 'whitecity');
+    return Math.abs(pin.x - (drawer.left - rect.left) / 2);
+  })).toBeLessThan(2);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator('#zoneQuickSummary')).toBeVisible();
+  await expect(help).toContainText('iki parmağınızı kullanın');
+  await expect(page.locator('#v2ZoneDrawer')).toHaveAttribute('data-zone-id', 'whitecity');
+  expect(await page.evaluate(() => window.__V3TestHooks.getMapView().zoom)).toBeCloseTo(zoom);
+});
+
+test.describe('map overview on a touch screen', () => {
+  test.use({ hasTouch: true });
+
+  test('initial view and reset include all zone centers, including Alat, after rotation', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('./?cache=e2e-touch-overview&testHooks=1#lang=en');
+    await waitForMap(page);
+    await expect(page.locator('#v2Map .maplibregl-ctrl-zoom-in')).toHaveCount(0);
+    await expect(page.locator('#v2Map .maplibregl-ctrl-attrib')).toBeVisible();
+    const visibleZones = () => page.evaluate(() => {
+      const rect = document.querySelector('#v2Map').getBoundingClientRect();
+      const drawer = document.querySelector('#v2ZoneDrawer').getBoundingClientRect();
+      const right = drawer.top < rect.bottom ? drawer.left - rect.left : rect.width;
+      const top = document.querySelector('#layersToggle').getBoundingClientRect().bottom - rect.top;
+      return window.__V3TestHooks.getMapView().zones
+        .filter(({ x, y }) => x > 0 && x < right && y > top && y < rect.height)
+        .map(zone => zone.id);
+    });
+    await expect.poll(visibleZones).toHaveLength(16);
+    expect(await visibleZones()).toContain('alat');
+
+    await page.setViewportSize({ width: 844, height: 390 });
+    await expect(page.locator('#v2Map .maplibregl-canvas-container')).toHaveClass(/maplibregl-cooperative-gestures/);
+    await expect.poll(visibleZones).toHaveLength(16);
+    await page.locator('[data-action="zoom-in"]').click();
+    await expect.poll(visibleZones).not.toHaveLength(16);
+    await page.locator('[data-action="reset"]').click();
+    await expect.poll(visibleZones).toHaveLength(16);
+  });
+});
+
+test('search lets the keyboard choose a settlement separately from a matching investment spot', async ({ page }) => {
+  await page.goto('./?cache=e2e-search-keyboard#lang=en');
+  await waitForMap(page);
+  const input = page.locator('#placeSearch');
+  const list = page.locator('#searchResults');
+  const options = list.getByRole('option');
+  await input.click();
+  await input.fill('Yasamal');
+  await expect(input).toHaveAttribute('role', 'combobox');
+  await expect(input).toHaveAttribute('aria-controls', 'searchResults');
+  await expect(input).toHaveAttribute('aria-expanded', 'true');
+  await expect(options.first()).toContainText('Investment spot');
+  await expect(options.nth(1)).toContainText('Suburb');
+  await input.press('ArrowDown');
+  await input.press('ArrowDown');
+  await expect(input).toBeFocused();
+  await expect(input).toHaveAttribute('aria-activedescendant', await options.nth(1).getAttribute('id'));
+  await expect(options.nth(1)).toHaveAttribute('aria-selected', 'true');
+  await input.press('ArrowUp');
+  await expect(options.first()).toHaveAttribute('aria-selected', 'true');
+  await input.press('ArrowDown');
+  await input.press('Enter');
+  await expect(page).toHaveURL(/#place=osm-1930089730&/);
+  await expect(page.locator('#panelTitle')).toHaveText('Yasamal');
+  await expect(input).toHaveAttribute('aria-expanded', 'false');
+  await expect(input).not.toHaveAttribute('aria-activedescendant', /.+/);
+  await expect(list).toBeHidden();
+  await expect(page.locator('#v2ZoneDrawer')).toBeFocused();
+});
+
+test('search handles dismissal, empty matches, and Turkish and Azerbaijani place names on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./tr/?cache=e2e-search-tr#y=2030');
+  await waitForMap(page);
+  const input = page.locator('#placeSearch');
+  const list = page.locator('#searchResults');
+  const status = page.locator('#searchStatus');
+  const initial = page.url();
+  await input.click();
+  await input.fill('NƏRİMANOV');
+  await expect(list).toHaveAttribute('aria-label', 'Arama sonuçları');
+  await expect(list.getByRole('option')).toContainText('Nərimanov');
+  await expect(list).toContainText('Yatırım noktası');
+  const searchBox = await input.boundingBox();
+  const resultsBox = await list.boundingBox();
+  expect(resultsBox.y).toBeGreaterThanOrEqual(searchBox.y + searchBox.height);
+  await input.press('Escape');
+  await expect(input).toBeFocused();
+  await expect(list).toBeHidden();
+  await input.press('Enter');
+  await expect(page).toHaveURL(initial);
+  await input.fill('zzzznoarea');
+  await expect(status).toHaveText(/eşleşen yer bulunamadı/);
+  await expect(list.getByRole('option')).toHaveCount(0);
+  await input.press('Tab');
+  await expect(list).toBeHidden();
+  await expect(status).toBeEmpty();
+  await input.fill('Ag Seher');
+  await expect(list.getByRole('option')).toContainText('White City');
+  await page.locator('#appTitle').click();
+  await expect(list).toBeHidden();
+  await input.fill('nerimanov');
+  await list.getByRole('option').click();
+  await expect(page.locator('#v2ZoneDrawer')).toHaveAttribute('data-zone-id', 'narimanov');
+  await expect(page.locator('#panelTitle')).toHaveText('Nərimanov');
+  await expect(page).toHaveURL(/#z=narimanov&y=2030&lang=tr/);
+});
+
+test('a query entered while loading is refreshed and all atlas areas are searchable', async ({ page }) => {
+  let releaseZones;
+  const gate = new Promise(resolve => { releaseZones = resolve; });
+  await page.route('**/data/zones.json*', async route => {
+    await gate;
+    await route.continue();
+  });
+  await page.goto('./en/?cache=e2e-search-loading#place=idda-2889');
+  const input = page.locator('#placeSearch');
+  try {
+    await input.fill('Xetai');
+    await expect(page.locator('#searchStatus')).toContainText('Loading');
+  } finally {
+    releaseZones();
+  }
+  await waitForMap(page);
+  await expect(page.locator('#panelTitle')).toHaveText('Cheyildagh');
+  await expect(input).toHaveValue('Xetai');
+  await expect(page.locator('#searchResults').getByRole('option')).toContainText('White City');
+  await input.press('Enter');
+  await expect(page).toHaveURL(/#place=white-city&/);
+  await expect(page.locator('#v2ZoneDrawer')).toHaveAttribute('data-zone-id', 'whitecity');
+  const missing = await page.evaluate(zones => zones.filter(zone => [zone.nameEn, zone.nameTr].some(
+    name => !window.searchPlaces(name).some(place => place.zoneId === zone.id)
+  )).map(zone => zone.id), require('../data/zones.json').map(({ id, nameEn, nameTr }) => ({ id, nameEn, nameTr })));
+  expect(missing).toEqual([]);
+});
+
+test('shortlist pages keep all amounts and synchronize removal with the drawer', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('baku2036-v2-shortlist', JSON.stringify({ whitecity: true, yasamal: true, narimanov: true, sabail: true }));
+    localStorage.setItem('baku2036-v2-shortlist-amounts', JSON.stringify({ whitecity: 40000, sabail: 12000, alat: 5000 }));
+  });
+  await page.goto('./?cache=e2e-shortlist-pages#z=sabail&lang=en');
+  await waitForMap(page);
+  await page.locator('#accordion-shortlist .accordion-summary').click();
+  const saved = page.locator('#accordion-shortlist-body');
+  const next = saved.getByRole('button', { name: 'Next', exact: true });
+  const previous = saved.getByRole('button', { name: 'Previous', exact: true });
+  await expect(saved.locator('.shortlist-summary')).toContainText('4 places');
+  await expect(saved.locator('#shortlistTotal')).toHaveText('$52,000');
+  await expect(previous).toBeDisabled();
+  await next.press('Enter');
+  await expect(saved.locator('#shortlistPageInfo')).toHaveText('Page 2 / 2');
+  await expect(previous).toBeFocused();
+  await expect(next).toBeDisabled();
+  await expect(saved.locator('.comparison-desktop [data-comparison-criterion]')).toHaveCount(7);
+  const amount = saved.locator('.comparison-desktop [data-shortlist-amount="sabail"]');
+  await expect(amount).toHaveValue('12000');
+  await amount.fill('15700.25');
+  await expect(amount).toBeFocused();
+  await expect(saved.locator('.comparison-mobile [data-shortlist-amount="sabail"]')).toHaveValue('15700.25');
+  await expect(saved.locator('#shortlistTotal')).toHaveText('$55,700.25');
+  await previous.click();
+  await expect(saved.locator('.comparison-desktop [data-shortlist-amount="whitecity"]')).toHaveValue('40000');
+  await next.click();
+  await expect(amount).toHaveValue('15700.25');
+  await saved.getByRole('button', { name: /Remove.*Sabail/ }).press('Enter');
+  await expect(saved.locator('#shortlistPageInfo')).toHaveCount(0);
+  await expect(saved.locator('#shortlistTotal')).toHaveText('$40,000');
+  await expect(saved.locator('.comparison-desktop [data-shortlist-remove="whitecity"]')).toBeFocused();
+  await expect(page.locator('#zoneBrief [data-zone-star="sabail"]')).toHaveText('Add to shortlist');
+  await expect(page.evaluate(() => JSON.parse(localStorage.getItem('baku2036-v2-shortlist')))).resolves.toEqual({ whitecity: true, yasamal: true, narimanov: true });
+});
+
+test('mobile Turkish shortlist pages support editing, removal and empty-state focus', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.addInitScript(() => localStorage.setItem('baku2036-v2-shortlist', JSON.stringify({ whitecity: true, yasamal: true, narimanov: true, sabail: true })));
+  await page.goto('./tr/?cache=e2e-shortlist-mobile-pages#z=whitecity&lang=tr');
+  await waitForMap(page);
+  await page.locator('#accordion-shortlist .accordion-summary').click();
+  const saved = page.locator('#accordion-shortlist-body');
+  await saved.getByRole('button', { name: 'Sonraki' }).click();
+  await expect(saved.locator('#shortlistPageInfo')).toHaveText('Sayfa 2 / 2');
+  await expect(saved.getByRole('button', { name: 'Önceki' })).toBeEnabled();
+  await saved.locator('.comparison-mobile [data-shortlist-amount="sabail"]').fill('14000');
+  await expect(saved.locator('.comparison-desktop [data-shortlist-amount="sabail"]')).toHaveValue('14000');
+  await expect(saved.locator('#shortlistTotal')).toHaveText('$14.000');
+  await expect(saved.evaluate(node => node.scrollWidth <= node.clientWidth + 1)).resolves.toBe(true);
+  for (const id of ['sabail', 'yasamal', 'narimanov', 'whitecity']) {
+    const button = saved.locator('.comparison-mobile [data-shortlist-remove="' + id + '"]');
+    await expect(button).toHaveAccessibleName(/Kaldır/);
+    await button.click();
+  }
+  await expect(saved.locator('.shortlist-empty')).toBeFocused();
+  await expect(saved.locator('.shortlist-empty')).toContainText('Kısa listeniz boş');
+  await expect(page.evaluate(() => JSON.parse(localStorage.getItem('baku2036-v2-shortlist')))).resolves.toEqual({});
+});
+
+test('mobile shortcuts open the matching tool and return to the selected area without opening search', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./?cache=e2e-direct-tools#lang=en');
+  await waitForMap(page);
+  const nav = page.locator('#atlasNav');
+  const drawer = page.locator('#v2ZoneDrawer');
+  await expect(page.locator('#browseZones option:enabled')).toHaveCount(16);
+  await page.locator('#browseZones').selectOption('whitecity');
+  await expect(drawer).toBeFocused();
+  await expect(drawer).toHaveAttribute('data-zone-id', 'whitecity');
+  const save = drawer.locator('[data-zone-star]');
+  await expect(save).toBeInViewport();
+  await save.click();
+  await expect(save).toHaveAttribute('aria-pressed', 'true');
+  await expect(save).toBeFocused();
+  await expect(nav.locator('#savedCount')).toHaveText('1');
+  await drawer.locator('[data-open-tool]').click();
+  await expect(page.locator('#dealZone')).toHaveValue('whitecity');
+  for (const tool of ['deal', 'scenarios', 'planner', 'shortlist']) {
+    const shortcut = nav.locator('[data-tool="' + tool + '"]');
+    if (tool !== 'deal') await shortcut.click();
+    const summary = page.locator('#accordion-' + tool + ' .accordion-summary');
+    await expect(summary).toBeFocused();
+    await expect(summary).toHaveAttribute('aria-expanded', 'true');
+    await expect(shortcut).toHaveAttribute('aria-current', 'location');
+    const bar = await nav.boundingBox();
+    expect((await summary.boundingBox()).y).toBeGreaterThanOrEqual(bar.y + bar.height);
+  }
+  await expect(page.locator('#shortlistComparison')).toContainText('White City / Khatai');
+  await nav.locator('[data-tool="map"]').click();
+  await expect(page.locator('#mapShell')).toBeFocused();
+  await expect(nav.locator('[data-tool="map"]')).toHaveAttribute('aria-current', 'location');
+  await expect(page.locator('#selectionJump')).toBeInViewport();
+  await page.locator('#selectionJump').click();
+  await expect(drawer).toBeFocused();
+  await expect(save).toHaveAttribute('aria-pressed', 'true');
+  await save.click();
+  await expect(nav.locator('#savedCount')).toBeHidden();
+  await page.locator('#closeDetails').click();
+  await expect(page.locator('#browseZones')).toBeVisible();
+});
+
+test('the bilingual layer key follows visible overlays and the saved view restores hidden layers', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./?cache=e2e-layer-key&testHooks=1#lang=en');
+  await waitForMap(page);
+  const toggle = page.locator('#layersToggle');
+  const menu = page.locator('#layerMenu');
+  await toggle.click();
+  await expect(menu.locator('#heatLegend')).toBeHidden();
+  await expect(menu.locator('#ringLegend')).toBeHidden();
+  for (const layer of ['admin', 'investments', 'heat']) await menu.locator('[data-layer="' + layer + '"]').click();
+  await expect(menu.locator('#heatLegend')).toBeVisible();
+  await expect(menu.locator('#areaLegend')).toBeHidden();
+  await expect(menu.locator('#rayonLegend')).toBeHidden();
+  await expect(menu.locator('#eventsLegend')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(toggle).toBeFocused();
+  await expect(menu).toBeHidden();
+  await toggle.click();
+  await page.locator('#langTr').click();
+  await expect(menu).toBeHidden();
+  await expect(page.locator('#browseLabel')).toHaveText('Yatırım bölgeleri');
+  await page.locator('#browseZones').selectOption('alat');
+  await expect.poll(() => page.evaluate(() => {
+    const rect = document.querySelector('#v2Map').getBoundingClientRect();
+    const drawer = document.querySelector('#v2ZoneDrawer').getBoundingClientRect();
+    const alat = window.__V3TestHooks.getMapView().zones.find(zone => zone.id === 'alat');
+    return Math.abs(alat.x - (drawer.left - rect.left) / 2) + Math.abs(alat.y - rect.height / 2);
+  })).toBeLessThan(2);
+  await page.reload();
+  await waitForMap(page);
+  await expect(page.locator('#v2ZoneDrawer')).toHaveAttribute('data-zone-id', 'alat');
+  await expect(page.locator('[data-tool="planner"]')).toHaveText('Bütçe');
+  await toggle.click();
+  await expect(menu.locator('[data-layer="admin"]')).toHaveAttribute('aria-pressed', 'false');
+  await expect(menu.locator('[data-layer="investments"]')).toHaveAttribute('aria-pressed', 'false');
+  await expect(menu.locator('#heatLegend')).toContainText('Fiyat değişimi');
+  await expect(menu.locator('#ringLegend')).toContainText('2, 5 ve 10 km');
+  const features = await page.evaluate(() => window.__V3TestHooks.getLayerFeatures());
+  expect(features.investments.find(zone => zone.id === 'whitecity').label).toBe('White City / Xətai');
+});
+
+test('budget results take a keyboard user to the area and preserve the selected profile', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./?cache=e2e-budget-to-map#lang=en');
+  await waitForMap(page);
+  const budget = page.locator('[data-tool="planner"]');
+  await budget.click();
+  await page.locator('#profileSelect').selectOption('safe');
+  await page.locator('#plannerResults [data-pick-zone="khirdalan"]').press('Enter');
+  await expect(page.locator('#v2ZoneDrawer')).toBeFocused();
+  await expect(page.locator('#panelTitle')).toBeInViewport();
+  await expect(page.locator('#v2ZoneDrawer')).toHaveAttribute('data-zone-id', 'khirdalan');
+  await expect(page.locator('#dealZone')).toHaveValue('khirdalan');
+  await budget.click();
+  await expect(page.locator('#profileSelect')).toHaveValue('safe');
+  await expect(page.locator('#budgetRange')).toHaveValue('25000');
 });
