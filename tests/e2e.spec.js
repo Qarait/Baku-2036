@@ -382,6 +382,44 @@ test('year control advances the selected map year', async ({ page }) => {
   await expect(page.locator('#panelIntro')).toContainText('2030');
 });
 
+test('search preserves a distant place without attributing another zone’s prices', async ({ page }) => {
+  await page.goto('./?cache=e2e-coverage#z=whitecity&lang=en');
+  await waitForMap(page);
+  await engage(page);
+  const search = page.locator('#placeSearch');
+  await search.fill('Cheyildagh');
+  await search.press('Enter');
+  await expect(page.locator('#panelTitle')).toHaveText('Cheyildagh');
+  await expect(page.locator('#coordinateMetric')).toHaveText('40.2819, 49.2777');
+  await expect(page.locator('#nextActionText')).toContainText('No investment spot within 2 km');
+  await expect(page.locator('#zoneBrief')).toBeHidden();
+  await expect(page.locator('#dealZone')).toHaveValue('');
+  await expect(page).toHaveURL(/#place=idda-2889&/);
+  await page.reload();
+  await waitForMap(page);
+  await expect(page.locator('#coordinateMetric')).toHaveText('40.2819, 49.2777');
+  await expect(page.locator('#zoneMetric')).toHaveText('No nearby spot');
+  await engage(page);
+  await page.locator('#langTr').click();
+  await expect(page.locator('#panelTitle')).toHaveText('Çeyildağ');
+  await expect(page.locator('#nextActionText')).toContainText('2 km içinde');
+  await page.locator('#closeDetails').click();
+  await expect(page).not.toHaveURL(/place=|z=/);
+  await expect(search).toHaveValue('');
+});
+
+test('nearby pins keep their own coordinates and the two kilometre cutoff', async ({ page }) => {
+  await page.goto('./?cache=e2e-coverage-pin#lang=en');
+  await waitForMap(page);
+  await page.evaluate(() => window.identifyLocation({ lng: 49.898, lat: 40.383 }, null));
+  await expect(page.locator('#zoneMetric')).toHaveText('White City / Khatai · 1.8 km');
+  await page.reload();
+  await waitForMap(page);
+  await expect(page.locator('#coordinateMetric')).toHaveText('40.3830, 49.8980');
+  await page.evaluate(() => window.identifyLocation({ lng: 49.902, lat: 40.383 }, null));
+  await expect(page.locator('#zoneMetric')).toHaveText('No nearby spot');
+});
+
 test('growth layers use price growth and year progress', async ({ page }) => {
   await page.goto('./?cache=e2e-growth-layer&testHooks=1#y=2026&lang=en');
   await waitForMap(page);
@@ -418,7 +456,7 @@ test('mobile scenario changes explain the delta and update the selected investme
   await page.goto('./?cache=e2e-scenario-animation&testHooks=1#z=whitecity&y=2036&lang=en');
   await waitForMap(page);
   await page.locator('#accordion-scenarios .accordion-summary').click();
-  const before = await page.evaluate(() => window.__V3TestHooks.getLayerFeatures().investments.find(feature => feature.id === 'whitecity'));
+  const before = await page.evaluate(async () => (await window.__V3TestHooks.getLayerFeatures()).investments.find(feature => feature.id === 'whitecity'));
 
   await expect(page.locator('#scenarioResultValue')).toHaveText('140%');
   await page.locator('#scenarioOil').selectOption('bad');
@@ -428,8 +466,18 @@ test('mobile scenario changes explain the delta and update the selected investme
   await expect(page.locator('#scenarioExplanation')).toContainText('−30 percentage points');
   await expect(page.locator('#scenarioResultValue')).toHaveText('110%');
 
-  const after = await page.evaluate(() => window.__V3TestHooks.getLayerFeatures().investments.find(feature => feature.id === 'whitecity'));
+  const after = await page.evaluate(async () => (await window.__V3TestHooks.getLayerFeatures()).investments.find(feature => feature.id === 'whitecity'));
   expect(after.radius).toBeLessThan(before.radius);
+  await expect(page.locator('#zoneQuickSummary')).toContainText('+110%');
+  await page.locator('#showDetails').click();
+  await expect(page.locator('.brief-metrics')).toContainText('+110%');
+  await page.locator('#scenarioOil').selectOption('norm');
+  await page.locator('#scenarioInfra').selectOption('late');
+  await expect(page.locator('#scenarioResultValue')).toHaveText('100%');
+  await expect(page.locator('.brief-metrics')).toContainText('+100%');
+  const layers = await page.evaluate(() => window.__V3TestHooks.getLayerFeatures());
+  expect(layers.investments.find(z => z.id === 'whitecity')).toMatchObject({ radius: 30, scenarioGrowth: 100 });
+  expect(layers.heat.find(z => z.id === 'whitecity').growthPct).toBe(100);
 });
 
 test('reduced motion keeps the scenario result final and announces only that final value', async ({ page }) => {
@@ -724,6 +772,67 @@ test('deal checker returns a verdict', async ({ page }) => {
   await page.locator('#dealCheck').click();
   await expect(page.locator('#dealResult')).not.toBeEmpty();
   await expect(page.locator('#dealResult')).toContainText(/rough|price|range|deal/i);
+});
+
+test('deal checker removes stale results when the listing or zone changes', async ({ page }) => {
+  await page.goto('./?cache=e2e-deal-edit#z=whitecity&lang=en');
+  await waitForMap(page);
+  await page.locator('#accordion-deal .accordion-summary').click();
+  const result = page.locator('#dealResult');
+  await page.locator('#dealPrice').fill('200000');
+  await page.locator('#dealArea').fill('70');
+  await page.locator('#dealCheck').click();
+  await expect(result).toContainText('$480,000');
+  await page.locator('#dealZone').selectOption('khirdalan');
+  await expect(result).toBeEmpty();
+  await page.locator('#dealCheck').click();
+  await expect(result).toContainText('$460,000');
+  await page.locator('#dealPrice').fill('40000');
+  await expect(result).toBeEmpty();
+  await page.locator('#dealCheck').click();
+  await expect(result).toContainText('$92,000');
+  await page.locator('#dealArea').fill('80');
+  await expect(result).toBeEmpty();
+});
+
+test('deal checker keeps the manual area and recalculates across scenario and language changes', async ({ page }) => {
+  await page.goto('./?cache=e2e-deal-draft#z=whitecity&lang=en');
+  await waitForMap(page);
+  const toggle = page.locator('#accordion-deal .accordion-summary');
+  await toggle.click();
+  await page.locator('#dealZone').selectOption('zikh');
+  await page.locator('#dealPrice').fill('60000');
+  await page.locator('#dealArea').fill('100');
+  await page.locator('#dealCheck').click();
+  await expect(page.locator('#dealResult')).toContainText('$138,000');
+  await page.locator('#accordion-scenarios .accordion-summary').click();
+  await page.locator('#scenarioOil').selectOption('bad');
+  await toggle.click();
+  await expect(page.locator('#dealResult')).toContainText('$123,000');
+  await engage(page);
+  await page.locator('#langTr').click();
+  await expect(page.locator('#dealZone')).toHaveValue('zikh');
+  await expect(page.locator('#dealPrice')).toHaveValue('60000');
+  await expect(page.locator('#dealArea')).toHaveValue('100');
+  await expect(page.locator('#dealResult')).toContainText('$123.000');
+  await page.evaluate(() => window.identifyLocation({ lng: 49.755, lat: 40.455 }, null));
+  await expect(page.locator('#dealZone')).toHaveValue('khirdalan');
+  await expect(page.locator('#dealResult')).toBeEmpty();
+});
+
+test('deal checker requires an explicit area for a location outside the mapped zones', async ({ page }) => {
+  await page.goto('./?cache=e2e-deal-uncovered#z=whitecity&lang=en');
+  await waitForMap(page);
+  await page.evaluate(() => window.identifyLocation({ lng: 49.20, lat: 40.70 }, null));
+  await page.locator('#accordion-deal .accordion-summary').click();
+  await expect(page.locator('#dealZone')).toHaveValue('');
+  await page.locator('#dealPrice').fill('60000');
+  await page.locator('#dealArea').fill('100');
+  await page.locator('#dealCheck').click();
+  await expect(page.locator('#dealResult')).toHaveText('Choose an area');
+  await page.locator('#dealZone').selectOption('zikh');
+  await page.locator('#dealCheck').click();
+  await expect(page.locator('#dealResult')).toContainText('$138,000');
 });
 
 test('deep link opens the correct zone, year, and language', async ({ page }) => {
@@ -1181,8 +1290,23 @@ test('nearest metro and year snapshots exclude future duplicate stations', async
   await expect(page.locator('#cityStory')).toHaveAttribute('data-planned-stations', '2');
 });
 
+test('nearest metro follows the year selector and timeline without reselecting the zone', async ({ page }) => {
+  await page.goto('./?cache=e2e-metro-change#z=airport&y=2036&lang=en');
+  await waitForMap(page);
+  const station = page.locator('#stationMetric');
+  await expect(station).toHaveText('Circular North · 0 m');
+
+  await page.locator('#yearSelect').selectOption('2032');
+  await expect(station).toHaveText('Koroğlu metro stansiyası · 5.8 km');
+
+  await page.locator('#accordion-time .accordion-summary').click();
+  await page.locator('#timeYear').press('ArrowRight');
+  await expect(page.locator('#yearSelect')).toHaveValue('2033');
+  await expect(station).toHaveText('Circular North · 0 m');
+});
+
 test('buyer profile separates unaffordable matches from reachable planner results', async ({ page }) => {
-  await page.goto('./?cache=e2e-buyer-profile#lang=en');
+  await page.goto('./?cache=e2e-buyer-profile#z=lokbatan&lang=en');
   await waitForMap(page);
   await page.locator('#accordion-planner .accordion-summary').click();
   await page.locator('#profileSelect').selectOption('safe');
@@ -1196,6 +1320,18 @@ test('buyer profile separates unaffordable matches from reachable planner result
   await expect(page.locator('#plannerOutOfReach')).toContainText('$40,000');
   await expect(page.locator('#plannerResults')).not.toContainText('White City');
   await expect(page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('baku2036-v2-shortlist') || '{}')).sort())).resolves.toEqual(['khirdalan', 'khojasan', 'lokbatan']);
+  await expect(page.locator('[data-zone-star="lokbatan"]')).toHaveText('Remove from shortlist');
+  await page.locator('#accordion-shortlist .accordion-summary').click();
+  const comparison = page.locator('#shortlistComparison');
+  await expect(comparison).toBeVisible();
+  await expect(comparison.locator('.comparison-desktop .comparison-place')).toHaveCount(3);
+  for (const place of ['Lokbatan', 'Khirdalan', 'Khojasan']) {
+    await expect(comparison).toContainText(place);
+  }
+  const amount = comparison.locator('.comparison-desktop [data-shortlist-amount="lokbatan"]');
+  await amount.fill('12500');
+  await amount.blur();
+  await expect(page.locator('#accordion-shortlist-body')).toContainText('$12,500');
 });
 
 test('land planner output explains its rough midpoint estimate', async ({ page }) => {
