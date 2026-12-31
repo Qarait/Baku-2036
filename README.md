@@ -32,6 +32,8 @@ Select a zone and open **What if the world changes?** to compare hypothetical US
 | Crash | −40% |
 | Upside | The original `growthPct` in `data/zones.json` |
 
+The Cautious and Upside scenarios require a growth estimate for the property type being priced. Khirdalan–Masazir–Saray has an apartment price range and a land growth estimate. Its apartment comparison and rental cash flow remain available, but these scenarios omit its resale and profit projections.
+
 The model multiplies the full 2036 price by the oil, infrastructure and currency factors. Each starts at 1. Weaker oil uses 0.80, stronger oil 1.15, delays 0.72, cancellation 0.60 and a weaker manat 0.80. Shocks compound and can overlap in real life. The atlas rounds the total price change to the nearest 0.1 percentage point. The map interpolates the change linearly. The scenario panel also shows the equivalent compound annual rate.
 
 For example, White City's 140% upside becomes 35% in the cautious case. Weaker oil, delays and a weaker manat then give `1.35 × 0.80 × 0.72 × 0.80 − 1 = −37.792%`, displayed as −37.8%.

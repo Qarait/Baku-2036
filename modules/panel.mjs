@@ -1,6 +1,6 @@
 import { $, escapeHtml } from './format.mjs';
 import { distanceKm, CENTRE, AIRPORT } from './geography.mjs';
-import { isCitywideMarketReport } from './simulation.mjs';
+import { isCitywideMarketReport, scenarioGrowth } from './simulation.mjs';
 
 export function createPanel(state, format, { preferences, toggleShortlist, showTool, isMobileViewport, updateMapKey }) {
   const {
@@ -255,7 +255,7 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
       '<p class="scenario-insight"><strong>' +
       escapeHtml(caseName) +
       ' · 2026–2036 USD</strong><br>' +
-      escapeHtml(labels.scenarioInsight) +
+      escapeHtml(scenarioGrowth(zone, state.scenarios) === null ? format.noGrowthNote(zone) : labels.scenarioInsight) +
       '</p>';
     const actions =
       '<div class="drawer-actions"><button type="button" class="drawer-action' +
@@ -372,8 +372,8 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
       (state.drawerCollapsed && isMobileViewport() ? compactHtml : detailHtml);
     host.querySelector('.brief-section')?.before(facts);
     host.hidden = false;
-    host.querySelector('[data-zone-star]')?.addEventListener('click', event => {
-      toggleShortlist(event.currentTarget.dataset.zoneStar);
+    host.querySelector('[data-zone-star]')?.addEventListener('click', async event => {
+      await toggleShortlist(event.currentTarget.dataset.zoneStar, !starred);
       host.querySelector('[data-zone-star]')?.focus({ preventScroll: true });
     });
     host

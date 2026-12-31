@@ -20,6 +20,20 @@ test('market cases preserve the editorial upside and default to a quarter of it'
   assert.throws(() => scenarioGrowth({ id: 'missing' }), /growthPct/);
 });
 
+test('land and apartment assumptions stay separate in both directions', () => {
+  const apartment = zone('khirdalan');
+  assert.equal(apartment.growthKind, 'land');
+  assert.equal(apartment.kind, 'apt');
+  for (const area of [apartment, { ...apartment, kind: 'land', growthKind: 'apt' }]) {
+    assert.equal(scenarioGrowth(area), null);
+    assert.equal(scenarioGrowth(area, { market: 'upside', oil: 'good' }), null);
+    assert.equal(scenarioGrowth(area, { market: 'flat' }), 0);
+    assert.equal(scenarioGrowth(area, { market: 'downturn' }), -20);
+    assert.equal(scenarioGrowth(area, { market: 'crash' }), -40);
+  }
+  assert.equal(scenarioGrowth({ ...apartment, kind: 'land' }, { market: 'upside' }), 130);
+});
+
 test('price shocks compound on the entire terminal value before rounding', () => {
   const result = scenarioBreakdown(zone('whitecity'), { oil: 'bad', infra: 'late', cur: 'weak' });
   assert.equal(result.startingGrowth, 35);
@@ -40,9 +54,9 @@ test('city snapshots count each station once and activate events, stations and r
     const s = citySimulationSnapshot({ zones, metro }, events, year);
     return [s.activeEvents, s.futureEvents, s.builtStations, s.plannedStations, s.builtLines, s.plannedLines];
   };
-  assert.deepEqual(snapshot(2026), [2, 9, 30, 5, 0, 4]);
-  assert.deepEqual(snapshot(2030), [9, 2, 33, 2, 1, 3]);
-  assert.deepEqual(snapshot(2036), [11, 0, 35, 0, 4, 0]);
+  assert.deepEqual(snapshot(2026), [2, 9, 27, 5, 0, 4]);
+  assert.deepEqual(snapshot(2030), [9, 2, 30, 2, 1, 3]);
+  assert.deepEqual(snapshot(2036), [11, 0, 32, 0, 4, 0]);
   assert.deepEqual([2025, 2031, 2037].map(yearProgress), [0, 0.5, 1]);
 });
 

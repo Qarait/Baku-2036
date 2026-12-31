@@ -82,6 +82,8 @@ export function hydrateZones(atlasZones) {
     if (!Array.isArray(coords) || coords.length < 2 || !Number.isFinite(coords[0]) || !Number.isFinite(coords[1]))
       throw zoneValidationError('zone ' + id + ' has invalid coordinates');
     if (!Number.isFinite(zone.growthPct)) throw zoneValidationError('zone ' + id + ' has invalid growthPct');
+    if (zone.growthKind !== undefined && !['land', 'apt'].includes(zone.growthKind))
+      throw zoneValidationError('zone ' + id + ' has invalid growthKind');
     return {
       ...zone,
       id,
@@ -207,6 +209,7 @@ export function validateMetroData(metro) {
     if (
       typeof station.nameEn !== 'string' ||
       typeof station.nameTr !== 'string' ||
+      (station.facility !== undefined && !['station', 'depot', 'exit'].includes(station.facility)) ||
       typeof station.line !== 'string' ||
       typeof station.color !== 'string' ||
       typeof station.source !== 'string' ||
@@ -235,9 +238,9 @@ export function validatePlacesData(places) {
 export async function loadData(fetcher = fetch) {
   const paths = [
     'data/admin-absheron-5dp.geojson',
-    'data/metro.json',
+    'data/metro.json?rev=passenger-stops-1',
     'data/places.json',
-    'data/zones.json?rev=price-sources-1',
+    'data/zones.json?rev=property-types-1',
     'data/content.json?rev=price-sources-1'
   ];
   const [admin, metro, places, rawZones, content] = await Promise.all(

@@ -27,8 +27,10 @@ export function createShortlist(state, format, { preferences, toggleShortlist })
 
   function comparisonSensitivity(zone) {
     const labels = atlasCopy().labels || {};
-    const current = formatScenarioPercent(scenarioGrowth(zone, state.scenarios));
+    const growth = scenarioGrowth(zone, state.scenarios);
     const market = scenarioOptionLabel(atlasCopy().ui, 'market', state.scenarios.market);
+    if (growth === null) return market + ' · ' + format.noGrowthLabel(zone);
+    const current = formatScenarioPercent(growth);
     const output =
       labels.scenarioOutput || (state.lang === 'tr' ? 'örnek büyüme duyarlılığı' : 'illustrative growth sensitivity');
     return market + ' · ' + current + ' ' + output;
@@ -127,7 +129,11 @@ export function createShortlist(state, format, { preferences, toggleShortlist })
       const amount = Number(state.shortlistAmounts[id]);
       return sum + (Number.isFinite(amount) && amount > 0 ? amount : 0);
     }, 0);
-    if (totalOnly) {
+    if (totalOnly && $('shortlistTotal')) {
+      body.querySelectorAll('[data-shortlist-amount]').forEach(input => {
+        const value = state.shortlistAmounts[input.dataset.shortlistAmount] ?? '';
+        if (input !== document.activeElement && input.value !== String(value)) input.value = value;
+      });
       $('shortlistTotal').textContent = formatUnitPrice(total);
       return;
     }
@@ -249,16 +255,12 @@ export function createShortlist(state, format, { preferences, toggleShortlist })
 
   function wireShortlist() {
     const shortlist = $('accordion-shortlist-body');
-    shortlist?.addEventListener('input', event => {
+    shortlist?.addEventListener('input', async event => {
       const input = event.target;
       const zoneId = input.dataset.shortlistAmount;
       if (!zoneId || !input.validity.valid) return;
-      if (input.value === '') delete state.shortlistAmounts[zoneId];
-      else state.shortlistAmounts[zoneId] = input.valueAsNumber;
-      preferences.saveAmounts(state.shortlistAmounts);
-      shortlist.querySelectorAll('[data-shortlist-amount]').forEach(other => {
-        if (other !== input && other.dataset.shortlistAmount === zoneId) other.value = input.value;
-      });
+      const value = input.value === '' ? null : input.valueAsNumber;
+      state.shortlistAmounts = await preferences.saveAmounts({ [zoneId]: value });
       renderShortlist(true);
     });
     shortlist?.addEventListener('change', event => {
@@ -266,7 +268,7 @@ export function createShortlist(state, format, { preferences, toggleShortlist })
       const zoneId = input.dataset.shortlistAmount;
       if (zoneId && !input.validity.valid) input.value = state.shortlistAmounts[zoneId] ?? '';
     });
-    shortlist?.addEventListener('click', event => {
+    shortlist?.addEventListener('click', async event => {
       const button = event.target.closest('button');
       if (!button) return;
       if (button.dataset.shortlistPage) {
@@ -281,9 +283,9 @@ export function createShortlist(state, format, { preferences, toggleShortlist })
           ? '.comparison-mobile [data-shortlist-remove]'
           : '.comparison-desktop [data-shortlist-remove]';
         const position = Array.from(shortlist.querySelectorAll(selector)).indexOf(button);
-        toggleShortlist(button.dataset.shortlistRemove);
+        await toggleShortlist(button.dataset.shortlistRemove, false);
         const remaining = shortlist.querySelectorAll(selector);
-        (remaining[Math.min(position, remaining.length - 1)] || shortlist.querySelector('.shortlist-empty')).focus();
+        (remaining[Math.min(position, remaining.length - 1)] || shortlist.querySelector('.shortlist-empty'))?.focus();
       }
     });
   }

@@ -326,13 +326,13 @@ export function buildZoneLayers(state) {
   const reachable = state.plannerBudget == null ? null : new Set(budgetMatches(state).reachable);
   const progress = yearProgress(state.year);
   const projections = state.zones.map(zone => scenarioGrowth(zone, state.scenarios));
-  const min = Math.min(...projections);
-  const max = Math.max(...projections);
+  const available = projections.filter(Number.isFinite);
+  const min = Math.min(...available);
+  const max = Math.max(...available);
   const investments = [];
   const heat = [];
   state.zones.forEach((zone, index) => {
     const growth = projections[index];
-    const growthIndex = max === min ? 0.5 : (growth - min) / (max - min);
     const label = state.lang === 'tr' ? zone.nameTr : zone.nameEn;
     investments.push(
       pointFeature(zone.coords, {
@@ -343,11 +343,13 @@ export function buildZoneLayers(state) {
         growthPct: growth,
         scenarioGrowth: growth,
         yearProgress: progress,
-        radius: Math.max(5, zone.radius * (1 + (progress * growth) / 100)),
-        scenarioOpacity: Math.max(0.28, Math.min(0.65, 0.22 + growth / 500)),
+        radius: growth === null ? zone.radius : Math.max(5, zone.radius * (1 + (progress * growth) / 100)),
+        scenarioOpacity: growth === null ? 0.28 : Math.max(0.28, Math.min(0.65, 0.22 + growth / 500)),
         dim: reachable !== null && !reachable.has(zone)
       })
     );
+    if (growth === null) return;
+    const growthIndex = max === min ? 0.5 : (growth - min) / (max - min);
     heat.push(
       pointFeature(zone.coords, {
         id: zone.id,
@@ -615,6 +617,20 @@ export function createMapRenderer(state, display, { onLoaded, onFailure, onClick
     updateSource('admin-labels', adminLabelFeatures(admin));
   }
 
+  function overWater(point) {
+    return instance.queryRenderedFeatures(point, { layers: ['water', 'ocean'] }).length > 0;
+  }
+
+  // A saved coordinate is a pin, not a click on any marker that happens to
+  // cover it at this zoom. Wait for the destination tiles before testing water.
+  async function restorePin(center) {
+    const map = instance;
+    map.jumpTo({ center, zoom: 12 });
+    await map.once('idle');
+    if (map !== instance) return null;
+    return { waterHit: overWater(map.project(center)) };
+  }
+
   function hitTest(point) {
     if (!point) return {};
     const features = instance.queryRenderedFeatures(point, {
@@ -622,7 +638,7 @@ export function createMapRenderer(state, display, { onLoaded, onFailure, onClick
     });
     const feature = id => features.find(f => f.layer.id === id)?.properties;
     return {
-      waterHit: instance.queryRenderedFeatures(point, { layers: ['water', 'ocean'] }).length > 0,
+      waterHit: overWater(point),
       zoneId: feature('investment-zones')?.id,
       stationId: features.find(f => f.layer.id === 'metro-stations' && f.properties.built)?.properties.id,
       admin: feature('admin-fill'),
@@ -681,7 +697,7 @@ export function createMapRenderer(state, display, { onLoaded, onFailure, onClick
     flyTo,
     hitTest,
     keepPinVisible,
-    jumpTo: center => instance.jumpTo({ center, zoom: 12 }),
+    restorePin,
     resize: () => instance?.resize(),
     inspectView,
     inspectLayers,

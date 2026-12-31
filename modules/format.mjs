@@ -193,8 +193,25 @@ export function createFormatters(state) {
     return ui[keys[group][option]] || option;
   }
 
+  function noGrowthLabel(zone) {
+    if (zone.kind === 'apt') return state.lang === 'tr' ? 'Daire için tahmin yok' : 'No apartment estimate';
+    return state.lang === 'tr' ? 'Arsa için tahmin yok' : 'No land estimate';
+  }
+
+  function noGrowthNote(zone) {
+    if (state.lang === 'tr') {
+      const type = zone.growthKind === 'land' ? 'arsa' : 'daire';
+      return 'Bu bölgedeki artış varsayımı yalnızca ' + type +
+        ' için geçerli. Satış tutarını hesaplamak için Yatay, Arz fazlası veya Sert düşüş senaryosunu seçin.';
+    }
+    const type = zone.growthKind === 'land' ? 'land' : 'apartments';
+    return 'The growth assumption here applies only to ' + type +
+      '. Choose Flat, Oversupply or Crash in Scenarios to estimate a sale price.';
+  }
+
   function scenarioProjection(zone) {
     const growth = scenarioGrowth(zone, state.scenarios);
+    if (growth === null) return noGrowthLabel(zone);
     const original = state.scenarios.market === 'upside' && growth === scenarioBaseGrowth(zone);
     const qualifier = original ? (zone[state.lang] || zone.en).proj : '';
     return formatScenarioPercent(growth, true) + ' ' + (qualifier || (state.lang === 'tr' ? 'senaryo' : 'scenario'));
@@ -262,6 +279,8 @@ export function createFormatters(state) {
     evidenceStatusLabel,
     scenarioOptionLabel,
     scenarioProjection,
+    noGrowthLabel,
+    noGrowthNote,
     formatScenarioPercent,
     formatScenarioDelta,
     formatMoney,

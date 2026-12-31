@@ -67,7 +67,7 @@ function identifyLocation(lngLat, point, options = {}) {
   if (!state.ready) return;
   ui.pauseCityStory();
   const coords = [Number(lngLat.lng), Number(lngLat.lat)];
-  state.selected = resolveLocation(state, coords, map.hitTest(point), options);
+  state.selected = resolveLocation(state, coords, options.pinHit ?? map.hitTest(point), options);
   state.drawerCollapsed = Boolean(state.selected.zone) && display.isMobileViewport();
   ui.resetDrawer(options.place);
   refresh({ selection: true });
@@ -125,15 +125,17 @@ function setScenario(key, value) {
   const previousOption = state.scenarios[key];
   const zone = state.selectedZone;
   const next = { ...state.scenarios, [key]: nextOption };
+  const from = zone && scenarioGrowth(zone, state.scenarios);
+  const to = zone && scenarioGrowth(zone, next);
   state.scenarioAnimation =
-    zone && previousOption !== nextOption
+    zone && previousOption !== nextOption && from !== null && to !== null
       ? {
           zoneId: zone.id,
           group: key,
           previousOption,
           nextOption,
-          from: scenarioGrowth(zone, state.scenarios),
-          to: scenarioGrowth(zone, next)
+          from,
+          to
         }
       : null;
   state.scenarios = next;
@@ -141,17 +143,33 @@ function setScenario(key, value) {
   ui.showScenarioChange(key);
 }
 
-function updateShortlist(changedIds) {
-  preferences.saveShortlist(state.shortlist);
-  if (changedIds.includes(state.selectedZone?.id)) ui.renderPanel();
-  ui.renderShortlist();
+function syncShortlist() {
+  if (!state.data) return;
+  const { shortlist, shortlistAmounts } = preferences.load();
+  const selected = state.selectedZone?.id;
+  const starChanged = selected && state.shortlist[selected] !== shortlist[selected];
+  const listChanged = state.zones.some(zone => state.shortlist[zone.id] !== shortlist[zone.id]);
+  state.shortlist = shortlist;
+  state.shortlistAmounts = shortlistAmounts;
+  if (starChanged) ui.renderPanel();
+  ui.renderShortlist(!listChanged);
 }
 
-function toggleShortlist(zoneId) {
+window.addEventListener('storage', event => {
+  if (preferences.affectsShortlist(event.key)) syncShortlist();
+});
+window.addEventListener('pageshow', event => {
+  if (event.persisted) syncShortlist();
+});
+
+async function updateShortlist(changes) {
+  await preferences.saveShortlist(changes);
+  syncShortlist();
+}
+
+function toggleShortlist(zoneId, add) {
   if (!state.zones.some(zone => zone.id === zoneId)) return;
-  if (state.shortlist[zoneId]) delete state.shortlist[zoneId];
-  else state.shortlist[zoneId] = true;
-  updateShortlist([zoneId]);
+  return updateShortlist({ [zoneId]: add ? true : null });
 }
 
 function setBudget(value) {
@@ -166,30 +184,29 @@ function setProfile(value) {
   if (value && !Array.isArray(profile?.zones)) return;
   state.profile = value || null;
   if (profile) {
-    for (const id of profile.zones) state.shortlist[id] = true;
-    updateShortlist(profile.zones);
+    updateShortlist(Object.fromEntries(profile.zones.map(id => [id, true])));
   }
   setBudget(profile?.bud);
 }
 
 // The basemap and the datasets can finish in either order. Resolve a deep link
 // only after both are ready, and only once per successful load.
-function activateMap() {
+async function activateMap() {
   if (!map.loaded || !state.data || state.ready) return;
+  const place = state.data.places.find(item => item.id === state.hashPlace);
+  const point = state.hashPoint;
+  const zone = state.zones.find(item => item.id === state.hashZone);
+  const pinHit = point && !place ? await map.restorePin(point) : null;
+  if (!map.loaded || point !== state.hashPoint || state.ready) return;
   map.setBoundaries(state.data.admin);
   state.ready = true;
   ui.setMapStatus('ready', 'ready');
   ui.renderYear();
   map.updateLayers();
-  const place = state.data.places.find(item => item.id === state.hashPlace);
-  const point = state.hashPoint;
-  const zone = state.zones.find(item => item.id === state.hashZone);
   state.hashPlace = state.hashPoint = state.hashZone = null;
   if (place) ui.choosePlace(place, false);
-  else if (point) {
-    map.jumpTo(point);
-    identifyLocation({ lng: point[0], lat: point[1] }, null);
-  } else if (zone) selectZone(zone.id, false);
+  else if (point) identifyLocation({ lng: point[0], lat: point[1] }, null, { pinHit });
+  else if (zone) selectZone(zone.id, false);
   else {
     ui.renderPanel();
     map.showAllZones();

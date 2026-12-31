@@ -82,6 +82,7 @@ export function createDealChecker(state, format) {
         flows.realProfit
       ]
     ]
+      .filter(([, , , value]) => value !== undefined)
       .map(([key, en, tr, value]) => {
         const amount = Math.round(Math.abs(value));
         const sign = value < 0 && amount ? '-' : '';
@@ -97,6 +98,7 @@ export function createDealChecker(state, format) {
         );
       })
       .join('');
+    if (flows.sale === undefined) return '<dl class="deal-cashflows">' + rows + '</dl>';
     const note = Object.values(costs).every(value => value === 0)
       ? turkish
         ? 'Kira, gider, satış indirimi ve enflasyon sıfır varsayıldı.'
@@ -388,6 +390,9 @@ export function createDealChecker(state, format) {
     const { perM2, flows } = result;
     const verdict = { below: ui.dGood, within: ui.dFair, above: ui.dHigh }[result.verdict] ?? marketRange(zone);
     const market = scenarioOptionLabel(ui, 'market', state.scenarios.market);
+    const projection = growth === null
+      ? format.noGrowthLabel(zone) + '. ' + format.noGrowthNote(zone)
+      : formatScenarioPercent(growth, true) + ' USD';
     output.innerHTML =
       '<div class="year-story"><strong>' +
       escapeHtml(formatUnitPrice(perM2) + ' / m²') +
@@ -396,8 +401,8 @@ export function createDealChecker(state, format) {
       '<p id="dealScenario">' +
       escapeHtml(market) +
       ' · 2026–2036 · ' +
-      formatScenarioPercent(growth, true) +
-      ' USD</p>' +
+      escapeHtml(projection) +
+      '</p>' +
       renderDealCashFlows(flows, result.costs) +
       '</div>';
   }

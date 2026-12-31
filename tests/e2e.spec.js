@@ -789,7 +789,7 @@ test('deal checker removes stale results when the listing or zone changes', asyn
   await page.locator('#dealArea').fill('70');
   await page.locator('#dealCheck').click();
   await expect(result).toContainText('$270,000');
-  await page.locator('#dealZone').selectOption('khirdalan');
+  await page.locator('#dealZone').selectOption('yasamal');
   await expect(result).toBeEmpty();
   await page.locator('#dealCheck').click();
   await expect(result).toContainText('$265,000');
@@ -1008,12 +1008,18 @@ test('flat and falling markets agree across the brief, calculator, shortlist, ma
   }
 });
 
-test('all 16 zones can lose value under adverse oil, infrastructure and currency assumptions', async ({ page }) => {
+test('adverse shocks reduce all supported projections and never manufacture missing ones', async ({ page }) => {
   await page.goto('./?cache=e2e-scenario-adverse&testHooks=1#y=2036&lang=en&market=guarded&oil=bad&infra=late&cur=weak');
   await waitForMap(page);
   const layers = await page.evaluate(() => window.__V3TestHooks.getLayerFeatures());
   expect(layers.investments).toHaveLength(16);
+  expect(layers.heat).toHaveLength(15);
   for (const zone of layers.investments) {
+    if (zone.id === 'khirdalan') {
+      expect(zone.scenarioGrowth).toBeNull();
+      expect(layers.heat.some(item => item.id === zone.id)).toBe(false);
+      continue;
+    }
     expect(zone.scenarioGrowth, zone.id).toBeLessThan(0);
     expect(zone.scenarioGrowth, zone.id).toBeGreaterThan(-100);
     expect(layers.heat.find(z => z.id === zone.id).growthPct).toBe(zone.scenarioGrowth);
@@ -1373,12 +1379,12 @@ test('nearest metro and year snapshots exclude future duplicate stations', async
 
   await page.getByRole('button', { name: '▶ Show me (1 minute)' }).click();
   const story = page.locator('#cityStory');
-  await expect(story).toHaveAttribute('data-built-stations', '30');
+  await expect(story).toHaveAttribute('data-built-stations', '27');
   await expect(story).toHaveAttribute('data-planned-stations', '5');
   await page.locator('#cityStoryFinish').click();
   await page.locator('#yearSelect').selectOption('2030');
   await page.getByRole('button', { name: '▶ Show me (1 minute)' }).click();
-  await expect(page.locator('#cityStory')).toHaveAttribute('data-built-stations', '33');
+  await expect(page.locator('#cityStory')).toHaveAttribute('data-built-stations', '30');
   await expect(page.locator('#cityStory')).toHaveAttribute('data-planned-stations', '2');
 });
 
@@ -2226,4 +2232,102 @@ test('retry after a tile outage restores the selected area and keeps year change
   const after = await pin();
   expect(after.x).toBeCloseTo(before.x, 1);
   expect(after.y).toBeCloseTo(before.y, 1);
+});
+
+test('a saved water pin never acquires apartment prices on reload', async ({ page }) => {
+  await page.goto('./?cache=e2e-bay#pin=49.85,40.36&y=2026&lang=en&admin=0');
+  await waitForMap(page);
+  await page.waitForLoadState('networkidle');
+  const map = await page.locator('#v2Map').boundingBox();
+  const drawer = await page.locator('#v2ZoneDrawer').boundingBox();
+  await page.mouse.click((map.x + drawer.x) / 2, map.y + map.height / 2);
+  await expect(page.locator('#rayonMetric')).toHaveText('That’s the sea');
+  const saved = page.url();
+  expect(saved).toContain('#pin=');
+  await page.reload();
+  await waitForMap(page);
+  await expect(page).toHaveURL(saved);
+  await expect(page.locator('#rayonMetric')).toHaveText('That’s the sea');
+  await expect(page.locator('#zoneMetric')).toHaveText('No nearby spot');
+  await expect(page.locator('#zoneBrief')).toBeHidden();
+  await expect(page.locator('#dealZone')).toHaveValue('');
+  await page.goto('./tr/?cache=e2e-bay-tr#pin=49.883,40.372');
+  await waitForMap(page);
+  await expect(page.locator('#zoneBrief')).toBeHidden();
+  await expect(page.locator('#dealZone')).toHaveValue('');
+});
+
+test('Khirdalan land growth is never applied to an apartment', async ({ page }) => {
+  await page.goto('./?cache=e2e-apt&testHooks=1#z=khirdalan&lang=en&market=upside&y=2036&heat=1');
+  await waitForMap(page);
+  await expect(page.locator('#zoneBrief')).not.toContainText('+130%');
+  await expect(page.locator('#zoneBrief')).toContainText('No apartment estimate');
+  const layers = await page.evaluate(() => window.__V3TestHooks.getLayerFeatures());
+  expect(layers.heat.some(item => item.id === 'khirdalan')).toBe(false);
+  expect(layers.investments.find(item => item.id === 'khirdalan').growthPct).toBeNull();
+  await page.locator('[data-zone-star="khirdalan"]').click();
+  await page.locator('[data-tool="shortlist"]').click();
+  await expect(page.locator('#shortlistComparison')).toContainText('No apartment estimate');
+  await page.locator('[data-tool="deal"]').click();
+  await page.locator('#dealPrice').fill('55000');
+  await page.locator('#dealArea').fill('100');
+  await page.locator('#dealCosts summary').click();
+  await page.locator('#dealYield').fill('6');
+  await page.locator('#dealCheck').click();
+  const result = page.locator('#dealResult');
+  await expect(result).toContainText('$550 / m²');
+  await expect(result).toContainText('within the illustrative range');
+  await expect(result).toContainText('land');
+  await expect(page.locator('#dealAnnualCash')).toHaveText('$3,300');
+  await expect(page.locator('#dealSale, #dealNetProfit, #dealRealProfit')).toHaveCount(0);
+  await page.locator('[data-tool="scenarios"]').click();
+  await expect(page.locator('#scenarioOutput')).toContainText('No apartment estimate');
+  await page.locator('#scenarioMarket').selectOption('flat');
+  await expect(page.locator('#dealSale')).toHaveText('$55,000');
+  await expect(page.locator('#scenarioResultValue')).toHaveText('0%');
+  await page.locator('#scenarioMarket').selectOption('guarded');
+  await expect(page.locator('#dealSale')).toHaveCount(0);
+  await expect(page.locator('#scenarioResultValue')).toHaveCount(0);
+  await page.locator('#langTr').click();
+  await expect(page.locator('#zoneBrief')).toContainText('Daire için tahmin yok');
+  await expect(result).toContainText('arsa');
+  await expect(result).not.toContainText(/NaN|null|undefined/);
+});
+
+test('shortlist changes from two open tabs preserve saved places, amounts and removals', async ({ page, context }) => {
+  const other = await context.newPage();
+  await page.goto('./?cache=e2e-saved-first#z=whitecity&lang=en');
+  await other.goto('./tr/?cache=e2e-saved-second#z=yasamal');
+  await Promise.all([waitForMap(page), waitForMap(other)]);
+  await Promise.all([page.locator('[data-zone-star="whitecity"]').click(), other.locator('[data-zone-star="yasamal"]').click()]);
+  for (const tab of [page, other]) {
+    await expect(tab.locator('#savedCount')).toHaveText('2');
+    await tab.locator('[data-tool="shortlist"]').click();
+  }
+  const amount = (tab, id) => tab.locator('.comparison-desktop [data-shortlist-amount="' + id + '"]');
+  await Promise.all([amount(page, 'whitecity').fill('321.25'), amount(other, 'yasamal').fill('500')]);
+  await expect(amount(page, 'yasamal')).toHaveValue('500');
+  await expect(amount(other, 'whitecity')).toHaveValue('321.25');
+  await expect(page.locator('#shortlistTotal')).toHaveText('$821.25');
+  await page.reload();
+  await waitForMap(page);
+  await expect(page.locator('#savedCount')).toHaveText('2');
+  await expect(page.locator('#shortlistTotal')).toHaveText('$821.25');
+  await other.locator('.comparison-desktop [data-shortlist-remove="whitecity"]').click();
+  await expect(page.locator('[data-zone-star="whitecity"]')).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('#savedCount')).toHaveText('1');
+  await expect(page.locator('#shortlistTotal')).toHaveText('$500');
+  await other.close();
+});
+
+test('Mohammadi nearest metro and station markers exclude depots and standalone exits', async ({ page }) => {
+  await page.goto('./?cache=e2e-passenger&testHooks=1#z=mohammadi&lang=en&y=2026');
+  await waitForMap(page);
+  await expect(page.locator('#stationMetric')).toHaveText('Azadlıq prospekti · 7.7 km');
+  const { stations, activeStations, story } = await page.evaluate(() => window.__V3TestHooks.getMetroFeatures());
+  expect(stations.map(s => s.label).join('|')).not.toMatch(/depo|çıxış/i);
+  expect(activeStations).toHaveLength(story.builtStations);
+  expect(activeStations.map(s => s.nameEn)).toEqual(expect.arrayContaining(['28 May', 'Dərnəgül']));
+  await page.locator('#langTr').click();
+  await expect(page.locator('#stationMetric')).toHaveText('Azadlıq prospekti · 7.7 km');
 });

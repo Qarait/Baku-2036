@@ -74,9 +74,12 @@ export function isImportedMetroRecord(station) {
 // Resolve imported duplicates before filtering by year, so a planned station
 // cannot appear operational early through an OpenStreetMap record.
 export function metroStations(stations = []) {
-  const scenarioNames = new Set(stations.filter(isScenarioMetroRecord).map(metroStationNameKey));
+  // Imported facilities can include maintenance depots and separate exit
+  // nodes. Only stations belong in the distance, map and timeline datasets.
+  const passengerStops = stations.filter(station => (station.facility ?? 'station') === 'station');
+  const scenarioNames = new Set(passengerStops.filter(isScenarioMetroRecord).map(metroStationNameKey));
   const unique = new Map();
-  for (const station of stations) {
+  for (const station of passengerStops) {
     if (isImportedMetroRecord(station) && scenarioNames.has(metroStationNameKey(station))) continue;
     const key = metroStationKey(station);
     const existing = unique.get(key);
