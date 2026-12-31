@@ -1,0 +1,59 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import {
+  citySimulationSnapshot, nearestCityEvent, scenarioBreakdown, scenarioGrowth, yearProgress
+} from '../modules/simulation.mjs';
+
+const load = name => JSON.parse(readFileSync(new URL(`../data/${name}.json`, import.meta.url), 'utf8'));
+const zones = load('zones');
+const metro = load('metro');
+const { events } = load('content').en;
+const zone = id => zones.find(item => item.id === id);
+
+test('market cases preserve the editorial upside and default to a quarter of it', () => {
+  const whiteCity = zone('whitecity');
+  assert.equal(scenarioGrowth(whiteCity), 35);
+  for (const [market, growth] of Object.entries({ guarded: 35, flat: 0, downturn: -20, crash: -40, upside: 140 })) {
+    assert.equal(scenarioGrowth(whiteCity, { market }), growth, market);
+  }
+  assert.throws(() => scenarioGrowth({ id: 'missing' }), /growthPct/);
+});
+
+test('price shocks compound on the entire terminal value before rounding', () => {
+  const result = scenarioBreakdown(zone('whitecity'), { oil: 'bad', infra: 'late', cur: 'weak' });
+  assert.equal(result.startingGrowth, 35);
+  assert.ok(Math.abs(result.rawGrowth - (-37.792)) < 1e-9);
+  assert.equal(result.roundedGrowth, -37.8);
+  assert.equal(scenarioGrowth(zone('whitecity'), { market: 'flat', cur: 'weak' }), -20);
+});
+
+test('half tenths round away from zero despite floating point noise', () => {
+  // 137.5 × 1.15 × 0.72 gives 113.85. The second terminal value is 72.45.
+  assert.equal(scenarioGrowth(zone('bilgah'), { oil: 'good', infra: 'late' }), 13.9);
+  assert.equal(scenarioGrowth(zone('narimanov'), { oil: 'good', infra: 'cancelled', cur: 'weak' }), -27.6);
+  assert.equal(scenarioGrowth(zone('narimanov'), { infra: 'cancelled' }), -21.3);
+});
+
+test('city snapshots count each station once and activate events, stations and routes by year', () => {
+  const snapshot = year => {
+    const s = citySimulationSnapshot({ zones, metro }, events, year);
+    return [s.activeEvents, s.futureEvents, s.builtStations, s.plannedStations, s.builtLines, s.plannedLines];
+  };
+  assert.deepEqual(snapshot(2026), [2, 9, 30, 5, 0, 4]);
+  assert.deepEqual(snapshot(2030), [9, 2, 33, 2, 1, 3]);
+  assert.deepEqual(snapshot(2036), [11, 0, 35, 0, 4, 0]);
+  assert.deepEqual([2025, 2031, 2037].map(yearProgress), [0, 0.5, 1]);
+});
+
+test('the closest city event changes phase in its own year and uses the selected language', () => {
+  const event = events.find(item => item.y === 2033);
+  const before = nearestCityEvent(event.ll, events, 2032, 'en');
+  assert.equal(before.phase, 'future');
+  assert.equal(before.label, event.en);
+  const after = nearestCityEvent(event.ll, events, 2033, 'tr');
+  assert.equal(after.phase, 'active');
+  assert.equal(after.label, event.tr);
+  assert.equal(after.distance, 0);
+  assert.equal(nearestCityEvent(event.ll, [], 2033, 'en'), null);
+});

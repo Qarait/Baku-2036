@@ -2193,3 +2193,37 @@ test('budget results take a keyboard user to the area and preserve the selected 
   await expect(page.locator('#profileSelect')).toHaveValue('safe');
   await expect(page.locator('#budgetRange')).toHaveValue('25000');
 });
+
+test('retry after a tile outage restores the selected area and keeps year changes while reloading', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  let offline = false;
+  await page.route('**/assets/baku-absheron.pmtiles*', route => offline
+    ? route.fulfill({ status: 503, body: 'temporary outage' })
+    : route.continue());
+  await page.goto('./?cache=e2e-late-tile&testHooks=1#z=whitecity&y=2030&lang=en');
+  await waitForMap(page);
+  await page.waitForLoadState('networkidle');
+  const pin = () => page.evaluate(() => window.__V3TestHooks.getMapView().zones.find(zone => zone.id === 'whitecity'));
+  const before = await pin();
+  offline = true;
+  await page.locator('[data-action="reset"]').click();
+  await expect(page.locator('#retryData')).toHaveText('Retry', { timeout: 15000 });
+  await page.locator('#langTr').click();
+  await expect(page.locator('#retryData')).toHaveText('Yeniden deneyin');
+  await expect(page.locator('#mapStatus')).toContainText('yenileyin');
+  expect(page.__browserErrors.filter(message => message.startsWith('pageerror:'))).toEqual([]);
+  page.__browserErrors = []; // The simulated 503 and its browser diagnostic are expected.
+  offline = false;
+  await page.evaluate(() => {
+    document.getElementById('retryData').click();
+    window.setYear(2033);
+  });
+  await waitForMap(page);
+  await expect(page.locator('#v2ZoneDrawer')).toHaveAttribute('data-zone-id', 'whitecity');
+  await expect(page.locator('#yearSelect')).toHaveValue('2033');
+  await expect(page.locator('#dealZone')).toHaveValue('whitecity');
+  await expect(page).toHaveURL(/#z=whitecity&y=2033&lang=tr/);
+  const after = await pin();
+  expect(after.x).toBeCloseTo(before.x, 1);
+  expect(after.y).toBeCloseTo(before.y, 1);
+});

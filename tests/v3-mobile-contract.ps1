@@ -1,7 +1,9 @@
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 function Assert-True([bool]$condition, [string]$message) { if (-not $condition) { throw "FAIL: $message" } }
-$html = [System.IO.File]::ReadAllText((Join-Path $root 'index.html')); $css = [System.IO.File]::ReadAllText((Join-Path $root 'v3.css')); $script = [System.IO.File]::ReadAllText((Join-Path $root 'v3.js'))
+$html = [System.IO.File]::ReadAllText((Join-Path $root 'index.html'))
+$css = [System.IO.File]::ReadAllText((Join-Path $root 'v3.css'))
+$controls = [System.IO.File]::ReadAllText((Join-Path $root 'modules/interface.mjs'))
 Assert-True ($html -match 'width=device-width') 'root must declare a responsive viewport'
 Assert-True ($html -match 'id="layersToggle"[^>]*aria-expanded="false"') 'layers button must expose collapsed state'
 Assert-True ($html -match 'id="layerMenu"[^>]*hidden') 'layer menu must start closed'
@@ -13,6 +15,6 @@ Assert-True ($css -match 'safe-area-inset-top') 'mobile layout must protect the 
 Assert-True ($css -match 'safe-area-inset-left') 'mobile layout must protect the left safe area'
 Assert-True ($css -match 'safe-area-inset-right') 'mobile layout must protect the right safe area'
 Assert-True ($css -match 'safe-area-inset-bottom') 'mobile layout must protect the bottom safe area'
-Assert-True ($script -match 'toggleLayerMenu') 'v3.js must implement layer-menu behavior'
-Assert-True ($script -match 'Escape') 'v3.js must support Escape for the layer menu'
+Assert-True ($controls -match 'toggleLayerMenu') 'The interface must implement layer-menu behavior'
+Assert-True ($controls -match 'Escape') 'The interface must support Escape for the layer menu'
 Write-Output 'PASS: v3 mobile contract'
