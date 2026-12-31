@@ -1,0 +1,105 @@
+import { validPrice, zonePriceRange } from './validation.mjs';
+
+export function hasBudgetData(zone) {
+  return zonePriceRange(zone) !== null && validPrice(zone.mint);
+}
+
+export function plannerGroups(zones, budget, profileZoneIds) {
+  const groups = { reachable: [], outOfReach: [], unknown: [] };
+  for (const zone of zones) {
+    if (profileZoneIds && !profileZoneIds.includes(zone.id)) continue;
+    if (!hasBudgetData(zone)) groups.unknown.push(zone);
+    else if (zone.mint <= budget) groups.reachable.push(zone);
+    else groups.outOfReach.push(zone);
+  }
+  for (const group of Object.values(groups)) {
+    group.sort((a, b) => (a.mint ?? Infinity) - (b.mint ?? Infinity));
+  }
+  return groups;
+}
+
+export function plannerEstimate(zone, budget) {
+  const range = zonePriceRange(zone);
+  if (!range) return { status: 'missingRange' };
+  if (!validPrice(zone.mint)) return { status: 'missingEntry' };
+  if (budget < zone.mint) return { status: 'belowEntry' };
+  const midpoint = (range[0] + range[1]) / 2;
+  // Both bounds are USD per square metre. One sot is 100 m².
+  return zone.kind === 'land'
+    ? { status: 'reachable', unit: 'sot', size: budget / (midpoint * 100) }
+    : { status: 'reachable', unit: 'm²', size: Math.max(1, Math.round(budget / midpoint)) };
+}
+
+// Prices come from a single month and price basis, selected by the caller.
+// The caller supplies the cutoff month so the same inputs always give the same result.
+export function compareSample({ prices, month, maxMonth, price, area }) {
+  if (!prices.every(value => validPrice(value) && Number(value.toFixed(2)) === value)) {
+    return { error: 'price' };
+  }
+  if (prices.length < 3) return { error: 'count' };
+  const yearMonth = /^\d{4}-(0[1-9]|1[0-2])$/;
+  if (!yearMonth.test(month) || !yearMonth.test(maxMonth) || month > maxMonth) return { error: 'month' };
+  const sorted = [...prices].sort((a, b) => a - b);
+  const middle = Math.floor(sorted.length / 2);
+  const median = sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+  const unitAsk = validPrice(price) && validPrice(area) ? price / area : null;
+  const differencePct = validPrice(unitAsk) ? 100 * (unitAsk / median - 1) : null;
+  return { median, min: sorted[0], max: sorted.at(-1), count: sorted.length, differencePct };
+}
+
+// Percentage inputs have an upper bound. Dollar amounts need only be nonnegative.
+export const DEAL_COST_FIELDS = Object.freeze(
+  [
+    { key: 'Inflation', max: 100 },
+    { key: 'Yield', max: 100 },
+    { key: 'Vacancy', max: 100 },
+    { key: 'Maintenance' },
+    { key: 'Taxes' },
+    { key: 'Renovation' },
+    { key: 'PurchaseCosts' },
+    { key: 'Discount', max: 100 },
+    { key: 'SellingCosts', max: 100 }
+  ].map(Object.freeze)
+);
+
+const zeroCosts = Object.fromEntries(DEAL_COST_FIELDS.map(({ key }) => [key, 0]));
+
+// Growth is the cumulative percentage over 2026–2036. Annual rents and costs
+// stay flat in nominal dollars. Sale proceeds arrive with the last year's rent.
+export function dealCashFlows(price, growth, costs = {}) {
+  const terms = { ...zeroCosts, ...costs };
+  const upfront = price + terms.PurchaseCosts + terms.Renovation;
+  const annualCash = price * (terms.Yield / 100) * (1 - terms.Vacancy / 100) - terms.Maintenance - terms.Taxes;
+  const sale = price * (1 + growth / 100);
+  const netSale = sale * (1 - terms.Discount / 100) * (1 - terms.SellingCosts / 100);
+  const years = 2036 - 2026;
+  const netProfit = netSale + years * annualCash - upfront;
+  let realProfit = -upfront;
+  for (let year = 1; year <= years; year++) {
+    const cashFlow = annualCash + (year === years ? netSale : 0);
+    realProfit += cashFlow / (1 + terms.Inflation / 100) ** year;
+  }
+  return { upfront, annualCash, sale, netSale, netProfit, realProfit };
+}
+
+// A missing editorial range suppresses only the price comparison. The buyer's
+// own asking price and the selected scenario still determine the cash flows.
+export function evaluateDeal({ price, area, growth, range, costs = {} }) {
+  if (!Number.isFinite(price) || price <= 0 || !Number.isFinite(area) || area <= 0) return { error: 'input' };
+  const amounts = {};
+  for (const { key, max } of DEAL_COST_FIELDS) {
+    const amount = costs[key] ?? 0;
+    if (!Number.isFinite(amount) || amount < 0 || amount > (max ?? Infinity)) {
+      return { error: 'cost', field: key };
+    }
+    amounts[key] = amount;
+  }
+  const flows = dealCashFlows(price, growth, amounts);
+  const perM2 = price / area;
+  if (![perM2, ...Object.values(flows)].every(value => Math.abs(value) <= Number.MAX_SAFE_INTEGER)) {
+    return { error: 'overflow' };
+  }
+  let verdict = null;
+  if (range) verdict = perM2 < range[0] ? 'below' : perM2 > range[1] ? 'above' : 'within';
+  return { perM2, verdict, flows, costs: amounts };
+}

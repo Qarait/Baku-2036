@@ -64,7 +64,9 @@ foreach ($place in @($lokbatan.localPlaces)) {
     if ($null -eq $place.$field -or [string]::IsNullOrWhiteSpace([string]$place.$field)) { throw "Lokbatan local place is missing $field" }
   }
   if ($place.status -notin @('open', 'building')) { throw "Lokbatan local place has invalid status $($place.status)" }
-  if ($place.en -notmatch 'local prices rise') { throw "Lokbatan local place copy must state the price-rise effect: $($place.nameEn)" }
+  if ($place.en -match 'local prices rise' -or $place.tr -match 'yerel fiyatlar(ı)? yüksel') {
+    throw "A nearby amenity does not establish a rise in local prices: $($place.nameEn)"
+  }
 }
 if ($js -notmatch '\blocalPlaces\b') { throw 'Missing local places renderer contract' }
 if ($js -match 'Field-reported|Unverified|Supports local convenience|price effect is not separately measured') { throw 'Local places copy contains disallowed complexity' }

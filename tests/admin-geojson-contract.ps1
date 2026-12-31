@@ -56,14 +56,14 @@ $derivative = Join-Path $root 'data\admin-absheron-5dp.geojson'
 $builder = Join-Path $root 'scripts\build-admin-geojson.ps1'
 $validator = Join-Path $root 'scripts\validate-admin-geojson.ps1'
 $zonesPath = Join-Path $root 'data\zones.json'
-$v3 = [System.IO.File]::ReadAllText((Join-Path $root 'v3.js'))
+$loader = [System.IO.File]::ReadAllText((Join-Path $root 'modules/validation.mjs'))
 $measurement = [System.IO.File]::ReadAllText((Join-Path $root 'scripts\measure-performance.js'))
 
 Assert-True (Test-Path -LiteralPath $canonical) 'canonical administrative GeoJSON is missing'
 Assert-True (Test-Path -LiteralPath $derivative) '5-decimal administrative GeoJSON derivative is missing'
 Assert-True (Test-Path -LiteralPath $builder) 'administrative GeoJSON builder is missing'
 Assert-True (Test-Path -LiteralPath $validator) 'administrative GeoJSON validator is missing'
-Assert-True ($v3 -match 'data/admin-absheron-5dp\.geojson') 'v3.js must load the reduced administrative derivative'
+Assert-True ($loader -match 'data/admin-absheron-5dp\.geojson') 'The atlas must load the reduced administrative derivative'
 Assert-True ($measurement -match 'admin-absheron' -and $measurement -match '5dp') 'performance measurement must identify the reduced administrative derivative'
 
 & pwsh -NoProfile -File $builder -Check

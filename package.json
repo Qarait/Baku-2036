@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "test": "playwright test",
+    "test:unit": "node --test \"tests/*.test.mjs\"",
     "test:market-data": "node --test tests/market-data-contract.test.mjs",
     "validate:market-data": "node scripts/validate-market-data.mjs",
     "report:market-data": "node scripts/report-market-data.mjs --out-dir research/market-data/generated",

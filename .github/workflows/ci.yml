@@ -26,6 +26,8 @@ jobs:
         run: pwsh -File tests/admin-geojson-contract.ps1
       - name: Install dependencies
         run: npm ci
+      - name: Test atlas modules and market data
+        run: npm run test:unit
       - name: Install Chromium and WebKit
         run: npx playwright install --with-deps chromium webkit
       - name: Run browser smoke tests

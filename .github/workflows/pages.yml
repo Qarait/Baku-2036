@@ -26,6 +26,8 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Test atlas modules and market data
+        run: npm run test:unit
       - name: Install Chromium and WebKit
         run: npx playwright install --with-deps chromium webkit
       - name: Run browser smoke tests
@@ -83,6 +85,12 @@ jobs:
       - name: Verify both published sites
         shell: bash
         run: |
+          # The other branch may still be running an earlier version of the atlas.
+          current_site=dist
+          if [ "$GITHUB_REF_NAME" = "preview" ]; then current_site=dist/preview; fi
+          for module in modules/*.mjs; do
+            cmp "$module" "$current_site/$module"
+          done
           for site in dist dist/preview; do
             for file in index.html v3.js v3.css data/zones.json en/index.html tr/index.html how-to.html assets/how-to-use.webm THIRD_PARTY_NOTICES.md; do
               test -s "$site/$file" || { echo "Missing published file: $site/$file"; exit 1; }

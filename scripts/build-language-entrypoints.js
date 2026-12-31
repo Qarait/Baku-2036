@@ -9,7 +9,7 @@ function render(language, label) {
   return source
     .replace('<html lang="en">', `<html lang="${language}">`)
     .replace('<head>', '<head>\n  <base href="../">')
-    .replace('<script type="module">', `<script>window.__BakuFixedLanguage = '${language}';</script>\n  <script type="module">`)
+    .replace('<script type="module" src=', `<script>window.__BakuFixedLanguage = '${language}';</script>\n  <script type="module" src=`)
     .replace('how-to.html?lang=en', `how-to.html?lang=${language}`)
     .replace(/\n        <div class="language-switch"[\s\S]*?\n        <\/div>/, `\n        <span class="language-lock" id="languageLock">${label}</span>`);
 }

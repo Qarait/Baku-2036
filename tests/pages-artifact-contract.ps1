@@ -40,16 +40,19 @@ foreach ($entry in @('index.html', 'en/index.html', 'tr/index.html')) {
   $entryPath = Join-Path $root $entry
   Assert-True (Test-Path -LiteralPath $entryPath) "$entry is missing"
   $html = [System.IO.File]::ReadAllText($entryPath)
+  Assert-True ($html -match '<script\b(?=[^>]*\btype="module")(?=[^>]*\bsrc="v3\.js(?:\?[^"]*)?")[^>]*>') "$entry must load v3.js as a module"
   Assert-True ($html -match 'OpenStreetMap contributors') "$entry must visibly credit OpenStreetMap contributors"
   Assert-True ($html -match 'https://www\.openstreetmap\.org/copyright') "$entry must link to the OpenStreetMap copyright page"
   Assert-True ($html -match 'Geofabrik') "$entry must visibly credit Geofabrik"
 }
 
-$v3Path = Join-Path $root 'v3.js'
-$v3 = [System.IO.File]::ReadAllText($v3Path)
-Assert-True ($v3 -match "(?s)basemap:\s*\{\s*type:\s*'vector',\s*url:\s*PMTILES_URL,\s*attribution:") 'MapLibre basemap source must carry explicit attribution'
+$map = [System.IO.File]::ReadAllText((Join-Path $root 'modules/map.mjs'))
+Assert-True ($map -match "(?s)basemap:\s*\{\s*type:\s*'vector',\s*url:\s*PMTILES_URL,\s*attribution:") 'MapLibre basemap source must carry explicit attribution'
 
-foreach ($entry in @('index.html', 'en/index.html', 'tr/index.html', 'v3.js')) {
+$sources = @('index.html', 'en/index.html', 'tr/index.html', 'v3.js')
+$sources += Get-ChildItem -LiteralPath (Join-Path $root 'modules') -Filter '*.mjs' -File -Recurse |
+  ForEach-Object { [System.IO.Path]::GetRelativePath($root, $_.FullName) }
+foreach ($entry in $sources) {
   $entryPath = Join-Path $root $entry
   $content = [System.IO.File]::ReadAllText($entryPath)
   Assert-True ($content -notmatch [regex]::Escape('research/market-data')) "$entry must not import or fetch market-data research"

@@ -15,6 +15,23 @@ test('WebKit loads the map without browser errors', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test('WebKit fits Turkish property examples on mobile and restores the draft after a scenario change', async ({ page }) => {
+  await page.goto('./tr/?cache=webkit-examples#z=mohammadi');
+  await waitForMap(page);
+  const deal = page.locator('#accordion-deal .accordion-summary');
+  await deal.click();
+  await expect(page.locator('#dealReference')).toContainText('$15–$35 / m²');
+  await page.locator('#sampleMonth').fill('2025-09');
+  const prices = page.locator('[data-unit-price]');
+  for (const [i, p] of ['25', '20', '19'].entries()) await prices.nth(i).fill(p);
+  await expect(page.locator('#sampleSummary')).toContainText('Medyan $20 / m²');
+  await page.locator('#accordion-scenarios .accordion-summary').click();
+  await page.locator('#scenarioMarket').selectOption('crash');
+  await deal.click();
+  await expect(page.locator('#sampleSummary')).toContainText('Medyan $20 / m²');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
 test('WebKit allows page scrolling to start over the mobile map', async ({ page }) => {
   await page.goto('./?cache=webkit-mobile-map-scroll#y=2026&lang=en');
   await waitForMap(page);
@@ -29,16 +46,31 @@ test('WebKit allows page scrolling to start over the mobile map', async ({ page 
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
 });
 
-test('WebKit reveals essential controls after a real map tap', async ({ page }) => {
+test('WebKit can reach the map controls before tapping and open the selected place', async ({ page }) => {
   await page.goto('./?cache=webkit-map-engagement#y=2026&lang=en');
   await waitForMap(page);
   await expect(page.locator('body')).not.toHaveClass(/engaged/);
 
+  for (const id of ['placeSearch', 'yearSelect', 'langTr', 'layersToggle']) {
+    const control = page.locator('#' + id);
+    await expect(control).toBeInViewport();
+    await control.click({ trial: true });
+  }
+  await expect(page.locator('body')).not.toHaveClass(/engaged/);
   const map = page.locator('#v2Map canvas');
   const box = await map.boundingBox();
   await map.click({ position: { x: box.width / 2, y: box.height / 2 } });
 
   await expect(page.locator('body')).toHaveClass(/engaged/);
+  const jump = page.locator('#selectionJump');
+  await expect(jump).toBeInViewport();
+  const credits = await page.locator('.maplibregl-ctrl-attrib').boundingBox();
+  const boxJump = await jump.boundingBox();
+  expect(boxJump.y + boxJump.height).toBeLessThanOrEqual(credits.y);
+  await jump.click();
+  await expect(page.locator('#v2ZoneDrawer')).toBeFocused();
+  await expect(page.locator('#panelTitle')).toBeInViewport();
+  await page.locator('[data-tool="map"]').click();
   await page.locator('#placeSearch').click();
   await expect(page.locator('#placeSearch')).toBeFocused();
   await page.locator('#layersToggle').click();

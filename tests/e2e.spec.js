@@ -382,6 +382,44 @@ test('year control advances the selected map year', async ({ page }) => {
   await expect(page.locator('#panelIntro')).toContainText('2030');
 });
 
+test('search preserves a distant place without attributing another zone’s prices', async ({ page }) => {
+  await page.goto('./?cache=e2e-coverage#z=whitecity&lang=en');
+  await waitForMap(page);
+  await engage(page);
+  const search = page.locator('#placeSearch');
+  await search.fill('Cheyildagh');
+  await search.press('Enter');
+  await expect(page.locator('#panelTitle')).toHaveText('Cheyildagh');
+  await expect(page.locator('#coordinateMetric')).toHaveText('40.2819, 49.2777');
+  await expect(page.locator('#nextActionText')).toContainText('No investment spot within 2 km');
+  await expect(page.locator('#zoneBrief')).toBeHidden();
+  await expect(page.locator('#dealZone')).toHaveValue('');
+  await expect(page).toHaveURL(/#place=idda-2889&/);
+  await page.reload();
+  await waitForMap(page);
+  await expect(page.locator('#coordinateMetric')).toHaveText('40.2819, 49.2777');
+  await expect(page.locator('#zoneMetric')).toHaveText('No nearby spot');
+  await engage(page);
+  await page.locator('#langTr').click();
+  await expect(page.locator('#panelTitle')).toHaveText('Çeyildağ');
+  await expect(page.locator('#nextActionText')).toContainText('2 km içinde');
+  await page.locator('#closeDetails').click();
+  await expect(page).not.toHaveURL(/place=|z=/);
+  await expect(search).toHaveValue('');
+});
+
+test('nearby pins keep their own coordinates and the two kilometre cutoff', async ({ page }) => {
+  await page.goto('./?cache=e2e-coverage-pin#lang=en');
+  await waitForMap(page);
+  await page.evaluate(() => window.identifyLocation({ lng: 49.898, lat: 40.383 }, null));
+  await expect(page.locator('#zoneMetric')).toHaveText('White City / Khatai · 1.8 km');
+  await page.reload();
+  await waitForMap(page);
+  await expect(page.locator('#coordinateMetric')).toHaveText('40.3830, 49.8980');
+  await page.evaluate(() => window.identifyLocation({ lng: 49.902, lat: 40.383 }, null));
+  await expect(page.locator('#zoneMetric')).toHaveText('No nearby spot');
+});
+
 test('growth layers use price growth and year progress', async ({ page }) => {
   await page.goto('./?cache=e2e-growth-layer&testHooks=1#y=2026&lang=en');
   await waitForMap(page);
@@ -390,8 +428,8 @@ test('growth layers use price growth and year progress', async ({ page }) => {
   const baselineInvestment = id => atBaseline.investments.find(feature => feature.id === id);
   const baselineHeat = id => atBaseline.heat.find(feature => feature.id === id);
 
-  expect(baselineInvestment('whitecity')).toMatchObject({ growthPct: 140, radius: 15, yearProgress: 0 });
-  expect(baselineHeat('bilgah').growthPct).toBe(150);
+  expect(baselineInvestment('whitecity')).toMatchObject({ growthPct: 35, radius: 15, yearProgress: 0 });
+  expect(baselineHeat('bilgah').growthPct).toBe(37.5);
   expect(baselineHeat('bilgah').radius).toBeGreaterThan(baselineHeat('sabail').radius);
   expect(baselineHeat('bilgah').color).not.toBe(baselineHeat('sabail').color);
 
@@ -418,18 +456,30 @@ test('mobile scenario changes explain the delta and update the selected investme
   await page.goto('./?cache=e2e-scenario-animation&testHooks=1#z=whitecity&y=2036&lang=en');
   await waitForMap(page);
   await page.locator('#accordion-scenarios .accordion-summary').click();
-  const before = await page.evaluate(() => window.__V3TestHooks.getLayerFeatures().investments.find(feature => feature.id === 'whitecity'));
+  const before = await page.evaluate(async () => (await window.__V3TestHooks.getLayerFeatures()).investments.find(feature => feature.id === 'whitecity'));
 
-  await expect(page.locator('#scenarioResultValue')).toHaveText('140%');
+  await expect(page.locator('#scenarioResultValue')).toHaveText('35%');
   await page.locator('#scenarioOil').selectOption('bad');
-  await expect(page.locator('#scenarioDelta')).toContainText('−30 percentage points');
+  await expect(page.locator('#scenarioDelta')).toContainText('−27 percentage points');
   await expect(page.locator('.scenario-modifier[data-scenario-group="oil"]')).toHaveClass(/is-changed/);
   await expect(page.locator('#scenarioExplanation')).toContainText('Oil money');
-  await expect(page.locator('#scenarioExplanation')).toContainText('−30 percentage points');
-  await expect(page.locator('#scenarioResultValue')).toHaveText('110%');
+  await expect(page.locator('#scenarioExplanation')).toContainText('−27 percentage points');
+  await expect(page.locator('#scenarioResultValue')).toHaveText('8%');
 
-  const after = await page.evaluate(() => window.__V3TestHooks.getLayerFeatures().investments.find(feature => feature.id === 'whitecity'));
+  const after = await page.evaluate(async () => (await window.__V3TestHooks.getLayerFeatures()).investments.find(feature => feature.id === 'whitecity'));
   expect(after.radius).toBeLessThan(before.radius);
+  await expect(page.locator('#zoneQuickSummary')).toContainText('+8%');
+  await page.locator('#showDetails').click();
+  await expect(page.locator('.brief-metrics')).toContainText('+8%');
+  await page.locator('#scenarioOil').selectOption('norm');
+  await page.locator('#scenarioInfra').selectOption('late');
+  await expect(page.locator('#scenarioResultValue')).toHaveText('−2.8%');
+  await expect(page.locator('.brief-metrics')).toContainText('−2.8%');
+  const layers = await page.evaluate(() => window.__V3TestHooks.getLayerFeatures());
+  const selected = layers.investments.find(z => z.id === 'whitecity');
+  expect(selected.scenarioGrowth).toBe(-2.8);
+  expect(selected.radius).toBeCloseTo(14.58);
+  expect(layers.heat.find(z => z.id === 'whitecity').growthPct).toBe(-2.8);
 });
 
 test('reduced motion keeps the scenario result final and announces only that final value', async ({ page }) => {
@@ -440,29 +490,31 @@ test('reduced motion keeps the scenario result final and announces only that fin
   await page.locator('#accordion-scenarios .accordion-summary').click();
   await page.locator('#scenarioOil').selectOption('bad');
 
-  await expect(page.locator('#scenarioResultValue')).toHaveText('110%');
+  await expect(page.locator('#scenarioResultValue')).toHaveText('8%');
   await expect(page.locator('#scenarioResultValue')).toHaveAttribute('aria-hidden', 'true');
   await expect(page.locator('#scenarioResultValue')).not.toHaveAttribute('data-animating');
   await expect(page.locator('#scenarioOutput > span').first()).toHaveAttribute('aria-hidden', 'true');
   await expect(page.locator('#scenarioOutput')).toHaveAttribute('aria-live', 'polite');
-  await expect(page.locator('#scenarioOutput .sr-only')).toContainText('White City / Khatai: 110%');
+  await expect(page.locator('#scenarioOutput .sr-only')).toContainText('White City / Khatai: 8%');
 });
 
 test('data freshness and year slider explanation are clear in both languages', async ({ page }) => {
   await page.goto('./?cache=e2e-clarity#z=whitecity&y=2026&lang=en');
   await waitForMap(page);
-  await expect(page.locator('#dataFreshness')).toContainText('Data checked');
+  await expect(page.locator('#dataFreshness')).toContainText('Map checked');
+  await expect(page.locator('#dataFreshness')).toContainText('Prices undated');
   await expect(page.locator('#dataFreshness')).toContainText('Scenario baseline');
   await page.locator('#accordion-time .accordion-summary').click();
   await expect(page.locator('.year-slider-hint')).toContainText('circles grow');
   await engage(page);
   await page.locator('#langTr').click();
-  await expect(page.locator('#dataFreshness')).toContainText('Veriler');
+  await expect(page.locator('#dataFreshness')).toContainText('Harita kontrolü');
+  await expect(page.locator('#dataFreshness')).toContainText('Fiyat tarihi bilinmiyor');
   await expect(page.locator('.year-slider-hint')).toContainText('daireler');
 });
 
 test('clear JSON-load error message tells visitors to refresh', async ({ page }) => {
-  await page.route('**/data/zones.json?rev=b35a571', route => route.fulfill({ status: 503, body: 'temporary failure' }));
+  await page.route('**/data/zones.json*', route => route.fulfill({ status: 503, body: 'temporary failure' }));
   await page.goto('./?cache=e2e-data-error#lang=en');
   await expect(page.locator('#mapStatus')).toHaveClass(/error/);
   await expect(page.locator('#mapStatus')).toContainText('couldn’t load');
@@ -475,10 +527,11 @@ test('zone selection shows JSON-backed content and proof cards', async ({ page }
   await page.goto('./?cache=e2e-zone#z=whitecity&y=2026&lang=en');
   await waitForMap(page);
   await expect(page.locator('#zoneBrief')).toBeVisible();
-  await expect(page.locator('#zoneBrief')).toContainText('$2,500–4,000/m² new-build');
-  await expect(page.locator('#zoneBrief')).toContainText('+140% scenario');
+  await expect(page.locator('#zoneBrief')).toContainText('$2,500–$4,000 / m²');
+  await expect(page.locator('#zoneBrief')).toContainText('+35% scenario');
   await expect(page.locator('#zoneBrief')).toContainText('How sure is this?');
-  await expect(page.locator('#zoneBrief')).toContainText('Where this comes from:');
+  await expect(page.locator('#zoneBrief')).toContainText('Project sources');
+  await expect(page.locator('#zoneBrief')).toContainText('price change comes from the assumptions');
 });
 
 test('zone details show evidence-linked qualitative factors without changing scenario output', async ({ page }) => {
@@ -504,6 +557,7 @@ test('market-context factors stay visibly unknown instead of implying a local pr
     await page.goto(`./?cache=e2e-release2-unknown-${zoneId}#z=${zoneId}&y=2026&lang=en`);
     await waitForMap(page);
     await expect(page.locator('#factorLedger')).toContainText('Evidence gap');
+    await expect(page.locator('.evidence-status')).toHaveText('Citywide report · 2026-05-01');
     await expect(page.locator('.factor-card[data-factor-role="unknown"]')).toContainText('citywide context');
     await expect(page.locator('.factor-card[data-factor-role="unknown"]')).not.toContainText('fastest-rising');
   }
@@ -564,10 +618,10 @@ test('mobile selected place starts concise and can reveal full details', async (
 
   await expect(page.locator('#v2ZoneDrawer')).toHaveClass(/is-collapsed/);
   await expect(page.locator('#zoneQuickSummary')).toBeVisible();
-  await expect(page.locator('#zoneQuickSummary')).toContainText('Current price');
-  await expect(page.locator('#zoneQuickSummary')).toContainText('$2,500–4,000/m² new-build');
-  await expect(page.locator('#zoneQuickSummary')).toContainText('Possible upside under this scenario');
-  await expect(page.locator('#zoneQuickSummary')).toContainText('+140%');
+  await expect(page.locator('#zoneQuickSummary')).toContainText('Illustrative price');
+  await expect(page.locator('#zoneQuickSummary')).toContainText('$2,500–$4,000 / m²');
+  await expect(page.locator('#zoneQuickSummary')).toContainText('Price change under this scenario');
+  await expect(page.locator('#zoneQuickSummary')).toContainText('+35%');
   await expect(page.locator('#zoneQuickSummary')).toContainText('Main risk');
   await expect(page.locator('#zoneQuickSummary')).toContainText('Evidence strength');
   await expect(page.locator('#panelDetailsTitle')).toBeHidden();
@@ -590,8 +644,8 @@ test('zone source insight switches to Turkish', async ({ page }) => {
   await waitForMap(page);
   await engage(page);
   await page.locator('#langTr').click();
-  await expect(page.locator('#zoneBrief')).toContainText('Bu rakamın kaynağı:');
-  await expect(page.locator('#zoneBrief')).toContainText('garanti değildir');
+  await expect(page.locator('#zoneBrief')).toContainText('Kaynaklar çevrede');
+  await expect(page.locator('#zoneBrief')).toContainText('varsayımlara dayanır');
 });
 
 test('EN and TR switch visible map language', async ({ page }) => {
@@ -629,8 +683,8 @@ test('Turkish tools keep planner, scenario, shortlist, and source copy localized
 
   await page.locator('#accordion-scenarios .accordion-summary').click();
   const scenarios = page.locator('#accordion-scenarios');
-  await expect(scenarios).toContainText('örnek büyüme duyarlılığı');
-  await expect(scenarios).not.toContainText('illustrative growth sensitivity');
+  await expect(scenarios).toContainText('örnek fiyat değişimi');
+  await expect(scenarios).not.toContainText('illustrative price change');
 
   await page.locator('#accordion-planner .accordion-summary').click();
   const planner = page.locator('#accordion-planner');
@@ -676,8 +730,8 @@ test('English tool copy preserves punctuation and square-metre units', async ({ 
   const response = await request.get('./data/content.json');
   const content = await response.json();
   expect(content.en.sections.time.title).toBe('Watch the decade: 2026–2036');
-  expect(content.en.sections.deal.description).toBe('Enter an asking price and size for a plain-words comparison with the area’s rough range.');
-  expect(content.en.sections.deal.whatThisMeans).toBe('A cheap result is a prompt to ask why—not a signal to buy.');
+  expect(content.en.sections.deal.description).toBe('Enter the asking price and size to compare the listing’s price per m² with an illustrative range.');
+  expect(content.en.sections.deal.whatThisMeans).toBe('A low price can reflect the property’s condition, location or legal status.');
   expect(content.en.sections.sources.description).toBe('Understand where the map comes from and what it can—and cannot—tell you.');
   expect(content.en.labels.size).toBe('Size (m²)');
 });
@@ -724,6 +778,67 @@ test('deal checker returns a verdict', async ({ page }) => {
   await page.locator('#dealCheck').click();
   await expect(page.locator('#dealResult')).not.toBeEmpty();
   await expect(page.locator('#dealResult')).toContainText(/rough|price|range|deal/i);
+});
+
+test('deal checker removes stale results when the listing or zone changes', async ({ page }) => {
+  await page.goto('./?cache=e2e-deal-edit#z=whitecity&lang=en');
+  await waitForMap(page);
+  await page.locator('#accordion-deal .accordion-summary').click();
+  const result = page.locator('#dealResult');
+  await page.locator('#dealPrice').fill('200000');
+  await page.locator('#dealArea').fill('70');
+  await page.locator('#dealCheck').click();
+  await expect(result).toContainText('$270,000');
+  await page.locator('#dealZone').selectOption('khirdalan');
+  await expect(result).toBeEmpty();
+  await page.locator('#dealCheck').click();
+  await expect(result).toContainText('$265,000');
+  await page.locator('#dealPrice').fill('40000');
+  await expect(result).toBeEmpty();
+  await page.locator('#dealCheck').click();
+  await expect(result).toContainText('$53,000');
+  await page.locator('#dealArea').fill('80');
+  await expect(result).toBeEmpty();
+});
+
+test('deal checker keeps the manual area and recalculates across scenario and language changes', async ({ page }) => {
+  await page.goto('./?cache=e2e-deal-draft#z=whitecity&lang=en');
+  await waitForMap(page);
+  const toggle = page.locator('#accordion-deal .accordion-summary');
+  await toggle.click();
+  await page.locator('#dealZone').selectOption('zikh');
+  await page.locator('#dealPrice').fill('60000');
+  await page.locator('#dealArea').fill('100');
+  await page.locator('#dealCheck').click();
+  await expect(page.locator('#dealResult')).toContainText('$79,500');
+  await page.locator('#accordion-scenarios .accordion-summary').click();
+  await page.locator('#scenarioOil').selectOption('bad');
+  await toggle.click();
+  await expect(page.locator('#dealResult')).toContainText('$63,600');
+  await engage(page);
+  await page.locator('#langTr').click();
+  await expect(page.locator('#dealZone')).toHaveValue('zikh');
+  await expect(page.locator('#dealPrice')).toHaveValue('60000');
+  await expect(page.locator('#dealArea')).toHaveValue('100');
+  await expect(page.locator('#dealResult')).toContainText('$63.600');
+  await page.evaluate(() => window.identifyLocation({ lng: 49.755, lat: 40.455 }, null));
+  await expect(page.locator('#dealZone')).toHaveValue('khirdalan');
+  await expect(page.locator('#dealResult')).toBeEmpty();
+});
+
+test('deal checker requires an explicit area for a location outside the mapped zones', async ({ page }) => {
+  await page.goto('./?cache=e2e-deal-uncovered#z=whitecity&lang=en');
+  await waitForMap(page);
+  await page.evaluate(() => window.identifyLocation({ lng: 49.20, lat: 40.70 }, null));
+  await page.locator('#accordion-deal .accordion-summary').click();
+  await expect(page.locator('#dealZone')).toHaveValue('');
+  await page.locator('#dealPrice').fill('60000');
+  await page.locator('#dealArea').fill('100');
+  await page.locator('#dealCheck').click();
+  await expect(page.locator('#dealResult')).toHaveText('Choose an area');
+  await page.locator('#dealZone').selectOption('zikh');
+  await page.locator('#dealCheck').click();
+  await expect(page.locator('#dealResult')).toContainText('$79,500');
 });
 
 test('deep link opens the correct zone, year, and language', async ({ page }) => {
@@ -816,23 +931,27 @@ test('scenario calculator uses the explicit growth value for Zikh', async ({ pag
   await page.goto('./?cache=e2e-scenario-growth#z=zikh&y=2026&lang=en');
   await waitForMap(page);
   await expect(page.locator('#panelTitle')).toHaveText('Zikh (Zığ)');
-  await expect(page.locator('#zoneBrief')).toContainText('+130% tracks Hovsan');
+  await expect(page.locator('#zoneBrief')).toContainText('+32.5% scenario');
   await page.locator('#accordion-scenarios .accordion-summary').click();
   await page.locator('#scenarioOil').selectOption('bad');
-  await expect(page.locator('#scenarioOutput')).toContainText('Zikh (Zığ): 105%');
+  await expect(page.locator('#scenarioOutput')).toContainText('Zikh (Zığ): 6%');
+  await page.locator('#scenarioOil').selectOption('norm');
+  await page.locator('#scenarioMarket').selectOption('upside');
+  await expect(page.locator('#scenarioResultValue')).toHaveText('130%');
+  await expect(page.locator('#zoneBrief')).toContainText('+130% tracks Hovsan');
 });
 
 test('weak manat scenario changes the illustrative USD sensitivity', async ({ page }) => {
   await page.goto('./?cache=e2e-scenario-currency#z=whitecity&y=2026&lang=en');
   await waitForMap(page);
   await page.locator('#accordion-scenarios .accordion-summary').click();
-  await expect(page.locator('#scenarioOutput')).toContainText('White City / Khatai: 140%');
+  await expect(page.locator('#scenarioOutput')).toContainText('White City / Khatai: 35%');
   await page.locator('#scenarioCurrency').selectOption('weak');
-  await expect(page.locator('#scenarioOutput')).toContainText('White City / Khatai: 110%');
-  await expect(page.locator('#scenarioOutput')).not.toContainText('White City / Khatai: 140%');
+  await expect(page.locator('#scenarioOutput')).toContainText('White City / Khatai: 8%');
+  await expect(page.locator('#scenarioOutput')).not.toContainText('White City / Khatai: 35%');
   await expect(page.locator('#accordion-scenarios .tool-card:nth-child(2) > .tool-note')).toContainText('20% illustrative USD-value adjustment');
   await page.locator('#scenarioCurrency').selectOption('stable');
-  await expect(page.locator('#scenarioOutput')).toContainText('White City / Khatai: 140%');
+  await expect(page.locator('#scenarioOutput')).toContainText('White City / Khatai: 35%');
 });
 
 test('scenario breakdown exposes the editorial baseline and exact fixed modifiers', async ({ page }) => {
@@ -845,60 +964,119 @@ test('scenario breakdown exposes the editorial baseline and exact fixed modifier
     cur: 'weak'
   }));
 
+  expect(breakdown.market).toBe('guarded');
   expect(breakdown.baseGrowth).toBe(140);
+  expect(breakdown.startingGrowth).toBe(35);
   expect(breakdown.modifiers).toEqual({
     oil: { option: 'bad', multiplier: 0.8 },
     infra: { option: 'late', multiplier: 0.72 },
     cur: { option: 'weak', multiplier: 0.8 }
   });
-  expect(breakdown.rawGrowth).toBeCloseTo(64.512, 6);
-  expect(breakdown.roundedGrowth).toBe(65);
-  expect(breakdown.roundingIncrement).toBe(5);
+  expect(breakdown.rawGrowth).toBeCloseTo(-37.792, 6);
+  expect(breakdown.roundedGrowth).toBe(-37.8);
+  expect(breakdown.roundingIncrement).toBe(0.1);
+});
+
+test('flat and falling markets agree across the brief, calculator, shortlist, map and listing', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./?cache=e2e-scenario-markets&testHooks=1#z=whitecity&y=2036&lang=en');
+  await waitForMap(page);
+  await page.locator('#zoneBrief [data-zone-star]').click();
+  await page.locator('#accordion-deal .accordion-summary').click();
+  await page.locator('#dealPrice').fill('200000');
+  await page.locator('#dealArea').fill('70');
+  await page.locator('#dealCheck').click();
+  await page.locator('#accordion-scenarios .accordion-summary').click();
+  const comparison = page.locator('.comparison-desktop [data-comparison-criterion="sensitivity"] [data-zone-id="whitecity"]');
+  for (const [market, growth, change, value] of [
+    ['flat', 0, '0%', '$200,000'],
+    ['downturn', -20, '−20%', '$160,000'],
+    ['crash', -40, '−40%', '$120,000']
+  ]) {
+    await page.locator('#scenarioMarket').selectOption(market);
+    await expect(page.locator('#scenarioResultValue')).toHaveText(change);
+    await expect(page.locator('.brief-metrics')).toContainText(change + ' scenario');
+    await expect(page.locator('.brief-metrics')).not.toContainText('+' + change);
+    await expect(comparison).toContainText(' · ' + change + ' ');
+    await expect(page.locator('.case-comparison [aria-current="true"] strong')).toHaveText(change);
+    await expect(page.locator('#dealSale')).toHaveText(value);
+    const layers = await page.evaluate(() => window.__V3TestHooks.getLayerFeatures());
+    const investment = layers.investments.find(z => z.id === 'whitecity');
+    expect(investment.scenarioGrowth).toBe(growth);
+    expect(investment.radius).toBeCloseTo(15 * (1 + growth / 100));
+    expect(layers.heat.find(z => z.id === 'whitecity').growthPct).toBe(growth);
+  }
+});
+
+test('all 16 zones can lose value under adverse oil, infrastructure and currency assumptions', async ({ page }) => {
+  await page.goto('./?cache=e2e-scenario-adverse&testHooks=1#y=2036&lang=en&market=guarded&oil=bad&infra=late&cur=weak');
+  await waitForMap(page);
+  const layers = await page.evaluate(() => window.__V3TestHooks.getLayerFeatures());
+  expect(layers.investments).toHaveLength(16);
+  for (const zone of layers.investments) {
+    expect(zone.scenarioGrowth, zone.id).toBeLessThan(0);
+    expect(zone.scenarioGrowth, zone.id).toBeGreaterThan(-100);
+    expect(layers.heat.find(z => z.id === zone.id).growthPct).toBe(zone.scenarioGrowth);
+  }
 });
 
 test('scenario selections load from and round-trip through the shareable hash', async ({ page }) => {
-  await page.goto('./?cache=e2e-scenario-hash#z=whitecity&y=2026&lang=en&oil=bad&infra=late&cur=weak');
+  await page.goto('./?cache=e2e-scenario-hash#z=whitecity&y=2026&lang=en&market=downturn&oil=bad&infra=late&cur=weak');
   await waitForMap(page);
   await page.locator('#accordion-scenarios .accordion-summary').click();
+  await expect(page.locator('#scenarioMarket')).toHaveValue('downturn');
   await expect(page.locator('#scenarioOil')).toHaveValue('bad');
   await expect(page.locator('#scenarioInfra')).toHaveValue('late');
   await expect(page.locator('#scenarioCurrency')).toHaveValue('weak');
-  await expect(page.locator('#scenarioOutput')).toContainText('65%');
+  await expect(page.locator('#scenarioResultValue')).toHaveText('−63.1%');
 
+  await page.locator('#scenarioMarket').selectOption('crash');
   await page.locator('#scenarioOil').selectOption('good');
+  await page.locator('#scenarioInfra').selectOption('cancelled');
+  await expect(page).toHaveURL(/market=crash/);
   await expect(page).toHaveURL(/oil=good/);
-  await expect(page).toHaveURL(/infra=late/);
+  await expect(page).toHaveURL(/infra=cancelled/);
   await expect(page).toHaveURL(/cur=weak/);
+  await page.reload();
+  await waitForMap(page);
+  await expect(page.locator('#scenarioMarket')).toHaveValue('crash');
+  await expect(page.locator('#scenarioInfra')).toHaveValue('cancelled');
+  await expect(page.locator('#scenarioResultValue')).toHaveText('−66.9%');
 });
 
-test('invalid scenario hash values fall back to existing defaults', async ({ page }) => {
-  await page.goto('./?cache=e2e-scenario-invalid#z=whitecity&y=2026&lang=en&oil=extreme&infra=never&cur=unknown');
+test('invalid scenario hash values fall back to guarded defaults', async ({ page }) => {
+  await page.goto('./?cache=e2e-scenario-invalid#z=whitecity&y=2026&lang=en&market=unknown&oil=extreme&infra=never&cur=unknown');
   await waitForMap(page);
   await page.locator('#accordion-scenarios .accordion-summary').click();
+  await expect(page.locator('#scenarioMarket')).toHaveValue('guarded');
   await expect(page.locator('#scenarioOil')).toHaveValue('norm');
   await expect(page.locator('#scenarioInfra')).toHaveValue('on');
   await expect(page.locator('#scenarioCurrency')).toHaveValue('stable');
-  await expect(page.locator('#scenarioOutput')).toContainText('140%');
+  await expect(page.locator('#scenarioResultValue')).toHaveText('35%');
 });
 
-test('legacy hashes without scenario fields preserve existing defaults', async ({ page }) => {
+test('legacy hashes without scenario fields use guarded defaults', async ({ page }) => {
   await page.goto('./?cache=e2e-scenario-legacy#z=whitecity&y=2026&lang=en&heat=0&metro=1');
   await waitForMap(page);
   await page.locator('#accordion-scenarios .accordion-summary').click();
+  await expect(page.locator('#scenarioMarket')).toHaveValue('guarded');
   await expect(page.locator('#scenarioOil')).toHaveValue('norm');
   await expect(page.locator('#scenarioInfra')).toHaveValue('on');
   await expect(page.locator('#scenarioCurrency')).toHaveValue('stable');
+  await expect(page.locator('#scenarioResultValue')).toHaveText('35%');
 });
 
 test('fixed Turkish entry preserves scenario hash values while overriding language', async ({ page }) => {
-  await page.goto('./tr/?cache=e2e-scenario-fixed-tr#z=whitecity&y=2026&lang=en&oil=bad&infra=late&cur=weak');
+  await page.goto('./tr/?cache=e2e-scenario-fixed-tr#z=whitecity&y=2026&lang=en&market=guarded&oil=bad&infra=late&cur=weak');
   await waitForMap(page);
   await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
   await page.locator('#accordion-scenarios .accordion-summary').click();
+  await expect(page.locator('#scenarioMarket')).toHaveValue('guarded');
   await expect(page.locator('#scenarioOil')).toHaveValue('bad');
   await expect(page.locator('#scenarioInfra')).toHaveValue('late');
   await expect(page.locator('#scenarioCurrency')).toHaveValue('weak');
-  await expect(page.locator('#scenarioOutput')).toContainText('%65');
+  await expect(page.locator('#scenarioResultValue')).toHaveText('−%37,8');
+  await expect(page.locator('.brief-metrics')).toContainText('−%37,8');
 });
 
 test('scenario output explains its editorial baseline, modifiers, rounding, and limitation', async ({ page }) => {
@@ -907,12 +1085,17 @@ test('scenario output explains its editorial baseline, modifiers, rounding, and 
   await page.locator('#accordion-scenarios .accordion-summary').click();
   const breakdown = page.locator('#scenarioBreakdown');
   await expect(breakdown).toHaveAttribute('data-scenario-base', '140');
-  await expect(breakdown).toHaveAttribute('data-scenario-result', '65');
+  await expect(breakdown).toHaveAttribute('data-scenario-result', '-37.8');
   await expect(breakdown).toContainText('Editorial scenario baseline');
+  await expect(breakdown.locator('[data-scenario-group="market"] strong')).toHaveText('+35%');
+  await expect(breakdown).toContainText('−4.6%');
+  await expect(page.locator('.case-comparison [data-market]')).toHaveCount(5);
+  await expect(page.locator('.case-comparison [data-market="guarded"] strong')).toHaveText('−37.8%');
+  await expect(page.locator('.case-comparison [data-market="flat"] strong')).toHaveText('−53.9%');
   await expect(breakdown).toContainText('×0.80');
   await expect(breakdown).toContainText('×0.72');
-  await expect(breakdown).toContainText('Rounded to the nearest 5 percentage points');
-  await expect(breakdown).toContainText('not a valuation or forecast');
+  await expect(breakdown).toContainText('Rounded to the nearest 0.1 percentage point');
+  await expect(breakdown).toContainText('cannot provide a valuation or forecast');
 
   await engage(page);
   await page.locator('#langTr').click();
@@ -925,13 +1108,13 @@ test('sources disclose the scenario method in both languages', async ({ page }) 
   await waitForMap(page);
   await page.locator('#accordion-sources .accordion-summary').click();
   await expect(page.locator('.scenario-methodology')).toContainText('editorial growth assumption');
-  await expect(page.locator('.scenario-methodology')).toContainText('does not statistically derive');
+  await expect(page.locator('.scenario-methodology')).toContainText('whole 2036 price');
   await expect(page.locator('.scenario-methodology')).toContainText('not trained on property transactions');
 
   await engage(page);
   await page.locator('#langTr').click();
   await expect(page.locator('.scenario-methodology')).toContainText('editoryal bir büyüme varsayımı');
-  await expect(page.locator('.scenario-methodology')).toContainText('istatistiksel olarak üretmez');
+  await expect(page.locator('.scenario-methodology')).toContainText('2036 fiyatının tamamına');
 });
 
 test('Zikh deal checker uses the explicit scenario growth in its dollar output', async ({ page }) => {
@@ -946,16 +1129,16 @@ test('Zikh deal checker uses the explicit scenario growth in its dollar output',
 
   await page.goto('./?cache=e2e-zikh-deal#z=zikh&y=2026&lang=en');
   await waitForMap(page);
-  await checkDeal('$138,000');
+  await checkDeal('$79,500');
 
   await page.locator('#accordion-scenarios .accordion-summary').click();
   await page.locator('#scenarioOil').selectOption('bad');
-  await checkDeal('$123,000');
+  await checkDeal('$63,600');
 
   await page.locator('#accordion-scenarios .accordion-summary').click();
   await page.locator('#scenarioOil').selectOption('norm');
   await page.locator('#scenarioInfra').selectOption('late');
-  await checkDeal('$117,000');
+  await checkDeal('$57,240');
 });
 
 test('a valid seventeenth zone still hydrates the investment layer', async ({ page }) => {
@@ -978,7 +1161,9 @@ test('a valid seventeenth zone still hydrates the investment layer', async ({ pa
   await page.goto('./?cache=e2e-seventeenth-zone');
   await waitForMap(page);
   await page.locator('#accordion-deal .accordion-summary').click();
-  await expect(page.locator('#dealZone option')).toHaveCount(17);
+  await expect(page.locator('#dealZone')).toHaveValue('');
+  await expect(page.locator('#dealZone option:enabled')).toHaveCount(17);
+  await expect(page.locator('#buyerComparison')).toBeHidden();
 });
 
 test('an empty zone payload surfaces localized validation copy and logs its diagnostic', async ({ page }) => {
@@ -1081,7 +1266,7 @@ test('Turkish entry fallback remains valid UTF-8 when content omits it', async (
   });
   await page.goto('./?cache=e2e-tr-entry-fallback#z=whitecity&lang=tr');
   await waitForMap(page);
-  await expect(page.locator('#zoneBrief')).toContainText('Bugünkü giriş');
+  await expect(page.locator('#zoneBrief')).toContainText('Örnek fiyat');
   await expect(page.locator('#zoneBrief')).not.toContainText('Bug?nk? giri?');
 });
 
@@ -1093,7 +1278,8 @@ test('city snapshot exposes the current project and evidence status totals', asy
   await expect(story).toHaveAttribute('data-done-projects', '14');
   await expect(story).toHaveAttribute('data-funded-projects', '10');
   await expect(story).toHaveAttribute('data-planned-projects', '23');
-  await expect(story).toHaveAttribute('data-operational-evidence', '9');
+  // The two references to the AQP market report are not built projects.
+  await expect(story).toHaveAttribute('data-operational-evidence', '7');
   await expect(story).toHaveAttribute('data-contracted-evidence', '2');
   await expect(story).toHaveAttribute('data-programmed-evidence', '6');
   await expect(story).toHaveAttribute('data-private-plan-evidence', '2');
@@ -1147,17 +1333,32 @@ test('click-to-identify returns a district and metro distance', async ({ page })
   await expect(page.locator('#stationMetric')).toHaveText(/\d+(\.\d+)?\s*(m|km)/);
 });
 
-test('first map click reveals essential controls for pointer users', async ({ page }) => {
+test('essential controls work from the first screen and a tap links to place details', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('./?cache=e2e-map-engagement#y=2026&lang=en');
   await waitForMap(page);
   await expect(page.locator('body')).not.toHaveClass(/engaged/);
 
+  for (const id of ['placeSearch', 'yearSelect', 'langTr', 'layersToggle']) {
+    const control = page.locator('#' + id);
+    await expect(control).toBeInViewport();
+    await control.click({ trial: true });
+  }
+  await expect(page.locator('body')).not.toHaveClass(/engaged/);
   const map = page.locator('#v2Map canvas');
   const box = await map.boundingBox();
   await map.click({ position: { x: box.width / 2, y: box.height / 2 } });
 
   await expect(page.locator('body')).toHaveClass(/engaged/);
+  const jump = page.locator('#selectionJump');
+  await expect(jump).toBeInViewport();
+  const credits = await page.locator('.maplibregl-ctrl-attrib').boundingBox();
+  const boxJump = await jump.boundingBox();
+  expect(boxJump.y + boxJump.height).toBeLessThanOrEqual(credits.y);
+  await jump.click();
+  await expect(page.locator('#v2ZoneDrawer')).toBeFocused();
+  await expect(page.locator('#panelTitle')).toBeInViewport();
+  await page.locator('[data-tool="map"]').click();
   await page.locator('#placeSearch').click();
   await expect(page.locator('#placeSearch')).toBeFocused();
   await page.locator('#layersToggle').click();
@@ -1181,8 +1382,23 @@ test('nearest metro and year snapshots exclude future duplicate stations', async
   await expect(page.locator('#cityStory')).toHaveAttribute('data-planned-stations', '2');
 });
 
+test('nearest metro follows the year selector and timeline without reselecting the zone', async ({ page }) => {
+  await page.goto('./?cache=e2e-metro-change#z=airport&y=2036&lang=en');
+  await waitForMap(page);
+  const station = page.locator('#stationMetric');
+  await expect(station).toHaveText('Circular North · 0 m');
+
+  await page.locator('#yearSelect').selectOption('2032');
+  await expect(station).toHaveText('Koroğlu metro stansiyası · 5.8 km');
+
+  await page.locator('#accordion-time .accordion-summary').click();
+  await page.locator('#timeYear').press('ArrowRight');
+  await expect(page.locator('#yearSelect')).toHaveValue('2033');
+  await expect(station).toHaveText('Circular North · 0 m');
+});
+
 test('buyer profile separates unaffordable matches from reachable planner results', async ({ page }) => {
-  await page.goto('./?cache=e2e-buyer-profile#lang=en');
+  await page.goto('./?cache=e2e-buyer-profile#z=lokbatan&lang=en');
   await waitForMap(page);
   await page.locator('#accordion-planner .accordion-summary').click();
   await page.locator('#profileSelect').selectOption('safe');
@@ -1196,6 +1412,18 @@ test('buyer profile separates unaffordable matches from reachable planner result
   await expect(page.locator('#plannerOutOfReach')).toContainText('$40,000');
   await expect(page.locator('#plannerResults')).not.toContainText('White City');
   await expect(page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('baku2036-v2-shortlist') || '{}')).sort())).resolves.toEqual(['khirdalan', 'khojasan', 'lokbatan']);
+  await expect(page.locator('[data-zone-star="lokbatan"]')).toHaveText('Remove from shortlist');
+  await page.locator('#accordion-shortlist .accordion-summary').click();
+  const comparison = page.locator('#shortlistComparison');
+  await expect(comparison).toBeVisible();
+  await expect(comparison.locator('.comparison-desktop .comparison-place')).toHaveCount(3);
+  for (const place of ['Lokbatan', 'Khirdalan', 'Khojasan']) {
+    await expect(comparison).toContainText(place);
+  }
+  const amount = comparison.locator('.comparison-desktop [data-shortlist-amount="lokbatan"]');
+  await amount.fill('12500');
+  await amount.blur();
+  await expect(page.locator('#accordion-shortlist-body')).toContainText('$12,500');
 });
 
 test('land planner output explains its rough midpoint estimate', async ({ page }) => {
@@ -1453,8 +1681,8 @@ test('shortlist comparison uses localized criteria in Turkish', async ({ page })
   const comparison = page.locator('#shortlistComparison');
   await expect(comparison).toBeVisible();
   await expect(page.locator('#accordion-shortlist')).toContainText('Aynı bilgileri kayıtlı en fazla üç yer için karşılaştırın');
-  for (const label of ['Kaba giriş aralığı', 'Mülk türü', 'Ana fırsat', 'Ana risk', 'Kanıt durumu', 'Kritik bağımlılık', 'Senaryo duyarlılığı']) await expect(comparison).toContainText(label);
-  await expect(comparison).not.toContainText('Rough entry range');
+  for (const label of ['Örnek fiyat aralığı', 'Mülk türü', 'Ana fırsat', 'Ana risk', 'Kanıt durumu', 'Kritik bağımlılık', 'Senaryo duyarlılığı']) await expect(comparison).toContainText(label);
+  await expect(comparison).not.toContainText('Illustrative price range');
   await expect(comparison).not.toContainText('Main risk');
 });
 
@@ -1477,4 +1705,525 @@ test('layer controls stay collapsed behind one Layers toggle on desktop and mobi
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await expect(menu).toBeHidden();
   }
+});
+
+test('cash purchase separates nominal profits from losses in real dollars and preserves cost inputs', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./?cache=e2e-costs#z=whitecity&lang=en&market=flat');
+  await waitForMap(page);
+  const deal = page.locator('#accordion-deal .accordion-summary');
+  await deal.click();
+  await page.locator('#dealPrice').fill('100000');
+  await page.locator('#dealArea').fill('50');
+  await page.locator('#dealCosts summary').click();
+  const inputs = { Inflation: 3, Yield: 5, Vacancy: 20, Maintenance: 800, Taxes: 200,
+    PurchaseCosts: 1000, Renovation: 5000, Discount: 10, SellingCosts: 5 };
+  for (const [key, value] of Object.entries(inputs)) await page.locator('#deal' + key).fill(String(value));
+  await page.locator('#dealCheck').click();
+  await expect(page.locator('#dealUpfront')).toHaveText('$106,000');
+  await expect(page.locator('#dealScenario')).toHaveText('Flat · 2026–2036 · 0% USD');
+  await expect(page.locator('#dealAnnualCash')).toHaveText('$3,000');
+  await expect(page.locator('#dealNetSale')).toHaveText('$85,500');
+  await expect(page.locator('#dealNetProfit')).toHaveText('$9,500');
+  await expect(page.locator('#dealRealProfit')).toHaveText('-$16,789');
+  await page.locator('#accordion-scenarios .accordion-summary').click();
+  await page.locator('#scenarioMarket').selectOption('crash');
+  await deal.click();
+  await expect(page.locator('#dealInflation')).toHaveValue('3');
+  await expect(page.locator('#dealSale')).toHaveText('$60,000');
+  await expect(page.locator('#dealScenario')).toHaveText('Crash · 2026–2036 · −40% USD');
+  await expect(page.locator('#dealNetProfit')).toHaveText('-$24,700');
+  await page.locator('#dealVacancy').fill('101');
+  await expect(page.locator('#dealResult')).toBeEmpty();
+  await page.locator('#dealCheck').click();
+  await expect(page.locator('#dealResult .inline-warning')).toBeVisible();
+  await page.locator('#dealVacancy').fill('100');
+  await page.locator('#dealCheck').click();
+  await expect(page.locator('#dealAnnualCash')).toHaveText('-$1,000');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+test('Mohammadi shows one land price range in the brief and shortlist in both languages', async ({ page }) => {
+  await page.goto('./?cache=e2e-market-range#z=mohammadi&lang=en');
+  await waitForMap(page);
+  await page.locator('#zoneBrief [data-zone-star]').click();
+  await page.locator('#accordion-shortlist .accordion-summary').click();
+
+  for (const language of ['en', 'tr']) {
+    if (language === 'tr') {
+      await engage(page);
+      await page.locator('#langTr').click();
+    }
+    await expect(page.locator('html')).toHaveAttribute('lang', language);
+    for (const selector of ['#zoneDetailContent', '#shortlistComparison']) {
+      const section = page.locator(selector);
+      await expect(section).toBeVisible();
+      await expect(section).toContainText('$15–$35 / m²');
+      await expect(section).not.toContainText(/20\s*[–-]\s*\$?25/);
+    }
+  }
+});
+
+test('the deal checker compares the asking price per m² against inclusive land range endpoints', async ({ page }) => {
+  await page.goto('./?cache=e2e-market-endpoints#z=mohammadi&lang=en');
+  await waitForMap(page);
+  await page.locator('#accordion-deal .accordion-summary').click();
+  const reference = page.locator('#dealReference');
+  await expect(reference).toContainText('$15–$35 / m²');
+  await expect(reference).toContainText(/land/i);
+  await page.locator('#dealArea').fill('100');
+  for (const [perM2, position] of [[14, 'below'], [15, 'within'], [35, 'within'], [36, 'above']]) {
+    await page.locator('#dealPrice').fill(String(perM2 * 100));
+    await page.locator('#dealCheck').click();
+    await expect(page.locator('#dealResult')).toContainText('$' + perM2 + ' / m²');
+    await expect(page.locator('#dealResult')).toContainText(position + ' the');
+  }
+});
+
+test('invalid or missing prices leave cash flows available without an invented range or budget match', async ({ page }) => {
+  await page.route('**/data/zones.json*', async route => {
+    const response = await route.fetch();
+    const zones = await response.json();
+    const whiteCity = zones.find(zone => zone.id === 'whitecity');
+    whiteCity.med = [4000, 2500];
+    delete whiteCity.mint;
+    delete zones.find(zone => zone.id === 'yasamal').med;
+    await route.fulfill({ response, json: zones });
+  });
+  await page.goto('./?cache=e2e-market-unknown#z=whitecity&lang=en&market=flat');
+  await waitForMap(page);
+  await page.locator('#accordion-deal .accordion-summary').click();
+  await page.locator('#dealPrice').fill('60000');
+  await page.locator('#dealArea').fill('100');
+  for (const zoneId of ['whitecity', 'yasamal']) {
+    await page.locator('#dealZone').selectOption(zoneId);
+    await page.locator('#dealCheck').click();
+    await expect(page.locator('#dealReference')).toContainText('No price range');
+    await expect(page.locator('#dealResult')).not.toContainText(/(below|above|within) the/i);
+    await expect(page.locator('#dealSale')).toHaveText('$60,000');
+  }
+  await page.locator('#accordion-planner .accordion-summary').click();
+  await page.locator('#budgetRange').press('End');
+  await expect(page.locator('#plannerResults')).not.toContainText('White City');
+  await expect(page.locator('#plannerUnknown')).toContainText('White City');
+});
+
+test('buyer examples separate asking and sale samples by area and never change the scenario', async ({ page }) => {
+  await page.goto('./?cache=e2e-comparables#z=whitecity&lang=en&market=flat');
+  await waitForMap(page);
+  await page.locator('#accordion-deal .accordion-summary').click();
+  await page.locator('#dealPrice').fill('210000');
+  await page.locator('#dealArea').fill('70');
+  await page.locator('#dealCheck').click();
+  const summary = page.locator('#sampleSummary');
+  const prices = page.locator('[data-unit-price]');
+  await prices.nth(0).fill('3000');
+  await prices.nth(1).fill('1999.50');
+  await expect(summary).toContainText('at least 3');
+  await prices.nth(2).fill('2500');
+  await expect(summary).toContainText('this month or a past month');
+  await page.locator('#sampleMonth').fill('2025-02');
+  await expect(summary).toContainText('Asking prices · 2025-02 · 3 examples');
+  await expect(summary).toContainText('Median $2,500 / m²');
+  await expect(summary).toContainText('+20%');
+  await prices.nth(3).fill('0');
+  await expect(summary).toContainText('positive USD');
+  await prices.nth(3).fill('2700');
+  await expect(summary).toContainText('Median $2,600 / m²');
+  await page.locator('#sampleBasis').selectOption('sale');
+  await expect(prices.first()).toHaveValue('');
+  await expect(page.locator('#sampleMonth')).toHaveValue('');
+  await expect(summary).not.toContainText('$2,600');
+  await page.locator('#sampleMonth').fill('2025-03');
+  for (const [i, p] of ['1700', '2200', '2600'].entries()) await prices.nth(i).fill(p);
+  await expect(summary).toContainText('Completed sales · 2025-03 · 3 examples');
+  await expect(summary).toContainText('Median $2,200');
+  await expect(page.locator('#dealSale')).toHaveText('$210,000');
+  await page.locator('#dealZone').selectOption('mohammadi');
+  await expect(prices.first()).toHaveValue('');
+  await page.locator('#dealZone').selectOption('whitecity');
+  await expect(summary).toContainText('Median $2,200');
+  await page.locator('#sampleBasis').selectOption('asking');
+  await expect(summary).toContainText('Median $2,600');
+  await engage(page);
+  await page.locator('#langTr').click();
+  await expect(summary).toContainText('İlan fiyatları · 2025-02 · 4 emsal');
+  await expect(summary).toContainText('Medyan $2.600');
+  await page.locator('#dealPrice').fill('182000');
+  await expect(summary).toContainText('farkı %0');
+  expect(page.url()).not.toContain('1999.50');
+  expect(await page.evaluate(() => JSON.stringify([localStorage, sessionStorage]))).not.toContain('1999.50');
+  await page.reload();
+  await waitForMap(page);
+  await expect(prices.first()).toHaveValue('');
+});
+
+test('market sources distinguish review dates from pricing evidence and suppress bare land yields', async ({ page }) => {
+  await page.goto('./?cache=e2e-price-source#z=bilgah&lang=en');
+  await waitForMap(page);
+  await expect(page.locator('.brief-metrics')).toContainText('Unavailable');
+  await expect(page.locator('#zoneBrief .market-context')).toContainText('No verified local sales data');
+  await page.locator('#accordion-sources .accordion-summary').click();
+  const method = page.locator('.market-methodology');
+  await expect(method).toContainText('no observation period or sample size');
+  await expect(method).toContainText('asking prices from completed sales');
+  await expect(method).toContainText('Baku-wide context');
+  await engage(page);
+  await page.locator('#langTr').click();
+  await expect(method).toContainText('Fiyat aralıklarının kaynağı');
+  await expect(page.locator('.brief-metrics')).toContainText('Veri yok');
+});
+
+test('the selected zone stays centered and gesture guidance follows the viewport and language', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./?cache=e2e-map-resize&testHooks=1#z=whitecity&lang=en');
+  await waitForMap(page);
+  const help = page.locator('#v2Map .maplibregl-mobile-message');
+  await expect(help).toHaveText('Use two fingers to move the map');
+  await expect(page.locator('#zoneQuickSummary')).toBeVisible();
+  await page.locator('#langTr').click();
+  await expect(help).toContainText('iki parmağınızı kullanın');
+  await page.locator('[data-action="zoom-in"]').click();
+  const zoom = await page.evaluate(() => window.__V3TestHooks.getMapView().zoom);
+
+  await page.setViewportSize({ width: 1024, height: 600 });
+  await expect(help).toHaveCount(0);
+  await expect(page.locator('#zoneDetailContent')).toBeVisible();
+  await expect.poll(() => page.evaluate(() => {
+    const rect = document.querySelector('#v2Map').getBoundingClientRect();
+    const drawer = document.querySelector('#v2ZoneDrawer').getBoundingClientRect();
+    const pin = window.__V3TestHooks.getMapView().zones.find(zone => zone.id === 'whitecity');
+    return Math.abs(pin.x - (drawer.left - rect.left) / 2);
+  })).toBeLessThan(2);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator('#zoneQuickSummary')).toBeVisible();
+  await expect(help).toContainText('iki parmağınızı kullanın');
+  await expect(page.locator('#v2ZoneDrawer')).toHaveAttribute('data-zone-id', 'whitecity');
+  expect(await page.evaluate(() => window.__V3TestHooks.getMapView().zoom)).toBeCloseTo(zoom);
+});
+
+test.describe('map overview on a touch screen', () => {
+  test.use({ hasTouch: true });
+
+  test('initial view and reset include all zone centers, including Alat, after rotation', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('./?cache=e2e-touch-overview&testHooks=1#lang=en');
+    await waitForMap(page);
+    await expect(page.locator('#v2Map .maplibregl-ctrl-zoom-in')).toHaveCount(0);
+    await expect(page.locator('#v2Map .maplibregl-ctrl-attrib')).toBeVisible();
+    const visibleZones = () => page.evaluate(() => {
+      const rect = document.querySelector('#v2Map').getBoundingClientRect();
+      const drawer = document.querySelector('#v2ZoneDrawer').getBoundingClientRect();
+      const right = drawer.top < rect.bottom ? drawer.left - rect.left : rect.width;
+      const top = document.querySelector('#layersToggle').getBoundingClientRect().bottom - rect.top;
+      return window.__V3TestHooks.getMapView().zones
+        .filter(({ x, y }) => x > 0 && x < right && y > top && y < rect.height)
+        .map(zone => zone.id);
+    });
+    await expect.poll(visibleZones).toHaveLength(16);
+    expect(await visibleZones()).toContain('alat');
+
+    await page.setViewportSize({ width: 844, height: 390 });
+    await expect(page.locator('#v2Map .maplibregl-canvas-container')).toHaveClass(/maplibregl-cooperative-gestures/);
+    await expect.poll(visibleZones).toHaveLength(16);
+    await page.locator('[data-action="zoom-in"]').click();
+    await expect.poll(visibleZones).not.toHaveLength(16);
+    await page.locator('[data-action="reset"]').click();
+    await expect.poll(visibleZones).toHaveLength(16);
+  });
+});
+
+test('search lets the keyboard choose a settlement separately from a matching investment spot', async ({ page }) => {
+  await page.goto('./?cache=e2e-search-keyboard#lang=en');
+  await waitForMap(page);
+  const input = page.locator('#placeSearch');
+  const list = page.locator('#searchResults');
+  const options = list.getByRole('option');
+  await input.click();
+  await input.fill('Yasamal');
+  await expect(input).toHaveAttribute('role', 'combobox');
+  await expect(input).toHaveAttribute('aria-controls', 'searchResults');
+  await expect(input).toHaveAttribute('aria-expanded', 'true');
+  await expect(options.first()).toContainText('Investment spot');
+  await expect(options.nth(1)).toContainText('Suburb');
+  await input.press('ArrowDown');
+  await input.press('ArrowDown');
+  await expect(input).toBeFocused();
+  await expect(input).toHaveAttribute('aria-activedescendant', await options.nth(1).getAttribute('id'));
+  await expect(options.nth(1)).toHaveAttribute('aria-selected', 'true');
+  await input.press('ArrowUp');
+  await expect(options.first()).toHaveAttribute('aria-selected', 'true');
+  await input.press('ArrowDown');
+  await input.press('Enter');
+  await expect(page).toHaveURL(/#place=osm-1930089730&/);
+  await expect(page.locator('#panelTitle')).toHaveText('Yasamal');
+  await expect(input).toHaveAttribute('aria-expanded', 'false');
+  await expect(input).not.toHaveAttribute('aria-activedescendant', /.+/);
+  await expect(list).toBeHidden();
+  await expect(page.locator('#v2ZoneDrawer')).toBeFocused();
+});
+
+test('search handles dismissal, empty matches, and Turkish and Azerbaijani place names on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./tr/?cache=e2e-search-tr#y=2030');
+  await waitForMap(page);
+  const input = page.locator('#placeSearch');
+  const list = page.locator('#searchResults');
+  const status = page.locator('#searchStatus');
+  const initial = page.url();
+  await input.click();
+  await input.fill('NƏRİMANOV');
+  await expect(list).toHaveAttribute('aria-label', 'Arama sonuçları');
+  await expect(list.getByRole('option')).toContainText('Nərimanov');
+  await expect(list).toContainText('Yatırım noktası');
+  const searchBox = await input.boundingBox();
+  const resultsBox = await list.boundingBox();
+  expect(resultsBox.y).toBeGreaterThanOrEqual(searchBox.y + searchBox.height);
+  await input.press('Escape');
+  await expect(input).toBeFocused();
+  await expect(list).toBeHidden();
+  await input.press('Enter');
+  await expect(page).toHaveURL(initial);
+  await input.fill('zzzznoarea');
+  await expect(status).toHaveText(/eşleşen yer bulunamadı/);
+  await expect(list.getByRole('option')).toHaveCount(0);
+  await input.press('Tab');
+  await expect(list).toBeHidden();
+  await expect(status).toBeEmpty();
+  await input.fill('Ag Seher');
+  await expect(list.getByRole('option')).toContainText('White City');
+  await page.locator('#appTitle').click();
+  await expect(list).toBeHidden();
+  await input.fill('nerimanov');
+  await list.getByRole('option').click();
+  await expect(page.locator('#v2ZoneDrawer')).toHaveAttribute('data-zone-id', 'narimanov');
+  await expect(page.locator('#panelTitle')).toHaveText('Nərimanov');
+  await expect(page).toHaveURL(/#z=narimanov&y=2030&lang=tr/);
+});
+
+test('a query entered while loading is refreshed and all atlas areas are searchable', async ({ page }) => {
+  let releaseZones;
+  const gate = new Promise(resolve => { releaseZones = resolve; });
+  await page.route('**/data/zones.json*', async route => {
+    await gate;
+    await route.continue();
+  });
+  await page.goto('./en/?cache=e2e-search-loading#place=idda-2889');
+  const input = page.locator('#placeSearch');
+  try {
+    await input.fill('Xetai');
+    await expect(page.locator('#searchStatus')).toContainText('Loading');
+  } finally {
+    releaseZones();
+  }
+  await waitForMap(page);
+  await expect(page.locator('#panelTitle')).toHaveText('Cheyildagh');
+  await expect(input).toHaveValue('Xetai');
+  await expect(page.locator('#searchResults').getByRole('option')).toContainText('White City');
+  await input.press('Enter');
+  await expect(page).toHaveURL(/#place=white-city&/);
+  await expect(page.locator('#v2ZoneDrawer')).toHaveAttribute('data-zone-id', 'whitecity');
+  const missing = await page.evaluate(zones => zones.filter(zone => [zone.nameEn, zone.nameTr].some(
+    name => !window.searchPlaces(name).some(place => place.zoneId === zone.id)
+  )).map(zone => zone.id), require('../data/zones.json').map(({ id, nameEn, nameTr }) => ({ id, nameEn, nameTr })));
+  expect(missing).toEqual([]);
+});
+
+test('shortlist pages keep all amounts and synchronize removal with the drawer', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('baku2036-v2-shortlist', JSON.stringify({ whitecity: true, yasamal: true, narimanov: true, sabail: true }));
+    localStorage.setItem('baku2036-v2-shortlist-amounts', JSON.stringify({ whitecity: 40000, sabail: 12000, alat: 5000 }));
+  });
+  await page.goto('./?cache=e2e-shortlist-pages#z=sabail&lang=en');
+  await waitForMap(page);
+  await page.locator('#accordion-shortlist .accordion-summary').click();
+  const saved = page.locator('#accordion-shortlist-body');
+  const next = saved.getByRole('button', { name: 'Next', exact: true });
+  const previous = saved.getByRole('button', { name: 'Previous', exact: true });
+  await expect(saved.locator('.shortlist-summary')).toContainText('4 places');
+  await expect(saved.locator('#shortlistTotal')).toHaveText('$52,000');
+  await expect(previous).toBeDisabled();
+  await next.press('Enter');
+  await expect(saved.locator('#shortlistPageInfo')).toHaveText('Page 2 / 2');
+  await expect(previous).toBeFocused();
+  await expect(next).toBeDisabled();
+  await expect(saved.locator('.comparison-desktop [data-comparison-criterion]')).toHaveCount(7);
+  const amount = saved.locator('.comparison-desktop [data-shortlist-amount="sabail"]');
+  await expect(amount).toHaveValue('12000');
+  await amount.fill('15700.25');
+  await expect(amount).toBeFocused();
+  await expect(saved.locator('.comparison-mobile [data-shortlist-amount="sabail"]')).toHaveValue('15700.25');
+  await expect(saved.locator('#shortlistTotal')).toHaveText('$55,700.25');
+  await previous.click();
+  await expect(saved.locator('.comparison-desktop [data-shortlist-amount="whitecity"]')).toHaveValue('40000');
+  await next.click();
+  await expect(amount).toHaveValue('15700.25');
+  await saved.getByRole('button', { name: /Remove.*Sabail/ }).press('Enter');
+  await expect(saved.locator('#shortlistPageInfo')).toHaveCount(0);
+  await expect(saved.locator('#shortlistTotal')).toHaveText('$40,000');
+  await expect(saved.locator('.comparison-desktop [data-shortlist-remove="whitecity"]')).toBeFocused();
+  await expect(page.locator('#zoneBrief [data-zone-star="sabail"]')).toHaveText('Add to shortlist');
+  await expect(page.evaluate(() => JSON.parse(localStorage.getItem('baku2036-v2-shortlist')))).resolves.toEqual({ whitecity: true, yasamal: true, narimanov: true });
+});
+
+test('mobile Turkish shortlist pages support editing, removal and empty-state focus', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.addInitScript(() => localStorage.setItem('baku2036-v2-shortlist', JSON.stringify({ whitecity: true, yasamal: true, narimanov: true, sabail: true })));
+  await page.goto('./tr/?cache=e2e-shortlist-mobile-pages#z=whitecity&lang=tr');
+  await waitForMap(page);
+  await page.locator('#accordion-shortlist .accordion-summary').click();
+  const saved = page.locator('#accordion-shortlist-body');
+  await saved.getByRole('button', { name: 'Sonraki' }).click();
+  await expect(saved.locator('#shortlistPageInfo')).toHaveText('Sayfa 2 / 2');
+  await expect(saved.getByRole('button', { name: 'Önceki' })).toBeEnabled();
+  await saved.locator('.comparison-mobile [data-shortlist-amount="sabail"]').fill('14000');
+  await expect(saved.locator('.comparison-desktop [data-shortlist-amount="sabail"]')).toHaveValue('14000');
+  await expect(saved.locator('#shortlistTotal')).toHaveText('$14.000');
+  await expect(saved.evaluate(node => node.scrollWidth <= node.clientWidth + 1)).resolves.toBe(true);
+  for (const id of ['sabail', 'yasamal', 'narimanov', 'whitecity']) {
+    const button = saved.locator('.comparison-mobile [data-shortlist-remove="' + id + '"]');
+    await expect(button).toHaveAccessibleName(/Kaldır/);
+    await button.click();
+  }
+  await expect(saved.locator('.shortlist-empty')).toBeFocused();
+  await expect(saved.locator('.shortlist-empty')).toContainText('Kısa listeniz boş');
+  await expect(page.evaluate(() => JSON.parse(localStorage.getItem('baku2036-v2-shortlist')))).resolves.toEqual({});
+});
+
+test('mobile shortcuts open the matching tool and return to the selected area without opening search', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./?cache=e2e-direct-tools#lang=en');
+  await waitForMap(page);
+  const nav = page.locator('#atlasNav');
+  const drawer = page.locator('#v2ZoneDrawer');
+  await expect(page.locator('#browseZones option:enabled')).toHaveCount(16);
+  await page.locator('#browseZones').selectOption('whitecity');
+  await expect(drawer).toBeFocused();
+  await expect(drawer).toHaveAttribute('data-zone-id', 'whitecity');
+  const save = drawer.locator('[data-zone-star]');
+  await expect(save).toBeInViewport();
+  await save.click();
+  await expect(save).toHaveAttribute('aria-pressed', 'true');
+  await expect(save).toBeFocused();
+  await expect(nav.locator('#savedCount')).toHaveText('1');
+  await drawer.locator('[data-open-tool]').click();
+  await expect(page.locator('#dealZone')).toHaveValue('whitecity');
+  for (const tool of ['deal', 'scenarios', 'planner', 'shortlist']) {
+    const shortcut = nav.locator('[data-tool="' + tool + '"]');
+    if (tool !== 'deal') await shortcut.click();
+    const summary = page.locator('#accordion-' + tool + ' .accordion-summary');
+    await expect(summary).toBeFocused();
+    await expect(summary).toHaveAttribute('aria-expanded', 'true');
+    await expect(shortcut).toHaveAttribute('aria-current', 'location');
+    const bar = await nav.boundingBox();
+    expect((await summary.boundingBox()).y).toBeGreaterThanOrEqual(bar.y + bar.height);
+  }
+  await expect(page.locator('#shortlistComparison')).toContainText('White City / Khatai');
+  await nav.locator('[data-tool="map"]').click();
+  await expect(page.locator('#mapShell')).toBeFocused();
+  await expect(nav.locator('[data-tool="map"]')).toHaveAttribute('aria-current', 'location');
+  await expect(page.locator('#selectionJump')).toBeInViewport();
+  await page.locator('#selectionJump').click();
+  await expect(drawer).toBeFocused();
+  await expect(save).toHaveAttribute('aria-pressed', 'true');
+  await save.click();
+  await expect(nav.locator('#savedCount')).toBeHidden();
+  await page.locator('#closeDetails').click();
+  await expect(page.locator('#browseZones')).toBeVisible();
+});
+
+test('the bilingual layer key follows visible overlays and the saved view restores hidden layers', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./?cache=e2e-layer-key&testHooks=1#lang=en');
+  await waitForMap(page);
+  const toggle = page.locator('#layersToggle');
+  const menu = page.locator('#layerMenu');
+  await toggle.click();
+  await expect(menu.locator('#heatLegend')).toBeHidden();
+  await expect(menu.locator('#ringLegend')).toBeHidden();
+  for (const layer of ['admin', 'investments', 'heat']) await menu.locator('[data-layer="' + layer + '"]').click();
+  await expect(menu.locator('#heatLegend')).toBeVisible();
+  await expect(menu.locator('#areaLegend')).toBeHidden();
+  await expect(menu.locator('#rayonLegend')).toBeHidden();
+  await expect(menu.locator('#eventsLegend')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(toggle).toBeFocused();
+  await expect(menu).toBeHidden();
+  await toggle.click();
+  await page.locator('#langTr').click();
+  await expect(menu).toBeHidden();
+  await expect(page.locator('#browseLabel')).toHaveText('Yatırım bölgeleri');
+  await page.locator('#browseZones').selectOption('alat');
+  await expect.poll(() => page.evaluate(() => {
+    const rect = document.querySelector('#v2Map').getBoundingClientRect();
+    const drawer = document.querySelector('#v2ZoneDrawer').getBoundingClientRect();
+    const alat = window.__V3TestHooks.getMapView().zones.find(zone => zone.id === 'alat');
+    return Math.abs(alat.x - (drawer.left - rect.left) / 2) + Math.abs(alat.y - rect.height / 2);
+  })).toBeLessThan(2);
+  await page.reload();
+  await waitForMap(page);
+  await expect(page.locator('#v2ZoneDrawer')).toHaveAttribute('data-zone-id', 'alat');
+  await expect(page.locator('[data-tool="planner"]')).toHaveText('Bütçe');
+  await toggle.click();
+  await expect(menu.locator('[data-layer="admin"]')).toHaveAttribute('aria-pressed', 'false');
+  await expect(menu.locator('[data-layer="investments"]')).toHaveAttribute('aria-pressed', 'false');
+  await expect(menu.locator('#heatLegend')).toContainText('Fiyat değişimi');
+  await expect(menu.locator('#ringLegend')).toContainText('2, 5 ve 10 km');
+  const features = await page.evaluate(() => window.__V3TestHooks.getLayerFeatures());
+  expect(features.investments.find(zone => zone.id === 'whitecity').label).toBe('White City / Xətai');
+});
+
+test('budget results take a keyboard user to the area and preserve the selected profile', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./?cache=e2e-budget-to-map#lang=en');
+  await waitForMap(page);
+  const budget = page.locator('[data-tool="planner"]');
+  await budget.click();
+  await page.locator('#profileSelect').selectOption('safe');
+  await page.locator('#plannerResults [data-pick-zone="khirdalan"]').press('Enter');
+  await expect(page.locator('#v2ZoneDrawer')).toBeFocused();
+  await expect(page.locator('#panelTitle')).toBeInViewport();
+  await expect(page.locator('#v2ZoneDrawer')).toHaveAttribute('data-zone-id', 'khirdalan');
+  await expect(page.locator('#dealZone')).toHaveValue('khirdalan');
+  await budget.click();
+  await expect(page.locator('#profileSelect')).toHaveValue('safe');
+  await expect(page.locator('#budgetRange')).toHaveValue('25000');
+});
+
+test('retry after a tile outage restores the selected area and keeps year changes while reloading', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  let offline = false;
+  await page.route('**/assets/baku-absheron.pmtiles*', route => offline
+    ? route.fulfill({ status: 503, body: 'temporary outage' })
+    : route.continue());
+  await page.goto('./?cache=e2e-late-tile&testHooks=1#z=whitecity&y=2030&lang=en');
+  await waitForMap(page);
+  await page.waitForLoadState('networkidle');
+  const pin = () => page.evaluate(() => window.__V3TestHooks.getMapView().zones.find(zone => zone.id === 'whitecity'));
+  const before = await pin();
+  offline = true;
+  await page.locator('[data-action="reset"]').click();
+  await expect(page.locator('#retryData')).toHaveText('Retry', { timeout: 15000 });
+  await page.locator('#langTr').click();
+  await expect(page.locator('#retryData')).toHaveText('Yeniden deneyin');
+  await expect(page.locator('#mapStatus')).toContainText('yenileyin');
+  expect(page.__browserErrors.filter(message => message.startsWith('pageerror:'))).toEqual([]);
+  page.__browserErrors = []; // The simulated 503 and its browser diagnostic are expected.
+  offline = false;
+  await page.evaluate(() => {
+    document.getElementById('retryData').click();
+    window.setYear(2033);
+  });
+  await waitForMap(page);
+  await expect(page.locator('#v2ZoneDrawer')).toHaveAttribute('data-zone-id', 'whitecity');
+  await expect(page.locator('#yearSelect')).toHaveValue('2033');
+  await expect(page.locator('#dealZone')).toHaveValue('whitecity');
+  await expect(page).toHaveURL(/#z=whitecity&y=2033&lang=tr/);
+  const after = await pin();
+  expect(after.x).toBeCloseTo(before.x, 1);
+  expect(after.y).toBeCloseTo(before.y, 1);
 });
