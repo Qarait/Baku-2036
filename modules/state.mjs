@@ -9,6 +9,7 @@ export function createState(hash, fixedLanguage) {
     ...readHash(hash, fixedLanguage),
     data: null,
     ready: false,
+    mapUnavailable: false,
     dataError: false,
     get zones() {
       return this.data?.zones ?? [];
@@ -27,6 +28,7 @@ export function createState(hash, fixedLanguage) {
     shortlistPage: 1,
     profile: null,
     plannerBudget: null,
+    manualBudget: null,
     openAccordion: null,
     engaged: false,
     scenarioAnimation: null,
@@ -50,9 +52,12 @@ export function plannerBudgetValue(state) {
 export function resolveLocation(state, coords, hit = {}, options = {}) {
   const { waterHit = false, zoneId, stationId, event, admin } = hit;
   const explicitZone = zoneId ? state.zones.find(zone => zone.id === zoneId) : options.zone;
+  // A raw coordinate needs a water check. Curated areas and gazetteer entries
+  // have known locations and remain usable in the text-only directory.
+  const unverifiedPin = state.mapUnavailable && !explicitZone && !options.place;
   const zone = explicitZone
     ? { zone: explicitZone, distance: distanceKm(coords, explicitZone.coords) }
-    : waterHit
+    : waterHit || unverifiedPin
       ? null
       : nearestZone(coords, state.zones);
   const stations = state.data.metro.stations;
@@ -62,8 +67,9 @@ export function resolveLocation(state, coords, hit = {}, options = {}) {
     place: options.place,
     explicitZone,
     waterHit,
+    unverifiedPin,
     zone,
-    admin: admin || (waterHit ? null : findAdministrativeProperties(coords, state.data.admin)),
+    admin: admin || (waterHit || unverifiedPin ? null : findAdministrativeProperties(coords, state.data.admin)),
     station: station ? { station, distance: 0 } : nearestStation(coords, stations, state.year),
     event: event || (options.includeNearbyEvent ? nearestCityEvent(coords, state.events, state.year, state.lang) : null)
   };

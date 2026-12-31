@@ -573,3 +573,23 @@ button, select, summary, input, .zone-check { scroll-margin-block: 70px; }
   .shortlist-comparison .comparison-mobile-place strong { grid-column: 1 / -1; font-size: 13px; }
   .shortlist-comparison input { font-size: 16px; }
 }
+
+/* Keep the area directory and the detail panel side by side without a GPU. */
+#showMe[hidden], .has-directory :is(#v2Map, #mapToolbar) { display: none; }
+.has-directory .map-stage { height: auto; min-height: clamp(490px, 100svh - 187px, 790px); padding: 26px 398px 32px 26px; background: var(--cream); }
+.has-directory .map-status { position: static; max-width: none; border-left: 3px solid var(--gold); box-shadow: none; line-height: 1.55; font-size: 14px; }
+#directoryTitle { margin: 24px 0 14px; color: var(--navy); font: 500 26px Georgia, serif; }
+#areaDirectory { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr)); gap: 10px; }
+#areaDirectory button { padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; color: var(--navy); background: var(--paper); text-align: left; font-weight: 650; font-size: 14px; line-height: 1.35; overflow-wrap: anywhere; }
+#areaDirectory button small { display: block; color: var(--muted); font-size: 12px; font-weight: 500; margin-bottom: 3px; }
+#areaDirectory button:hover, #areaDirectory button[aria-pressed=true] { background: #e0eee9; border-color: var(--green); }
+#areaDirectory button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+#saveProfileMatches:disabled { color: var(--green); cursor: default; }
+@media (max-width: 930px) {
+  #areaDirectory { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  #areaDirectory button { padding: 10px; font-size: 13px; }
+}
+@media (max-width: 760px) {
+  .has-directory .map-stage { min-height: 0; padding: 14px 10px; }
+  #directoryTitle { margin: 16px 0 10px; }
+}

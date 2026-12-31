@@ -93,6 +93,19 @@ export function createPlayback(state, format, { reducedMotion, selectZone, setYe
     }
     const controls = atlasCopy().simulation?.controls || {};
     const snapshot = citySimulationSnapshot(state.data, state.events, state.year);
+    const focused = host.contains(document.activeElement) ? document.activeElement.id : null;
+    const last = state.cityStory.index === cityCheckpointYears().length - 1;
+    const playback = last
+      ? "<button type='button' class='secondary-action' id='cityStoryRestart'>" +
+        (state.lang === 'tr' ? 'Turu yeniden başlat' : 'Restart tour') +
+        '</button>'
+      : "<button type='button' class='secondary-action' id='cityStoryPause' aria-pressed='" +
+        String(!state.cityStory.paused) +
+        "'>" +
+        escapeHtml((state.cityStory.paused ? controls.resume : controls.pause) || '') +
+        "</button><button type='button' class='secondary-action' id='cityStorySkip'>" +
+        escapeHtml(controls.skip || '') +
+        '</button>';
     host.innerHTML =
       "<section id='cityStory' class='city-story' role='region' aria-live='polite' aria-label='" +
       escapeHtml(controls.progress || 'City story year') +
@@ -153,13 +166,9 @@ export function createPlayback(state, format, { reducedMotion, selectZone, setYe
       "<p class='city-story-summary' id='cityStoryEvidenceSummary'>" +
       escapeHtml(cityStoryEvidenceSummaryText(snapshot)) +
       '</p>' +
-      "<div class='city-story-actions'><button type='button' class='secondary-action' id='cityStoryPause' aria-pressed='" +
-      String(!state.cityStory.paused) +
-      "'>" +
-      escapeHtml((state.cityStory.paused ? controls.resume : controls.pause) || '') +
-      "</button><button type='button' class='secondary-action' id='cityStorySkip'>" +
-      escapeHtml(controls.skip || '') +
-      "</button><button type='button' class='primary-action' id='cityStoryFinish'>" +
+      "<div class='city-story-actions'>" +
+      playback +
+      "<button type='button' class='primary-action' id='cityStoryFinish'>" +
       escapeHtml(controls.finish || '') +
       '</button></div>' +
       '</section>';
@@ -167,7 +176,9 @@ export function createPlayback(state, format, { reducedMotion, selectZone, setYe
       state.cityStory.paused ? resumeCityStory() : pauseCityStory()
     );
     $('cityStorySkip')?.addEventListener('click', skipCityStory);
+    $('cityStoryRestart')?.addEventListener('click', startCityStory);
     $('cityStoryFinish')?.addEventListener('click', finishCityStory);
+    if (focused) ($(focused) ?? $('cityStoryRestart') ?? $('cityStoryPause'))?.focus({ preventScroll: true });
   }
 
   function clearCityStoryTimer() {
@@ -197,11 +208,11 @@ export function createPlayback(state, format, { reducedMotion, selectZone, setYe
     const years = cityCheckpointYears();
     state.cityStory.active = years.length > 0;
     state.cityStory.paused = false;
-    state.cityStory.index = Math.max(0, cityStoryCheckpointIndex(state.year));
+    state.cityStory.index = state.year >= years.at(-1) ? 0 : Math.max(0, cityStoryCheckpointIndex(state.year));
     if (years.length) {
       setYear(years[state.cityStory.index]);
-      renderCityStory();
       scheduleCityStoryTimer();
+      $('cityStoryPause')?.focus({ preventScroll: true });
     }
   }
 
@@ -224,14 +235,14 @@ export function createPlayback(state, format, { reducedMotion, selectZone, setYe
     if (!years.length) return;
     clearCityStoryTimer();
     state.cityStory.index = Math.min(state.cityStory.index + 1, years.length - 1);
-    setYear(years[state.cityStory.index]);
     state.cityStory.paused = state.cityStory.index >= years.length - 1;
-    renderCityStory();
+    setYear(years[state.cityStory.index]);
     scheduleCityStoryTimer();
   }
 
   function finishCityStory() {
     clearCityStoryTimer();
+    if ($('cityStoryHost')?.contains(document.activeElement)) $('showMe')?.focus({ preventScroll: true });
     state.cityStory.active = false;
     state.cityStory.paused = false;
     state.cityStory.index = 0;
@@ -261,7 +272,7 @@ export function createPlayback(state, format, { reducedMotion, selectZone, setYe
       '</h2><p>' +
       escapeHtml(story) +
       '</p><button type="button" class="primary-action" data-tour-next>' +
-      escapeHtml(last ? ui.tourEnd || 'Explore the map' : 'Next') +
+      escapeHtml(last ? ui.tourEnd || 'Explore the map' : state.lang === 'tr' ? 'Sonraki' : 'Next') +
       '</button><button type="button" class="tour-close" data-tour-close>' +
       escapeHtml(ui.tourExit || 'Close tour') +
       '</button></div>';
@@ -315,6 +326,9 @@ export function createPlayback(state, format, { reducedMotion, selectZone, setYe
       overlay.setAttribute('aria-modal', 'true');
       overlay.setAttribute('aria-labelledby', 'tourTitle');
       overlay.addEventListener('keydown', trapTourFocus);
+      overlay.addEventListener('click', event => {
+        if (event.target === overlay) finishTour();
+      });
       document.body.appendChild(overlay);
     }
     renderTourStop();

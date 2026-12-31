@@ -120,8 +120,8 @@ export function createShortlist(state, format, { preferences, toggleShortlist })
       state.shortlistPage = 1;
       const help =
         state.lang === 'tr'
-          ? 'Kısa listeniz boş. Haritadan bir yer seçip “Kısa listeye ekle” düğmesine basın.'
-          : 'Your shortlist is empty. Select a place on the map and choose “Add to shortlist”.';
+          ? 'Kısa listeniz boş. Bir bölge seçip “Kısa listeye ekle” düğmesine basın.'
+          : 'Your shortlist is empty. Select an area and choose “Add to shortlist”.';
       body.innerHTML = '<div class="shortlist-empty" tabindex="-1">' + help + '</div>';
       return;
     }

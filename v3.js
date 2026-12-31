@@ -43,6 +43,7 @@ const ui = createInterface(state, display, preferences, {
   setBudget,
   setProfile,
   toggleShortlist,
+  updateShortlist,
   retry: boot,
   resizeMap: map.resize,
   syncMapGestures: map.syncMapGestures,
@@ -153,6 +154,7 @@ function syncShortlist() {
   state.shortlistAmounts = shortlistAmounts;
   if (starChanged) ui.renderPanel();
   ui.renderShortlist(!listChanged);
+  if (listChanged) ui.updateSaveMatches();
 }
 
 window.addEventListener('storage', event => {
@@ -172,8 +174,9 @@ function toggleShortlist(zoneId, add) {
   return updateShortlist({ [zoneId]: add ? true : null });
 }
 
-function setBudget(value) {
+function setBudget(value, manual = true) {
   state.plannerBudget = value == null ? null : Math.max(5000, Math.min(200000, Number(value) || 50000));
+  if (manual) state.manualBudget = state.plannerBudget;
   ui.updatePlannerResults();
   map.updateLayers();
 }
@@ -183,24 +186,22 @@ function setProfile(value) {
   const profile = value ? state.data.content[state.lang].profiles?.[value] : null;
   if (value && !Array.isArray(profile?.zones)) return;
   state.profile = value || null;
-  if (profile) {
-    updateShortlist(Object.fromEntries(profile.zones.map(id => [id, true])));
-  }
-  setBudget(profile?.bud);
+  setBudget(profile?.bud ?? state.manualBudget, false);
 }
 
 // The basemap and the datasets can finish in either order. Resolve a deep link
 // only after both are ready, and only once per successful load.
 async function activateMap() {
-  if (!map.loaded || !state.data || state.ready) return;
+  if ((!map.loaded && !state.mapUnavailable) || !state.data || state.ready) return;
   const place = state.data.places.find(item => item.id === state.hashPlace);
   const point = state.hashPoint;
   const zone = state.zones.find(item => item.id === state.hashZone);
   const pinHit = point && !place ? await map.restorePin(point) : null;
-  if (!map.loaded || point !== state.hashPoint || state.ready) return;
+  if ((!map.loaded && !state.mapUnavailable) || point !== state.hashPoint || state.ready) return;
   map.setBoundaries(state.data.admin);
   state.ready = true;
-  ui.setMapStatus('ready', 'ready');
+  if (state.mapUnavailable) ui.setMapStatus('unavailable', 'mapUnavailable');
+  else ui.setMapStatus('ready', 'ready');
   ui.renderYear();
   map.updateLayers();
   state.hashPlace = state.hashPoint = state.hashZone = null;

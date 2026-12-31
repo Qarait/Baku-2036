@@ -2,7 +2,7 @@ import { $, escapeHtml } from './format.mjs';
 import { budgetMatches, plannerBudgetValue } from './state.mjs';
 import { plannerEstimate } from './valuation.mjs';
 
-export function createPlanner(state, format, { selectZone, setBudget, setProfile }) {
+export function createPlanner(state, format, { selectZone, setBudget, setProfile, updateShortlist }) {
   const { atlasCopy, marketRange, formatMoney } = format;
 
   function plannerBuyingText(zone, budget) {
@@ -28,7 +28,13 @@ export function createPlanner(state, format, { selectZone, setBudget, setProfile
       .map(zone => {
         const name = state.lang === 'tr' ? zone.nameTr : zone.nameEn;
         const reference = zone.med ? escapeHtml(marketRange(zone)) + '<br>' : '';
-        const action = state.lang === 'tr' ? 'Haritada göster' : 'View on map';
+        const action = state.mapUnavailable
+          ? state.lang === 'tr'
+            ? 'Bölgeyi incele'
+            : 'View area'
+          : state.lang === 'tr'
+            ? 'Haritada göster'
+            : 'View on map';
         return (
           '<button type="button" class="zone-result" data-pick-zone="' +
           escapeHtml(zone.id) +
@@ -114,6 +120,10 @@ export function createPlanner(state, format, { selectZone, setBudget, setProfile
         )
         .join('') +
       '</select></label><p class="tool-note">' +
+      (state.lang === 'tr'
+        ? 'Profil seçimi önerilen bütçeyi ve sonuçları değiştirir. Listenize otomatik olarak bölge eklenmez.'
+        : 'Profiles suggest a budget and filter the results. Your shortlist changes only when you save an area.') +
+      '</p><button type="button" id="saveProfileMatches" class="secondary-action" hidden></button><p class="tool-note">' +
       escapeHtml(ui.budNote || content.sections.planner.whatThisMeans) +
       '</p></div><div class="tool-card"><h3>' +
       escapeHtml(ui.plannerReachable || 'What this budget reaches') +
@@ -125,6 +135,23 @@ export function createPlanner(state, format, { selectZone, setBudget, setProfile
     );
   }
 
+  function updateSaveMatches() {
+    const button = $('saveProfileMatches');
+    if (!button) return;
+    const { reachable } = budgetMatches(state);
+    button.hidden = !state.profile || !reachable.length;
+    const saved = reachable.every(zone => state.shortlist[zone.id]);
+    button.disabled = saved;
+    const turkish = state.lang === 'tr';
+    button.textContent = saved
+      ? turkish
+        ? 'Bütçenize uygun bölgeler listenizde'
+        : 'All matches within budget saved'
+      : turkish
+        ? 'Bütçenize uygun bölgeleri kaydedin'
+        : 'Save matches within budget';
+  }
+
   function updatePlannerResults() {
     const budget = plannerBudgetValue(state);
     const matches = budgetMatches(state);
@@ -132,9 +159,15 @@ export function createPlanner(state, format, { selectZone, setBudget, setProfile
     if ($('budgetRange')) $('budgetRange').value = String(budget);
     if ($('plannerResults')) $('plannerResults').innerHTML = plannerListHtml(budget, matches.reachable);
     if ($('plannerOutOfReachHost')) $('plannerOutOfReachHost').innerHTML = plannerOutOfReachHtml(budget, matches);
+    updateSaveMatches();
   }
 
   function wirePlanner() {
+    updateSaveMatches();
+    $('saveProfileMatches')?.addEventListener('click', () => {
+      if (state.profile)
+        updateShortlist(Object.fromEntries(budgetMatches(state).reachable.map(zone => [zone.id, true])));
+    });
     $('budgetRange')?.addEventListener('input', event => setBudget(event.target.value));
     $('profileSelect')?.addEventListener('change', event => setProfile(event.target.value));
     $('accordion-planner-body')?.addEventListener('click', event => {
@@ -143,5 +176,5 @@ export function createPlanner(state, format, { selectZone, setBudget, setProfile
     });
   }
 
-  return { renderPlanner, wirePlanner, updatePlannerResults };
+  return { renderPlanner, wirePlanner, updatePlannerResults, updateSaveMatches };
 }

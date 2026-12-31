@@ -368,6 +368,19 @@ export function buildZoneLayers(state) {
   return { investments, heat };
 }
 
+// MapLibre emits its GPU initialization error inside the constructor, before
+// the map's error handler can be registered. Probe the same context first.
+function supportsWebGL2() {
+  try {
+    const gl = document.createElement('canvas').getContext('webgl2', { depth: true, stencil: true, alpha: true });
+    if (!gl) return false;
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function createMapRenderer(state, display, { onLoaded, onFailure, onClick, onVisible }) {
   const { reducedMotion, isMobileViewport, coarsePointer } = display;
   const $ = id => document.getElementById(id);
@@ -413,7 +426,7 @@ export function createMapRenderer(state, display, { onLoaded, onFailure, onClick
   }
 
   function updateLayers() {
-    if (!state.ready) return;
+    if (!instance || !state.ready) return;
     const visibility = (id, on) => {
       if (instance.getLayer(id)) instance.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
     };
@@ -442,6 +455,7 @@ export function createMapRenderer(state, display, { onLoaded, onFailure, onClick
   }
 
   function updateSelectionGeometry() {
+    if (!instance) return;
     if (!state.selected) {
       updateSource('rings', featureCollection([]));
       updateSource('click-point', featureCollection([]));
@@ -480,7 +494,7 @@ export function createMapRenderer(state, display, { onLoaded, onFailure, onClick
   let showingAllZones = false;
 
   function showAllZones(duration = 0) {
-    if (!state.ready) return;
+    if (!instance || !state.ready) return;
     const lngs = state.zones.map(zone => zone.coords[0]);
     const lats = state.zones.map(zone => zone.coords[1]);
     const bounds = [
@@ -592,6 +606,8 @@ export function createMapRenderer(state, display, { onLoaded, onFailure, onClick
   // Keep the runtime optional during module evaluation so a failed download is retryable.
   async function start() {
     if (instance) return;
+    state.mapUnavailable = !supportsWebGL2();
+    if (state.mapUnavailable) return;
     const url = new URL('../vendor/maplibre-gl.mjs', import.meta.url);
     if (attempt) url.searchParams.set('retry', String(attempt));
     const request = ++attempt;
@@ -613,6 +629,7 @@ export function createMapRenderer(state, display, { onLoaded, onFailure, onClick
   }
 
   function setBoundaries(admin) {
+    if (!instance) return;
     updateSource('admin', admin);
     updateSource('admin-labels', adminLabelFeatures(admin));
   }
@@ -625,6 +642,7 @@ export function createMapRenderer(state, display, { onLoaded, onFailure, onClick
   // cover it at this zoom. Wait for the destination tiles before testing water.
   async function restorePin(center) {
     const map = instance;
+    if (!map) return null;
     map.jumpTo({ center, zoom: 12 });
     await map.once('idle');
     if (map !== instance) return null;
@@ -632,7 +650,7 @@ export function createMapRenderer(state, display, { onLoaded, onFailure, onClick
   }
 
   function hitTest(point) {
-    if (!point) return {};
+    if (!instance || !point) return {};
     const features = instance.queryRenderedFeatures(point, {
       layers: ['admin-fill', 'investment-zones', 'metro-stations', 'city-events-active', 'city-events-future']
     });
@@ -647,12 +665,14 @@ export function createMapRenderer(state, display, { onLoaded, onFailure, onClick
   }
 
   function keepPinVisible(coords, point) {
+    if (!instance) return;
     if (point && !isMobileViewport() && point.x + 12 > $('v2Map').clientWidth - instance.getPadding().right) {
       instance.panTo(coords, { duration: reducedMotion ? 0 : 300 });
     }
   }
 
   function flyTo(center, minZoom) {
+    if (!instance) return;
     instance.flyTo({
       center,
       zoom: Math.max(minZoom, instance.getZoom()),
@@ -669,6 +689,7 @@ export function createMapRenderer(state, display, { onLoaded, onFailure, onClick
   }
 
   function inspectView() {
+    if (!instance) return null;
     return {
       zoom: instance.getZoom(),
       zones: state.zones.map(({ id, coords }) => {
@@ -679,6 +700,7 @@ export function createMapRenderer(state, display, { onLoaded, onFailure, onClick
   }
 
   async function inspectLayers() {
+    if (!instance) return { investments: [], heat: [] };
     const properties = async id => (await instance.getSource(id).getData()).features.map(feature => feature.properties);
     return { investments: await properties('investment-zones'), heat: await properties('heat') };
   }
