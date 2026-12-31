@@ -40,7 +40,7 @@
       ],
       "thesis": "The only zone stacking four value-raisers at once: funded metro, a brownfield-to-premium transformation (a stigma discount being recaptured in real time), waterfront, and Master Plan priority. Transit premiums historically form before stations open — the entry window is before ~2029.",
       "risk": "Premium new-build supply is concentrated here; if delivery outruns absorption mid-decade, rents lag prices and yields compress before the metro bails values out.",
-      "act": "Buy completed or near-complete units within ~800m of the planned Y-station sites; prefer resale from early investors over off-plan premiums."
+      "act": "For units within about 800 m of the planned Y stations, how do resale prices for completed or nearly finished homes compare with off-plan prices?"
     },
     "tr": {
       "now": "2.500–4.000 $/m² (yeni yapı)",
@@ -71,7 +71,7 @@
       ],
       "thesis": "Burası eskiden \"Kara Şehir\"di — fabrika ve petrol kiri. Devlet temizledi, şimdi lüks konut yükseliyor ve metro buraya geliyor (4 yeni istasyon). Böyle yerler metro açılmadan ÖNCE pahalanır; fırsat penceresi 2029’dan önce kapanır.",
       "risk": "Burada herkes lüks bina dikiyor. Bir ara daire sayısı alıcıyı aşabilir; o dönemde kiralar fiyatlara yetişemez. Metro açılınca toparlar ama birkaç yıl sabır gerekebilir.",
-      "act": "Planlanan metro istasyonlarına yürüme mesafesinde (~800 m), bitmiş ya da bitmek üzere daire alın. Maketten almak yerine erken giren yatırımcıdan ikinci el almak çoğu zaman daha hesaplı."
+      "act": "Planlanan Y istasyonlarına yaklaşık 800 m mesafede bitmiş veya tamamlanmak üzere olan dairelerin ikinci el fiyatları ile projeden satış fiyatları arasında ne kadar fark var?"
     },
     "entry": "$2,500–4,000/m² new-build",
     "inv": [
@@ -97,7 +97,7 @@
       ]
     ],
     "risk": "Premium new-build supply is concentrated here; if delivery outruns absorption mid-decade, rents lag prices and yields compress before the metro bails values out.",
-    "act": "Buy completed or near-complete units within ~800m of the planned Y-station sites; prefer resale from early investors over off-plan premiums.",
+    "act": "For units within about 800 m of the planned Y stations, how do resale prices for completed or nearly finished homes compare with off-plan prices?",
     "dd": {
       "en": [
         "Ask the seller for the çıxarış (title deed) and check it at the state registry / ASAN — not just on paper shown to you.",
@@ -257,7 +257,7 @@
       ],
       "thesis": "The designated future business district, still entered at roughly half of Sabail prices, with the city’s strongest redevelopment churn converting land scarcity directly into per-m² appreciation.",
       "risk": "Redevelopment compensation disputes and construction disruption are constant; buildings not selected for renewal can stagnate next to those that boom.",
-      "act": "Target post-2015 buildings near the B-4/8 Noyabr corridor, or ground-floor commercial on widened arterials serving the office pipeline."
+      "act": "Compare rents in post-2015 buildings near B-4 and 8 Noyabr with rents for ground-floor shops on widened main roads. How much shop demand depends on planned offices?"
     },
     "tr": {
       "now": "1.500–2.500 $/m²",
@@ -288,7 +288,7 @@
       ],
       "thesis": "Şehrin yeni iş merkezi burada kuruluyor ve fiyatlar hâlâ merkezin (Sabail) yaklaşık yarısı. Eski binalar yıkılıp yerine yenileri dikiliyor — bu döngü fiyatları sürekli yukarı itiyor.",
       "risk": "Sürekli inşaat demek gürültü ve belirsizlik demek. Sizin bina yenileme listesine girmezse, yan parsel değerlenirken sizinki yerinde sayabilir.",
-      "act": "B-4 / 8 Noyabr metro çevresinde 2015 sonrası yapılmış binalara bakın. Ya da genişletilen ana caddelerde dükkan (zemin kat) alın — ofisler geldikçe dükkan kirası artar."
+      "act": "B-4 ve 8 Noyabr yakınında 2015 sonrasında yapılan binalardaki kiralarla genişletilen ana caddelerdeki zemin kat dükkân kiralarını karşılaştırın. Dükkânlara talep planlanan ofislere ne kadar bağlı?"
     },
     "entry": "$1,500–2,500/m²",
     "inv": [
@@ -314,7 +314,7 @@
       ]
     ],
     "risk": "Redevelopment compensation disputes and construction disruption are constant; buildings not selected for renewal can stagnate next to those that boom.",
-    "act": "Target post-2015 buildings near the B-4/8 Noyabr corridor, or ground-floor commercial on widened arterials serving the office pipeline.",
+    "act": "Compare rents in post-2015 buildings near B-4 and 8 Noyabr with rents for ground-floor shops on widened main roads. How much shop demand depends on planned offices?",
     "dd": {
       "en": [
         "Ask the seller for the çıxarış (title deed) and check it at the state registry / ASAN — not just on paper shown to you.",
@@ -444,7 +444,7 @@
       ],
       "thesis": "The strongest first-half-of-decade compounder: center adjacency, deep rental demand, and active renewal make it an established, liquid market. The AQP report provides dated context, not proof that commercial property led the city in 2025.",
       "risk": "Momentum names mean revert; by ~2030 most of the redevelopment premium is likely captured, so late entries buy the mature district at frontier expectations.",
-      "act": "Buy soon and reassess around 2030; commercial units on renewal streets outperform residential here."
+      "act": "How do rents and vacancies compare for shops and homes on streets undergoing renewal? What would you check again around 2030?"
     },
     "tr": {
       "now": "~3.200 $/m² (5.525 AZN)",
@@ -475,7 +475,7 @@
       ],
       "thesis": "Merkeze bitişikliği, güçlü kiracı talebi ve yenilenme potansiyeli bu bölgeyi öne çıkarıyor. AQP raporu tarihli piyasa bağlamı sunuyor; şehir lideri %20 artışı kanıtlamıyor.",
       "risk": "Hızlı çıkan bir gün yavaşlar. 2030 civarında bu yükselişin büyük kısmı bitmiş olabilir; geç girenin eline büyüme değil, sadece pahalı bir daire kalır.",
-      "act": "Alacaksanız erken alın, 2030 civarında durumu yeniden değerlendirin. Burada dükkan, daireden daha çok kazandırır."
+      "act": "Yenilenen sokaklarda dükkân ve konutların kira bedelleri ve boş kalma süreleri nasıl farklılaşıyor? 2030 civarında neleri yeniden kontrol ederdiniz?"
     },
     "entry": "~$3,200/m² (5,525 AZN)",
     "inv": [
@@ -501,7 +501,7 @@
       ]
     ],
     "risk": "Momentum names mean revert; by ~2030 most of the redevelopment premium is likely captured, so late entries buy the mature district at frontier expectations.",
-    "act": "Buy soon and reassess around 2030; commercial units on renewal streets outperform residential here.",
+    "act": "How do rents and vacancies compare for shops and homes on streets undergoing renewal? What would you check again around 2030?",
     "dd": {
       "en": [
         "Ask the seller for the çıxarış (title deed) and check it at the state registry / ASAN — not just on paper shown to you.",
@@ -621,7 +621,7 @@
       ],
       "thesis": "Prime, priced-in, slow — the portfolio’s bond. Total return is dominated by rental yield on tourist, corporate and diplomatic demand, not capital growth.",
       "risk": "Opportunity cost: capital parked here forgoes the redevelopment corridors’ upside; heritage rules limit what an owner can change.",
-      "act": "Hold for income. Short-let-suitable units near the Boulevard maximize the yield that is this district’s real return."
+      "act": "For homes near the Boulevard, compare short and long lets after vacancies and costs. Is short-term letting permitted in the building?"
     },
     "tr": {
       "now": "~4.700 $/m² (8.012 AZN) — şehir tavanı",
@@ -642,7 +642,7 @@
       ],
       "thesis": "Şehrin en pahalı, en sağlam yeri. Ama iyi haberlerin hepsi çoktan fiyata girmiş — büyük değer artışı beklemeyin. Buranın kazancı kiradır: turist, şirket, diplomat derken kiracı hiç eksilmez.",
       "risk": "Paranızı buraya bağlarsanız hızlı büyüyen bölgelerin kazancını kaçırırsınız. Ayrıca tarihi bölge kuralları yüzünden binada her istediğinizi yapamazsınız.",
-      "act": "Kira için tutun. Bulvara yakın, kısa dönem (günlük/haftalık) kiralamaya uygun daireler en iyisi."
+      "act": "Bulvara yakın dairelerde boş kalma sürelerini ve giderleri hesaba katarak kısa ve uzun dönemli kira gelirlerini karşılaştırın. Binada kısa dönemli kiralamaya izin var mı?"
     },
     "entry": "~$4,700/m² (8,012 AZN) — city ceiling",
     "inv": [
@@ -658,7 +658,7 @@
       ]
     ],
     "risk": "Opportunity cost: capital parked here forgoes the redevelopment corridors’ upside; heritage rules limit what an owner can change.",
-    "act": "Hold for income. Short-let-suitable units near the Boulevard maximize the yield that is this district’s real return.",
+    "act": "For homes near the Boulevard, compare short and long lets after vacancies and costs. Is short-term letting permitted in the building?",
     "dd": {
       "en": [
         "Ask the seller for the çıxarış (title deed) and check it at the state registry / ASAN — not just on paper shown to you.",
@@ -785,7 +785,7 @@
       ],
       "thesis": "The cheapest entry on any corridor where funded rail is already running — the premium doesn’t depend on a promise, only on infill catching up to infrastructure that exists.",
       "risk": "Western Baku’s industrial fringe character fades slowly; quality of nearby stock varies street by street.",
-      "act": "Small apartments within a 10-minute walk of the terminus; rent to commuters while the infill premium builds."
+      "act": "Is the terminus within a 10-minute walk? Check rents and vacancy periods for small flats used by commuters."
     },
     "tr": {
       "now": "~1.100 $/m²",
@@ -811,7 +811,7 @@
       ],
       "thesis": "Metro burada ÇALIŞIYOR — vaat değil, gerçek. Buna rağmen fiyatlar hâlâ çok ucuz (~1.100 $/m²). Çevre doldukça bu fark kapanacak; siz farka değil, zamana yatırım yapıyorsunuz.",
       "risk": "Bölge eski sanayi çeperi; bir sokak güzel, öbürü bakımsız olabilir. Almadan önce sokağı mutlaka yürüyün.",
-      "act": "Son durağa 10 dakika yürüme mesafesinde küçük daire alın; değer artarken işe gidip gelenlere kiraya verin."
+      "act": "Son durağa yürüyerek 10 dakikada ulaşılabiliyor mu? İşe gidip gelenlerin kiraladığı küçük dairelerde kira bedellerini ve boş kalma sürelerini inceleyin."
     },
     "entry": "~$1,100/m²",
     "inv": [
@@ -832,7 +832,7 @@
       ]
     ],
     "risk": "Western Baku’s industrial fringe character fades slowly; quality of nearby stock varies street by street.",
-    "act": "Small apartments within a 10-minute walk of the terminus; rent to commuters while the infill premium builds.",
+    "act": "Is the terminus within a 10-minute walk? Check rents and vacancy periods for small flats used by commuters.",
     "dd": {
       "en": [
         "Ask the seller for the çıxarış (title deed) and check it at the state registry / ASAN — not just on paper shown to you.",
@@ -965,7 +965,7 @@
       ],
       "thesis": "Reliable corridor growth with one discipline: buy dirt, not concrete. Junction-adjacent land roughly doubles or better; generic towers face the peninsula’s worst oversupply risk.",
       "risk": "Developer oversupply can stall apartment prices for years mid-decade; documentation quality on older plots varies.",
-      "act": "Titled (çıxarışlı) land within ~1km of confirmed interchanges on the new road alignment. Avoid off-plan flats."
+      "act": "For land within about 1 km of a confirmed interchange on the new road, verify the title (çıxarış) and actual road access. For off-plan flats, check the delivery terms."
     },
     "tr": {
       "now": "400–700 $/m² (yeni yapı)",
@@ -991,7 +991,7 @@
       ],
       "thesis": "Bakü’ye ev alamayan buraya taşınıyor — talep garanti. Ama tek bir kural var: bina değil, ARSA alın. Yeni Bakü–Sumgayıt yolunun kavşaklarına yakın arsalar en az ikiye katlar; sıradan daireler ise bolluktan değer kaybedebilir.",
       "risk": "Müteahhitler durmadan blok dikiyor; bir noktada daire alıcıdan çok olur ve fiyatlar yıllarca yerinde sayar. Eski arsalarda tapu sorunları da çıkabiliyor.",
-      "act": "Yeni yolun kesinleşmiş kavşaklarına 1 km mesafede, tapulu (çıxarışlı) arsa. Maketten daire almayın."
+      "act": "Yeni yolun kesinleşmiş kavşaklarına yaklaşık 1 km mesafedeki arsaların tapusunu (çıxarış) ve yol bağlantısını doğrulayın. Projeden satılan dairelerin teslim koşullarını inceleyin."
     },
     "entry": "$400–700/m² new-build",
     "inv": [
@@ -1012,7 +1012,7 @@
       ]
     ],
     "risk": "Developer oversupply can stall apartment prices for years mid-decade; documentation quality on older plots varies.",
-    "act": "Titled (çıxarışlı) land within ~1km of confirmed interchanges on the new road alignment. Avoid off-plan flats.",
+    "act": "For land within about 1 km of a confirmed interchange on the new road, verify the title (çıxarış) and actual road access. For off-plan flats, check the delivery terms.",
     "dd": {
       "en": [
         "Ask the seller for the çıxarış (title deed) and check it at the state registry / ASAN — not just on paper shown to you.",
@@ -1140,7 +1140,7 @@
       ],
       "thesis": "The only frontier zone where jobs, rail, and a forming premium all exist today. Functions increasingly as Baku’s satellite city, compressing the commute discount through the decade.",
       "risk": "Industrial-legacy pollution perception caps the ceiling on some micro-locations; check the parcel’s specific environmental history.",
-      "act": "Seafront-strip apartments or land within 1km of the rail corridor stations; the premium concentrates on the water."
+      "act": "Do comparable apartments cost more on the seafront than inland? For land within 1 km of a rail station, check the route to the platform."
     },
     "tr": {
       "now": "410–650 $/m² (Sahil Park’ta 530–650 $)",
@@ -1166,7 +1166,7 @@
       ],
       "thesis": "İş var (fabrikalar, teknopark), tren geliyor (hat çiftleniyor), deniz kenarı da var — bu üçü başka hiçbir ucuz bölgede bir arada yok. Sumgayıt giderek Bakü’nün yatak şehri oluyor; yol kısaldıkça fiyat farkı kapanacak.",
       "risk": "Şehrin eski sanayi ünü bazı sokaklarda fiyatı hep baskılar. Alacağınız parselin çevre geçmişini özellikle sorun.",
-      "act": "Sahil şeridinde (Sahil Park) daire ya da tren istasyonlarına 1 km mesafede arsa. Değer en çok deniz kenarında artıyor."
+      "act": "Sahil Park çevresindeki dairelerle iç kesimlerdeki benzer daireler arasında fiyat farkı var mı? Tren istasyonlarına 1 km mesafedeki arsalar için perona giden yolu kontrol edin."
     },
     "entry": "$410–650/m² ($530–650 at Sahil Park)",
     "inv": [
@@ -1187,7 +1187,7 @@
       ]
     ],
     "risk": "Industrial-legacy pollution perception caps the ceiling on some micro-locations; check the parcel’s specific environmental history.",
-    "act": "Seafront-strip apartments or land within 1km of the rail corridor stations; the premium concentrates on the water.",
+    "act": "Do comparable apartments cost more on the seafront than inland? For land within 1 km of a rail station, check the route to the platform.",
     "dd": {
       "en": [
         "Ask the seller for the çıxarış (title deed) and check it at the state registry / ASAN — not just on paper shown to you.",
@@ -1308,7 +1308,7 @@
       ],
       "thesis": "A consolidated weekend-home market fed by Baku wealth; waterfront and near-water plots capture nearly all the appreciation.",
       "risk": "Inland houses track little better than inflation; liquidity is seasonal and thin.",
-      "act": "Only near-water titled plots; think second-home buyer exit, not commuter exit."
+      "act": "For plots near the water, verify the title. Do recent sales suggest demand from second-home buyers or from commuters?"
     },
     "tr": {
       "now": "su kenarında ~800–1.200 $",
@@ -1329,7 +1329,7 @@
       ],
       "thesis": "Bakülülerin hafta sonu evi pazarı. Değer artışının neredeyse hepsi suya yakın arsalarda; içerideki evler pek kazandırmaz.",
       "risk": "İç kesimde ev, enflasyondan ancak biraz iyi gider. Satmak isteyince alıcı bulmak da mevsime bağlı — yazın kolay, kışın zor.",
-      "act": "Sadece suya yakın, tapulu arsa. Yarın size alıcı olacak kişi bir yazlıkçı — ona göre seçin."
+      "act": "Suya yakın arsaların tapusunu doğrulayın. Son alıcılar yazlık mı arıyordu, yoksa her gün işe gidip gelmek için mi burayı seçti?"
     },
     "entry": "~$800–1,200 near water",
     "inv": [
@@ -1345,7 +1345,7 @@
       ]
     ],
     "risk": "Inland houses track little better than inflation; liquidity is seasonal and thin.",
-    "act": "Only near-water titled plots; think second-home buyer exit, not commuter exit.",
+    "act": "For plots near the water, verify the title. Do recent sales suggest demand from second-home buyers or from commuters?",
     "dd": {
       "en": [
         "Ask the seller for the çıxarış (title deed) and check it at the state registry / ASAN — not just on paper shown to you.",
@@ -1477,7 +1477,7 @@
       ],
       "thesis": "A branded international price anchor dropped on a locally-priced shore. Village-by-village repricing outward from the resort makes this plausibly the peninsula’s second price pole by 2036.",
       "risk": "The most oil-cycle-sensitive zone on the map — leisure wealth demand evaporates first in a downturn. Long-run Caspian sea-level decline is the structural wildcard.",
-      "act": "Land or villas in villages adjacent to (not inside) the resort perimeter — you buy the spillover, not the brand markup."
+      "act": "Compare similar plots or villas inside Sea Breeze and in the neighbouring villages. Which resort amenities can residents outside the gates use?"
     },
     "tr": {
       "now": "kıyıya yakın ~1.000–1.800 $",
@@ -1503,7 +1503,7 @@
       ],
       "thesis": "Sea Breeze burada dev bir tatil şehri kuruyor ve çevre köylerin fiyatını tek tek yukarı çekiyor. 2036’ya kadar burası Bakü merkezden sonra yarımadanın en pahalı ikinci yeri olabilir.",
       "risk": "Buranın parası keyif parası — petrol kötü giderse insanların ilk vazgeçtiği şey yazlık olur. Bir de Hazar’ın suyu yavaş yavaş çekiliyor; plaja güvenen yerler için uzun vadeli bir soru işareti.",
-      "act": "Sea Breeze’in İÇİNDEN değil, hemen YANINDAKİ köylerden arsa ya da villa alın. Marka parasını ödemeden komşuluk kazancını alırsınız."
+      "act": "Sea Breeze içindeki benzer arsa veya villalarla komşu köylerdekilerin fiyatlarını karşılaştırın. Tesis dışında yaşayanlar hangi olanaklardan yararlanabiliyor?"
     },
     "entry": "~$1,000–1,800 near shore",
     "inv": [
@@ -1524,7 +1524,7 @@
       ]
     ],
     "risk": "The most oil-cycle-sensitive zone on the map — leisure wealth demand evaporates first in a downturn. Long-run Caspian sea-level decline is the structural wildcard.",
-    "act": "Land or villas in villages adjacent to (not inside) the resort perimeter — you buy the spillover, not the brand markup.",
+    "act": "Compare similar plots or villas inside Sea Breeze and in the neighbouring villages. Which resort amenities can residents outside the gates use?",
     "dd": {
       "en": [
         "Ask the seller for the çıxarış (title deed) and check it at the state registry / ASAN — not just on paper shown to you.",
@@ -1671,7 +1671,7 @@
       ],
       "thesis": "The best risk-adjusted corridor outside the city: sub-centre status, airport adjacency, dacha prestige, and the one asset peninsula supply cannot reproduce — villa land.",
       "risk": "The circular line is the plan’s least-funded element; slippage to the 2040s flattens the back half of the story.",
-      "act": "Titled villa land on established lanes; land outperforms apartments here for the whole decade."
+      "act": "How would the costs and resale prospects of titled villa plots on established streets compare with apartments over 10 years?"
     },
     "tr": {
       "now": "~800–1.400 $; villa arsası değişken",
@@ -1697,7 +1697,7 @@
       ],
       "thesis": "Devlet burayı resmî \"alt merkez\" ilan etti: yol, su, hizmet — hepsi geliyor. Havalimanına yakın, eskiden beri itibarlı yazlık bölgesi. En önemlisi: villa arsası çoğaltılamaz — kimse yeni arsa üretemez, o yüzden en sağlam değerlenen şey arsadır.",
       "risk": "Buraya söz verilen çevre metro hattı, planın parası en belirsiz kısmı. 2040’lara sarkarsa kazancın ikinci yarısı zayıflar.",
-      "act": "Oturmuş sokaklarda tapulu villa arsası alın. Burada 10 yıl boyunca arsa, daireyi geçer."
+      "act": "Yerleşik sokaklardaki tapulu villa arsalarıyla dairelerin 10 yıllık maliyetleri ve yeniden satış imkânları nasıl farklılaşabilir?"
     },
     "entry": "~$800–1,400; villa land varies",
     "inv": [
@@ -1718,7 +1718,7 @@
       ]
     ],
     "risk": "The circular line is the plan’s least-funded element; slippage to the 2040s flattens the back half of the story.",
-    "act": "Titled villa land on established lanes; land outperforms apartments here for the whole decade.",
+    "act": "How would the costs and resale prospects of titled villa plots on established streets compare with apartments over 10 years?",
     "dd": {
       "en": [
         "Ask the seller for the çıxarış (title deed) and check it at the state registry / ASAN — not just on paper shown to you.",
@@ -1851,7 +1851,7 @@
       ],
       "thesis": "The dark horse: an HBU rewrite of semi-industrial land replaying White City’s stigma-reversal playbook. Remediated parcels may jump discontinuously; Mohammadi is a nearby access case, but the cited road source does not measure a property-price effect.",
       "risk": "Remediation is slow and uneven; unremediated land stays discounted indefinitely. Monitor cleanup certificates, not listings.",
-      "act": "Elevated, titled parcels away from lake margins and known contamination; verify cadastral rayon (parcels here straddle boundaries)."
+      "act": "Check the parcel’s elevation and distance from lake edges and known contamination. Verify the title and cadastral district because some parcels cross district boundaries."
     },
     "tr": {
       "now": "400–600 $/m²",
@@ -1877,7 +1877,7 @@
       ],
       "thesis": "Sürpriz aday. Havalimanı çevresinde eski petrol arazileri temizlendikçe White City’deki dönüşüm tekrarlanabilir. Yakındaki Məhəmmədli doğrulanmış bir ulaşım örneğidir; ancak kaynakta mülk fiyatı etkisi ölçülmemiştir.",
       "risk": "Temizlik (ıslah) yavaş ve düzensiz gidiyor. Temizlenmeyen arsa yıllarca ucuz kalır. İlanlara değil, resmî temizlik belgelerine bakın.",
-      "act": "Yüksek yerde, göl kenarından ve bilinen kirli alanlardan uzak, tapulu arsa. Arsanın resmen hangi rayonda kayıtlı olduğunu mutlaka doğrulatın."
+      "act": "Parselin yüksekliğini, göl kıyılarına ve bilinen kirli alanlara uzaklığını kontrol edin. Bazı parseller ilçe sınırlarını aştığı için tapuyu ve kayıtlı olduğu kadastro bölgesini doğrulayın."
     },
     "entry": "$400–600/m²",
     "inv": [
@@ -1898,7 +1898,7 @@
       ]
     ],
     "risk": "Remediation is slow and uneven; unremediated land stays discounted indefinitely. Monitor cleanup certificates, not listings.",
-    "act": "Elevated, titled parcels away from lake margins and known contamination; verify cadastral rayon (parcels here straddle boundaries).",
+    "act": "Check the parcel’s elevation and distance from lake edges and known contamination. Verify the title and cadastral district because some parcels cross district boundaries.",
     "dd": {
       "en": [
         "Ask the seller for the çıxarış (title deed) and check it at the state registry / ASAN — not just on paper shown to you.",
@@ -2026,7 +2026,7 @@
       ],
       "thesis": "The live natural experiment: one completed road is a verified access catalyst, but its property-price effect is not measured in the cited source. Two more catalysts (airport city, north-coast axis) are still ahead at a $20–25/m² entry.",
       "risk": "Rule one is documentation: much local land carries municipal-only papers. Beyukshor Lake pollution discounts the southern margins; broker froth inflates asking prices; the settlement straddles Absheron/Sabunchu rayon lines.",
-      "act": "Full-çıxarış land only, elevated northern side, within ~1km of the highway or Kurdakhani road, bought from the owner with registry verification. Patient 5–10 year hold."
+      "act": "Are plots on the higher northern side within about 1 km of the highway or Kurdakhani road? Verify full title (çıxarış) and the seller’s ownership in the registry. What would a 5–10 year wait cost?"
     },
     "tr": {
       "now": "çeper arsa ~20–25 $/m²; evler 55–77 bin AZN",
@@ -2052,7 +2052,7 @@
       ],
       "thesis": "Canlı örnek: yeni yol doğrulanmış bir ulaşım katalizörüdür, ancak kaynakta mülk fiyatı etkisi ölçülmemiştir. Yanına havalimanı şehri ve kuzey sahil yolu katalizörleri geliyor; giriş hâlâ çok ucuz (arsa ~20–25 $/m²).",
       "risk": "BİR NUMARALI KURAL: TAPU. Buradaki arazilerin çoğunda sadece belediye kâğıdı var — o kâğıt sizi korumaz. Göl (Böyükşor) tarafı kirli, uzak durun. Emlakçılar fiyat şişiriyor; pazarlıkta gerçek tapulu satışları ölçü alın. Köy iki rayonun sınırında — kaydın hangisinde olduğu önemli.",
-      "act": "Sadece tam tapulu (çıxarışlı) arsa. Köyün yüksek, kuzey tarafı. Yola 1 km’den yakın. Satıcıyla birlikte devlet sicilinde (ASAN) doğrulatın. 5–10 yıl bekleyebilecek parayla girin."
+      "act": "Köyün kuzeyindeki yüksek arsaların otoyola veya Kürdəxanı yoluna uzaklığı yaklaşık 1 km mi? Tapunun (çıxarış) tam olduğunu ve satıcının malik olduğunu devlet sicilinden (ASAN) doğrulayın. 5–10 yıl beklemenin maliyeti ne olur?"
     },
     "entry": "~$20–25/m² peripheral land; houses 55–77k AZN",
     "inv": [
@@ -2073,7 +2073,7 @@
       ]
     ],
     "risk": "Rule one is documentation: much local land carries municipal-only papers. Beyukshor Lake pollution discounts the southern margins; broker froth inflates asking prices; the settlement straddles Absheron/Sabunchu rayon lines.",
-    "act": "Full-çıxarış land only, elevated northern side, within ~1km of the highway or Kurdakhani road, bought from the owner with registry verification. Patient 5–10 year hold.",
+    "act": "Are plots on the higher northern side within about 1 km of the highway or Kurdakhani road? Verify full title (çıxarış) and the seller’s ownership in the registry. What would a 5–10 year wait cost?",
     "dd": {
       "en": [
         "Ask the seller for the çıxarış (title deed) and check it at the state registry / ASAN — not just on paper shown to you.",
@@ -2210,7 +2210,7 @@
       ],
       "thesis": "The sleeper: coastal land suppressed by fixable problems. When sub-centre infrastructure lands, the cheapest coast near the center reprices fast — potentially the early 2030s’ fastest riser.",
       "risk": "Back-loaded by design: little happens before ~2030, and the thesis leans on infrastructure that can slip.",
-      "act": "Stage entries against milestones — buy when a station site or utility contract is confirmed, not before."
+      "act": "Has the station site been officially confirmed or a utility contract signed? How would a delay affect the property?"
     },
     "tr": {
       "now": "500–800 $/m² — 25 km içindeki en ucuz kıyı",
@@ -2236,7 +2236,7 @@
       ],
       "thesis": "Uyuyan dev: merkeze 25 km içindeki EN UCUZ deniz kenarı. Neden ucuz? Altyapı eksik ve eski arıtma tesisi kötü ün bırakmış — ama ikisi de düzeltilebilir sorunlar. Devlet altyapıyı getirince fiyat hızla toparlar.",
       "risk": "2030’a kadar burada pek bir şey olmayabilir. Sabırsız paranın yeri değil; planlar gecikirse bekleyiş uzar.",
-      "act": "Acele etmeyin: metro istasyonunun yeri ya da altyapı ihalesi resmen açıklandığında alın. Söylentiyle değil, imzayla girin."
+      "act": "İstasyonun yeri resmen kesinleşti mi veya bir altyapı sözleşmesi imzalandı mı? Gecikme mülkü nasıl etkileyebilir?"
     },
     "entry": "$500–800/m² — cheapest coast within 25km",
     "inv": [
@@ -2257,7 +2257,7 @@
       ]
     ],
     "risk": "Back-loaded by design: little happens before ~2030, and the thesis leans on infrastructure that can slip.",
-    "act": "Stage entries against milestones — buy when a station site or utility contract is confirmed, not before.",
+    "act": "Has the station site been officially confirmed or a utility contract signed? How would a delay affect the property?",
     "dd": {
       "en": [
         "Ask the seller for the çıxarış (title deed) and check it at the state registry / ASAN — not just on paper shown to you.",
@@ -2378,7 +2378,7 @@
       ],
       "thesis": "The near half of the east-coast bet — closest cheap coast to White City’s rising price pole.",
       "risk": "Industrial adjacency persists longest here; micro-location matters more than in Hovsan.",
-      "act": "Parcels on the coastal side of the highway, away from active industrial lots."
+      "act": "Is the plot on the coastal side of the highway? How close are active industrial sites?"
     },
     "tr": {
       "now": "500–700 $/m²",
@@ -2399,7 +2399,7 @@
       ],
       "thesis": "Hovsan’ın küçük kardeşi — hızla pahalanan White City’ye en yakın ucuz kıyı burası.",
       "risk": "Sanayi komşuluğu en uzun burada sürer; hangi sokakta olduğunuz her şeyi belirler.",
-      "act": "Otoyolun deniz tarafında, çalışan fabrika parsellerinden uzak arsa."
+      "act": "Arsa otoyolun deniz tarafında mı? Faaliyetteki sanayi tesisleri ne kadar yakın?"
     },
     "entry": "$500–700/m²",
     "inv": [
@@ -2415,7 +2415,7 @@
       ]
     ],
     "risk": "Industrial adjacency persists longest here; micro-location matters more than in Hovsan.",
-    "act": "Parcels on the coastal side of the highway, away from active industrial lots.",
+    "act": "Is the plot on the coastal side of the highway? How close are active industrial sites?",
     "dd": {
       "en": [
         "Ask the seller for the çıxarış (title deed) and check it at the state registry / ASAN — not just on paper shown to you.",
@@ -2543,7 +2543,7 @@
       ],
       "thesis": "The frontier tier’s safest ticket: unspectacular, low-variance proximity spillover.",
       "risk": "No headline catalyst of its own; returns depend on the city simply continuing to grow this way.",
-      "act": "Cheap yield plays for patient landlords; nothing exotic."
+      "act": "For lower-priced flats, how much rental income would remain after vacancies and upkeep over a longer holding period?"
     },
     "tr": {
       "now": "~400 $/m²",
@@ -2564,7 +2564,7 @@
       ],
       "thesis": "Heyecansız ama güvenli: şehir güneybatıya büyüdükçe burası kendiliğinden değerlenir. Sürprizi yok, hayal kırıklığı da.",
       "risk": "Kendine ait büyük bir projesi yok; kazanç, şehrin bu yönde büyümeye devam etmesine bağlı.",
-      "act": "Sabırlı ev sahibi için ucuz kira dairesi. İşi basit tutun."
+      "act": "Düşük fiyatlı dairelerde boş kalma süreleri ve bakım giderleri hesaba katıldığında uzun vadede ne kadar kira geliri kalabilir?"
     },
     "entry": "~$400/m²",
     "inv": [
@@ -2580,7 +2580,7 @@
       ]
     ],
     "risk": "No headline catalyst of its own; returns depend on the city simply continuing to grow this way.",
-    "act": "Cheap yield plays for patient landlords; nothing exotic.",
+    "act": "For lower-priced flats, how much rental income would remain after vacancies and upkeep over a longer holding period?",
     "dd": {
       "en": [
         "Ask the seller for the çıxarış (title deed) and check it at the state registry / ASAN — not just on paper shown to you.",
@@ -2736,7 +2736,7 @@
       ],
       "thesis": "A different asset class on a different clock: the trade-route land bank. Commercial/industrial land near the port appreciates years ahead of housing.",
       "risk": "Binary on jobs materializing; most of the payoff may sit beyond 2036.",
-      "act": "Commercial/industrial-designation land near the port and FEZ gates. Do not buy apartments expecting housing-zone returns."
+      "act": "For plots near the port and free zone gates, verify commercial or industrial zoning. What separate evidence is there for local apartment demand?"
     },
     "tr": {
       "now": "~300 $/m² ve altı",
@@ -2762,7 +2762,7 @@
       ],
       "thesis": "Bu bambaşka bir oyun: liman ve serbest bölge büyüyor ama insanlar henüz taşınmıyor. Önce depolar ve iş yerleri değerlenir; evler yıllar sonra gelir. Arsa alıp bekleme sabrı olana göre.",
       "risk": "Her şey işlerin gerçekten buraya gelmesine bağlı. Kazancın çoğu 2036’dan SONRAYA bile kalabilir.",
-      "act": "Liman ve serbest bölge kapılarına yakın, ticari/sanayi imarlı arsa. Ev getirisi bekleyerek daire ALMAYIN."
+      "act": "Liman ve serbest bölge girişlerine yakın arsaların ticaret veya sanayi imarını doğrulayın. Bölgedeki konut talebini ayrıca hangi veriler destekliyor?"
     },
     "entry": "~$300/m² and below",
     "inv": [
@@ -2783,7 +2783,7 @@
       ]
     ],
     "risk": "Binary on jobs materializing; most of the payoff may sit beyond 2036.",
-    "act": "Commercial/industrial-designation land near the port and FEZ gates. Do not buy apartments expecting housing-zone returns.",
+    "act": "For plots near the port and free zone gates, verify commercial or industrial zoning. What separate evidence is there for local apartment demand?",
     "dd": {
       "en": [
         "Ask the seller for the çıxarış (title deed) and check it at the state registry / ASAN — not just on paper shown to you.",

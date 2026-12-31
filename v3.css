@@ -408,3 +408,33 @@ body.engaged .quiet-controls, .quiet-controls.is-visible { opacity: 1; pointer-e
  .comparison-mobile-place { display: grid; gap: 6px; min-width: 0; padding: 9px; background: #f7f4e9; border-radius: 5px; }
  .comparison-mobile-place strong { color: var(--navy); font-size: 11px; line-height: 1.25; overflow-wrap: anywhere; }
  .comparison-mobile-place input { width: 100%; min-width: 0; min-height: 32px; padding: 5px 6px; border: 1px solid var(--line); border-radius: 4px; color: var(--ink); background: #fffdf7; font-size: 10px; }
+
+/* Scenario comparison and the optional cash purchase calculation. */
+#accordion-scenarios .tool-card, #accordion-deal .tool-card { min-width: 0; }
+#accordion-scenarios select, #accordion-deal input, #accordion-deal select { min-width: 0; min-height: 44px; font-size: 14px; }
+#scenarioOutput { color: var(--navy); font-size: 14px; }
+#scenarioResultValue { font-size: 20px; }
+.case-comparison { margin-top: 18px; padding: 14px; background: #fffdf7; border-radius: 7px; }
+.case-comparison h4 { margin: 0; font-size: 13px; color: var(--navy); }
+.case-comparison ul { list-style: none; margin: 9px 0; padding: 0; }
+.case-comparison li { display: grid; grid-template-columns: 6.5em 1fr 4.8em; align-items: center; gap: 6px; min-height: 28px; padding: 3px 5px; font-size: 12px; }
+.case-comparison li[aria-current] { background: #e9eee9; font-weight: 700; border-radius: 4px; }
+.case-comparison strong { text-align: right; font-variant-numeric: tabular-nums; }
+.case-track { height: 16px; position: relative; }
+.case-track::before { content: ""; position: absolute; left: 50%; width: 1px; height: 100%; background: var(--line); }
+.case-track i { position: absolute; top: 4px; height: 8px; }
+.case-track .gain { background: var(--green); left: 50%; }
+.case-track .loss { background: #b04c35; right: 50%; }
+#dealCosts { margin-top: 14px; border-block: 1px solid var(--line); }
+#dealCosts summary { cursor: pointer; padding: 13px 0; font-weight: 700; color: var(--navy); font-size: 13px; }
+.deal-cost-grid { display: grid; gap: 0 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); padding-bottom: 14px; }
+.deal-cost-grid label { align-content: end; }
+.deal-cashflows { margin: 12px 0; }
+.deal-cashflows div { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); }
+.deal-cashflows div:nth-last-child(-n+2) { font-weight: 700; }
+.deal-cashflows dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .case-comparison { padding: 10px 6px; }
+  .case-comparison li { font-size: 11px; gap: 3px; }
+  #accordion-scenarios select, #accordion-deal input, #accordion-deal select { font-size: 16px; }
+}

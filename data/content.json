@@ -34,11 +34,11 @@
     },
     "simulation": {
       "checkpoints": {
-        "2026": "Start here: this is the 2026 picture.",
-        "2028": "Early changes become visible around roads and nearby projects.",
-        "2030": "A major checkpoint: new connections and visible projects give more areas a reason to watch.",
-        "2033": "The story spreads: planned connections and activity reach farther across the map.",
-        "2036": "2036 scenario: Baku is more connected, but each change has a different level of certainty."
+        "2026": "Start here with the 2026 map. The next four stops explore one possible timetable for Baku.",
+        "2028": "A new road could shorten some journeys between Baku and Sumgayit. Which neighbourhoods would have easy access?",
+        "2030": "If new metro stations open near White City, how far would people still need to walk?",
+        "2033": "The story spreads north and east as the map explores a possible circular metro line.",
+        "2036": "Which projects would still matter to you if prices fell? Compare the assumptions with the evidence for each area."
       },
       "controls": {
         "pause": "Pause",
@@ -50,15 +50,15 @@
     },
     "sections": {
       "time": {
-        "yearSliderHint": "As you move forward, circles grow where this scenario sees more investment interest; that is not a guaranteed price rise.",
+        "yearSliderHint": "As you move forward, circles grow for gains and shrink for losses. An overall change of zero leaves them unchanged.",
         "title": "Watch the decade: 2026–2036",
-        "description": "Move through the years and see when projects are meant to arrive. This is a story tool, not a promise.",
-        "whatThisMeans": "A growing circle shows the atlas sensitivity scenario getting larger; it is not a guaranteed price path."
+        "description": "Explore when projects might arrive and how prices could change under your assumptions.",
+        "whatThisMeans": "The map spreads the selected price change evenly over ten years. Actual prices can fluctuate and projects can be delayed or cancelled."
       },
       "scenarios": {
         "title": "What if the world changes?",
-        "description": "Try weaker oil, late infrastructure, or a weaker manat to see which places are more exposed.",
-        "whatThisMeans": "These are sensitivity switches. They show how the illustrative scenario changes; they are not forecasts."
+        "description": "Compare a flat market, oversupply or a crash with growth scenarios. Try a project cancellation or a weaker manat.",
+        "whatThisMeans": "Cautious uses a quarter of the area's assumed gain. Upside uses all of it. Flat starts at 0%, Oversupply at −20% and Crash at −40%. Oil, infrastructure and currency changes then apply to the full 2036 price."
       },
       "planner": {
         "title": "Plan your money",
@@ -68,7 +68,7 @@
       "deal": {
         "title": "Check a real listing",
         "description": "Enter an asking price and size for a plain-words comparison with the area’s rough range.",
-        "whatThisMeans": "A cheap result is a prompt to ask why—not a signal to buy."
+        "whatThisMeans": "A low price can reflect the property’s condition, location or legal status."
       },
       "shortlist": {
         "title": "Compare your shortlist",
@@ -78,17 +78,17 @@
       "sources": {
         "title": "Sources and important warning",
         "description": "Understand where the map comes from and what it can—and cannot—tell you.",
-        "whatThisMeans": "Rayon boundaries are geographic context. Investment circles are approximate areas, not property or exact investment borders.",
+        "whatThisMeans": "District lines show administrative boundaries. Circles mark approximate locations. Their size changes with the price scenario and cannot identify parcel boundaries.",
         "scenarioMethodTitle": "How the scenario calculation works",
-        "scenarioMethodBody": "Each zone starts with an editorial growth assumption stored in the atlas data. The oil, infrastructure, and currency controls apply fixed sensitivity multipliers, and the result is rounded to the nearest 5 percentage points. Source evidence informs the area narrative but does not statistically derive the growth assumption. Baku 2036 is not trained on property transactions and does not provide a professional valuation or forecast."
+        "scenarioMethodBody": "Each zone has an editorial growth assumption for the full decade. The default Cautious case uses one quarter of that growth. Upside uses all of it. Other starting points are Flat (0%), Oversupply (−20%) and Crash (−40%). Oil, infrastructure and currency factors multiply the whole 2036 price. For example, cancellation multiplies it by 0.60. The atlas rounds the total price change to the nearest 0.1 percentage point. We chose these values to test hypothetical outcomes. The sources document projects and do not establish their price effects. The model is not trained on property transactions."
       }
     },
     "labels": {
       "open": "Open",
       "close": "Close",
-      "scenarioInsight": "Where this comes from: public plans, transport, nearby projects and market signals. This is a scenario, not a promise.",
+      "scenarioInsight": "Project sources help explain what might change nearby. The price change comes from the assumptions in “What if the world changes?”",
       "currentPrice": "Current price",
-      "possibleUpside": "Possible upside under this scenario",
+      "possibleUpside": "Price change under this scenario",
       "mainRisk": "Main risk",
       "evidenceStrength": "Evidence strength",
       "sourceCount": "sources",
@@ -114,7 +114,7 @@
       "currency": "Currency",
       "price": "Asking price (USD)",
       "size": "Size (m²)",
-      "scenarioOutput": "illustrative growth sensitivity",
+      "scenarioOutput": "illustrative price change",
       "profile": "Buyer profile",
       "noProfile": "No profile",
       "howToRead": "How to read it",
@@ -124,23 +124,23 @@
       "sizeExample": "e.g. 70",
       "plannerBelowEntry": "Below rough entry point",
       "editorialBaseline": "Editorial scenario baseline",
-      "activeModifiers": "Sensitivity modifiers",
-      "calculatedResult": "Illustrative sensitivity result",
+      "activeModifiers": "Factors applied to the full price",
+      "calculatedResult": "Total change by 2036",
       "scenarioDelta": "Change",
       "scenarioPercentagePoints": "percentage points",
-      "scenarioChangeExplanation": "__GROUP__ changed from __FROM__ to __TO__; the illustrative result moved __DELTA__. The baseline and evidence ledger are unchanged.",
-      "roundingRule": "Rounded to the nearest 5 percentage points",
-      "scenarioMethodWarning": "This calculation uses an editorial zone baseline and fixed sensitivity multipliers. It is not trained on property transactions and is not a valuation or forecast.",
+      "scenarioChangeExplanation": "__GROUP__ changed from __FROM__ to __TO__. The result changed by __DELTA__. The project evidence stays the same.",
+      "roundingRule": "Rounded to the nearest 0.1 percentage point",
+      "scenarioMethodWarning": "The atlas assigns no probability to any case. This stress test cannot provide a valuation or forecast.",
       "plannerAreaEstimate": "About __N__ m² at the rough midpoint",
       "geography": "Geography",
       "geographyNote": "Baku and Absheron rayon polygons, local PMTiles basemap, and the offline place gazetteer in data/.",
       "projects": "Projects",
-      "projectsNote": "Built, funded, planned, and scenario-only labels are kept separate in the shared zone briefs. Planned lines and sensitivities must be verified before any purchase.",
+      "projectsNote": "The area briefs distinguish work under way, funding commitments and plans. The map uses illustrative opening dates. Changing a price assumption leaves the project timeline unchanged.",
       "howToReadCircles": "How to read the circles",
       "check": "Check it",
       "noData": "Start by choosing a place on the map.",
       "saved": "Saved on this device",
-      "sensitivity": "Sensitivity, not a forecast",
+      "sensitivity": "2036 price stress test",
       "noAdvice": "Not financial advice",
       "evidence": "Evidence",
       "evidenceHint": "The short version: what is real, who says it, and what it may mean.",
@@ -175,7 +175,7 @@
       "toolPlan": "Plan",
       "toolVerify": "Verify"
     },
-    "disclaimer": "Growth figures are illustrative scenario midpoints synthesized from public data — not forecasts and not financial advice. Verify title (çıxarış), cadastral rayon, and zoning at the state registry before any purchase. Base map © its respective publisher, used for personal analysis. Prepared from public sources, August 2026.",
+    "disclaimer": "These scenarios cannot predict prices or establish a property’s value. Actual results depend on local conditions, costs and the property itself. Before a purchase, check the title (çıxarış), cadastral district and zoning at the state registry. This atlas does not provide financial advice. Base map © its respective publisher, used for personal analysis. Prepared from public sources, August 2026.",
     "ui": {
       "kicker": "Investment Memorandum · Interactive Atlas",
       "title": "Baku-<span>2036</span> — where value moves next",
@@ -196,7 +196,7 @@
       "emptyT": "Select a rayon or zone",
       "emptyB": "Click any circle on the map — or an edge arrow for Sumgayit, Bilgah, Mardakan and Alat — to see the concrete investments coming by 2036, the price story, and how to position.",
       "trayT": "Your shortlist — side by side",
-      "foot": "Growth figures are illustrative scenario midpoints synthesized from public data — not forecasts and not financial advice. Verify title (çıxarış), cadastral rayon, and zoning at the state registry before any purchase. Base map © its respective publisher, used for personal analysis. Prepared from public sources, August 2026.",
+      "foot": "The atlas uses hypothetical price changes. It cannot provide a valuation, forecast or financial advice. Check the title (çıxarış), cadastral district and zoning at the state registry. Base map © its respective publisher, used for personal analysis. Prepared from public sources, August 2026.",
       "entry": "Entry today",
       "scen": "2036 scenario",
       "yld": "Rental yield",
@@ -205,7 +205,7 @@
       "secSig": "Signals",
       "secRisk": "Principal risk",
       "secAct": "How to position",
-      "mApp": "Scenario appreciation to 2036",
+      "mApp": "Scenario price change by 2036",
       "mVol": "Volatility / execution risk",
       "bDone": "delivered / underway",
       "bFund": "funded / committed",
@@ -241,11 +241,11 @@
       "scLate": "Years late",
       "scStable": "Stays stable",
       "scWeak": "Loses value",
-      "scNoteWeak": "The weak-manat setting applies a 20% illustrative USD-value adjustment; it is not an exchange-rate forecast.",
+      "scNoteWeak": "The weaker manat setting applies a 20% illustrative USD-value adjustment. It reduces the full 2036 price in dollars by one fifth.",
       "scAdj": "in your chosen world",
       "scBase": "if all goes as planned",
-      "dealT": "Is this a good deal? — check a real listing",
-      "dealSub": "Found an apartment or plot online or through a broker? Enter it here and get a plain-words verdict.",
+      "dealT": "Compare an asking price",
+      "dealSub": "Compare the asking price per m² with a rough local range. You can also test how costs affect the result.",
       "dZone": "Area",
       "dPrice": "Asking price (USD)",
       "dArea": "Size (m²)",
@@ -253,12 +253,12 @@
       "dNeed": "Please fill in the price and the size.",
       "dPay": "You would be paying about",
       "dPerM": "per m².",
-      "dGood": "That is BELOW the usual range for this area — could be a bargain, but always ask why it’s cheap (papers? condition? location?).",
-      "dFair": "That is a FAIR price for this area — in line with what others pay.",
-      "dHigh": "That looks EXPENSIVE for this area — above the usual range. Negotiate down or walk away.",
-      "dGrow": "If the area grows as expected, this could be worth about",
-      "dBy": "by 2036.",
-      "dCaveat": "Rough guide only — condition, floor, papers and exact street change everything. Never buy without checking the title (çıxarış).",
+      "dGood": "The asking price per m² is below the area’s rough range.",
+      "dFair": "The asking price per m² is within the area’s rough range.",
+      "dHigh": "The asking price per m² is above the area’s rough range.",
+      "dGrow": "If the asking price followed this scenario, it would reach about",
+      "dBy": "in 2036 before costs.",
+      "dCaveat": "This comparison cannot establish market value. Comparable sales, condition, exact location and title (çıxarış) matter.",
       "ddT": "Before you buy here — your checklist",
       "ddSub": "Tick each item as you do it. The list saves itself on this device. Print it and give it to whoever visits the property.",
       "ddPrint": "Print checklist",
@@ -311,24 +311,24 @@
       },
       "tourEnd": "That’s the tour. Now explore yourself — click any circle, or press play on the time machine below.",
       "tour": {
-        "whitecity": "This was the “Black City” — oil factories and soot. Now it’s cleaned, rebuilt, and the metro arrives in 2030. The safest big bet on the map.",
-        "mohammadi": "This was a quiet village. The Beyukshor–Pirshagi road opened nearby — a verified access catalyst, while any price effect remains an investment interpretation. Two more projects are on the way. (Rule one here: real title deed only.)",
-        "bilgah": "A world-class resort is rising on this shore, off the map’s top edge. Villages next to it get expensive one by one — you buy the neighbour, not the brand.",
-        "sumgayit": "Jobs, a doubled railway, and a seafront — the only cheap place with all three. This is Baku’s future satellite city, up the north-west corridor.",
-        "hovsan": "The sleeper. The cheapest coastline near the city, held back by fixable problems. After 2030, watch it wake up."
+        "whitecity": "White City has replaced much of the former industrial district. What would a metro delay mean for residents who need to commute today?",
+        "mohammadi": "The Beyukshor–Pirshagi road opened near Mohammadi. Travel times from a particular plot and the effect on its price still depend on local access.",
+        "bilgah": "New resorts could attract visitors to Bilgah. Demand for nearby rentals may vary considerably between summer and winter.",
+        "sumgayit": "Sumgayit combines local jobs and a seafront. For someone working in Baku, train frequency and travel time to the station may matter more.",
+        "hovsan": "For a home near the coast in Hovsan, what would change if roads or utilities took several more years to arrive?"
       },
       "tmY": {
-        "2026": "This is today. The metro tenders are signed and the cranes are already up. Press ▶ and watch what plans on paper do to prices on the ground. (Growing circle = growing value.)",
-        "2027": "The construction premium begins: buyers move in before the trains do. The orange central zones heat up first — that’s how transit always works.",
-        "2028": "The new Baku–Sumgayit road opens. Watch land near its junctions, and check local evidence before assuming access will translate into a price rise.",
-        "2029": "Jobs follow concrete: the airport city takes shape and the doubled railway turns Sumgayit into a real commute.",
-        "2030": "The big one — the metro reaches White City. Premiums that formed on promises are now locked in by actual trains.",
-        "2031": "The baton passes: the center slows down, and the cheap east — Hovsan, Zikh, the airport belt — starts to move.",
-        "2032": "Hovsan gets its infrastructure. The cheapest coastline near the center stops being cheap.",
-        "2033": "Circular-line works reach the north-east. Mardakan’s villa land — the thing nobody can manufacture more of — tightens further.",
-        "2034": "The frontier compounds: what was a village in 2026 is a commuter suburb now.",
-        "2035": "Late in the cycle growth is broader but slower. Who kept their gains? Those who bought clean titles near real projects.",
-        "2036": "The decade’s verdict: infrastructure moved value outward. Land near funded projects won; generic concrete lagged behind."
+        "2026": "Use this year as your starting point. Compare the projects already under way with those still awaiting a decision.",
+        "2027": "Buyers may pay more near a proposed metro station before it opens. What happens if the opening slips?",
+        "2028": "A new Baku–Sumgayit road could shorten some journeys. Access to a junction matters more than straight-line distance.",
+        "2029": "More frequent trains could make commuting from Sumgayit easier. Service frequency and fares would affect the benefit.",
+        "2030": "White City could gain a metro connection around this time. Even if trains arrive, a wave of new apartments could hold prices down.",
+        "2031": "New logistics jobs near Zikh could draw renters east. How many new homes would compete for those tenants?",
+        "2032": "Better roads and utilities could make Hovsan easier to live in. Which services would reach a specific plot?",
+        "2033": "The map now shows a possible circular metro route in the northeast. Its timing and alignment remain uncertain.",
+        "2034": "More housing could turn an outer settlement into a commuter suburb. Local demand may lag construction.",
+        "2035": "Even after a price rise, vacancies, upkeep and selling costs can absorb gains. Try adding those costs to a listing.",
+        "2036": "Compare the final price with your starting point. Would the result still cover costs if the market fell or a project was cancelled?"
       },
       "calcT": "Your money in 2036 — three honest outcomes",
       "calcSP": "Rough scenarios for the property’s value only (rent income not included). Reacts to the \"What if the world changes?\" switches above. Not a promise — the three numbers ARE the honesty.",
@@ -517,11 +517,11 @@
     },
     "simulation": {
       "checkpoints": {
-        "2026": "Buradan başlayın: bu, 2026 yılının görünüşüdür.",
-        "2028": "Yollar ve yakındaki projeler çevresinde ilk değişiklikler görünür.",
-        "2030": "Büyük bir aşama: yeni bağlantılar ve görünür projeler daha fazla alanı izlemeye değer kılar.",
-        "2033": "Hikâye yayılır: planlanan bağlantılar ve hareketlilik haritanın daha uzağına ulaşır.",
-        "2036": "2036 senaryosu: Bakü daha çok bağlantıya sahip, ancak her değişikliğin kesinlik düzeyi farklı."
+        "2026": "Buradan başlayın. 2026 haritasından sonraki dört durakta Bakü için olası bir proje takvimini inceleyin.",
+        "2028": "Yeni bir yol Bakü ile Sumgayıt arasındaki bazı yolculukları kısaltabilir. Hangi mahallelerden yola kolayca ulaşılabilir?",
+        "2030": "White City yakınında yeni metro istasyonları açılırsa yolcuların yine de ne kadar yürümesi gerekir?",
+        "2033": "Haritada olası bir çevre metro hattını incelerken kuzeye ve doğuya doğru ilerliyoruz.",
+        "2036": "Fiyatlar düşse bile hangi projeler sizin için önemini korurdu? Varsayımları her bölgedeki proje bilgileriyle karşılaştırın."
       },
       "controls": {
         "pause": "Duraklat",
@@ -533,15 +533,15 @@
     },
     "sections": {
       "time": {
-        "yearSliderHint": "\u0130lerledik\u00e7e, bu senaryoda yat\u0131r\u0131m ilgisinin artabilece\u011fi yerlerde daireler b\u00fcy\u00fcr; bu, fiyat art\u0131\u015f\u0131 garantisi de\u011fildir.",
+        "yearSliderHint": "Yıllar ilerledikçe haritadaki daireler fiyat artışında büyür, düşüşte küçülür. Fiyat sabit kalırsa boyutları değişmez.",
         "title": "On yılı izleyin: 2026–2036",
-        "description": "Yıllar arasında ilerleyin ve projelerin ne zaman gelmesinin beklendiğini görün. Bu bir hikâye aracıdır, vaat değildir.",
-        "whatThisMeans": "Büyüyen daire, atlasın duyarlılık senaryosunda artışı gösterir; garanti edilmiş bir fiyat yolu değildir."
+        "description": "Projelerin ne zaman tamamlanabileceğini ve varsayımlarınıza göre fiyatların nasıl değişebileceğini inceleyin.",
+        "whatThisMeans": "Harita, seçilen fiyat değişimini on yıla eşit olarak yayar. Gerçekte fiyatlar dalgalanabilir, projeler gecikebilir veya iptal edilebilir."
       },
       "scenarios": {
         "title": "Dünya değişirse ne olur?",
-        "description": "Petrolün zayıfladığı, altyapının geciktiği veya manatın değer kaybettiği durumları deneyin.",
-        "whatThisMeans": "Bunlar duyarlılık anahtarlarıdır. İllüstratif senaryonun nasıl değiştiğini gösterir; tahmin değildir."
+        "description": "Fiyatların sabit kaldığı, arz fazlasının oluştuğu veya piyasanın çöktüğü senaryoları büyümeyle karşılaştırın. Proje iptalinin veya zayıf manatın etkisini deneyin.",
+        "whatThisMeans": "Temkinli senaryoda bölge için varsayılan artışın dörtte birini, İyimser senaryoda tamamını kullanıyoruz. Yatay %0, Arz fazlası −%20, Sert düşüş −%40 ile başlar. Petrol, altyapı ve kur çarpanları 2036 fiyatının tamamına uygulanır."
       },
       "planner": {
         "title": "Paranızı planlayın",
@@ -550,8 +550,8 @@
       },
       "deal": {
         "title": "Gerçek bir ilanı kontrol edin",
-        "description": "İstenen fiyatı ve alanı yazın; bölgenin yaklaşık aralığıyla sade bir karşılaştırma alın.",
-        "whatThisMeans": "Ucuz sonucu satın alma sinyali değil, neden ucuz olduğunu sorma nedeni olarak görün."
+        "description": "İstenen fiyatı ve büyüklüğü girerek metrekare fiyatını bölgenin yaklaşık fiyat aralığıyla karşılaştırın.",
+        "whatThisMeans": "Düşük fiyat, mülkün durumundan, konumundan veya hukuki sorunlardan kaynaklanabilir."
       },
       "shortlist": {
         "title": "Kısa listenizi karşılaştırın",
@@ -561,17 +561,17 @@
       "sources": {
         "title": "Kaynaklar ve önemli uyarı",
         "description": "Haritanın nereden geldiğini ve size ne söyleyip ne söyleyemeyeceğini anlayın.",
-        "whatThisMeans": "Rayon sınırları coğrafi bağlamdır. Yatırım daireleri yaklaşık alanları gösterir; mülk veya kesin yatırım sınırlarını göstermez.",
+        "whatThisMeans": "İlçe çizgileri idari sınırları gösterir. Daireler yaklaşık konumları işaretler. Boyutları fiyat senaryosuyla değişir ve parsel sınırlarını göstermez.",
         "scenarioMethodTitle": "Senaryo hesaplaması nasıl çalışır?",
-        "scenarioMethodBody": "Her bölge, atlas verisinde kayıtlı editoryal bir büyüme varsayımıyla başlar. Petrol, altyapı ve döviz kontrolleri sabit duyarlılık çarpanları uygular; sonuç en yakın 5 yüzde puanına yuvarlanır. Kaynak kanıtları bölge anlatısını destekler, ancak büyüme varsayımını istatistiksel olarak üretmez. Baku 2036 gayrimenkul işlemleriyle eğitilmemiştir ve profesyonel değerleme veya tahmin sunmaz."
+        "scenarioMethodBody": "Her bölge için on yıllık editoryal bir büyüme varsayımı belirledik. Varsayılan Temkinli senaryoda bu artışın dörtte birini, İyimser senaryoda tamamını kullanıyoruz. Diğer başlangıç seçenekleri Yatay (%0), Arz fazlası (−%20) ve Sert düşüş (−%40). Petrol, altyapı ve kur çarpanları 2036 fiyatının tamamına uygulanır. Örneğin proje iptalinde fiyat 0,60 ile çarpılır. Toplam değişim en yakın 0,1 yüzde puanına yuvarlanır. Bu değerleri olası sonuçları sınamak için seçtik. Kaynaklar projeleri belgeler ancak fiyat etkilerini kanıtlamaz. Model gayrimenkul satış verileriyle eğitilmemiştir."
       }
     },
     "labels": {
       "open": "Aç",
       "close": "Kapat",
-      "scenarioInsight": "Bu rakamın kaynağı: kamu planları, ulaşım, yakındaki projeler ve piyasa göstergeleri. Bu bir senaryodur, garanti değildir.",
+      "scenarioInsight": "Kaynaklar çevrede nelerin değişebileceğini açıklar. Fiyat değişimi “Dünya değişirse ne olur?” bölümündeki varsayımlara dayanır.",
       "currentPrice": "Bugünkü fiyat",
-      "possibleUpside": "Bu senaryoda olası artış",
+      "possibleUpside": "Bu senaryoda fiyat değişimi",
       "mainRisk": "Ana risk",
       "evidenceStrength": "Kanıt gücü",
       "sourceCount": "kaynak",
@@ -597,7 +597,7 @@
       "currency": "Para birimi",
       "price": "İstenen fiyat (USD)",
       "size": "Alan (m²)",
-      "scenarioOutput": "örnek büyüme duyarlılığı",
+      "scenarioOutput": "örnek fiyat değişimi",
       "profile": "Alıcı profili",
       "noProfile": "Profil yok",
       "howToRead": "Nasıl okunur?",
@@ -607,23 +607,23 @@
       "sizeExample": "ör. 70",
       "plannerBelowEntry": "Kaba giriş noktasının altında",
       "editorialBaseline": "Editoryal senaryo başlangıcı",
-      "activeModifiers": "Duyarlılık çarpanları",
-      "calculatedResult": "Örnek duyarlılık sonucu",
+      "activeModifiers": "Fiyatın tamamına uygulanan çarpanlar",
+      "calculatedResult": "2036’ya kadar toplam değişim",
       "scenarioDelta": "Değişim",
       "scenarioPercentagePoints": "yüzde puan",
-      "scenarioChangeExplanation": "__GROUP__ değeri __FROM__ seçeneğinden __TO__ seçeneğine değişti; örnek sonuç __DELTA__ oynadı. Başlangıç varsayımı ve kanıt defteri değişmedi.",
-      "roundingRule": "En yakın 5 yüzde puanına yuvarlanır",
-      "scenarioMethodWarning": "Bu hesaplama, editoryal bölge başlangıcını ve sabit duyarlılık çarpanlarını kullanır. Gayrimenkul işlemleriyle eğitilmiş değildir; değerleme veya tahmin değildir.",
+      "scenarioChangeExplanation": "__GROUP__ için __FROM__ yerine __TO__ seçildi. Sonuç __DELTA__ değişti. Proje bilgileri aynı kaldı.",
+      "roundingRule": "En yakın 0,1 yüzde puanına yuvarlanır",
+      "scenarioMethodWarning": "Atlas hiçbir senaryoya olasılık atamaz. Bu stres testi bir değerleme veya tahmin değildir.",
       "plannerAreaEstimate": "Kaba orta fiyat tahminiyle yaklaşık __N__ m²",
       "geography": "Coğrafya",
       "geographyNote": "Bakü ve Abşeron rayon poligonları, yerel PMTiles altlık haritası ve data/ içindeki çevrimdışı yer adları dizini.",
       "projects": "Projeler",
-      "projectsNote": "Yapılmış, finanse edilmiş, planlanmış ve yalnızca senaryo olan etiketler ortak bölge özetlerinde ayrı tutulur. Planlanan hatlar ve duyarlılıklar satın almadan önce doğrulanmalıdır.",
+      "projectsNote": "Bölge özetleri devam eden işleri, finansman taahhütlerini ve planları ayrı gösterir. Haritadaki açılış tarihleri örnektir. Fiyat varsayımları değiştiğinde proje takvimi aynı kalır.",
       "howToReadCircles": "Daireleri nasıl okumalı?",
       "check": "Kontrol et",
       "noData": "Haritada bir yer seçerek başlayın.",
       "saved": "Bu cihaza kaydedildi",
-      "sensitivity": "Duyarlılık, tahmin değil",
+      "sensitivity": "2036 fiyat stres testi",
       "noAdvice": "Finansal tavsiye değildir",
       "evidence": "Kanıt",
       "evidenceHint": "Kısa özet: ne gerçek, kim söylüyor ve mülk için ne anlam taşıyor.",
@@ -658,7 +658,7 @@
       "toolPlan": "Planlayın",
       "toolVerify": "Doğrulayın"
     },
-    "disclaimer": "Büyüme rakamları kamuya açık verilerden sentezlenmiş örnek senaryo orta noktalarıdır — tahmin veya yatırım tavsiyesi değildir. Satın almadan önce tapu (çıxarış), kadastro rayonu ve imar durumunu devlet sicilinde doğrulayın. Altlık harita © ilgili yayıncısına aittir, kişisel analiz için kullanılmıştır. Kamuya açık kaynaklardan hazırlanmıştır, Ağustos 2026.",
+    "disclaimer": "Bu senaryolar gelecekteki fiyatları öngöremez veya bir mülkün değerini belirleyemez. Gerçek sonuçlar yerel koşullara, masraflara ve mülkün özelliklerine bağlıdır. Satın almadan önce tapuyu (çıxarış), kadastro bölgesini ve imar durumunu devlet sicilinden doğrulayın. Bu atlas yatırım tavsiyesi sunmaz. Altlık harita © ilgili yayıncısına aittir, kişisel analiz için kullanılmıştır. Ağustos 2026’da kamuya açık kaynaklardan hazırlanmıştır.",
     "ui": {
       "kicker": "Yatırım Rehberi · İnteraktif Atlas",
       "title": "Baku-<span>2036</span> — gayrimenkul öngörüsü",
@@ -679,7 +679,7 @@
       "emptyT": "Bir rayon veya bölge seçin",
       "emptyB": "Haritadaki herhangi bir daireye — veya Sumgayıt, Bilgəh, Mərdəkan ve Ələt için kenar oklarına — tıklayın; 2036’ya kadar gelecek somut yatırımları, fiyat hikâyesini ve nasıl konumlanacağınızı görün.",
       "trayT": "Kısa listeniz — yan yana karşılaştırma",
-      "foot": "Büyüme rakamları kamuya açık verilerden sentezlenmiş örnek senaryo orta noktalarıdır — tahmin veya yatırım tavsiyesi değildir. Satın almadan önce tapu (çıxarış), kadastro rayonu ve imar durumunu devlet sicilinde doğrulayın. Altlık harita © ilgili yayıncısına aittir, kişisel analiz için kullanılmıştır. Kamuya açık kaynaklardan hazırlanmıştır, Ağustos 2026.",
+      "foot": "Atlas varsayımsal fiyat değişimleri kullanır. Değerleme, tahmin veya yatırım tavsiyesi sunmaz. Tapuyu (çıxarış), kadastro bölgesini ve imar durumunu devlet sicilinden doğrulayın. Altlık harita © ilgili yayıncısına aittir, kişisel analiz için kullanılmıştır. Ağustos 2026’da kamuya açık kaynaklardan hazırlanmıştır.",
       "entry": "Bugünkü giriş",
       "scen": "2036 senaryosu",
       "yld": "Kira getirisi",
@@ -688,7 +688,7 @@
       "secSig": "Bir bakışta",
       "secRisk": "En büyük risk",
       "secAct": "Peki ne yapmalı?",
-      "mApp": "Beklenen değer artışı (2036’ya kadar)",
+      "mApp": "Senaryoda 2036’ya kadar fiyat değişimi",
       "mVol": "Risk: işler ters gidebilir mi?",
       "bDone": "tamamlandı / sürüyor",
       "bFund": "finanse edildi / taahhütlü",
@@ -724,11 +724,11 @@
       "scLate": "Yıllarca gecikir",
       "scStable": "Değerini korur",
       "scWeak": "Değer kaybeder",
-      "scNoteWeak": "Zayıf manat ayarı, USD değer duyarlılığına örnek olarak %20 düzeltme uygular; bu bir döviz kuru tahmini değildir.",
+      "scNoteWeak": "Manatın değer kaybettiği senaryoda, 2036 fiyatının dolar cinsinden tamamı varsayımsal olarak %20 azalır.",
       "scAdj": "seçtiğiniz dünyada",
       "scBase": "her şey planlandığı gibi giderse",
-      "dealT": "Bu iyi bir fiyat mı? — gerçek bir ilanı kontrol edin",
-      "dealSub": "İnternette veya emlakçıda bir daire ya da arsa mı buldunuz? Buraya girin, sade bir dille cevabını alın.",
+      "dealT": "İlan fiyatını karşılaştırın",
+      "dealSub": "İlanda istenen metrekare fiyatını bölgenin yaklaşık fiyat aralığıyla karşılaştırın. İsterseniz masrafların sonucu nasıl etkilediğini de deneyebilirsiniz.",
       "dZone": "Bölge",
       "dPrice": "İstenen fiyat (USD)",
       "dArea": "Büyüklük (m²)",
@@ -736,12 +736,12 @@
       "dNeed": "Lütfen fiyatı ve büyüklüğü girin.",
       "dPay": "Yaklaşık şu kadar ödüyor olursunuz:",
       "dPerM": "/ m².",
-      "dGood": "Bu, bölgenin olağan aralığının ALTINDA — kelepir olabilir, ama neden ucuz olduğunu mutlaka sorun (evrak? durum? konum?).",
-      "dFair": "Bu bölge için MAKUL bir fiyat — başkalarının ödediğiyle uyumlu.",
-      "dHigh": "Bu bölge için PAHALI görünüyor — olağan aralığın üzerinde. Pazarlık edin ya da vazgeçin.",
-      "dGrow": "Bölge beklendiği gibi büyürse, bu mülk yaklaşık şu değere ulaşabilir:",
-      "dBy": "(2036’ya kadar).",
-      "dCaveat": "Yalnızca kaba bir rehber — bina durumu, kat, evrak ve sokak her şeyi değiştirir. Tapuyu (çıxarış) kontrol etmeden asla almayın.",
+      "dGood": "İlanda istenen metrekare fiyatı bölgenin yaklaşık fiyat aralığının altında.",
+      "dFair": "İlanda istenen metrekare fiyatı bölgenin yaklaşık fiyat aralığı içinde.",
+      "dHigh": "İlanda istenen metrekare fiyatı bölgenin yaklaşık fiyat aralığının üzerinde.",
+      "dGrow": "İlan fiyatı bu senaryoya göre değişirse 2036’da masraflar düşülmeden önce yaklaşık",
+      "dBy": "olur.",
+      "dCaveat": "Bu karşılaştırma piyasa değerini belirleyemez. Benzer satışlar, mülkün durumu, tam konumu ve tapu (çıxarış) önemlidir.",
       "ddT": "Burada almadan önce — kontrol listeniz",
       "ddSub": "Yaptıkça işaretleyin. Liste bu cihazda kendini kaydeder. Yazdırıp mülke gidecek kişiye verin.",
       "ddPrint": "Listeyi yazdır",
@@ -794,24 +794,24 @@
       },
       "tourEnd": "Tur bitti. Şimdi kendiniz keşfedin — bir daireye tıklayın ya da aşağıdaki zaman makinesinde ▶ tuşuna basın.",
       "tour": {
-        "whitecity": "Burası “Kara Şehir”di — petrol fabrikaları, is ve kir. Şimdi temizlendi, yeniden yapılıyor ve 2030’da metro geliyor. Haritadaki en güvenli büyük bahis.",
-        "mohammadi": "Burası sessiz bir köydü. Böyükşor–Pirşağı yolu yakında açıldı — doğrulanmış bir ulaşım katalizörü; değer etkisi ise yatırım yorumudur. Yolda iki proje daha var. (Buranın bir numaralı kuralı: sadece gerçek tapu.)",
-        "bilgah": "Bu kıyıda, haritanın üst kenarının hemen dışında dünya çapında bir tatil şehri yükseliyor. Yanındaki köyler tek tek pahalanıyor — markayı değil, komşuyu alırsınız.",
-        "sumgayit": "İş, çiftlenmiş demiryolu ve deniz kıyısı — üçü birden olan tek ucuz yer. Burası Bakü’nün geleceğin uydu kenti, kuzeybatı koridorunun ucunda.",
-        "hovsan": "Uyuyan dev. Şehre yakın en ucuz sahil; onu tutan sorunların hepsi çözülebilir. 2030’dan sonra uyanışını izleyin."
+        "whitecity": "Eski sanayi bölgesinin büyük bölümü artık White City’ye dönüştü. Metronun gecikmesi bugün işe gidip gelenler için ne anlama gelir?",
+        "mohammadi": "Böyükşor–Pirşağı yolu Məhəmmədli yakınında açıldı. Bir parselden ulaşım süresi ve yolun fiyata etkisi yerel bağlantılara göre değişebilir.",
+        "bilgah": "Yeni tatil tesisleri Bilgəh’e ziyaretçi çekebilir. Yakın çevrede kiralık konut talebi yaz ve kış aylarında büyük farklılık gösterebilir.",
+        "sumgayit": "Sumgayıt hem yerel iş olanakları hem de deniz kıyısında yaşam sunuyor. Bakü’de çalışanlar için tren seferlerinin sıklığı ve istasyona ulaşım süresi daha önemli olabilir.",
+        "hovsan": "Hovsan’da kıyıya yakın bir ev için yolların veya altyapı hizmetlerinin birkaç yıl daha gecikmesi neyi değiştirir?"
       },
       "tmY": {
-        "2026": "Bugün buradayız. Metro ihaleleri imzalandı, vinçler çoktan dikildi. ▶ tuşuna basın; kâğıttaki planların yerdeki fiyatlara ne yaptığını izleyin. (Büyüyen daire = büyüyen değer.)",
-        "2027": "İnşaat primi başlıyor: alıcılar trenlerden önce geliyor. Önce turuncu merkez bölgeler ısınıyor — ulaşım yatırımı hep böyle çalışır.",
-        "2028": "Yeni Bakü–Sumgayıt yolu açılıyor. Kavşaklara yakın arsaları izleyin; erişimin fiyat artışına dönüşeceğini varsaymadan önce yerel kanıtları kontrol edin.",
-        "2029": "İş, betonu takip eder: havalimanı şehri şekilleniyor, çiftlenen demiryolu Sumgayıt’ı gerçek bir işe-gidiş mesafesine sokuyor.",
-        "2030": "Büyük an — metro White City’ye ulaştı. Vaatle oluşan primler artık gerçek trenlerle kilitlendi.",
-        "2031": "Bayrak el değiştiriyor: merkez yavaşlıyor, ucuz doğu — Hovsan, Zığ, havalimanı kuşağı — kıpırdamaya başlıyor.",
-        "2032": "Hovsan altyapısına kavuşuyor. Merkeze yakın en ucuz sahil, ucuz olmayı bırakıyor.",
-        "2033": "Çevre hattı çalışmaları kuzeydoğuya ulaştı. Mərdəkan’ın villa arsası — kimsenin yenisini üretemediği şey — daha da kıtlaşıyor.",
-        "2034": "Sınır bölgeleri katlanıyor: 2026’da köy olan yer artık banliyö.",
-        "2035": "Döngünün sonunda büyüme yayıldı ama yavaşladı. Kazancını koruyan kim? Gerçek projelerin yanında, temiz tapuyla alanlar.",
-        "2036": "On yılın hükmü: altyapı, değeri dışarı taşıdı. Finanse edilmiş projelerin yanındaki arsa kazandı; sıradan beton geride kaldı."
+        "2026": "Bu yılı başlangıç noktası olarak alın. Çalışmaları süren projelerle henüz karara bağlanmamış projeleri karşılaştırın.",
+        "2027": "Alıcılar planlanan bir metro istasyonunun çevresinde, istasyon açılmadan da yüksek fiyat ödeyebilir. Açılış gecikirse ne olur?",
+        "2028": "Yeni Bakü–Sumgayıt yolu bazı yolculukları kısaltabilir. Kavşağa ulaşım, kuş uçuşu mesafeden daha önemlidir.",
+        "2029": "Tren seferlerinin artması Sumgayıt’tan işe gidip gelmeyi kolaylaştırabilir. Sağlayacağı fayda sefer sıklığına ve bilet fiyatlarına bağlıdır.",
+        "2030": "White City bu yıllarda metroya kavuşabilir. Metro açılsa bile çok sayıda yeni konutun satışa çıkması fiyatları baskılayabilir.",
+        "2031": "Zığ çevresinde lojistik sektöründe yeni işler kiracıları doğuya çekebilir. Aynı kiracılara kaç yeni konut sunulacak?",
+        "2032": "Yolların ve altyapının iyileşmesi Hovsan’da yaşamı kolaylaştırabilir. İncelediğiniz parsele hangi hizmetler ulaşacak?",
+        "2033": "Haritada şimdi kuzeydoğuda olası bir çevre metro hattı görünüyor. Takvim ve güzergâh hâlâ belirsiz.",
+        "2034": "Yeni konutlar şehir dışındaki bir yerleşimi banliyöye dönüştürebilir. Yerel talep aynı hızla artmayabilir.",
+        "2035": "Fiyat yükselse bile evin boş kaldığı süre, bakım ve satış masrafları kazancı eritebilir. Bu giderleri bir ilan için hesaplamayı deneyin.",
+        "2036": "Son fiyatı başlangıç fiyatıyla karşılaştırın. Piyasa düşse veya bir proje iptal edilse sonuç yine de masrafları karşılar mıydı?"
       },
       "calcT": "2036’da paranız — üç dürüst sonuç",
       "calcSP": "Yalnızca mülk değeri için kaba senaryolar (kira geliri dahil değil). Yukarıdaki \"Dünya değişirse?\" anahtarlarına tepki verir. Söz değildir — dürüstlük zaten bu üç rakamdır.",

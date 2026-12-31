@@ -15,13 +15,13 @@
   const copy = {
     en: {
       title: 'Understand Baku property',
-      subtitle: 'See where prices may rise, what is changing, and how sure we are.',
+      subtitle: 'Explore what could change in Baku and test both gains and losses.',
       search: 'Search a place\u2026',
       searchLabel: 'Search Baku and Absheron places', showMe: '\u25b6 Show me (1 minute)',
       year: 'Drag to see the future',
       dataChecked: 'Data checked', projectStatus: 'Project status checked', scenarioBaseline: 'Scenario baseline',
       skip: 'Skip map', layers: 'Layers',
-      rayons: 'District borders', areas: 'Investment spots', metro: 'Metro', heat: 'Where prices rise fastest',
+      rayons: 'District borders', areas: 'Investment spots', metro: 'Metro', heat: 'Price changes by area',
       rayonBoundary: 'District borders', approxArea: 'Investment spots', metroLegend: 'Mapped stations · Baku 2036 scenario routes (dashed until their scenario year)', evidenceLegend: 'How sure is this?', builtLegend: 'Already built', contractedLegend: 'Being built now', programmedLegend: 'Government plan', privateLegend: 'Company promise',
       kicker: 'SELECTED PLACE',
       emptyTitle: 'Tap a circle to see what’s coming',
@@ -37,13 +37,13 @@
     },
     tr: {
       title: 'Bakü gayrimenkulünü anlayın',
-      subtitle: 'Fiyatların nerede artabileceğini, neyin değiştiğini ve ne kadar emin olduğumuzu görün.',
+      subtitle: 'Bakü’de nelerin değişebileceğini inceleyin, kazanç ve kayıp senaryolarını deneyin.',
       search: 'Bir yer aray\u0131n\u2026',
       searchLabel: 'Bak\u00fc ve Ab\u015feron yerlerini aray\u0131n', showMe: '\u25b6 Göster (1 dakika)',
       year: 'Geleceği görmek için sürükleyin',
       dataChecked: 'Veriler kontrol edildi', projectStatus: 'Proje durumu kontrol edildi', scenarioBaseline: 'Senaryo ba\u015flang\u0131c\u0131',
       skip: 'Haritay\u0131 ge\u00e7', layers: 'Katmanlar',
-      rayons: 'İlçe sınırları', areas: 'Yatırım noktaları', metro: 'Metro', heat: 'Fiyatların en hızlı arttığı yerler',
+      rayons: 'İlçe sınırları', areas: 'Yatırım noktaları', metro: 'Metro', heat: 'Bölgelere göre fiyat değişimi',
       rayonBoundary: 'İlçe sınırları', approxArea: 'Yatırım noktaları', metroLegend: 'Haritalanan istasyonlar · Bakü 2036 senaryo hatları (senaryo yılına kadar kesik)', evidenceLegend: 'Ne kadar emin olabiliriz?', builtLegend: 'Zaten yapıldı', contractedLegend: 'Şimdi yapılıyor', programmedLegend: 'Devlet planı', privateLegend: 'Şirket sözü',
       kicker: 'SE\u00c7\u0130LEN YER',
       emptyTitle: 'Bir daireye dokunarak ne olacağını görün',
@@ -334,12 +334,23 @@
     renderShortlist();
   }
 
+  // Total change over the decade, before applying any price shocks.
+  // Only the upside and guarded cases use the original editorial percentages.
+  const MARKET_CASES = Object.freeze({
+    guarded: growth => growth / 4,
+    flat: () => 0,
+    downturn: () => -20,
+    crash: () => -40,
+    upside: growth => growth
+  });
+  const SCENARIO_FIELDS = { market: 'scenarioMarket', oil: 'scenarioOil', infra: 'scenarioInfra', cur: 'scenarioCurrency' };
+  const SCENARIO_DEFAULTS = Object.freeze({ market: 'guarded', oil: 'norm', infra: 'on', cur: 'stable' });
   const SCENARIO_MODIFIERS = Object.freeze({
     oil: Object.freeze({ norm: 1, bad: 0.8, good: 1.15 }),
-    infra: Object.freeze({ on: 1, late: 0.72 }),
+    infra: Object.freeze({ on: 1, late: 0.72, cancelled: 0.60 }),
     cur: Object.freeze({ stable: 1, weak: 0.8 })
   });
-  const SCENARIO_ROUNDING_INCREMENT = 5;
+  const SCENARIO_ROUNDING_INCREMENT = 0.1;
 
   function scenarioBaseGrowth(zone) {
     const growthPct = Number(zone?.growthPct);
@@ -347,52 +358,57 @@
     return growthPct;
   }
 
-  function scenarioProjection(zone, language = state.lang) {
-    const detail = zone?.[language] || zone?.en || {};
+  function scenarioProjection(zone) {
     const growth = scenarioGrowth(zone);
-    const prefix = language === 'tr' ? '%+' + growth : '+' + growth + '%';
-    if (growth !== scenarioBaseGrowth(zone)) return prefix + (language === 'tr' ? ' (seçili senaryo)' : ' (selected scenario)');
-    const qualifier = String(detail.proj || '').trim();
-    return [prefix, qualifier].filter(Boolean).join(' ');
+    const original = state.scenarios.market === 'upside' && growth === scenarioBaseGrowth(zone);
+    const qualifier = original ? (zone[state.lang] || zone.en).proj : '';
+    return formatScenarioPercent(growth, true) + ' ' + (qualifier || (state.lang === 'tr' ? 'senaryo' : 'scenario'));
   }
 
   function scenarioOption(group, requested) {
-    const options = SCENARIO_MODIFIERS[group];
-    const fallback = group === 'oil' ? 'norm' : group === 'infra' ? 'on' : 'stable';
-    return Object.prototype.hasOwnProperty.call(options, requested) ? requested : fallback;
+    const options = group === 'market' ? MARKET_CASES : SCENARIO_MODIFIERS[group];
+    return Object.hasOwn(options, requested) ? requested : SCENARIO_DEFAULTS[group];
   }
 
   function scenarioBreakdown(zone, scenarios = {}) {
     const baseGrowth = scenarioBaseGrowth(zone);
-    const selected = {
-      oil: scenarioOption('oil', scenarios.oil),
-      infra: scenarioOption('infra', scenarios.infra),
-      cur: scenarioOption('cur', scenarios.cur)
-    };
-    const modifiers = {
-      oil: { option: selected.oil, multiplier: SCENARIO_MODIFIERS.oil[selected.oil] },
-      infra: { option: selected.infra, multiplier: SCENARIO_MODIFIERS.infra[selected.infra] },
-      cur: { option: selected.cur, multiplier: SCENARIO_MODIFIERS.cur[selected.cur] }
-    };
-    const rawGrowth = baseGrowth * modifiers.oil.multiplier * modifiers.infra.multiplier * modifiers.cur.multiplier;
-    const roundedGrowth = Math.round(rawGrowth / SCENARIO_ROUNDING_INCREMENT) * SCENARIO_ROUNDING_INCREMENT;
-    return { baseGrowth, modifiers, rawGrowth, roundedGrowth, roundingIncrement: SCENARIO_ROUNDING_INCREMENT };
+    const market = scenarioOption('market', scenarios.market);
+    const startingGrowth = MARKET_CASES[market](baseGrowth);
+    const modifiers = {};
+    // A weaker currency affects the whole USD sale price, including principal.
+    let terminalValue = 100 + startingGrowth;
+    for (const [group, factors] of Object.entries(SCENARIO_MODIFIERS)) {
+      const option = scenarioOption(group, scenarios[group]);
+      const multiplier = factors[option];
+      modifiers[group] = { option, multiplier };
+      terminalValue *= multiplier;
+    }
+    const rawGrowth = terminalValue - 100;
+    // Remove floating point noise at half-tenths and round ties away from zero.
+    const tenths = Math.round(Math.abs(rawGrowth) / SCENARIO_ROUNDING_INCREMENT + 1e-9);
+    const roundedGrowth = tenths ? Math.sign(rawGrowth) * tenths / 10 : 0;
+    return { baseGrowth, startingGrowth, market, modifiers, rawGrowth, roundedGrowth, roundingIncrement: SCENARIO_ROUNDING_INCREMENT };
   }
 
   function scenarioGrowth(zone) {
     return scenarioBreakdown(zone, state.scenarios).roundedGrowth;
   }
 
-  function formatScenarioPercent(value) {
-    return state.lang === 'tr' ? '%' + value : value + '%';
+  function scenarioNumber(value) {
+    return Math.abs(value).toLocaleString(state.lang, { maximumFractionDigits: 1 });
+  }
+
+  function formatScenarioPercent(value, signed = false) {
+    const sign = value < 0 ? '−' : signed && value > 0 ? '+' : '';
+    const number = scenarioNumber(value);
+    return sign + (state.lang === 'tr' ? '%' + number : number + '%');
   }
 
   function formatScenarioDelta(value) {
     const labels = atlasCopy().labels || {};
     const unit = labels.scenarioPercentagePoints || (state.lang === 'tr' ? 'yüzde puan' : 'percentage points');
-    const number = Number(value) || 0;
-    const sign = number < 0 ? '−' : number > 0 ? '+' : '';
-    return sign + Math.abs(number) + ' ' + unit;
+    const sign = value < 0 ? '−' : value > 0 ? '+' : '';
+    return sign + scenarioNumber(value) + ' ' + unit;
   }
 
   function replaceScenarioTokens(template, tokens) {
@@ -436,7 +452,7 @@
     const frame = now => {
       const progress = Math.min(1, (now - startedAt) / SCENARIO_ANIMATION_DURATION);
       const eased = 1 - Math.pow(1 - progress, 3);
-      const value = Math.round(change.from + ((change.to - change.from) * eased));
+      const value = change.from + (change.to - change.from) * eased;
       result.textContent = formatScenarioPercent(value);
       if (progress < 1 && result.isConnected) state.scenarioAnimationFrame = requestAnimationFrame(frame);
       else { state.scenarioAnimationFrame = null; finish(); }
@@ -447,7 +463,7 @@
 
   const state = {
     lang: 'en', year: 2026, admin: true, investments: true, metro: true, heat: false,
-    selected: null, data: null, map: null, mapReady: false, overlaysReady: false, ready: false, dataError: false, content: null, controlsInstalled: false, mapRuntimeTimer: null, drawerCollapsed: false, emptyPanelCollapsed: false, shortlist: {}, shortlistAmounts: {}, profile: null, plannerBudget: null, scenarios: { oil: 'norm', infra: 'on', cur: 'stable' }, openAccordion: null, timeTimer: null, engaged: false, cityStory: { active: false, paused: false, index: 0, timer: null }, tourIndex: 0, tourStops: ['whitecity', 'mohammadi', 'bilgah', 'sumgayit', 'hovsan'], tourReturnFocusId: null, scenarioAnimation: null, scenarioAnimationFrame: null
+    selected: null, data: null, map: null, mapReady: false, overlaysReady: false, ready: false, dataError: false, content: null, controlsInstalled: false, mapRuntimeTimer: null, drawerCollapsed: false, emptyPanelCollapsed: false, shortlist: {}, shortlistAmounts: {}, profile: null, plannerBudget: null, scenarios: { ...SCENARIO_DEFAULTS }, openAccordion: null, timeTimer: null, engaged: false, cityStory: { active: false, paused: false, index: 0, timer: null }, tourIndex: 0, tourStops: ['whitecity', 'mohammadi', 'bilgah', 'sumgayit', 'hovsan'], tourReturnFocusId: null, scenarioAnimation: null, scenarioAnimationFrame: null
   };
 
   const $ = id => document.getElementById(id);
@@ -541,7 +557,7 @@
         growthPct: growth,
         scenarioGrowth: growth,
         yearProgress: progress,
-        radius: z.radius * (1 + progress * growth / 100),
+        radius: Math.max(5, z.radius * (1 + progress * growth / 100)),
         scenarioOpacity: Math.max(.28, Math.min(.65, .22 + growth / 500)),
         dim: Boolean((profile && !profile.zones.includes(z.id)) || (budget !== null && budget < Number(z.mint || 0)))
       });
@@ -553,13 +569,15 @@
     const min = Math.min(...growth), max = Math.max(...growth);
     return zones.map((z, index) => {
       const growthPct = growth[index];
-      const growthIndex = max === min ? 1 : (growthPct - min) / (max - min);
+      const growthIndex = max === min ? 0.5 : (growthPct - min) / (max - min);
       return pointFeature(z.coords, {
         id: z.id,
         growthPct,
         growthIndex,
         radius: 28 + growthIndex * 28,
-        color: hslToHex(210 - growthIndex * 180, 77, 51)
+        color: growthPct === 0 ? '#68737a' : growthPct < 0
+          ? hslToHex(8, 76, 38 + growthIndex * 20)
+          : hslToHex(210 - growthIndex * 50, 70, 48)
       });
     });
   }
@@ -917,20 +935,23 @@
     }).join('');
     const starred = Boolean(state.shortlist[zone.id]);
     const risk = detail.risk || zone.risk || (state.lang === 'tr' ? 'Ana risk belirtilmedi.' : 'Main risk not specified.');
+    const caseName = scenarioOptionLabel(ui, 'market', state.scenarios.market);
+    const scenarioInsight = '<p class="scenario-insight"><strong>' + escapeHtml(caseName) + ' · 2026–2036 USD</strong><br>' +
+      escapeHtml(labels.scenarioInsight) + '</p>';
     const compactHtml =
       '<div id="zoneQuickSummary" class="zone-quick-summary" data-zone-id="' + escapeHtml(zone.id) + '" aria-label="' + escapeHtml(labels.quickSummary || (state.lang === 'tr' ? 'Kısa özet' : 'Quick summary')) + '">' +
         '<div class="quick-fact"><small>' + escapeHtml(labels.currentPrice || (state.lang === 'tr' ? 'Bugünkü fiyat' : 'Current price')) + '</small><strong>' + escapeHtml(detail.now || '—') + '</strong></div>' +
-        '<div class="quick-fact"><small>' + escapeHtml(labels.possibleUpside || (state.lang === 'tr' ? 'Bu senaryoda olası artış' : 'Possible upside under this scenario')) + '</small><strong>' + escapeHtml(scenarioProjection(zone, language)) + '</strong></div>' +
+        '<div class="quick-fact"><small>' + escapeHtml(labels.possibleUpside || (state.lang === 'tr' ? 'Bu senaryoda olası artış' : 'Possible upside under this scenario')) + '</small><strong>' + escapeHtml(scenarioProjection(zone)) + '</strong></div>' +
         '<div class="quick-fact quick-fact-wide"><small>' + escapeHtml(labels.mainRisk || (state.lang === 'tr' ? 'Ana risk' : 'Main risk')) + '</small><p>' + escapeHtml(risk) + '</p></div>' +
         '<div class="quick-fact"><small>' + escapeHtml(labels.evidenceStrength || (state.lang === 'tr' ? 'Kanıt gücü' : 'Evidence strength')) + '</small><strong>' + escapeHtml(zoneEvidenceStrength(zone)) + '</strong></div>' +
       '</div>' +
-      '<p class="scenario-insight">' + escapeHtml(labels.scenarioInsight || (state.lang === 'tr' ? 'Bu rakamın kaynağı: kamu planları, ulaşım, yakındaki projeler ve piyasa göstergeleri. Bu bir senaryodur, garanti değildir.' : 'Where this comes from: public plans, transport, nearby projects and market signals. This is a scenario, not a promise.')) + '</p>';
+      scenarioInsight;
     const detailHtml =
       '<div id="zoneDetailContent" class="zone-detail-content" data-zone-id="' + escapeHtml(zone.id) + '">' +
       '<div class="brief-metrics"><div class="brief-metric"><small>' + escapeHtml(ui.entry || (state.lang === 'tr' ? 'Bugünkü giriş' : 'Entry today')) + '</small><strong>' + escapeHtml(detail.now || '—') + '</strong></div>' +
-      '<div class="brief-metric"><small>' + escapeHtml(ui.scen || (state.lang === 'tr' ? '2036 senaryosu' : '2036 scenario')) + '</small><strong>' + escapeHtml(scenarioProjection(zone, language)) + '</strong></div>' +
+      '<div class="brief-metric"><small>' + escapeHtml(ui.scen || (state.lang === 'tr' ? '2036 senaryosu' : '2036 scenario')) + '</small><strong>' + escapeHtml(scenarioProjection(zone)) + '</strong></div>' +
       '<div class="brief-metric"><small>' + escapeHtml(state.lang === 'tr' ? 'Kira getirisi' : 'Rental yield') + '</small><strong>' + escapeHtml(detail.yield || '—') + '</strong></div></div>' +
-      '<p class="scenario-insight">' + escapeHtml(labels.scenarioInsight || (state.lang === 'tr' ? 'Bu rakamın kaynağı: kamu planları, ulaşım, yakındaki projeler ve piyasa göstergeleri. Bu bir senaryodur, garanti değildir.' : 'Where this comes from: public plans, transport, nearby projects and market signals. This is a scenario, not a promise.')) + '</p>' +
+      scenarioInsight +
       '<div class="brief-section"><h4>' + escapeHtml(labels.whatHappening || 'What is happening?') + '</h4><div class="brief-projects">' + projectHtml + '</div></div>' +
       renderLocalPlaces(zone) +
       renderEvidence(zone) +
@@ -1125,20 +1146,55 @@
   }
 
   function scenarioGroupLabel(ui, group) {
+    if (group === 'market') return state.lang === 'tr' ? 'Piyasa senaryosu' : 'Market case';
     return group === 'oil' ? (ui.scOil || 'Oil money') : group === 'infra' ? (ui.scInfra || 'Metro & roads') : (ui.scCur || 'Manat');
   }
 
   function scenarioOptionLabel(ui, group, option) {
+    const turkish = state.lang === 'tr';
+    if (group === 'market') {
+      const names = turkish
+        ? { guarded: 'Temkinli', flat: 'Yatay', downturn: 'Arz fazlası', crash: 'Sert düşüş', upside: 'İyimser' }
+        : { guarded: 'Cautious', flat: 'Flat', downturn: 'Oversupply', crash: 'Crash', upside: 'Upside' };
+      return names[option];
+    }
+    if (option === 'cancelled') return turkish ? 'İptal edilir' : 'Cancelled';
     const keys = {
       oil: { norm: 'scNorm', bad: 'scBad', good: 'scGood' },
       infra: { on: 'scOn', late: 'scLate' },
       cur: { stable: 'scStable', weak: 'scWeak' }
     };
-    const fallbacks = {
-      norm: 'Normal', bad: 'Bad years', good: 'Boom years',
-      on: 'Built on time', late: 'Years late', stable: 'Stays stable', weak: 'Loses value'
-    };
-    return ui[keys[group][option]] || fallbacks[option];
+    return ui[keys[group][option]] || option;
+  }
+
+  function scenarioControls(ui, current) {
+    return Object.entries(SCENARIO_FIELDS).map(([group, id]) => {
+      const choices = group === 'market' ? MARKET_CASES : SCENARIO_MODIFIERS[group];
+      const options = Object.keys(choices).map(key => {
+        const name = scenarioOptionLabel(ui, group, key);
+        return '<option value="' + key + '"' + (current[group] === key ? ' selected' : '') + '>' + escapeHtml(name) + '</option>';
+      }).join('');
+      return '<label>' + escapeHtml(scenarioGroupLabel(ui, group)) + '<select id="' + id + '">' + options + '</select></label>';
+    }).join('');
+  }
+
+  function renderCaseComparison(zone, current, ui) {
+    if (!zone) return '';
+    const turkish = state.lang === 'tr';
+    const results = Object.keys(MARKET_CASES).map(market => ({
+      market, value: scenarioBreakdown(zone, { ...current, market }).roundedGrowth
+    })).sort((a, b) => a.value - b.value);
+    const scale = Math.max(1, ...results.map(row => Math.abs(row.value)));
+    const rows = results.map(({ market, value }) => {
+      const width = Math.abs(value) / scale * 50;
+      const active = market === current.market ? ' aria-current="true"' : '';
+      return '<li data-market="' + market + '"' + active + '><span>' + escapeHtml(scenarioOptionLabel(ui, 'market', market)) +
+        '</span><span class="case-track" aria-hidden="true"><i class="' + (value < 0 ? 'loss' : 'gain') + '" style="width:' + width + '%"></i></span>' +
+        '<strong>' + formatScenarioPercent(value, true) + '</strong></li>';
+    }).join('');
+    const heading = turkish ? '2036 fiyat değişimi (USD)' : '2036 price change in USD';
+    const note = turkish ? 'Her satırda aynı petrol, altyapı ve döviz ayarları kullanılır.' : 'Each case uses the same oil, infrastructure and currency settings.';
+    return '<div class="case-comparison"><h4>' + heading + '</h4><ul>' + rows + '</ul><p>' + note + '</p></div>';
   }
 
   function renderScenarios() {
@@ -1149,7 +1205,9 @@
     const selectedZone = state.selected?.zone?.zone;
     const breakdown = selectedZone ? scenarioBreakdown(selectedZone, current) : null;
     const scenarioName = selectedZone ? (state.lang === 'tr' ? selectedZone.nameTr : selectedZone.nameEn) : '';
-    const scenarioResult = selectedZone ? scenarioGrowth(selectedZone) : null;
+    const scenarioResult = breakdown?.roundedGrowth;
+    const turkish = state.lang === 'tr';
+    const annual = breakdown ? (Math.pow(1 + scenarioResult / 100, 1 / 10) - 1) * 100 : 0;
     const activeChange = state.scenarioAnimation && selectedZone && state.scenarioAnimation.zoneId === selectedZone.id ? state.scenarioAnimation : null;
     const scenarioOutput = selectedZone ? scenarioName + ': ' + formatScenarioPercent(scenarioResult) + ' ' + (labels.scenarioOutput || 'illustrative growth sensitivity') : labels.noData;
     const scenarioOutputHtml = selectedZone
@@ -1162,19 +1220,21 @@
       ? '<p id="scenarioDelta" class="scenario-delta"><strong>' + escapeHtml(labels.scenarioDelta || (state.lang === 'tr' ? 'Değişim' : 'Change')) + ':</strong> ' + escapeHtml(formatScenarioDelta(activeChange.to - activeChange.from)) + '</p>' +
         '<p id="scenarioExplanation" class="scenario-explanation">' + escapeHtml(scenarioChangeExplanation(activeChange)) + '</p>'
       : '';
+    const startingRow = breakdown ? '<div class="scenario-modifier' + (activeChange?.group === 'market' ? ' is-changed' : '') + '" data-scenario-group="market"><span>' +
+      escapeHtml(scenarioOptionLabel(ui, 'market', breakdown.market)) + (turkish ? ' · çarpanlardan önce' : ' · before adjustments') +
+      '</span><strong>' + formatScenarioPercent(breakdown.startingGrowth, true) + '</strong></div>' : '';
     const breakdownHtml = breakdown
       ? '<div id="scenarioBreakdown" data-scenario-base="' + breakdown.baseGrowth + '" data-scenario-result="' + breakdown.roundedGrowth + '">' +
-        '<p><strong>' + escapeHtml(labels.editorialBaseline || 'Editorial scenario baseline') + ':</strong> ' + breakdown.baseGrowth + '%</p>' +
+        '<p><strong>' + escapeHtml(labels.editorialBaseline || 'Editorial scenario baseline') + ':</strong> ' + formatScenarioPercent(breakdown.baseGrowth) + '</p>' + startingRow +
         '<div><strong>' + escapeHtml(labels.activeModifiers || 'Sensitivity modifiers') + '</strong>' + modifierRows + '</div>' +
-        '<p><strong>' + escapeHtml(labels.calculatedResult || 'Illustrative sensitivity result') + ':</strong> ' + breakdown.roundedGrowth + '%</p>' +
+        '<p><strong>' + escapeHtml(labels.calculatedResult || 'Illustrative sensitivity result') + ':</strong> ' + formatScenarioPercent(breakdown.roundedGrowth) + '</p>' +
+        '<p><strong>' + (turkish ? 'Yıllık bileşik değişim (2026–2036)' : 'Annualized change (2026–2036)') + '</strong> ' + formatScenarioPercent(annual, true) + '</p>' +
         changeHtml +
-        '<p>' + escapeHtml(labels.roundingRule || 'Rounded to the nearest 5 percentage points') + '</p>' +
+        '<p>' + escapeHtml(labels.roundingRule || 'Rounded to the nearest 0.1 percentage point') + '</p>' +
         '<div class="tool-note">' + escapeHtml(labels.scenarioMethodWarning || 'This calculation uses an editorial zone baseline and fixed sensitivity multipliers. It is not trained on property transactions and is not a valuation or forecast.') + '</div></div>'
       : '';
     return '<div class="tool-grid"><div class="tool-card"><h3>' + escapeHtml(content.sections.scenarios.title) + '</h3><p>' + escapeHtml(content.sections.scenarios.whatThisMeans) + '</p>' +
-      '<label>' + escapeHtml(ui.scOil || 'Oil money') + '<select id="scenarioOil"><option value="norm"' + (current.oil === 'norm' ? ' selected' : '') + '>' + escapeHtml(ui.scNorm || 'Normal') + '</option><option value="bad"' + (current.oil === 'bad' ? ' selected' : '') + '>' + escapeHtml(ui.scBad || 'Bad years') + '</option><option value="good"' + (current.oil === 'good' ? ' selected' : '') + '>' + escapeHtml(ui.scGood || 'Boom years') + '</option></select></label>' +
-      '<label>' + escapeHtml(ui.scInfra || 'Metro & roads') + '<select id="scenarioInfra"><option value="on"' + (current.infra === 'on' ? ' selected' : '') + '>' + escapeHtml(ui.scOn || 'Built on time') + '</option><option value="late"' + (current.infra === 'late' ? ' selected' : '') + '>' + escapeHtml(ui.scLate || 'Years late') + '</option></select></label>' +
-      '<label>' + escapeHtml(ui.scCur || 'Manat') + '<select id="scenarioCurrency"><option value="stable"' + (current.cur === 'stable' ? ' selected' : '') + '>' + escapeHtml(ui.scStable || 'Stays stable') + '</option><option value="weak"' + (current.cur === 'weak' ? ' selected' : '') + '>' + escapeHtml(ui.scWeak || 'Loses value') + '</option></select></label></div>' +
+      scenarioControls(ui, current) + renderCaseComparison(selectedZone, current, ui) + '</div>' +
       '<div class="tool-card"><h3>' + escapeHtml(labels.sensitivity || 'Sensitivity, not a forecast') + '</h3><p id="scenarioOutput" aria-live="polite" aria-atomic="true">' + scenarioOutputHtml + '</p>' + breakdownHtml + '<div class="tool-note">' + escapeHtml(ui.scNoteWeak || labels.noAdvice) + '</div></div></div>';
   }
 
@@ -1219,7 +1279,69 @@
 
   // A new map pick takes precedence over a manually chosen area. Other
   // redraws (including language and scenario changes) keep the listing.
-  const dealDraft = { selection: null, zoneId: null, price: '', area: '', checked: false };
+  const dealDraft = { selection: null, zoneId: null, price: '', area: '', costs: {}, checked: false };
+
+  const DEAL_COST_FIELDS = [
+    ['Inflation', 'Annual USD inflation (%)', 'Yıllık USD enflasyonu (%)', 100],
+    ['Yield', 'Gross annual rental yield (%)', 'Yıllık brüt kira getirisi (%)', 100],
+    ['Vacancy', 'Vacancy (%)', 'Boş kalma oranı (%)', 100],
+    ['Maintenance', 'Annual maintenance ($)', 'Yıllık bakım ($)'],
+    ['Taxes', 'Annual property tax ($)', 'Yıllık emlak vergisi ($)'],
+    ['Renovation', 'One-time renovation ($)', 'Tek seferlik tadilat ($)'],
+    ['PurchaseCosts', 'Purchase fees ($)', 'Alım masrafları ($)'],
+    ['Discount', 'Quick-sale discount (%)', 'Hızlı satış indirimi (%)', 100],
+    ['SellingCosts', 'Selling fees (%)', 'Satış masrafları (%)', 100]
+  ];
+
+  function renderDealCosts() {
+    const turkish = state.lang === 'tr';
+    const summary = turkish ? 'Kira, giderler ve enflasyon (isteğe bağlı)' : 'Rent, costs and inflation (optional)';
+    const note = turkish
+      ? '2026’da peşin alım varsayılır. Boş alanlar sıfır sayılır. Brüt kira, alım fiyatı üzerinden hesaplanır. Kira ve yıllık giderler USD olarak sabit kalır. Satış masrafları, indirimli satış fiyatı üzerinden hesaplanır.'
+      : 'Assume a cash purchase in 2026. Blank fields count as zero. Gross rent is based on the purchase price. Rent and annual costs stay flat in USD. Selling fees apply after the quick-sale discount.';
+    const fields = DEAL_COST_FIELDS.map(([key, en, tr, max]) =>
+      '<label>' + (turkish ? tr : en) + '<input id="deal' + key + '" data-cost="' + key + '" type="number" inputmode="decimal" step="any" min="0"' +
+      (max ? ' max="' + max + '"' : '') + ' value="' + escapeHtml(dealDraft.costs[key] ?? '0') + '"></label>'
+    ).join('');
+    return '<details id="dealCosts"' + ($('dealCosts')?.open ? ' open' : '') + '><summary>' + summary + '</summary><p>' + note + '</p><div class="deal-cost-grid">' + fields + '</div></details>';
+  }
+
+  function dealCashFlows(price, growth, costs) {
+    const upfront = price + costs.PurchaseCosts + costs.Renovation;
+    const annualCash = price * (costs.Yield / 100) * (1 - costs.Vacancy / 100) - costs.Maintenance - costs.Taxes;
+    const sale = price * (1 + growth / 100);
+    const netSale = sale * (1 - costs.Discount / 100) * (1 - costs.SellingCosts / 100);
+    const years = 2036 - 2026;
+    const netProfit = netSale + years * annualCash - upfront;
+    let realProfit = -upfront;
+    for (let year = 1; year <= years; year++) {
+      const cashFlow = annualCash + (year === years ? netSale : 0);
+      realProfit += cashFlow / (1 + costs.Inflation / 100) ** year;
+    }
+    return { upfront, annualCash, sale, netSale, netProfit, realProfit };
+  }
+
+  function renderDealCashFlows(flows, costs) {
+    const turkish = state.lang === 'tr';
+    const rows = [
+      ['Upfront', 'Initial outlay in 2026', '2026 başlangıç maliyeti', flows.upfront],
+      ['AnnualCash', 'Annual rent after vacancy and costs', 'Boş kalma ve giderler sonrası yıllık kira', flows.annualCash],
+      ['Sale', 'Nominal sale estimate in 2036', '2036 tahmini nominal satış fiyatı', flows.sale],
+      ['NetSale', 'Net sale proceeds', 'Net satış geliri', flows.netSale],
+      ['NetProfit', 'Net cash profit or loss', 'Net nakit kâr veya zarar', flows.netProfit],
+      ['RealProfit', 'Inflation-adjusted profit or loss (2026 USD)', 'Enflasyondan arındırılmış kâr veya zarar (2026 USD)', flows.realProfit]
+    ].map(([key, en, tr, value]) => {
+      const amount = Math.round(Math.abs(value));
+      const sign = value < 0 && amount ? '-' : '';
+      return '<div><dt>' + (turkish ? tr : en) + '</dt><dd id="deal' + key + '">' + sign + formatMoney(amount) + '</dd></div>';
+    }).join('');
+    const note = Object.values(costs).every(value => value === 0)
+      ? (turkish ? 'Kira, gider, satış indirimi ve enflasyon sıfır varsayıldı.' : 'This assumes zero rent, costs, sale discount and inflation.')
+      : (turkish
+        ? '2027–2036 arasındaki her yıl sonu nakit akışı ve 2036 net satış geliri enflasyona göre 2026 dolarına çevrilir. Başlangıç maliyeti düşülür.'
+        : 'The inflation adjustment converts each year-end cash flow from 2027 to 2036 and the net sale proceeds into 2026 dollars, then subtracts the initial outlay.');
+    return '<dl class="deal-cashflows">' + rows + '</dl><p>' + note + '</p>';
+  }
 
   function dealZonePrompt() {
     return state.lang === 'tr' ? 'Bir bölge seçin' : 'Choose an area';
@@ -1238,10 +1360,19 @@
     }
     const prompt = dealDraft.zoneId === '' ? '<option value="" selected disabled>' + escapeHtml(dealZonePrompt()) + '</option>' : '';
     const zoneOptions = prompt + zones.map(zone => '<option value="' + escapeHtml(zone.id) + '"' + (zone.id === dealDraft.zoneId ? ' selected' : '') + '>' + escapeHtml(state.lang === 'tr' ? zone.nameTr : zone.nameEn) + '</option>').join('');
-    return '<div class="tool-grid"><div class="tool-card"><h3>' + escapeHtml(ui.dealT || content.sections.deal.title) + '</h3><p>' + escapeHtml(ui.dealSub || content.sections.deal.description) + '</p><label>' + escapeHtml(ui.dZone || 'Area') + '<select id="dealZone">' + zoneOptions + '</select></label><label>' + escapeHtml(labels.price || ui.dPrice || 'Asking price (USD)') + '<input id="dealPrice" value="' + escapeHtml(dealDraft.price) + '" type="number" min="0" inputmode="decimal" placeholder="' + escapeHtml(labels.priceExample || 'e.g. 85000') + '"></label><label>' + escapeHtml(labels.size || ui.dArea || 'Size (m²)') + '<input id="dealArea" value="' + escapeHtml(dealDraft.area) + '" type="number" min="1" inputmode="decimal" placeholder="' + escapeHtml(labels.sizeExample || 'e.g. 70') + '"></label><div class="tool-actions"><button type="button" class="primary-action" id="dealCheck">' + escapeHtml(labels.check || ui.dGo || 'Check it') + '</button></div><div id="dealResult" class="tool-result" aria-live="polite"></div></div><div class="tool-card"><h3>' + escapeHtml(labels.howToRead || 'How to read it') + '</h3><p>' + escapeHtml(content.sections.deal.whatThisMeans) + '</p><div class="tool-note">' + escapeHtml(ui.dCaveat || labels.noAdvice) + '</div></div></div>';
+    return '<div class="tool-grid"><div class="tool-card"><h3>' + escapeHtml(ui.dealT || content.sections.deal.title) + '</h3><p>' + escapeHtml(ui.dealSub || content.sections.deal.description) + '</p>' +
+      '<label>' + escapeHtml(ui.dZone || 'Area') + '<select id="dealZone">' + zoneOptions + '</select></label>' +
+      '<label>' + escapeHtml(labels.price || ui.dPrice || 'Asking price (USD)') + '<input id="dealPrice" value="' + escapeHtml(dealDraft.price) + '" type="number" step="any" min="0" inputmode="decimal" placeholder="' + escapeHtml(labels.priceExample || 'e.g. 85000') + '"></label>' +
+      '<label>' + escapeHtml(labels.size || ui.dArea || 'Size (m²)') + '<input id="dealArea" value="' + escapeHtml(dealDraft.area) + '" type="number" step="any" min="1" inputmode="decimal" placeholder="' + escapeHtml(labels.sizeExample || 'e.g. 70') + '"></label>' +
+      renderDealCosts() +
+      '<div class="tool-actions"><button type="button" class="primary-action" id="dealCheck">' + escapeHtml(labels.check || ui.dGo || 'Check it') + '</button></div>' +
+      '<div id="dealResult" class="tool-result" aria-live="polite"></div></div>' +
+      '<div class="tool-card"><h3>' + escapeHtml(labels.howToRead || 'How to read it') + '</h3><p>' + escapeHtml(content.sections.deal.whatThisMeans) + '</p><div class="tool-note">' + escapeHtml(ui.dCaveat || labels.noAdvice) + '</div></div></div>';
   }
 
-  function editDeal() {
+  function editDeal(event) {
+    const key = event.target.dataset.cost;
+    if (key) dealDraft.costs[key] = event.target.value;
     dealDraft.zoneId = $('dealZone').value;
     dealDraft.price = $('dealPrice').value;
     dealDraft.area = $('dealArea').value;
@@ -1261,14 +1392,37 @@
       output.innerHTML = '<p class="inline-warning">' + escapeHtml(message) + '</p>';
       return;
     }
-    dealDraft.checked = true;
-    const perM2 = price / area;
-    const range = zone.med || [500, 1000];
-    let verdict = ui.dFair || 'That is a fair price for this area.';
-    if (perM2 < range[0]) verdict = ui.dGood || 'That is below the usual range for this area.';
-    if (perM2 > range[1]) verdict = ui.dHigh || 'That looks expensive for this area.';
+    const costs = {};
+    for (const [key] of DEAL_COST_FIELDS) {
+      const field = $('deal' + key);
+      if (!field.validity.valid) {
+        $('dealCosts').open = true;
+        field.focus();
+        const warning = state.lang === 'tr'
+          ? 'Yüzdeler 0 ile 100 arasında olmalı. Giderler negatif olamaz.'
+          : 'Use percentages from 0 to 100 and nonnegative dollar amounts.';
+        output.innerHTML = '<p class="inline-warning">' + warning + '</p>';
+        return;
+      }
+      costs[key] = Number(field.value);
+    }
     const growth = scenarioGrowth(zone);
-    output.innerHTML = '<div class="year-story"><strong>' + escapeHtml(formatMoney(perM2) + ' / m²') + '</strong>' + escapeHtml(verdict) + '<br><small>' + escapeHtml((ui.dGrow || 'If the area grows as expected, this could be worth about') + ' ' + formatMoney(price * (1 + growth / 100)) + ' ' + (ui.dBy || 'by 2036.') + ' ' + (ui.dCaveat || 'Rough guide only.')) + '</small></div>';
+    const flows = dealCashFlows(price, growth, costs);
+    const perM2 = price / area;
+    if (![perM2, ...Object.values(flows)].every(value => Math.abs(value) <= Number.MAX_SAFE_INTEGER)) {
+      const warning = state.lang === 'tr' ? 'Bu tutarlar hesaplama için çok büyük.' : 'These amounts are too large to calculate reliably.';
+      output.innerHTML = '<p class="inline-warning">' + warning + '</p>';
+      return;
+    }
+    dealDraft.checked = true;
+    const range = zone.med || [500, 1000];
+    let verdict = ui.dFair || 'That is within the rough range for this area.';
+    if (perM2 < range[0]) verdict = ui.dGood || 'That is below the usual range for this area.';
+    if (perM2 > range[1]) verdict = ui.dHigh || 'That is above the rough range for this area.';
+    const market = scenarioOptionLabel(ui, 'market', state.scenarios.market);
+    output.innerHTML = '<div class="year-story"><strong>' + escapeHtml(formatMoney(perM2) + ' / m²') + '</strong>' + escapeHtml(verdict) +
+      '<p id="dealScenario">' + escapeHtml(market) + ' · 2026–2036 · ' + formatScenarioPercent(growth, true) + ' USD</p>' +
+      renderDealCashFlows(flows, costs) + '</div>';
   }
 
   function comparisonPropertyType(zone) {
@@ -1289,10 +1443,9 @@
   function comparisonSensitivity(zone) {
     const labels = atlasCopy().labels || {};
     const current = formatScenarioPercent(scenarioGrowth(zone));
-    const baseline = formatScenarioPercent(scenarioBaseGrowth(zone));
+    const market = scenarioOptionLabel(atlasCopy().ui, 'market', state.scenarios.market);
     const output = labels.scenarioOutput || (state.lang === 'tr' ? 'örnek büyüme duyarlılığı' : 'illustrative growth sensitivity');
-    const baselineNote = current === baseline ? '' : ' · ' + (labels.comparisonBaseline || (state.lang === 'tr' ? 'başlangıç' : 'baseline')) + ' ' + baseline;
-    return current + ' ' + output + baselineNote;
+    return market + ' · ' + current + ' ' + output;
   }
 
   function comparisonFields(zone) {
@@ -1353,7 +1506,7 @@
     const content = atlasCopy();
     const labels = content.labels || {};
     const sourceSection = content.sections.sources || {};
-    const methodology = '<section class="scenario-methodology"><h3>' + escapeHtml(sourceSection.scenarioMethodTitle || 'How the scenario calculation works') + '</h3><p>' + escapeHtml(sourceSection.scenarioMethodBody || 'Each zone starts with an editorial growth assumption. Fixed sensitivity multipliers are applied and rounded to the nearest 5 percentage points. This is not a valuation or forecast.') + '</p></section>';
+    const methodology = '<section class="scenario-methodology"><h3>' + escapeHtml(sourceSection.scenarioMethodTitle || 'How the scenario calculation works') + '</h3><p>' + escapeHtml(sourceSection.scenarioMethodBody || 'Each case applies price shocks to the whole terminal value. The result is illustrative.') + '</p></section>';
     return '<div class="source-list">' + evidenceLegend() + '<p><strong>' + escapeHtml(labels.geography || 'Geography') + ':</strong> ' + escapeHtml(labels.geographyNote || 'Baku and Absheron rayon polygons, local PMTiles basemap, and the offline place gazetteer in data/.') + '</p><p><strong>' + escapeHtml(labels.projects || 'Projects') + ':</strong> ' + escapeHtml(labels.projectsNote || 'Built, funded, planned, and scenario-only labels are kept separate in the shared zone briefs. Planned lines and sensitivities must be verified before any purchase.') + '</p><p><strong>' + escapeHtml(labels.howToReadCircles || 'How to read the circles') + ':</strong> ' + escapeHtml(sourceSection.whatThisMeans) + '</p>' + methodology + '<div class="disclaimer-box">' + escapeHtml(content.disclaimer) + '</div></div>';
   }
 
@@ -1399,7 +1552,7 @@
   }
 
   function setScenario(key, value) {
-    if (!['oil', 'infra', 'cur'].includes(key)) return;
+    if (!Object.hasOwn(SCENARIO_DEFAULTS, key)) return;
     const nextOption = scenarioOption(key, value);
     const previousOption = state.scenarios[key];
     const zone = state.selected?.zone?.zone;
@@ -1412,6 +1565,7 @@
     renderAllContent();
     renderPanel();
     animateScenarioResult(state.scenarioAnimation);
+    $(SCENARIO_FIELDS[key])?.focus({ preventScroll: true });
   }
 
   function stopTimeMachine() {
@@ -1444,14 +1598,15 @@
     $('timeYear')?.addEventListener('input', event => { stopTimeMachine(); pauseCityStory(); setYear(event.target.value); });
     $('timePlay')?.addEventListener('click', toggleTimeMachine);
     $('zoneTourStart')?.addEventListener('click', startTour);
-    $('scenarioOil')?.addEventListener('change', event => setScenario('oil', event.target.value));
-    $('scenarioInfra')?.addEventListener('change', event => setScenario('infra', event.target.value));
-    $('scenarioCurrency')?.addEventListener('change', event => setScenario('cur', event.target.value));
+    for (const [group, id] of Object.entries(SCENARIO_FIELDS)) {
+      $(id)?.addEventListener('change', event => setScenario(group, event.target.value));
+    }
     $('budgetRange')?.addEventListener('input', event => setBudget(event.target.value));
     $('profileSelect')?.addEventListener('change', event => setProfile(event.target.value));
     $('dealZone')?.addEventListener('change', editDeal);
     $('dealPrice')?.addEventListener('input', editDeal);
     $('dealArea')?.addEventListener('input', editDeal);
+    $('dealCosts')?.addEventListener('input', editDeal);
     $('dealCheck')?.addEventListener('click', checkDeal);
     if (dealDraft.checked) checkDeal();
     $('accordion-shortlist-body')?.addEventListener('change', event => {
@@ -1507,9 +1662,7 @@
     else if (state.hashPoint) params.set('pin', state.hashPoint.join(','));
     else if (state.hashZone) params.set('z', state.hashZone);
     params.set('y', String(state.year)); params.set('lang', state.lang); params.set('heat', state.heat ? '1' : '0'); params.set('metro', state.metro ? '1' : '0');
-    params.set('oil', scenarioOption('oil', state.scenarios.oil));
-    params.set('infra', scenarioOption('infra', state.scenarios.infra));
-    params.set('cur', scenarioOption('cur', state.scenarios.cur));
+    for (const key of Object.keys(SCENARIO_DEFAULTS)) params.set(key, state.scenarios[key]);
     history.replaceState(null, '', `${location.pathname}${location.search}#${params.toString()}`);
   }
 
@@ -1521,9 +1674,7 @@
     const year = Number(params.get('y')); if (Number.isInteger(year) && year >= 2026 && year <= 2036) state.year = year;
     if (params.get('heat') === '1' || params.get('heat') === '0') state.heat = params.get('heat') === '1';
     if (params.get('metro') === '1' || params.get('metro') === '0') state.metro = params.get('metro') === '1';
-    state.scenarios.oil = scenarioOption('oil', params.get('oil'));
-    state.scenarios.infra = scenarioOption('infra', params.get('infra'));
-    state.scenarios.cur = scenarioOption('cur', params.get('cur'));
+    for (const key of Object.keys(SCENARIO_DEFAULTS)) state.scenarios[key] = scenarioOption(key, params.get(key));
     state.hashZone = params.get('z');
     state.hashPlace = params.get('place');
     const point = params.get('pin')?.split(',').map(Number);
@@ -1943,7 +2094,7 @@
   }
 
   async function loadData() {
-    const [admin, metro, places, zonesData, content] = await Promise.all(['data/admin-absheron-5dp.geojson', 'data/metro.json', 'data/places.json', 'data/zones.json?rev=b35a571', 'data/content.json?rev=b35a571'].map(path => fetch(path).then(response => { if (!response.ok) throw new Error(path); return response.json(); })));
+    const [admin, metro, places, zonesData, content] = await Promise.all(['data/admin-absheron-5dp.geojson', 'data/metro.json', 'data/places.json', 'data/zones.json?rev=market-cases-1', 'data/content.json?rev=market-cases-1'].map(path => fetch(path).then(response => { if (!response.ok) throw new Error(path); return response.json(); })));
     validateAdminData(admin);
     validateMetroData(metro);
     validatePlacesData(places);

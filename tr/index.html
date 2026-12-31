@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Baku 2036 — understand property geography</title>
-  <meta name="description" content="A plain-language map for understanding where Baku property prices may rise and why.">
+  <meta name="description" content="A plain-language map for understanding how Baku property prices could change under different market conditions.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="vendor/maplibre-gl.css">
   <link rel="stylesheet" href="v3.css">
@@ -44,7 +44,7 @@
       <div class="brand">
         <span class="eyebrow">BAKU 2036</span>
         <h1 id="appTitle">Understand Baku property</h1>
-        <p id="appSubtitle">See where prices may rise, what is changing, and how sure we are.</p><button type="button" id="showMe" class="show-me">▶ Show me (1 minute)</button>
+        <p id="appSubtitle">Explore what could change in Baku and test both gains and losses.</p><button type="button" id="showMe" class="show-me">▶ Show me (1 minute)</button>
         <a id="howToVideoLink" class="howto-video-link top-howto-video-link" href="how-to.html?lang=tr" target="_blank" rel="noopener"><span class="howto-video-icon" aria-hidden="true">▶</span><span id="howToVideoLabel">Watch how to use the map · 20 sec</span></a>
       </div>
       <div class="top-actions quiet-controls" id="topControls">
@@ -89,7 +89,7 @@
             <button type="button" class="map-button layer-button active" data-layer="admin" aria-pressed="true">District borders</button>
             <button type="button" class="map-button layer-button active" data-layer="investments" aria-pressed="true">Investment spots</button>
             <button type="button" class="map-button layer-button active" data-layer="metro" aria-pressed="true">Metro</button>
-            <button type="button" class="map-button layer-button" data-layer="heat" aria-pressed="false">Where prices rise fastest</button>
+            <button type="button" class="map-button layer-button" data-layer="heat" aria-pressed="false">Price changes by area</button>
           </div>
         </div>
 
@@ -156,6 +156,6 @@
       <article id="accordion-sources" class="v2-accordion"></article>
     </section>
   </div>
-  <script src="v3.js?rev=selection-sync-1"></script>
+  <script src="v3.js?rev=market-cases-1"></script>
 </body>
 </html>

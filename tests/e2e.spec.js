@@ -428,8 +428,8 @@ test('growth layers use price growth and year progress', async ({ page }) => {
   const baselineInvestment = id => atBaseline.investments.find(feature => feature.id === id);
   const baselineHeat = id => atBaseline.heat.find(feature => feature.id === id);
 
-  expect(baselineInvestment('whitecity')).toMatchObject({ growthPct: 140, radius: 15, yearProgress: 0 });
-  expect(baselineHeat('bilgah').growthPct).toBe(150);
+  expect(baselineInvestment('whitecity')).toMatchObject({ growthPct: 35, radius: 15, yearProgress: 0 });
+  expect(baselineHeat('bilgah').growthPct).toBe(37.5);
   expect(baselineHeat('bilgah').radius).toBeGreaterThan(baselineHeat('sabail').radius);
   expect(baselineHeat('bilgah').color).not.toBe(baselineHeat('sabail').color);
 
@@ -458,26 +458,28 @@ test('mobile scenario changes explain the delta and update the selected investme
   await page.locator('#accordion-scenarios .accordion-summary').click();
   const before = await page.evaluate(async () => (await window.__V3TestHooks.getLayerFeatures()).investments.find(feature => feature.id === 'whitecity'));
 
-  await expect(page.locator('#scenarioResultValue')).toHaveText('140%');
+  await expect(page.locator('#scenarioResultValue')).toHaveText('35%');
   await page.locator('#scenarioOil').selectOption('bad');
-  await expect(page.locator('#scenarioDelta')).toContainText('−30 percentage points');
+  await expect(page.locator('#scenarioDelta')).toContainText('−27 percentage points');
   await expect(page.locator('.scenario-modifier[data-scenario-group="oil"]')).toHaveClass(/is-changed/);
   await expect(page.locator('#scenarioExplanation')).toContainText('Oil money');
-  await expect(page.locator('#scenarioExplanation')).toContainText('−30 percentage points');
-  await expect(page.locator('#scenarioResultValue')).toHaveText('110%');
+  await expect(page.locator('#scenarioExplanation')).toContainText('−27 percentage points');
+  await expect(page.locator('#scenarioResultValue')).toHaveText('8%');
 
   const after = await page.evaluate(async () => (await window.__V3TestHooks.getLayerFeatures()).investments.find(feature => feature.id === 'whitecity'));
   expect(after.radius).toBeLessThan(before.radius);
-  await expect(page.locator('#zoneQuickSummary')).toContainText('+110%');
+  await expect(page.locator('#zoneQuickSummary')).toContainText('+8%');
   await page.locator('#showDetails').click();
-  await expect(page.locator('.brief-metrics')).toContainText('+110%');
+  await expect(page.locator('.brief-metrics')).toContainText('+8%');
   await page.locator('#scenarioOil').selectOption('norm');
   await page.locator('#scenarioInfra').selectOption('late');
-  await expect(page.locator('#scenarioResultValue')).toHaveText('100%');
-  await expect(page.locator('.brief-metrics')).toContainText('+100%');
+  await expect(page.locator('#scenarioResultValue')).toHaveText('−2.8%');
+  await expect(page.locator('.brief-metrics')).toContainText('−2.8%');
   const layers = await page.evaluate(() => window.__V3TestHooks.getLayerFeatures());
-  expect(layers.investments.find(z => z.id === 'whitecity')).toMatchObject({ radius: 30, scenarioGrowth: 100 });
-  expect(layers.heat.find(z => z.id === 'whitecity').growthPct).toBe(100);
+  const selected = layers.investments.find(z => z.id === 'whitecity');
+  expect(selected.scenarioGrowth).toBe(-2.8);
+  expect(selected.radius).toBeCloseTo(14.58);
+  expect(layers.heat.find(z => z.id === 'whitecity').growthPct).toBe(-2.8);
 });
 
 test('reduced motion keeps the scenario result final and announces only that final value', async ({ page }) => {
@@ -488,12 +490,12 @@ test('reduced motion keeps the scenario result final and announces only that fin
   await page.locator('#accordion-scenarios .accordion-summary').click();
   await page.locator('#scenarioOil').selectOption('bad');
 
-  await expect(page.locator('#scenarioResultValue')).toHaveText('110%');
+  await expect(page.locator('#scenarioResultValue')).toHaveText('8%');
   await expect(page.locator('#scenarioResultValue')).toHaveAttribute('aria-hidden', 'true');
   await expect(page.locator('#scenarioResultValue')).not.toHaveAttribute('data-animating');
   await expect(page.locator('#scenarioOutput > span').first()).toHaveAttribute('aria-hidden', 'true');
   await expect(page.locator('#scenarioOutput')).toHaveAttribute('aria-live', 'polite');
-  await expect(page.locator('#scenarioOutput .sr-only')).toContainText('White City / Khatai: 110%');
+  await expect(page.locator('#scenarioOutput .sr-only')).toContainText('White City / Khatai: 8%');
 });
 
 test('data freshness and year slider explanation are clear in both languages', async ({ page }) => {
@@ -510,7 +512,7 @@ test('data freshness and year slider explanation are clear in both languages', a
 });
 
 test('clear JSON-load error message tells visitors to refresh', async ({ page }) => {
-  await page.route('**/data/zones.json?rev=b35a571', route => route.fulfill({ status: 503, body: 'temporary failure' }));
+  await page.route('**/data/zones.json*', route => route.fulfill({ status: 503, body: 'temporary failure' }));
   await page.goto('./?cache=e2e-data-error#lang=en');
   await expect(page.locator('#mapStatus')).toHaveClass(/error/);
   await expect(page.locator('#mapStatus')).toContainText('couldn’t load');
@@ -524,9 +526,10 @@ test('zone selection shows JSON-backed content and proof cards', async ({ page }
   await waitForMap(page);
   await expect(page.locator('#zoneBrief')).toBeVisible();
   await expect(page.locator('#zoneBrief')).toContainText('$2,500–4,000/m² new-build');
-  await expect(page.locator('#zoneBrief')).toContainText('+140% scenario');
+  await expect(page.locator('#zoneBrief')).toContainText('+35% scenario');
   await expect(page.locator('#zoneBrief')).toContainText('How sure is this?');
-  await expect(page.locator('#zoneBrief')).toContainText('Where this comes from:');
+  await expect(page.locator('#zoneBrief')).toContainText('Project sources');
+  await expect(page.locator('#zoneBrief')).toContainText('price change comes from the assumptions');
 });
 
 test('zone details show evidence-linked qualitative factors without changing scenario output', async ({ page }) => {
@@ -614,8 +617,8 @@ test('mobile selected place starts concise and can reveal full details', async (
   await expect(page.locator('#zoneQuickSummary')).toBeVisible();
   await expect(page.locator('#zoneQuickSummary')).toContainText('Current price');
   await expect(page.locator('#zoneQuickSummary')).toContainText('$2,500–4,000/m² new-build');
-  await expect(page.locator('#zoneQuickSummary')).toContainText('Possible upside under this scenario');
-  await expect(page.locator('#zoneQuickSummary')).toContainText('+140%');
+  await expect(page.locator('#zoneQuickSummary')).toContainText('Price change under this scenario');
+  await expect(page.locator('#zoneQuickSummary')).toContainText('+35%');
   await expect(page.locator('#zoneQuickSummary')).toContainText('Main risk');
   await expect(page.locator('#zoneQuickSummary')).toContainText('Evidence strength');
   await expect(page.locator('#panelDetailsTitle')).toBeHidden();
@@ -638,8 +641,8 @@ test('zone source insight switches to Turkish', async ({ page }) => {
   await waitForMap(page);
   await engage(page);
   await page.locator('#langTr').click();
-  await expect(page.locator('#zoneBrief')).toContainText('Bu rakamın kaynağı:');
-  await expect(page.locator('#zoneBrief')).toContainText('garanti değildir');
+  await expect(page.locator('#zoneBrief')).toContainText('Kaynaklar çevrede');
+  await expect(page.locator('#zoneBrief')).toContainText('varsayımlara dayanır');
 });
 
 test('EN and TR switch visible map language', async ({ page }) => {
@@ -677,8 +680,8 @@ test('Turkish tools keep planner, scenario, shortlist, and source copy localized
 
   await page.locator('#accordion-scenarios .accordion-summary').click();
   const scenarios = page.locator('#accordion-scenarios');
-  await expect(scenarios).toContainText('örnek büyüme duyarlılığı');
-  await expect(scenarios).not.toContainText('illustrative growth sensitivity');
+  await expect(scenarios).toContainText('örnek fiyat değişimi');
+  await expect(scenarios).not.toContainText('illustrative price change');
 
   await page.locator('#accordion-planner .accordion-summary').click();
   const planner = page.locator('#accordion-planner');
@@ -725,7 +728,7 @@ test('English tool copy preserves punctuation and square-metre units', async ({ 
   const content = await response.json();
   expect(content.en.sections.time.title).toBe('Watch the decade: 2026–2036');
   expect(content.en.sections.deal.description).toBe('Enter an asking price and size for a plain-words comparison with the area’s rough range.');
-  expect(content.en.sections.deal.whatThisMeans).toBe('A cheap result is a prompt to ask why—not a signal to buy.');
+  expect(content.en.sections.deal.whatThisMeans).toBe('A low price can reflect the property’s condition, location or legal status.');
   expect(content.en.sections.sources.description).toBe('Understand where the map comes from and what it can—and cannot—tell you.');
   expect(content.en.labels.size).toBe('Size (m²)');
 });
@@ -782,15 +785,15 @@ test('deal checker removes stale results when the listing or zone changes', asyn
   await page.locator('#dealPrice').fill('200000');
   await page.locator('#dealArea').fill('70');
   await page.locator('#dealCheck').click();
-  await expect(result).toContainText('$480,000');
+  await expect(result).toContainText('$270,000');
   await page.locator('#dealZone').selectOption('khirdalan');
   await expect(result).toBeEmpty();
   await page.locator('#dealCheck').click();
-  await expect(result).toContainText('$460,000');
+  await expect(result).toContainText('$265,000');
   await page.locator('#dealPrice').fill('40000');
   await expect(result).toBeEmpty();
   await page.locator('#dealCheck').click();
-  await expect(result).toContainText('$92,000');
+  await expect(result).toContainText('$53,000');
   await page.locator('#dealArea').fill('80');
   await expect(result).toBeEmpty();
 });
@@ -804,17 +807,17 @@ test('deal checker keeps the manual area and recalculates across scenario and la
   await page.locator('#dealPrice').fill('60000');
   await page.locator('#dealArea').fill('100');
   await page.locator('#dealCheck').click();
-  await expect(page.locator('#dealResult')).toContainText('$138,000');
+  await expect(page.locator('#dealResult')).toContainText('$79,500');
   await page.locator('#accordion-scenarios .accordion-summary').click();
   await page.locator('#scenarioOil').selectOption('bad');
   await toggle.click();
-  await expect(page.locator('#dealResult')).toContainText('$123,000');
+  await expect(page.locator('#dealResult')).toContainText('$63,600');
   await engage(page);
   await page.locator('#langTr').click();
   await expect(page.locator('#dealZone')).toHaveValue('zikh');
   await expect(page.locator('#dealPrice')).toHaveValue('60000');
   await expect(page.locator('#dealArea')).toHaveValue('100');
-  await expect(page.locator('#dealResult')).toContainText('$123.000');
+  await expect(page.locator('#dealResult')).toContainText('$63.600');
   await page.evaluate(() => window.identifyLocation({ lng: 49.755, lat: 40.455 }, null));
   await expect(page.locator('#dealZone')).toHaveValue('khirdalan');
   await expect(page.locator('#dealResult')).toBeEmpty();
@@ -832,7 +835,7 @@ test('deal checker requires an explicit area for a location outside the mapped z
   await expect(page.locator('#dealResult')).toHaveText('Choose an area');
   await page.locator('#dealZone').selectOption('zikh');
   await page.locator('#dealCheck').click();
-  await expect(page.locator('#dealResult')).toContainText('$138,000');
+  await expect(page.locator('#dealResult')).toContainText('$79,500');
 });
 
 test('deep link opens the correct zone, year, and language', async ({ page }) => {
@@ -925,23 +928,27 @@ test('scenario calculator uses the explicit growth value for Zikh', async ({ pag
   await page.goto('./?cache=e2e-scenario-growth#z=zikh&y=2026&lang=en');
   await waitForMap(page);
   await expect(page.locator('#panelTitle')).toHaveText('Zikh (Zığ)');
-  await expect(page.locator('#zoneBrief')).toContainText('+130% tracks Hovsan');
+  await expect(page.locator('#zoneBrief')).toContainText('+32.5% scenario');
   await page.locator('#accordion-scenarios .accordion-summary').click();
   await page.locator('#scenarioOil').selectOption('bad');
-  await expect(page.locator('#scenarioOutput')).toContainText('Zikh (Zığ): 105%');
+  await expect(page.locator('#scenarioOutput')).toContainText('Zikh (Zığ): 6%');
+  await page.locator('#scenarioOil').selectOption('norm');
+  await page.locator('#scenarioMarket').selectOption('upside');
+  await expect(page.locator('#scenarioResultValue')).toHaveText('130%');
+  await expect(page.locator('#zoneBrief')).toContainText('+130% tracks Hovsan');
 });
 
 test('weak manat scenario changes the illustrative USD sensitivity', async ({ page }) => {
   await page.goto('./?cache=e2e-scenario-currency#z=whitecity&y=2026&lang=en');
   await waitForMap(page);
   await page.locator('#accordion-scenarios .accordion-summary').click();
-  await expect(page.locator('#scenarioOutput')).toContainText('White City / Khatai: 140%');
+  await expect(page.locator('#scenarioOutput')).toContainText('White City / Khatai: 35%');
   await page.locator('#scenarioCurrency').selectOption('weak');
-  await expect(page.locator('#scenarioOutput')).toContainText('White City / Khatai: 110%');
-  await expect(page.locator('#scenarioOutput')).not.toContainText('White City / Khatai: 140%');
+  await expect(page.locator('#scenarioOutput')).toContainText('White City / Khatai: 8%');
+  await expect(page.locator('#scenarioOutput')).not.toContainText('White City / Khatai: 35%');
   await expect(page.locator('#accordion-scenarios .tool-card:nth-child(2) > .tool-note')).toContainText('20% illustrative USD-value adjustment');
   await page.locator('#scenarioCurrency').selectOption('stable');
-  await expect(page.locator('#scenarioOutput')).toContainText('White City / Khatai: 140%');
+  await expect(page.locator('#scenarioOutput')).toContainText('White City / Khatai: 35%');
 });
 
 test('scenario breakdown exposes the editorial baseline and exact fixed modifiers', async ({ page }) => {
@@ -954,60 +961,119 @@ test('scenario breakdown exposes the editorial baseline and exact fixed modifier
     cur: 'weak'
   }));
 
+  expect(breakdown.market).toBe('guarded');
   expect(breakdown.baseGrowth).toBe(140);
+  expect(breakdown.startingGrowth).toBe(35);
   expect(breakdown.modifiers).toEqual({
     oil: { option: 'bad', multiplier: 0.8 },
     infra: { option: 'late', multiplier: 0.72 },
     cur: { option: 'weak', multiplier: 0.8 }
   });
-  expect(breakdown.rawGrowth).toBeCloseTo(64.512, 6);
-  expect(breakdown.roundedGrowth).toBe(65);
-  expect(breakdown.roundingIncrement).toBe(5);
+  expect(breakdown.rawGrowth).toBeCloseTo(-37.792, 6);
+  expect(breakdown.roundedGrowth).toBe(-37.8);
+  expect(breakdown.roundingIncrement).toBe(0.1);
+});
+
+test('flat and falling markets agree across the brief, calculator, shortlist, map and listing', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./?cache=e2e-scenario-markets&testHooks=1#z=whitecity&y=2036&lang=en');
+  await waitForMap(page);
+  await page.locator('#zoneBrief [data-zone-star]').click();
+  await page.locator('#accordion-deal .accordion-summary').click();
+  await page.locator('#dealPrice').fill('200000');
+  await page.locator('#dealArea').fill('70');
+  await page.locator('#dealCheck').click();
+  await page.locator('#accordion-scenarios .accordion-summary').click();
+  const comparison = page.locator('.comparison-desktop [data-comparison-criterion="sensitivity"] [data-zone-id="whitecity"]');
+  for (const [market, growth, change, value] of [
+    ['flat', 0, '0%', '$200,000'],
+    ['downturn', -20, '−20%', '$160,000'],
+    ['crash', -40, '−40%', '$120,000']
+  ]) {
+    await page.locator('#scenarioMarket').selectOption(market);
+    await expect(page.locator('#scenarioResultValue')).toHaveText(change);
+    await expect(page.locator('.brief-metrics')).toContainText(change + ' scenario');
+    await expect(page.locator('.brief-metrics')).not.toContainText('+' + change);
+    await expect(comparison).toContainText(' · ' + change + ' ');
+    await expect(page.locator('.case-comparison [aria-current="true"] strong')).toHaveText(change);
+    await expect(page.locator('#dealSale')).toHaveText(value);
+    const layers = await page.evaluate(() => window.__V3TestHooks.getLayerFeatures());
+    const investment = layers.investments.find(z => z.id === 'whitecity');
+    expect(investment.scenarioGrowth).toBe(growth);
+    expect(investment.radius).toBeCloseTo(15 * (1 + growth / 100));
+    expect(layers.heat.find(z => z.id === 'whitecity').growthPct).toBe(growth);
+  }
+});
+
+test('all 16 zones can lose value under adverse oil, infrastructure and currency assumptions', async ({ page }) => {
+  await page.goto('./?cache=e2e-scenario-adverse&testHooks=1#y=2036&lang=en&market=guarded&oil=bad&infra=late&cur=weak');
+  await waitForMap(page);
+  const layers = await page.evaluate(() => window.__V3TestHooks.getLayerFeatures());
+  expect(layers.investments).toHaveLength(16);
+  for (const zone of layers.investments) {
+    expect(zone.scenarioGrowth, zone.id).toBeLessThan(0);
+    expect(zone.scenarioGrowth, zone.id).toBeGreaterThan(-100);
+    expect(layers.heat.find(z => z.id === zone.id).growthPct).toBe(zone.scenarioGrowth);
+  }
 });
 
 test('scenario selections load from and round-trip through the shareable hash', async ({ page }) => {
-  await page.goto('./?cache=e2e-scenario-hash#z=whitecity&y=2026&lang=en&oil=bad&infra=late&cur=weak');
+  await page.goto('./?cache=e2e-scenario-hash#z=whitecity&y=2026&lang=en&market=downturn&oil=bad&infra=late&cur=weak');
   await waitForMap(page);
   await page.locator('#accordion-scenarios .accordion-summary').click();
+  await expect(page.locator('#scenarioMarket')).toHaveValue('downturn');
   await expect(page.locator('#scenarioOil')).toHaveValue('bad');
   await expect(page.locator('#scenarioInfra')).toHaveValue('late');
   await expect(page.locator('#scenarioCurrency')).toHaveValue('weak');
-  await expect(page.locator('#scenarioOutput')).toContainText('65%');
+  await expect(page.locator('#scenarioResultValue')).toHaveText('−63.1%');
 
+  await page.locator('#scenarioMarket').selectOption('crash');
   await page.locator('#scenarioOil').selectOption('good');
+  await page.locator('#scenarioInfra').selectOption('cancelled');
+  await expect(page).toHaveURL(/market=crash/);
   await expect(page).toHaveURL(/oil=good/);
-  await expect(page).toHaveURL(/infra=late/);
+  await expect(page).toHaveURL(/infra=cancelled/);
   await expect(page).toHaveURL(/cur=weak/);
+  await page.reload();
+  await waitForMap(page);
+  await expect(page.locator('#scenarioMarket')).toHaveValue('crash');
+  await expect(page.locator('#scenarioInfra')).toHaveValue('cancelled');
+  await expect(page.locator('#scenarioResultValue')).toHaveText('−66.9%');
 });
 
-test('invalid scenario hash values fall back to existing defaults', async ({ page }) => {
-  await page.goto('./?cache=e2e-scenario-invalid#z=whitecity&y=2026&lang=en&oil=extreme&infra=never&cur=unknown');
+test('invalid scenario hash values fall back to guarded defaults', async ({ page }) => {
+  await page.goto('./?cache=e2e-scenario-invalid#z=whitecity&y=2026&lang=en&market=unknown&oil=extreme&infra=never&cur=unknown');
   await waitForMap(page);
   await page.locator('#accordion-scenarios .accordion-summary').click();
+  await expect(page.locator('#scenarioMarket')).toHaveValue('guarded');
   await expect(page.locator('#scenarioOil')).toHaveValue('norm');
   await expect(page.locator('#scenarioInfra')).toHaveValue('on');
   await expect(page.locator('#scenarioCurrency')).toHaveValue('stable');
-  await expect(page.locator('#scenarioOutput')).toContainText('140%');
+  await expect(page.locator('#scenarioResultValue')).toHaveText('35%');
 });
 
-test('legacy hashes without scenario fields preserve existing defaults', async ({ page }) => {
+test('legacy hashes without scenario fields use guarded defaults', async ({ page }) => {
   await page.goto('./?cache=e2e-scenario-legacy#z=whitecity&y=2026&lang=en&heat=0&metro=1');
   await waitForMap(page);
   await page.locator('#accordion-scenarios .accordion-summary').click();
+  await expect(page.locator('#scenarioMarket')).toHaveValue('guarded');
   await expect(page.locator('#scenarioOil')).toHaveValue('norm');
   await expect(page.locator('#scenarioInfra')).toHaveValue('on');
   await expect(page.locator('#scenarioCurrency')).toHaveValue('stable');
+  await expect(page.locator('#scenarioResultValue')).toHaveText('35%');
 });
 
 test('fixed Turkish entry preserves scenario hash values while overriding language', async ({ page }) => {
-  await page.goto('./tr/?cache=e2e-scenario-fixed-tr#z=whitecity&y=2026&lang=en&oil=bad&infra=late&cur=weak');
+  await page.goto('./tr/?cache=e2e-scenario-fixed-tr#z=whitecity&y=2026&lang=en&market=guarded&oil=bad&infra=late&cur=weak');
   await waitForMap(page);
   await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
   await page.locator('#accordion-scenarios .accordion-summary').click();
+  await expect(page.locator('#scenarioMarket')).toHaveValue('guarded');
   await expect(page.locator('#scenarioOil')).toHaveValue('bad');
   await expect(page.locator('#scenarioInfra')).toHaveValue('late');
   await expect(page.locator('#scenarioCurrency')).toHaveValue('weak');
-  await expect(page.locator('#scenarioOutput')).toContainText('%65');
+  await expect(page.locator('#scenarioResultValue')).toHaveText('−%37,8');
+  await expect(page.locator('.brief-metrics')).toContainText('−%37,8');
 });
 
 test('scenario output explains its editorial baseline, modifiers, rounding, and limitation', async ({ page }) => {
@@ -1016,12 +1082,17 @@ test('scenario output explains its editorial baseline, modifiers, rounding, and 
   await page.locator('#accordion-scenarios .accordion-summary').click();
   const breakdown = page.locator('#scenarioBreakdown');
   await expect(breakdown).toHaveAttribute('data-scenario-base', '140');
-  await expect(breakdown).toHaveAttribute('data-scenario-result', '65');
+  await expect(breakdown).toHaveAttribute('data-scenario-result', '-37.8');
   await expect(breakdown).toContainText('Editorial scenario baseline');
+  await expect(breakdown.locator('[data-scenario-group="market"] strong')).toHaveText('+35%');
+  await expect(breakdown).toContainText('−4.6%');
+  await expect(page.locator('.case-comparison [data-market]')).toHaveCount(5);
+  await expect(page.locator('.case-comparison [data-market="guarded"] strong')).toHaveText('−37.8%');
+  await expect(page.locator('.case-comparison [data-market="flat"] strong')).toHaveText('−53.9%');
   await expect(breakdown).toContainText('×0.80');
   await expect(breakdown).toContainText('×0.72');
-  await expect(breakdown).toContainText('Rounded to the nearest 5 percentage points');
-  await expect(breakdown).toContainText('not a valuation or forecast');
+  await expect(breakdown).toContainText('Rounded to the nearest 0.1 percentage point');
+  await expect(breakdown).toContainText('cannot provide a valuation or forecast');
 
   await engage(page);
   await page.locator('#langTr').click();
@@ -1034,13 +1105,13 @@ test('sources disclose the scenario method in both languages', async ({ page }) 
   await waitForMap(page);
   await page.locator('#accordion-sources .accordion-summary').click();
   await expect(page.locator('.scenario-methodology')).toContainText('editorial growth assumption');
-  await expect(page.locator('.scenario-methodology')).toContainText('does not statistically derive');
+  await expect(page.locator('.scenario-methodology')).toContainText('whole 2036 price');
   await expect(page.locator('.scenario-methodology')).toContainText('not trained on property transactions');
 
   await engage(page);
   await page.locator('#langTr').click();
   await expect(page.locator('.scenario-methodology')).toContainText('editoryal bir büyüme varsayımı');
-  await expect(page.locator('.scenario-methodology')).toContainText('istatistiksel olarak üretmez');
+  await expect(page.locator('.scenario-methodology')).toContainText('2036 fiyatının tamamına');
 });
 
 test('Zikh deal checker uses the explicit scenario growth in its dollar output', async ({ page }) => {
@@ -1055,16 +1126,16 @@ test('Zikh deal checker uses the explicit scenario growth in its dollar output',
 
   await page.goto('./?cache=e2e-zikh-deal#z=zikh&y=2026&lang=en');
   await waitForMap(page);
-  await checkDeal('$138,000');
+  await checkDeal('$79,500');
 
   await page.locator('#accordion-scenarios .accordion-summary').click();
   await page.locator('#scenarioOil').selectOption('bad');
-  await checkDeal('$123,000');
+  await checkDeal('$63,600');
 
   await page.locator('#accordion-scenarios .accordion-summary').click();
   await page.locator('#scenarioOil').selectOption('norm');
   await page.locator('#scenarioInfra').selectOption('late');
-  await checkDeal('$117,000');
+  await checkDeal('$57,240');
 });
 
 test('a valid seventeenth zone still hydrates the investment layer', async ({ page }) => {
@@ -1613,4 +1684,40 @@ test('layer controls stay collapsed behind one Layers toggle on desktop and mobi
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await expect(menu).toBeHidden();
   }
+});
+
+test('cash purchase separates nominal profits from losses in real dollars and preserves cost inputs', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./?cache=e2e-costs#z=whitecity&lang=en&market=flat');
+  await waitForMap(page);
+  const deal = page.locator('#accordion-deal .accordion-summary');
+  await deal.click();
+  await page.locator('#dealPrice').fill('100000');
+  await page.locator('#dealArea').fill('50');
+  await page.locator('#dealCosts summary').click();
+  const inputs = { Inflation: 3, Yield: 5, Vacancy: 20, Maintenance: 800, Taxes: 200,
+    PurchaseCosts: 1000, Renovation: 5000, Discount: 10, SellingCosts: 5 };
+  for (const [key, value] of Object.entries(inputs)) await page.locator('#deal' + key).fill(String(value));
+  await page.locator('#dealCheck').click();
+  await expect(page.locator('#dealUpfront')).toHaveText('$106,000');
+  await expect(page.locator('#dealScenario')).toHaveText('Flat · 2026–2036 · 0% USD');
+  await expect(page.locator('#dealAnnualCash')).toHaveText('$3,000');
+  await expect(page.locator('#dealNetSale')).toHaveText('$85,500');
+  await expect(page.locator('#dealNetProfit')).toHaveText('$9,500');
+  await expect(page.locator('#dealRealProfit')).toHaveText('-$16,789');
+  await page.locator('#accordion-scenarios .accordion-summary').click();
+  await page.locator('#scenarioMarket').selectOption('crash');
+  await deal.click();
+  await expect(page.locator('#dealInflation')).toHaveValue('3');
+  await expect(page.locator('#dealSale')).toHaveText('$60,000');
+  await expect(page.locator('#dealScenario')).toHaveText('Crash · 2026–2036 · −40% USD');
+  await expect(page.locator('#dealNetProfit')).toHaveText('-$24,700');
+  await page.locator('#dealVacancy').fill('101');
+  await expect(page.locator('#dealResult')).toBeEmpty();
+  await page.locator('#dealCheck').click();
+  await expect(page.locator('#dealResult .inline-warning')).toBeVisible();
+  await page.locator('#dealVacancy').fill('100');
+  await page.locator('#dealCheck').click();
+  await expect(page.locator('#dealAnnualCash')).toHaveText('-$1,000');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });

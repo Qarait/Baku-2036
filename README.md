@@ -4,7 +4,25 @@ Baku 2036 is an interactive investment atlas of Baku and the Absheron peninsula 
 
 The site is a static GitHub Pages app. MapLibre, PMTiles, the map style, glyph ranges, and the cropped vector archive are stored locally in the repository. No application server, database, or tracking is used. The original embedded raster remains in `index.html` as a byte-identical fallback and is not modified.
 
-The vector source is Geofabrik's Shortbread extract of OpenStreetMap data. Map data is © OpenStreetMap contributors and © Geofabrik GmbH and is distributed under the Open Database License 1.0. Investment figures are illustrative scenario midpoints, not forecasts or financial advice. Verify title (`çıxarış`), cadastral rayon, zoning, and infrastructure status before any purchase.
+The vector source is Geofabrik's Shortbread extract of OpenStreetMap data. Map data is © OpenStreetMap contributors and © Geofabrik GmbH and is distributed under the Open Database License 1.0. Verify title (`çıxarış`), cadastral rayon, zoning, and infrastructure status before any purchase.
+
+## Investment assumptions
+
+Select a zone and open **What if the world changes?** to compare hypothetical USD price changes from 2026 to 2036. These are stress tests. The atlas has no transaction-based calibration or probabilities for these cases. Project documents establish neither the size nor the direction of price changes.
+
+| Market case | Starting change over ten years |
+| --- | --- |
+| Cautious (default, including older links) | One quarter of the zone's editorial `growthPct` |
+| Flat | 0% |
+| Oversupply | −20% |
+| Crash | −40% |
+| Upside | The original `growthPct` in `data/zones.json` |
+
+The model multiplies the full 2036 price by the oil, infrastructure and currency factors. Each starts at 1. Weaker oil uses 0.80, stronger oil 1.15, delays 0.72, cancellation 0.60 and a weaker manat 0.80. Shocks compound and can overlap in real life. The atlas rounds the total price change to the nearest 0.1 percentage point. The map interpolates the change linearly. The scenario panel also shows the equivalent compound annual rate.
+
+For example, White City's 140% upside becomes 35% in the cautious case. Weaker oil, delays and a weaker manat then give `1.35 × 0.80 × 0.72 × 0.80 − 1 = −37.792%`, displayed as −37.8%.
+
+**Check a real listing** assumes a cash purchase in 2026. The initial outlay includes purchase fees and renovation. Annual rent equals the price times gross yield, reduced for vacancy, maintenance and taxes. These cash flows stay constant in USD. The model deducts the quick-sale discount before applying selling fees in 2036. It reports nominal profit and the profit in 2026 dollars after discounting each year-end cash flow and sale proceeds by the entered inflation rate. Optional inputs default to zero. Enter your own estimates to account for these costs and risks.
 
 ## GitHub Pages
 
@@ -26,6 +44,6 @@ Before promoting `preview` to `main`, confirm these six things on a phone:
 
 ## Local checks
 
-- `npm test` runs the ten Playwright smoke tests.
+- `npm test` runs the Playwright tests in Chromium and WebKit.
 - `https://qarait.github.io/Baku-2036/preview/` is the review URL for the `preview` branch.
 - The live root is published from `main` only after the preview has been checked on a phone.
