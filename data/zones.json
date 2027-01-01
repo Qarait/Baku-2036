@@ -20,22 +20,24 @@
         [
           "2026",
           "Green Line stations Y14–Y17 are in the official expansion programme; design work is active and opening is targeted around 2030",
-          "fund"
+          "plan",
+          "green-y14-y17"
         ],
         [
           "2026–29",
           "White City residential & office phases continue; Boulevard extension eastward",
-          "fund"
+          "fund",
+          "white-city-redevelopment"
         ],
         [
           "~2030",
           "Y14–Y17 open — direct metro link from White City to the center",
-          "plan"
+          "note"
         ],
         [
           "2030s",
           "Old Black City industrial remnants fully converted; district reaches masterplan density",
-          "plan"
+          "note"
         ]
       ],
       "thesis": "White City is redeveloping former industrial land along the waterfront. The Green Line plan includes a station here that could shorten some commutes.",
@@ -51,22 +53,24 @@
         [
           "2026",
           "Yeşil Hat Y14–Y17 istasyonları resmî genişleme programında; tasarım çalışmaları sürüyor ve açılış yaklaşık 2030 için hedefleniyor",
-          "fund"
+          "plan",
+          "green-y14-y17"
         ],
         [
           "2026–29",
           "White City konut ve ofis etapları sürüyor; Bulvar doğuya doğru uzatılıyor",
-          "fund"
+          "fund",
+          "white-city-redevelopment"
         ],
         [
           "~2030",
           "Y14–Y17 açılıyor — White City’den merkeze doğrudan metro bağlantısı",
-          "plan"
+          "note"
         ],
         [
           "2030’lar",
           "Eski Kara Şehir sanayi kalıntıları tamamen dönüştürülüyor; bölge master plan yoğunluğuna ulaşıyor",
-          "plan"
+          "note"
         ]
       ],
       "thesis": "White City’de kıyıdaki eski sanayi arazileri yeniden düzenleniyor. Yeşil Hat planında yer alan istasyon bazı yolculukları kısaltabilir.",
@@ -78,22 +82,24 @@
       [
         "2026",
         "Green Line stations Y14–Y17 are in the official expansion programme; design work is active and opening is targeted around 2030",
-        "fund"
+        "plan",
+        "green-y14-y17"
       ],
       [
         "2026–29",
         "White City residential & office phases continue; Boulevard extension eastward",
-        "fund"
+        "fund",
+        "white-city-redevelopment"
       ],
       [
         "~2030",
         "Y14–Y17 open — direct metro link from White City to the center",
-        "plan"
+        "note"
       ],
       [
         "2030s",
         "Old Black City industrial remnants fully converted; district reaches masterplan density",
-        "plan"
+        "note"
       ]
     ],
     "risk": "The opening date and walking route to the station matter. If many new flats become available together, landlords may have to compete for tenants.",
@@ -238,22 +244,23 @@
         [
           "2026",
           "Purple Line B-4 station completion works in the corridor",
-          "fund"
+          "fund",
+          "purple-b4"
         ],
         [
           "2026–30",
           "Demolish-and-densify cycle at peak: old micro-district stock replaced by towers",
-          "done"
+          "note"
         ],
         [
           "2027–32",
           "Office pipeline positions New Yasamal as the future business district",
-          "plan"
+          "note"
         ],
         [
           "2030s",
           "If offices open, compare vacancy rates and signed rents in nearby buildings.",
-          "plan"
+          "note"
         ]
       ],
       "thesis": "The state transport programme includes new Purple Line stations. For a flat in New Yasamal, the key question is how the planned stops would change the trip to work.",
@@ -269,22 +276,23 @@
         [
           "2026",
           "Mor Hat B-4 istasyonu tamamlama çalışmaları koridorda sürüyor",
-          "fund"
+          "fund",
+          "purple-b4"
         ],
         [
           "2026–30",
           "Yık-yoğunlaştır döngüsü zirvede: eski mikrorayon stoğu kulelerle değişiyor",
-          "done"
+          "note"
         ],
         [
           "2027–32",
           "Ofis projeleri Yeni Yasamal’ı geleceğin iş bölgesi olarak konumluyor",
-          "plan"
+          "note"
         ],
         [
           "2030’lar",
           "Ofisler açılırsa yakındaki binaların boşluk oranlarını ve sözleşmelerdeki kiraları karşılaştırın.",
-          "plan"
+          "note"
         ]
       ],
       "thesis": "Devletin ulaşım programında Mor Hat için yeni istasyonlar yer alıyor. Yeni Yasamal’daki bir daire için önemli olan, planlanan durakların işe gidiş süresini nasıl değiştireceği.",
@@ -296,22 +304,23 @@
       [
         "2026",
         "Purple Line B-4 station completion works in the corridor",
-        "fund"
+        "fund",
+        "purple-b4"
       ],
       [
         "2026–30",
         "Demolish-and-densify cycle at peak: old micro-district stock replaced by towers",
-        "done"
+        "note"
       ],
       [
         "2027–32",
         "Office pipeline positions New Yasamal as the future business district",
-        "plan"
+        "note"
       ],
       [
         "2030s",
         "If offices open, compare vacancy rates and signed rents in nearby buildings.",
-        "plan"
+        "note"
       ]
     ],
     "risk": "Station openings can slip. Nearby construction may restrict street access, so check the route to existing public transport.",
@@ -426,22 +435,23 @@
         [
           "2025",
           "Local apartment sale prices for this period are undocumented in the atlas.",
-          "done"
+          "note"
         ],
         [
           "2026–28",
           "Metro line-separation works around 28 May / Ganjlik improve Red/Green service",
-          "fund"
+          "fund",
+          "line-separation"
         ],
         [
           "2026–31",
           "Center-adjacent renewal of Soviet-era stock continues at pace",
-          "done"
+          "note"
         ],
         [
           "2030s",
           "Check whether rents near the redevelopment sites keep pace with other central districts.",
-          "plan"
+          "note"
         ]
       ],
       "thesis": "The master plan covers redevelopment of former industrial sites in parts of Narimanov. The AQP market report gives citywide figures, leaving local price changes unmeasured.",
@@ -457,22 +467,23 @@
         [
           "2025",
           "Atlas bu döneme ait yerel daire satış fiyatlarını belgelemiyor.",
-          "done"
+          "note"
         ],
         [
           "2026–28",
           "28 May / Gənclik çevresindeki hat ayrıştırma çalışmaları Kırmızı/Yeşil hat servisini iyileştiriyor",
-          "fund"
+          "fund",
+          "line-separation"
         ],
         [
           "2026–31",
           "Merkeze komşu Sovyet dönemi stoğunun yenilenmesi hız kesmeden sürüyor",
-          "done"
+          "note"
         ],
         [
           "2030’lar",
           "Dönüşüm alanlarına yakın kiraların diğer merkez ilçelerdeki kiralara göre nasıl değiştiğine bakın.",
-          "plan"
+          "note"
         ]
       ],
       "thesis": "İmar planı, Nərimanov’un bazı kesimlerindeki eski sanayi alanlarının dönüşümünü kapsıyor. AQP raporu Bakü geneli için veri sunuyor. Nərimanov’daki fiyat değişimini bu verilerden ölçemeyiz.",
@@ -484,22 +495,23 @@
       [
         "2025",
         "Local apartment sale prices for this period are undocumented in the atlas.",
-        "done"
+        "note"
       ],
       [
         "2026–28",
         "Metro line-separation works around 28 May / Ganjlik improve Red/Green service",
-        "fund"
+        "fund",
+        "line-separation"
       ],
       [
         "2026–31",
         "Center-adjacent renewal of Soviet-era stock continues at pace",
-        "done"
+        "note"
       ],
       [
         "2030s",
         "Check whether rents near the redevelopment sites keep pace with other central districts.",
-        "plan"
+        "note"
       ]
     ],
     "risk": "A flat may be far from the proposed works. Check recent sale prices and rents agreed in similar buildings on nearby streets.",
@@ -614,12 +626,13 @@
         [
           "ongoing",
           "Boulevard and heritage-zone upkeep; strict height and conservation controls",
-          "done"
+          "done",
+          "boulevard-conservation"
         ],
         [
           "2026–36",
           "Check local building restrictions before estimating the supply of new housing.",
-          "done"
+          "note"
         ]
       ],
       "thesis": "Sabail includes central streets and a protected area. The citywide market report gives only broad context for pricing a flat in this district.",
@@ -635,12 +648,13 @@
         [
           "sürekli",
           "Bulvar ve koruma bölgesi bakımı; katı yükseklik ve koruma denetimleri",
-          "done"
+          "done",
+          "boulevard-conservation"
         ],
         [
           "2026–36",
           "Yeni konut arzını tahmin etmeden önce yerel yapılaşma kısıtlamalarını kontrol edin.",
-          "done"
+          "note"
         ]
       ],
       "thesis": "Səbail’de merkezî caddeler ve koruma altındaki bir alan bulunuyor. Bakü geneline ait piyasa raporu, buradaki bir dairenin fiyatı için yalnızca genel bir fikir veriyor.",
@@ -652,12 +666,13 @@
       [
         "ongoing",
         "Boulevard and heritage-zone upkeep; strict height and conservation controls",
-        "done"
+        "done",
+        "boulevard-conservation"
       ],
       [
         "2026–36",
         "Check local building restrictions before estimating the supply of new housing.",
-        "done"
+        "note"
       ]
     ],
     "risk": "Heritage rules may limit renovations. Check the building’s status, required permits and repair costs before estimating rental income.",
@@ -774,17 +789,19 @@
         [
           "2025–26",
           "Khojasan depot & terminus works complete on the Purple Line",
-          "fund"
+          "fund",
+          "khojasan-terminus"
         ],
         [
           "2026–29",
           "Residential infill accelerates around running stations",
-          "plan"
+          "note"
         ],
         [
           "2030s",
           "Full Purple Line buildout deepens the western commuter shed",
-          "plan"
+          "plan",
+          "purple-extension"
         ]
       ],
       "thesis": "Khojasan already has a working Purple Line depot. The metro expansion framework treats the line extension as a separate project.",
@@ -800,17 +817,19 @@
         [
           "2025–26",
           "Mor Hat’ta Xocəsən deposu ve son durak çalışmaları tamamlandı",
-          "fund"
+          "fund",
+          "khojasan-terminus"
         ],
         [
           "2026–29",
           "Çalışan istasyonların çevresinde konut dolgusu hızlanıyor",
-          "plan"
+          "note"
         ],
         [
           "2030’lar",
           "Mor Hat’ın tam kapasiteye ulaşması batı banliyö havzasını derinleştiriyor",
-          "plan"
+          "plan",
+          "purple-extension"
         ]
       ],
       "thesis": "Xocəsən’de Mor Hat’ın tren deposu faal. Metro genişleme planında hattın uzatılması ayrı bir proje olarak ele alınıyor.",
@@ -822,17 +841,19 @@
       [
         "2025–26",
         "Khojasan depot & terminus works complete on the Purple Line",
-        "fund"
+        "fund",
+        "khojasan-terminus"
       ],
       [
         "2026–29",
         "Residential infill accelerates around running stations",
-        "plan"
+        "note"
       ],
       [
         "2030s",
         "Full Purple Line buildout deepens the western commuter shed",
-        "plan"
+        "plan",
+        "purple-extension"
       ]
     ],
     "risk": "An address near the depot can still be a long walk from a passenger entrance. Check the route and current service before counting on the extension.",
@@ -956,17 +977,19 @@
         [
           "2026–29",
           "The proposed Baku–Sumgayit road could change access to plots near interchanges.",
-          "fund"
+          "plan",
+          "baku-sumgayit-road"
         ],
         [
           "2026–33",
           "Mass-housing pipeline: the peninsula’s overflow valve for priced-out buyers",
-          "done"
+          "note"
         ],
         [
           "2030s",
           "Commuter-rail improvements on the NW axis",
-          "plan"
+          "plan",
+          "northwest-rail"
         ]
       ],
       "thesis": "Khirdalan is on the Absheron Circular Railway. For commuters in Masazir and Saray, reaching the station can make a substantial difference to the whole trip.",
@@ -982,17 +1005,19 @@
         [
           "2026–29",
           "Önerilen Bakü–Sumgayıt yolu, kavşakların yakınındaki arsalara erişimi değiştirebilir.",
-          "fund"
+          "plan",
+          "baku-sumgayit-road"
         ],
         [
           "2026–33",
           "Toplu konut hattı: fiyat dışı kalan alıcılar için yarımadanın taşma vanası",
-          "done"
+          "note"
         ],
         [
           "2030’lar",
           "KB ekseninde banliyö demiryolu iyileştirmeleri",
-          "plan"
+          "plan",
+          "northwest-rail"
         ]
       ],
       "thesis": "Xırdalan, Abşeron çevre demiryolu hattı üzerinde. Masazır ve Saray’dan işe gidenler için istasyona ulaşım süresi toplam yolculuğu önemli ölçüde etkileyebilir.",
@@ -1004,17 +1029,19 @@
       [
         "2026–29",
         "The proposed Baku–Sumgayit road could change access to plots near interchanges.",
-        "fund"
+        "plan",
+        "baku-sumgayit-road"
       ],
       [
         "2026–33",
         "Mass-housing pipeline: the peninsula’s overflow valve for priced-out buyers",
-        "done"
+        "note"
       ],
       [
         "2030s",
         "Commuter-rail improvements on the NW axis",
-        "plan"
+        "plan",
+        "northwest-rail"
       ]
     ],
     "risk": "Peak traffic can offset time saved by rail. For plots, verify the registered land use and whether residential construction is permitted.",
@@ -1132,17 +1159,18 @@
         [
           "2026–30",
           "Existing railway and road access support commuting; verify the timing of any further upgrades",
-          "fund"
+          "note"
         ],
         [
           "2026–33",
           "Chemical-industrial park expansion and tech-park employment growth",
-          "done"
+          "done",
+          "sumgayit-industrial-park"
         ],
         [
           "2028–36",
           "Check how proposed improvements near Sahil Park would affect public access to the seafront.",
-          "plan"
+          "note"
         ]
       ],
       "thesis": "Sumgayit Industrial Park reports permanent jobs in the city. Whether those workers rent on the seafront depends in part on the commute from each building.",
@@ -1158,17 +1186,18 @@
         [
           "2026–30",
           "Bakü–Sumgayıt demiryolunun çiftlenmesi ve karayolu çalışmaları yolculuğu kısaltıyor",
-          "fund"
+          "note"
         ],
         [
           "2026–33",
           "Kimya sanayi parkı genişlemesi ve teknopark istihdam artışı",
-          "done"
+          "done",
+          "sumgayit-industrial-park"
         ],
         [
           "2028–36",
           "Sahil Park yakınında önerilen düzenlemelerin kıyıya erişimi nasıl etkileyeceğini kontrol edin.",
-          "plan"
+          "note"
         ]
       ],
       "thesis": "Sumqayıt Sanayi Parkı şehirde kalıcı istihdam sağladığını bildiriyor. Çalışanların sahilde ev kiralama kararında binadan işe ulaşım süresi etkili olabilir.",
@@ -1180,17 +1209,18 @@
       [
         "2026–30",
         "Existing railway and road access support commuting; verify the timing of any further upgrades",
-        "fund"
+        "note"
       ],
       [
         "2026–33",
         "Chemical-industrial park expansion and tech-park employment growth",
-        "done"
+        "done",
+        "sumgayit-industrial-park"
       ],
       [
         "2028–36",
         "Check how proposed improvements near Sahil Park would affect public access to the seafront.",
-        "plan"
+        "note"
       ]
     ],
     "risk": "Distance from industrial sites and past land use vary along the coast. Check the parcel’s environmental history and rents in nearby occupied buildings.",
@@ -1306,12 +1336,13 @@
         [
           "2026–32",
           "North-coast leisure belt forms to the east (Sea Breeze gravity)",
-          "done"
+          "note"
         ],
         [
           "2027–33",
           "Coastal road upgrades on the NW shore",
-          "plan"
+          "plan",
+          "northwest-coast-road"
         ]
       ],
       "thesis": "Novkhani has rail access and lies along the northern road improvement route. Compare the trip from the station to the plot and the walk to the shore.",
@@ -1327,12 +1358,13 @@
         [
           "2026–32",
           "Kuzey sahili tatil kuşağı doğuda şekilleniyor (Sea Breeze çekimi)",
-          "done"
+          "note"
         ],
         [
           "2027–33",
           "KB kıyısında sahil yolu iyileştirmeleri",
-          "plan"
+          "plan",
+          "northwest-coast-road"
         ]
       ],
       "thesis": "Novxanı’ya trenle ulaşılabiliyor. Yerleşim, kuzeydeki yol iyileştirme güzergâhında. İstasyondan arsaya ulaşımı ve kıyıya yürüyüş süresini karşılaştırın.",
@@ -1344,12 +1376,13 @@
       [
         "2026–32",
         "North-coast leisure belt forms to the east (Sea Breeze gravity)",
-        "done"
+        "note"
       ],
       [
         "2027–33",
         "Coastal road upgrades on the NW shore",
-        "plan"
+        "plan",
+        "northwest-coast-road"
       ]
     ],
     "risk": "Summer inquiries may overstate year-round demand. Check off-season occupancy and recent sales of plots with similar beach access.",
@@ -1470,17 +1503,19 @@
         [
           "2026–30",
           "Sea Breeze masterplan expansion: residential phases, hotels, marina, schooling",
-          "fund"
+          "plan",
+          "sea-breeze"
         ],
         [
           "2027–33",
           "Coastal road and utility upgrades along the northern shore",
-          "plan"
+          "plan",
+          "north-coast-utilities"
         ],
         [
           "2030s",
           "Compare year-round use of resort facilities with seasonal visitor numbers.",
-          "plan"
+          "note"
         ]
       ],
       "thesis": "Sea Breeze reports completed resort development. A tram to Pirshagi is in the transport programme, and its opening date remains uncertain.",
@@ -1496,17 +1531,19 @@
         [
           "2026–30",
           "Sea Breeze master plan genişlemesi: konut etapları, oteller, marina, okullar",
-          "fund"
+          "plan",
+          "sea-breeze"
         ],
         [
           "2027–33",
           "Kuzey kıyısı boyunca sahil yolu ve altyapı iyileştirmeleri",
-          "plan"
+          "plan",
+          "north-coast-utilities"
         ],
         [
           "2030’lar",
           "Tesislerin yıl boyu kullanımını sezonluk ziyaretçi sayılarıyla karşılaştırın.",
-          "plan"
+          "note"
         ]
       ],
       "thesis": "Sea Breeze, tatil kompleksinin bazı bölümlerini tamamladığını bildiriyor. Pirşağı’ya uzanacak tramvay hattı ulaşım programında yer alıyor. Açılış tarihi henüz kesinleşmedi.",
@@ -1518,17 +1555,19 @@
       [
         "2026–30",
         "Sea Breeze masterplan expansion: residential phases, hotels, marina, schooling",
-        "fund"
+        "plan",
+        "sea-breeze"
       ],
       [
         "2027–33",
         "Coastal road and utility upgrades along the northern shore",
-        "plan"
+        "plan",
+        "north-coast-utilities"
       ],
       [
         "2030s",
         "Compare year-round use of resort facilities with seasonal visitor numbers.",
-        "plan"
+        "note"
       ]
     ],
     "risk": "Resort amenities and rental terms may differ from those in nearby villages. Check which facilities a property can use and what tenants pay outside summer.",
@@ -1664,17 +1703,19 @@
         [
           "2026–31",
           "Master Plan sub-centre designation: roads, utilities, services buildout",
-          "fund"
+          "plan",
+          "mardakan-regional-centre"
         ],
         [
           "2027–34",
           "Planned railway restoration and regional-centre direction improve the NE access case",
-          "plan"
+          "plan",
+          "northeast-rail"
         ],
         [
           "2030s",
           "Any circular-metro concept remains long-range; do not use it as a near-term commitment",
-          "plan"
+          "note"
         ]
       ],
       "thesis": "The master plan identifies Mardakan as a regional centre. Restoring the railway could improve connections to Baku for some parts of the corridor.",
@@ -1690,17 +1731,19 @@
         [
           "2026–31",
           "Master Plan alt merkez statüsü: yol, altyapı ve hizmet yatırımları",
-          "fund"
+          "plan",
+          "mardakan-regional-centre"
         ],
         [
           "2027–34",
           "Planlanan demiryolu restorasyonu ve bölgesel merkez yönelimi, kuzeydoğuya erişim durumunu güçlendiriyor",
-          "plan"
+          "plan",
+          "northeast-rail"
         ],
         [
           "2030’lar",
           "Çevre metro hattı konsepti uzun vadeli; yakın vadeli bir taahhüt olarak kullanılmamalı",
-          "plan"
+          "note"
         ]
       ],
       "thesis": "İmar planı Mərdəkan’ı bölgesel merkez olarak tanımlıyor. Demiryolunun yeniden açılması, güzergâhın bazı kesimlerinden Bakü’ye ulaşımı kolaylaştırabilir.",
@@ -1712,17 +1755,19 @@
       [
         "2026–31",
         "Master Plan sub-centre designation: roads, utilities, services buildout",
-        "fund"
+        "plan",
+        "mardakan-regional-centre"
       ],
       [
         "2027–34",
         "Planned railway restoration and regional-centre direction improve the NE access case",
-        "plan"
+        "plan",
+        "northeast-rail"
       ],
       [
         "2030s",
         "Any circular-metro concept remains long-range; do not use it as a near-term commitment",
-        "plan"
+        "note"
       ]
     ],
     "risk": "Rail timing is uncertain. For a villa plot, verify current road access, utility connections and building permissions at the parcel.",
@@ -1844,17 +1889,18 @@
         [
           "2024–25",
           "Beyukshor–Pirshagi highway delivered — a verified access catalyst near Mohammadi; any price effect is not measured in the cited source",
-          "done"
+          "done",
+          "beyukshor-pirshagi"
         ],
         [
           "2026–31",
           "Airport-adjacent logistics and services are a planning interpretation, not a committed “airport city” project",
-          "plan"
+          "note"
         ],
         [
           "2026–36",
           "Oil-field remediation around Balakhany — the decisive variable",
-          "plan"
+          "note"
         ]
       ],
       "thesis": "Rail and road links already serve the airport corridor. The master plan identifies services near the airport as a priority, which could matter for sites with direct access.",
@@ -1870,17 +1916,18 @@
         [
           "2024–25",
           "Böyükşor–Pirşağı yolu tamamlandı — Məhəmmədli yakınında doğrulanmış ulaşım katalizörü; kaynakta değer etkisi ölçülmedi",
-          "done"
+          "done",
+          "beyukshor-pirshagi"
         ],
         [
           "2026–31",
           "Havalimanı yanındaki lojistik ve hizmetler bir planlama yorumudur; taahhüt edilmiş bir ‘havalimanı kenti’ projesi değildir",
-          "plan"
+          "note"
         ],
         [
           "2026–36",
           "Balaxanı çevresinde petrol sahası ıslahı — belirleyici değişken",
-          "plan"
+          "note"
         ]
       ],
       "thesis": "Havalimanı çevresinde karayolu ve demiryolu bağlantıları mevcut. İmar planında havalimanı yakınındaki hizmet sektörüne öncelik verilmesi, doğrudan ulaşılabilen parseller için önemli olabilir.",
@@ -1892,17 +1939,18 @@
       [
         "2024–25",
         "Beyukshor–Pirshagi highway delivered — a verified access catalyst near Mohammadi; any price effect is not measured in the cited source",
-        "done"
+        "done",
+        "beyukshor-pirshagi"
       ],
       [
         "2026–31",
         "Airport-adjacent logistics and services are a planning interpretation, not a committed “airport city” project",
-        "plan"
+        "note"
       ],
       [
         "2026–36",
         "Oil-field remediation around Balakhany — the decisive variable",
-        "plan"
+        "note"
       ]
     ],
     "risk": "Former industrial sites may require cleanup. Verify prior use, soil assessments and permission for the intended activity before estimating site costs.",
@@ -2005,8 +2053,8 @@
     "tier": "fr",
     "rank": 7,
     "coords": [
-      49.845,
-      40.495
+      49.9019769,
+      40.5060049
     ],
     "radius": 12,
     "growthPct": 150,
@@ -2019,17 +2067,18 @@
         [
           "2024–25",
           "Beyukshor–Pirshagi road completed; spillover to nearby settlements is an analytical interpretation",
-          "done"
+          "done",
+          "beyukshor-pirshagi"
         ],
         [
           "2026–31",
           "Airport-city development in adjacent Sabunchu builds the eastern jobs anchor",
-          "plan"
+          "note"
         ],
         [
           "2027–34",
           "Position on the city–north-coast expansion axis matures it into inner commuter belt",
-          "plan"
+          "note"
         ]
       ],
       "thesis": "The Böyükşor–Pirshagi road opened in November 2024 and serves the wider Mohammadi area. The opening announcement gives no evidence of changes in local sale prices.",
@@ -2045,17 +2094,18 @@
         [
           "2024–25",
           "Böyükşor–Pirşağı yolu tamamlandı; yakın yerleşimlere taşma, analitik bir yorumdur",
-          "done"
+          "done",
+          "beyukshor-pirshagi"
         ],
         [
           "2026–31",
           "Komşu Sabunçu’daki havalimanı kenti gelişimi doğu istihdam çıpasını kuruyor",
-          "plan"
+          "note"
         ],
         [
           "2027–34",
           "Şehir–kuzey kıyısı genişleme ekseni üzerindeki konumu, burayı iç banliyö kuşağına olgunlaştırıyor",
-          "plan"
+          "note"
         ]
       ],
       "thesis": "Böyükşor–Pirşağı yolu Kasım 2024’te açıldı ve Məhəmmədli çevresine hizmet veriyor. Açılış duyurusunda bölgedeki satış fiyatlarının nasıl değiştiğine dair veri yok.",
@@ -2067,17 +2117,18 @@
       [
         "2024–25",
         "Beyukshor–Pirshagi road completed; spillover to nearby settlements is an analytical interpretation",
-        "done"
+        "done",
+        "beyukshor-pirshagi"
       ],
       [
         "2026–31",
         "Airport-city development in adjacent Sabunchu builds the eastern jobs anchor",
-        "plan"
+        "note"
       ],
       [
         "2027–34",
         "Position on the city–north-coast expansion axis matures it into inner commuter belt",
-        "plan"
+        "note"
       ]
     ],
     "risk": "Road access alone says little about a plot’s legal status. Confirm the registered district, title deed and permitted use, especially near the Absheron–Sabunchu boundary.",
@@ -2203,17 +2254,18 @@
         [
           "2026–30",
           "Eastward shift of port/logistics functions brings employment",
-          "done"
+          "note"
         ],
         [
           "2027–33",
           "Sub-centre infrastructure: utilities and aeration-legacy cleanup",
-          "plan"
+          "plan",
+          "hovsan-utilities"
         ],
         [
           "2030s",
           "Rail restoration or road-program confirmation is the practical entry trigger",
-          "plan"
+          "note"
         ]
       ],
       "thesis": "The state programme includes restoring the Yeni Surakhani–Hovsan railway for passenger service. The benefit to a coastal address depends on the trip to the station.",
@@ -2229,17 +2281,18 @@
         [
           "2026–30",
           "Liman/lojistik işlevlerinin doğuya kayması istihdam getiriyor",
-          "done"
+          "note"
         ],
         [
           "2027–33",
           "Alt merkez altyapısı: şebekeler ve arıtma mirasının temizliği",
-          "plan"
+          "plan",
+          "hovsan-utilities"
         ],
         [
           "2030’lar",
           "Demiryolu restorasyonu veya yol programının teyidi, pratik giriş tetikleyicisidir",
-          "plan"
+          "note"
         ]
       ],
       "thesis": "Devlet programı, Yeni Suraxanı–Hövsan demiryolunun yolcu taşımacılığına yeniden açılmasını öngörüyor. Kıyıdaki bir ev için bunun sağlayacağı fayda istasyona ulaşım süresine bağlı.",
@@ -2251,17 +2304,18 @@
       [
         "2026–30",
         "Eastward shift of port/logistics functions brings employment",
-        "done"
+        "note"
       ],
       [
         "2027–33",
         "Sub-centre infrastructure: utilities and aeration-legacy cleanup",
-        "plan"
+        "plan",
+        "hovsan-utilities"
       ],
       [
         "2030s",
         "Rail restoration or road-program confirmation is the practical entry trigger",
-        "plan"
+        "note"
       ]
     ],
     "risk": "Passenger service could start later than planned. Check today’s bus connections, drainage and utility provision on the street.",
@@ -2376,12 +2430,13 @@
         [
           "2026–30",
           "East-coast logistics and connection improvements are a thesis, not a measured migration figure",
-          "done"
+          "note"
         ],
         [
           "2027–33",
           "Sub-centre designation under the Master Plan",
-          "plan"
+          "plan",
+          "zikh-centre"
         ]
       ],
       "thesis": "The master plan links Zikh and Hovsan as a local centre and identifies work around Zikh Lake. Road and rail access could affect how easily residents reach jobs.",
@@ -2397,12 +2452,13 @@
         [
           "2026–30",
           "Doğu kıyısındaki lojistik ve bağlantı iyileştirmeleri bir tezdir; ölçülmüş bir göç rakamı değildir",
-          "done"
+          "note"
         ],
         [
           "2027–33",
           "Master Plan kapsamında alt merkez statüsü",
-          "plan"
+          "plan",
+          "zikh-centre"
         ]
       ],
       "thesis": "İmar planı Zığ ve Hövsan’ı yerel merkez olarak birlikte ele alıyor ve Zığ Gölü çevresinde çalışmalar öngörüyor. Karayolu ve demiryolu bağlantıları işe ulaşımı etkileyebilir.",
@@ -2414,12 +2470,13 @@
       [
         "2026–30",
         "East-coast logistics and connection improvements are a thesis, not a measured migration figure",
-        "done"
+        "note"
       ],
       [
         "2027–33",
         "Sub-centre designation under the Master Plan",
-        "plan"
+        "plan",
+        "zikh-centre"
       ]
     ],
     "risk": "The lake works are still a planning priority. Check proximity to industrial sites and heavy traffic at the specific address.",
@@ -2541,12 +2598,13 @@
         [
           "2026–31",
           "SW corridor road upgrades toward Alat",
-          "plan"
+          "plan",
+          "southwest-road"
         ],
         [
           "2026–36",
           "Steady Baku spillover as the city grows southwest",
-          "done"
+          "note"
         ]
       ],
       "thesis": "The plan identifies Lokbatan as a local centre in southwest Baku. Proposed rail and ring-road links could change how residents reach the city.",
@@ -2562,12 +2620,13 @@
         [
           "2026–31",
           "Ələt yönünde GB koridoru yol iyileştirmeleri",
-          "plan"
+          "plan",
+          "southwest-road"
         ],
         [
           "2026–36",
           "Şehir güneybatıya büyüdükçe istikrarlı Bakü taşması",
-          "done"
+          "note"
         ]
       ],
       "thesis": "İmar planı Lökbatan’ı Bakü’nün güneybatısında yerel merkez olarak tanımlıyor. Önerilen demiryolu ve çevre yolu bağlantıları şehir merkezine ulaşımı değiştirebilir.",
@@ -2579,12 +2638,13 @@
       [
         "2026–31",
         "SW corridor road upgrades toward Alat",
-        "plan"
+        "plan",
+        "southwest-road"
       ],
       [
         "2026–36",
         "Steady Baku spillover as the city grows southwest",
-        "done"
+        "note"
       ]
     ],
     "risk": "The timetable for new links is uncertain. Test the current commute at rush hour and compare rents near existing transport stops.",
@@ -2729,17 +2789,19 @@
         [
           "2026–31",
           "Port of Baku at Alat capacity expansion; Middle Corridor volumes grow",
-          "fund"
+          "fund",
+          "alat-port"
         ],
         [
           "2026–33",
           "Alat Free Economic Zone tenant buildout — warehousing and processing first",
-          "done"
+          "done",
+          "alat-afez"
         ],
         [
           "2032–36",
           "Residential follows only once a resident workforce exists",
-          "plan"
+          "note"
         ]
       ],
       "thesis": "The port handles cargo and the free zone has announced industrial projects. Warehouse demand depends on freight activity, while housing demand depends on where workers settle.",
@@ -2755,17 +2817,19 @@
         [
           "2026–31",
           "Ələt’teki Bakü Limanı kapasite genişlemesi; Orta Koridor hacimleri büyüyor",
-          "fund"
+          "fund",
+          "alat-port"
         ],
         [
           "2026–33",
           "Ələt Serbest Ekonomik Bölgesi kiracı yerleşimi — önce depolama ve işleme",
-          "done"
+          "done",
+          "alat-afez"
         ],
         [
           "2032–36",
           "Konut, ancak yerleşik bir işgücü oluştuğunda gelir",
-          "plan"
+          "note"
         ]
       ],
       "thesis": "Liman yük taşımacılığına hizmet veriyor. Serbest bölge sanayi projeleri açıkladı. Depo talebi yük trafiğine, konut talebi ise çalışanların nerede yaşadığına bağlı.",
@@ -2777,17 +2841,19 @@
       [
         "2026–31",
         "Port of Baku at Alat capacity expansion; Middle Corridor volumes grow",
-        "fund"
+        "fund",
+        "alat-port"
       ],
       [
         "2026–33",
         "Alat Free Economic Zone tenant buildout — warehousing and processing first",
-        "done"
+        "done",
+        "alat-afez"
       ],
       [
         "2032–36",
         "Residential follows only once a resident workforce exists",
-        "plan"
+        "note"
       ]
     ],
     "risk": "Port activity alone cannot establish housing demand. Check how many workers live locally and whether the parcel has the zoning and services its intended use requires.",

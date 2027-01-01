@@ -50,7 +50,10 @@ export function plannerBudgetValue(state) {
 }
 
 export function resolveLocation(state, coords, hit = {}, options = {}) {
-  const { waterHit = false, zoneId, stationId, event, admin } = hit;
+  // At overview zoom a marker can cover a large part of the bay. A click
+  // on water is a pin, never a selection of the marker or district below it.
+  const waterHit = Boolean(hit.waterHit);
+  const { zoneId, stationId, event, admin } = waterHit ? {} : hit;
   const explicitZone = zoneId ? state.zones.find(zone => zone.id === zoneId) : options.zone;
   // A raw coordinate needs a water check. Curated areas and gazetteer entries
   // have known locations and remain usable in the text-only directory.

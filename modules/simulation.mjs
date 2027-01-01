@@ -86,6 +86,10 @@ export function cityEventProperties(event, year, lang) {
   };
 }
 
+export function isProjectEntry(row) {
+  return Boolean(row?.[3]) && ['done', 'fund', 'plan'].includes(row[2]);
+}
+
 function cityProjectEvidenceCounts(zones) {
   const snapshot = {
     doneProjects: 0,
@@ -96,9 +100,12 @@ function cityProjectEvidenceCounts(zones) {
     programmedEvidence: 0,
     privatePlanEvidence: 0
   };
+  const projects = new Set();
   for (const zone of zones) {
     for (const project of zone.inv || []) {
-      const status = project[2] || 'plan';
+      if (!isProjectEntry(project) || projects.has(project[3])) continue;
+      projects.add(project[3]);
+      const status = project[2];
       if (status === 'done') snapshot.doneProjects += 1;
       else if (status === 'fund') snapshot.fundedProjects += 1;
       else if (status === 'plan') snapshot.plannedProjects += 1;

@@ -17,6 +17,28 @@ export function createDealChecker(state, format) {
   // A new map pick takes precedence over a manually chosen area. Other
   // redraws (including language and scenario changes) keep the listing.
   const dealDraft = { selection: null, zoneId: '', price: '', area: '', costs: {}, checked: false };
+  const costsByZone = new Map();
+
+  function selectDealZone(zoneId) {
+    if (zoneId === dealDraft.zoneId) return;
+    costsByZone.set(dealDraft.zoneId, dealDraft.costs);
+    dealDraft.zoneId = zoneId;
+    dealDraft.costs = costsByZone.get(zoneId) ?? {};
+    dealDraft.checked = false;
+  }
+
+  function updateCostSummary() {
+    const active = [];
+    for (const { key, max } of DEAL_COST_FIELDS) {
+      const input = $('deal' + key);
+      if (!input.validity.valid || !input.valueAsNumber) continue;
+      const name = input.labels[0].textContent.replace(/ \(.+\)$/, '');
+      const amount = max ? input.value + '%' : formatUnitPrice(input.valueAsNumber);
+      active.push(name + ' ' + amount);
+    }
+    $('dealCostSummary').textContent = active.join(' · ');
+    $('dealCostSummary').hidden = !active.length;
+  }
 
   function renderDealCosts() {
     const turkish = state.lang === 'tr';
@@ -58,7 +80,7 @@ export function createDealChecker(state, format) {
       note +
       '</p><div class="deal-cost-grid">' +
       fields +
-      '</div></details>'
+      '</div></details><p class="tool-note" id="dealCostSummary" hidden></p>'
     );
   }
 
@@ -276,7 +298,7 @@ export function createDealChecker(state, format) {
     if (dealDraft.selection !== state.selected) {
       dealDraft.selection = state.selected;
       if (state.selected) {
-        dealDraft.zoneId = state.selectedZone?.id || '';
+        selectDealZone(state.selectedZone?.id || '');
         dealDraft.checked = false;
       }
     }
@@ -340,7 +362,11 @@ export function createDealChecker(state, format) {
   function editDeal(event) {
     const key = event.target.dataset.cost;
     if (key) dealDraft.costs[key] = event.target.value;
-    dealDraft.zoneId = $('dealZone').value;
+    if (event.target.id === 'dealZone') {
+      selectDealZone($('dealZone').value);
+      for (const field of DEAL_COST_FIELDS) $('deal' + field.key).value = dealDraft.costs[field.key] ?? '0';
+    }
+    if (key || event.target.id === 'dealZone') updateCostSummary();
     dealDraft.price = $('dealPrice').value;
     dealDraft.area = $('dealArea').value;
     dealDraft.checked = false;
@@ -413,6 +439,7 @@ export function createDealChecker(state, format) {
     $('dealArea')?.addEventListener('input', editDeal);
     $('dealCosts')?.addEventListener('input', editDeal);
     $('dealCheck')?.addEventListener('click', checkDeal);
+    updateCostSummary();
     renderDealReferences();
     if (dealDraft.checked) checkDeal();
   }

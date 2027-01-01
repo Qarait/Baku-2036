@@ -59,10 +59,11 @@ export function createPlayback(state, format, { reducedMotion, selectZone, setYe
   }
 
   function cityStoryProjectSummaryText(snapshot) {
-    const labels = atlasCopy().labels || {};
+    const checked = state.data.content.meta?.checked?.[state.lang]?.projectStatus;
+    const label = state.lang === 'tr' ? 'Proje durumu' : 'Project status';
     return (
-      (labels.whatHappening || 'What is happening?') +
-      ': ' +
+      [label, checked].filter(Boolean).join(' · ') +
+      ' — ' +
       [
         snapshot.doneProjects + ' ' + statusLabel('done'),
         snapshot.fundedProjects + ' ' + statusLabel('fund'),

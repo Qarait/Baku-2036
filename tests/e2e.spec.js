@@ -1288,9 +1288,9 @@ test('city snapshot exposes the current project and evidence status totals', asy
   await waitForMap(page);
   await page.getByRole('button', { name: '▶ Show me (1 minute)' }).click();
   const story = page.locator('#cityStory');
-  await expect(story).toHaveAttribute('data-done-projects', '14');
-  await expect(story).toHaveAttribute('data-funded-projects', '10');
-  await expect(story).toHaveAttribute('data-planned-projects', '23');
+  await expect(story).toHaveAttribute('data-done-projects', '4');
+  await expect(story).toHaveAttribute('data-funded-projects', '5');
+  await expect(story).toHaveAttribute('data-planned-projects', '12');
   // The two references to the AQP market report are not built projects.
   await expect(story).toHaveAttribute('data-operational-evidence', '7');
   await expect(story).toHaveAttribute('data-contracted-evidence', '2');
@@ -2348,13 +2348,13 @@ test('shortlist changes from two open tabs preserve saved places, amounts and re
 test('Mohammadi nearest metro and station markers exclude depots and standalone exits', async ({ page }) => {
   await page.goto('./?cache=e2e-passenger&testHooks=1#z=mohammadi&lang=en&y=2026');
   await waitForMap(page);
-  await expect(page.locator('#stationMetric')).toHaveText('Azadlıq prospekti · 7.7 km');
+  await expect(page.locator('#stationMetric')).toHaveText('Koroğlu metro stansiyası · 9.6 km');
   const { stations, activeStations, story } = await page.evaluate(() => window.__V3TestHooks.getMetroFeatures());
   expect(stations.map(s => s.label).join('|')).not.toMatch(/depo|çıxış/i);
   expect(activeStations).toHaveLength(story.builtStations);
   expect(activeStations.map(s => s.nameEn)).toEqual(expect.arrayContaining(['28 May', 'Dərnəgül']));
   await page.locator('#langTr').click();
-  await expect(page.locator('#stationMetric')).toHaveText('Azadlıq prospekti · 7.7 km');
+  await expect(page.locator('#stationMetric')).toHaveText('Koroğlu metro stansiyası · 9.6 km');
 });
 
 test('Skip map moves focus without replacing a shared view', async ({ page }) => {
@@ -2424,4 +2424,95 @@ test('the map tour restarts from 2036 and ends with usable controls on mobile', 
   await expect(page.locator('#cityStoryPause')).toHaveText('Devam et');
   await page.locator('#cityStoryFinish').click();
   await expect(page.locator('#cityStory')).toHaveCount(0);
+});
+
+test('a water click wins over a nearby investment marker at overview zoom', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const [settings, steps] of [['y=2026', 4], ['y=2036&market=upside&admin=0', 3]]) {
+    await page.goto('./?cache=bay-overlap#pin=49.85,40.36&lang=en&' + settings);
+    await waitForMap(page);
+    for (let i = 0; i < steps; i++) {
+      await page.locator('[data-action="zoom-out"]').click();
+      await page.waitForLoadState('networkidle');
+    }
+    await clickCenteredPin(page);
+    await expect(page.locator('#rayonMetric')).toHaveText('That’s the sea');
+    await expect(page.locator('#zoneMetric')).toHaveText('No nearby spot');
+    await expect(page.locator('#zoneBrief')).toBeHidden();
+    await expect(page.locator('#dealZone')).toHaveValue('');
+    await expect(page).toHaveURL(/#pin=/);
+    const location = await page.locator('#coordinateMetric').textContent();
+    await page.reload();
+    await waitForMap(page);
+    await expect(page.locator('#coordinateMetric')).toHaveText(location);
+    await expect(page.locator('#dealZone')).toHaveValue('');
+  }
+});
+
+test('costs and apartment yield never carry into a different property area', async ({ page }) => {
+  await page.goto('./?cache=rent-switch#z=whitecity&market=flat&lang=en');
+  await waitForMap(page);
+  await page.locator('[data-tool=deal]').click();
+  await page.locator('#dealPrice').fill('300000');
+  await page.locator('#dealArea').fill('100');
+  await page.locator('#dealCosts summary').click();
+  await page.locator('#dealYield').fill('6');
+  await page.locator('#dealCosts summary').click();
+  await page.locator('#dealCheck').click();
+  await expect(page.locator('#dealAnnualCash')).toHaveText('$18,000');
+  await page.locator('[data-tool=map]').click();
+  await page.locator('#placeSearch').fill('Bilgah');
+  await page.locator('#placeSearch').press('Enter');
+  await page.locator('[data-tool=deal]').click();
+  await expect(page.locator('#dealZone')).toHaveValue('bilgah');
+  await page.locator('#dealPrice').fill('120000');
+  await page.locator('#dealCheck').click();
+  await expect(page.locator('#dealAnnualCash')).toHaveText('$0');
+  await expect(page.locator('#dealNetProfit')).toHaveText('$0');
+  await page.locator('#dealCosts summary').click();
+  await page.locator('#dealTaxes').fill('900');
+  await page.locator('#dealZone').selectOption('yasamal');
+  await expect(page.locator('#dealTaxes')).toHaveValue('0');
+  await page.locator('#dealZone').selectOption('whitecity');
+  await expect(page.locator('#dealYield')).toHaveValue('6');
+  await expect(page.locator('#dealTaxes')).toHaveValue('0');
+});
+
+test('Mohammadi covers both local settlement records and excludes Mehdiabad', async ({ page }) => {
+  await page.goto('./?cache=mohammadi-search#z=mohammadi&lang=en');
+  await waitForMap(page);
+  await expect(page.locator('#coordinateMetric')).toHaveText('40.5060, 49.9020');
+  const search = page.locator('#placeSearch');
+  for (const [query, index] of [['Məhəmmədli', 0], ['Məhəmmədli', 1], ['Mammadli', 0]]) {
+    await search.fill(query);
+    await page.locator('#searchResults [role=option]').nth(index).click();
+    await expect(page.locator('#dealZone')).toHaveValue('mohammadi');
+    await expect(page.locator('#stationMetric')).toContainText('Koroğlu');
+  }
+  for (const index of [0, 1]) {
+    await search.fill('Mehdiabad');
+    await page.locator('#searchResults [role=option]').nth(index).click();
+    await expect(page.locator('#dealZone')).toHaveValue('');
+    await expect(page.locator('#zoneMetric')).toHaveText('No nearby spot');
+  }
+});
+
+test('project counts separate buyer notes and remain dated across map years', async ({ page }) => {
+  await page.goto('./?cache=source-notes#z=narimanov&lang=en');
+  await waitForMap(page);
+  await expect(page.locator('.brief-projects')).not.toContainText('undocumented');
+  await expect(page.locator('.brief-notes')).toContainText('undocumented');
+  await page.locator('#closeDetails').click();
+  await page.locator('#browseZones').selectOption('sabail');
+  await expect(page.locator('.brief-projects')).not.toContainText('Check local building restrictions');
+  await expect(page.locator('.brief-notes')).toContainText('Check local building restrictions');
+  await page.locator('#showMe').click();
+  const summary = page.locator('#cityStoryProjectSummary');
+  await expect(summary).toContainText('August 2026');
+  const text = await summary.textContent();
+  await page.locator('#yearSelect').selectOption('2036');
+  await expect(summary).toHaveText(text);
+  await page.locator('#langTr').click();
+  await expect(summary).toContainText('Ağustos 2026');
+  await expect(page.locator('.brief-notes')).not.toContainText('Check local building restrictions');
 });

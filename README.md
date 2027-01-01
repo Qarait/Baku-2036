@@ -18,6 +18,8 @@ The map shows each event’s scenario year separately from the year you select. 
 
 Browsers without WebGL2 show an area directory. Search, area briefs and the financial tools still work. A shared pin keeps its coordinates, but the app withholds nearby prices until it can check the water layer.
 
+Water takes precedence when a marker overlaps the bay. Project totals describe the dated review shown in the tour. The atlas counts each project once across areas and lists buyer checks and market observations separately. Rent and cost assumptions stay with their selected area in the current tab. The calculator shows active assumptions even when the optional fields are closed.
+
 ## Market data and listing comparisons
 
 Prices in the atlas are undated editorial ranges in USD/m². The original figures have no recorded sample size or observation dates. The map and project review dates do not establish how recent these prices are. See [data sources and limitations](data/SOURCES.md).

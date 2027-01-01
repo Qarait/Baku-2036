@@ -71,3 +71,26 @@ test('the closest city event changes phase in its own year and uses the selected
   assert.equal(after.distance, 0);
   assert.equal(nearestCityEvent(event.ll, [], 2033, 'en'), null);
 });
+
+test('the project register counts a shared project once and never counts notes', () => {
+  const statuses = new Map();
+  for (const zone of zones) {
+    assert.deepEqual(zone.inv, zone.en.inv);
+    assert.deepEqual(zone.tr.inv.map(row => row.slice(2)), zone.inv.map(row => row.slice(2)));
+    for (const [, , status, id] of zone.inv) {
+      if (status === 'note') {
+        assert.equal(id, undefined);
+        continue;
+      }
+      assert.match(id, /^[a-z0-9-]+$/);
+      assert.ok(['done', 'fund', 'plan'].includes(status));
+      if (statuses.has(id)) assert.equal(statuses.get(id), status);
+      statuses.set(id, status);
+    }
+  }
+  const counts = citySimulationSnapshot({ zones, metro }, events, 2026);
+  assert.equal(counts.doneProjects + counts.fundedProjects + counts.plannedProjects, statuses.size);
+  const shared = citySimulationSnapshot({ zones: [zone('airport'), zone('mohammadi')] }, [], 2036);
+  assert.equal(shared.doneProjects, 1);
+  assert.equal(shared.plannedProjects, 0);
+});

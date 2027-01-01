@@ -83,3 +83,27 @@ test('translating a selected area keeps its ID, data record and link destination
     assert.equal(createState(viewHash(state)).hashZone, area.id);
   }
 });
+
+test('water always outranks overlapping rendered features and preserves the actual pin', () => {
+  const state = atlas();
+  const coords = [49.85, 40.36];
+  state.selected = resolveLocation(state, coords, {
+    waterHit: true, zoneId: 'sabail', admin: { nameEn: 'Sabail' }, stationId: data.metro.stations[0].id
+  });
+  assert.equal(state.selectedZone, null);
+  assert.equal(state.selected.admin, null);
+  assert.ok(state.selected.station.distance > 0);
+  assert.deepEqual(createState(viewHash(state)).hashPoint, coords);
+});
+
+test('the Mohammadi anchor, its area and its namesake settlement share one location', () => {
+  const state = atlas();
+  const area = state.zones.find(zone => zone.id === 'mohammadi');
+  for (const id of ['mohammadi', 'osm-1872317340']) {
+    assert.deepEqual(area.coords, data.places.find(place => place.id === id).coords);
+  }
+  for (const id of ['idda-2915', 'osm-2064647688']) {
+    const place = data.places.find(item => item.id === id);
+    assert.equal(resolveLocation(state, place.coords, {}, { place }).zone, null);
+  }
+});
