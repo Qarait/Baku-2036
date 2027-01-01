@@ -1,3 +1,4 @@
+import { isLanguage } from './language.mjs';
 import { SCENARIO_DEFAULTS, scenarioOption } from './simulation.mjs';
 
 export function viewHash(state) {
@@ -25,8 +26,8 @@ export function viewHash(state) {
 export function readHash(hash, fixedLanguage) {
   const params = new URLSearchParams(hash.replace(/^#/, ''));
   const state = { lang: 'en', year: 2026, heat: false, metro: true, scenarios: {}, hashPoint: null };
-  if (fixedLanguage) state.lang = fixedLanguage;
-  else if (params.get('lang') === 'tr' || params.get('lang') === 'en') state.lang = params.get('lang');
+  if (isLanguage(fixedLanguage)) state.lang = fixedLanguage;
+  else if (isLanguage(params.get('lang'))) state.lang = params.get('lang');
   const year = Number(params.get('y'));
   if (Number.isInteger(year) && year >= 2026 && year <= 2036) state.year = year;
   if (params.get('heat') === '1' || params.get('heat') === '0') state.heat = params.get('heat') === '1';

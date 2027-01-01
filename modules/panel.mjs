@@ -1,3 +1,4 @@
+import { localizedField, localizedName } from './language.mjs';
 import { $, escapeHtml } from './format.mjs';
 import { distanceKm, CENTRE, AIRPORT } from './geography.mjs';
 import { isCitywideMarketReport, isProjectEntry, scenarioGrowth } from './simulation.mjs';
@@ -20,12 +21,12 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
     const labels = atlasCopy().labels || {};
     const items = Array.isArray(zone.evidence) ? zone.evidence : [];
     const safeUrl = item => (/^https?:\/\//i.test(String(item.url || '')) ? item.url : '#');
-    const localized = item => (state.lang === 'tr' ? item.claimTr || item.claim : item.claim);
+    const localized = item => (localizedField(item, 'claim', state.lang));
     const localizedMeaning = item =>
-      state.lang === 'tr' ? item.investmentMeaningTr || item.investmentMeaning : item.investmentMeaning;
+      localizedField(item, 'investmentMeaning', state.lang);
     const status = item =>
       isCitywideMarketReport(zone, item)
-        ? (state.lang === 'tr' ? 'Şehir geneli raporu' : 'Citywide report') + ' · ' + item.sourceDate
+        ? tr().citywideReport + ' · ' + (state.lang === 'az' ? format.formatDate(item.sourceDate) : item.sourceDate)
         : evidenceStatusLabel(item.status);
     const cards = items
       .map(
@@ -47,9 +48,9 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
           escapeHtml(localizedMeaning(item)) +
           '</p>' +
           '<div class="evidence-meta"><span>' +
-          escapeHtml(item.source) +
+          escapeHtml(localizedField(item, 'source', state.lang)) +
           '</span><span>' +
-          escapeHtml((labels.checked || 'Checked') + ' ' + item.checkedAt) +
+          escapeHtml((labels.checked || 'Checked') + ' ' + (state.lang === 'az' ? format.formatDate(item.checkedAt) : item.checkedAt)) +
           '</span><a href="' +
           escapeHtml(safeUrl(item)) +
           '" target="_blank" rel="noopener">' +
@@ -74,24 +75,24 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
     const factors = Array.isArray(zone.scenarioFactors) ? zone.scenarioFactors : [];
     if (!factors.length) return '';
     const roleLabels = {
-      support: labels.factorSupport || (state.lang === 'tr' ? 'Destek' : 'Support'),
-      risk: labels.factorRisk || (state.lang === 'tr' ? 'Risk' : 'Risk'),
-      dependency: labels.factorDependency || (state.lang === 'tr' ? 'Bağımlılık' : 'Dependency'),
-      unknown: labels.factorUnknown || (state.lang === 'tr' ? 'Kanıt boşluğu' : 'Evidence gap')
+      support: labels.factorSupport || tr().factorSupport,
+      risk: labels.factorRisk || tr().factorRisk,
+      dependency: labels.factorDependency || tr().factorDependency,
+      unknown: labels.factorUnknown || tr().factorUnknown
     };
     const evidenceById = new Map(
       state.zones.flatMap(area => (Array.isArray(area.evidence) ? area.evidence : []).map(item => [item.id, item]))
     );
     const cards = factors
       .map(factor => {
-        const statement = state.lang === 'tr' ? factor.tr || factor.en : factor.en;
+        const statement = factor[state.lang] || factor.en;
         const evidenceLinks = factor.evidenceIds
           .map(evidenceId => evidenceById.get(evidenceId))
           .filter(Boolean)
           .map(evidence => {
             const url = /^https?:\/\//i.test(String(evidence.url || '')) ? evidence.url : '#';
             return (
-              '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener">' + escapeHtml(evidence.source) + '</a>'
+              '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener">' + escapeHtml(localizedField(evidence, 'source', state.lang)) + '</a>'
             );
           })
           .join(' · ');
@@ -108,7 +109,7 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
           escapeHtml(statement) +
           '</p>' +
           '<div class="factor-evidence"><span>' +
-          escapeHtml(labels.factorEvidence || (state.lang === 'tr' ? 'Kanıt' : 'Evidence')) +
+          escapeHtml(labels.factorEvidence || tr().factorEvidence) +
           '</span> ' +
           evidenceLinks +
           '</div>' +
@@ -120,9 +121,7 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
       '<section id="factorLedger" class="brief-section factor-ledger" aria-labelledby="factorLedgerTitle"><div class="factor-ledger-title"><h4 id="factorLedgerTitle">' +
       escapeHtml(
         labels.factorLedger ||
-          (state.lang === 'tr'
-            ? 'Bu senaryoyu ne destekler veya zayıflatır?'
-            : 'What supports or weakens this scenario?')
+          tr().factorLedger
       ) +
       '</h4></div>' +
       cards +
@@ -146,12 +145,12 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
           escapeHtml(item.status) +
           '">' +
           '<div class="local-place-head"><strong>' +
-          escapeHtml(state.lang === 'tr' ? item.nameTr : item.nameEn) +
+          escapeHtml(localizedName(item, state.lang)) +
           '</strong><span>' +
           escapeHtml(localPlaceStatusLabel(item.status)) +
           '</span></div>' +
           '<p>' +
-          escapeHtml(state.lang === 'tr' ? item.tr : item.en) +
+          escapeHtml(item[state.lang] || item.en) +
           '</p></article>'
       )
       .join('');
@@ -187,25 +186,20 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
 
   function selectedCityEventLabel(event) {
     if (!event) return '';
-    const turkish = state.lang === 'tr';
-    const label = turkish ? event.labelTr || event.label : event.labelEn || event.label;
+    const label = localizedField(event, 'label', state.lang) || event.label;
     if (event.openingDate) {
-      const date = new Date(event.openingDate).toLocaleDateString(turkish ? 'tr-TR' : 'en-GB', {
-        timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric'
-      });
+      const date = format.formatDate(event.openingDate);
       return date + ' · ' + label;
     }
     const schedule =
       event.year > state.year
-        ? turkish
-          ? event.year + ' için planlandı'
-          : 'Planned for ' + event.year
-        : (turkish ? 'Senaryo yılı ' : 'Scenario year ') + event.year;
+        ? tr().plannedFor.replace('__YEAR__', event.year)
+        : tr().scenarioYear + event.year;
     return schedule + ' · ' + label;
   }
 
   function formatDistance(value) {
-    return value < 1 ? `${Math.round(value * 1000)} m` : `${value.toFixed(1)} km`;
+    return value < 1 ? `${Math.round(value * 1000)} m` : (state.lang === 'az' ? value.toFixed(1).replace('.', ',') : value.toFixed(1)) + ' km';
   }
 
   function renderZoneDrawer(zoneId) {
@@ -246,7 +240,7 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
     const notes = projects.filter(row => !isProjectEntry(row));
     const notesHtml = notes.length
       ? '<div class="brief-section brief-notes"><h4>' +
-        (language === 'tr' ? 'Bölge notları ve kontroller' : 'Area notes and checks') +
+        tr().areaNotes +
         '</h4>' +
         notes.map(([period, text]) => '<p>' + escapeHtml(period) + ' · ' + escapeHtml(text) + '</p>').join('') +
         '</div>'
@@ -267,15 +261,13 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
       .join('');
     const starred = Boolean(state.shortlist[zone.id]);
     const risk =
-      detail.risk || zone.risk || (state.lang === 'tr' ? 'Ana risk belirtilmedi.' : 'Main risk not specified.');
+      detail.risk || zone.risk || tr().riskUnknown;
     const caseName = scenarioOptionLabel(ui, 'market', state.scenarios.market);
     const price = escapeHtml(marketRange(zone));
     const yieldText =
       zone.kind === 'apt' && zone.yieldBasis === 'gross' && detail.yield
         ? detail.yield
-        : language === 'tr'
-          ? 'Veri yok'
-          : 'Unavailable';
+        : tr().unavailable;
     const scenarioInsight =
       '<p class="scenario-insight"><strong>' +
       escapeHtml(caseName) +
@@ -293,13 +285,13 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
       escapeHtml(starred ? labels.remove || 'Remove from shortlist' : labels.add || 'Add to shortlist') +
       '</button>' +
       '<button type="button" class="drawer-action" data-open-tool="accordion-deal">' +
-      escapeHtml(state.lang === 'tr' ? 'Fiyatı kontrol et' : 'Check price') +
+      escapeHtml(tr().checkPrice) +
       '</button></div>';
     const compactHtml =
       '<div id="zoneQuickSummary" class="zone-quick-summary" data-zone-id="' +
       escapeHtml(zone.id) +
       '" aria-label="' +
-      escapeHtml(labels.quickSummary || (state.lang === 'tr' ? 'Kısa özet' : 'Quick summary')) +
+      escapeHtml(labels.quickSummary || tr().quickSummary) +
       '">' +
       '<div class="quick-fact"><small>' +
       escapeHtml(labels.currentPrice) +
@@ -309,18 +301,18 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
       '<div class="quick-fact"><small>' +
       escapeHtml(
         labels.possibleUpside ||
-          (state.lang === 'tr' ? 'Bu senaryoda olası artış' : 'Possible upside under this scenario')
+          tr().possibleGain
       ) +
       '</small><strong>' +
       escapeHtml(scenarioProjection(zone)) +
       '</strong></div>' +
       '<div class="quick-fact quick-fact-wide"><small>' +
-      escapeHtml(labels.mainRisk || (state.lang === 'tr' ? 'Ana risk' : 'Main risk')) +
+      escapeHtml(labels.mainRisk || tr().mainRisk) +
       '</small><p>' +
       escapeHtml(risk) +
       '</p></div>' +
       '<div class="quick-fact"><small>' +
-      escapeHtml(labels.evidenceStrength || (state.lang === 'tr' ? 'Kanıt gücü' : 'Evidence strength')) +
+      escapeHtml(labels.evidenceStrength || tr().evidenceStrength) +
       '</small><strong>' +
       escapeHtml(zoneEvidenceStrength(zone)) +
       '</strong></div>' +
@@ -338,7 +330,7 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
       price +
       '</strong></div>' +
       '<div class="brief-metric"><small>' +
-      escapeHtml(ui.scen || (state.lang === 'tr' ? '2036 senaryosu' : '2036 scenario')) +
+      escapeHtml(ui.scen || tr().scenario2036) +
       '</small><strong>' +
       escapeHtml(scenarioProjection(zone)) +
       '</strong></div>' +
@@ -380,12 +372,10 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
       checklistHtml +
       '</div></div>' +
       '</div>';
-    const zoneName = language === 'tr' ? zone.nameTr : zone.nameEn;
+    const zoneName = localizedName(zone, state.lang);
     const heading =
       $('panelTitle').textContent === zoneName
-        ? language === 'tr'
-          ? 'Fiyat ve görünüm'
-          : 'Price and outlook'
+        ? tr().priceOutlook
         : zoneName;
     host.innerHTML =
       '<div class="brief-head" data-zone-id="' +
@@ -414,8 +404,7 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
 
   function renderPanel() {
     const u = tr();
-    const turkish = state.lang === 'tr';
-    $('panelKicker').textContent = state.selected ? u.kicker : turkish ? 'BAKÜ’YÜ KEŞFEDİN' : 'EXPLORE BAKU';
+    $('panelKicker').textContent = state.selected ? u.kicker : tr().exploreBaku;
     $('selectionJump').hidden = !state.selected || state.mapUnavailable;
     if (state.mapUnavailable) {
       for (const button of $('areaDirectory').children) {
@@ -449,18 +438,16 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
       $('v2ZoneDrawer').classList.remove('is-collapsed');
       delete $('v2ZoneDrawer').dataset.zoneId;
       $('panelTitle').textContent = state.mapUnavailable
-        ? turkish
-          ? 'Bölge bilgileri'
-          : 'Area details'
+        ? tr().areaDetails
         : u.emptyTitle;
       $('panelIntro').hidden = false;
       $('panelNote').hidden = false;
       $('panelIntro').textContent = state.mapUnavailable ? u.directoryPrompt : u.emptyIntro;
       if (state.ready) {
-        const name = zone => (turkish ? zone.nameTr : zone.nameEn);
+        const name = zone => localizedName(zone, state.lang);
         const areas = [...state.zones].sort((a, b) => name(a).localeCompare(name(b), state.lang));
-        $('browseLabel').textContent = turkish ? 'Yatırım bölgeleri' : 'Investment areas';
-        const prompt = turkish ? areas.length + ' bölgeden birini seçin' : 'Browse all ' + areas.length + ' areas';
+        $('browseLabel').textContent = tr().investmentAreas;
+        const prompt = tr().browseAll.replace('__COUNT__', areas.length);
         const placeholder = new Option(prompt, '', true, true);
         placeholder.disabled = true;
         $('browseZones').replaceChildren(placeholder, ...areas.map(zone => new Option(name(zone), zone.id)));
@@ -482,16 +469,12 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
     $('panelContent').hidden = false;
     $('v2ZoneDrawer').classList.remove('is-empty-collapsed');
     const adminName = selected.admin
-      ? state.lang === 'tr'
-        ? selected.admin.nameAz || selected.admin.nameEn
-        : selected.admin.nameEn
+      ? state.lang === 'en' ? selected.admin.nameEn : selected.admin.nameAz || selected.admin.nameEn
       : selected.waterHit
         ? u.noRayon
         : u.unknownDistrict;
     const zoneName = selected.zone?.zone
-      ? state.lang === 'tr'
-        ? selected.zone.zone.nameTr
-        : selected.zone.zone.nameEn
+      ? localizedName(selected.zone.zone, state.lang)
       : u.noZone;
     const selectedZone = selected.zone?.zone || null;
     if (selectedZone) {
@@ -503,14 +486,14 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
     }
     const station = selected.station?.station;
     const scenarioYear =
-      station?.status === 'planned' ? (turkish ? ' · senaryo ' : ' · scenario ') + station.builtYear : '';
+      station?.status === 'planned' ? tr().stationScenario + station.builtYear : '';
     const stationName = station
-      ? (turkish ? station.nameTr : station.nameEn) + ' · ' + formatDistance(selected.station.distance) + scenarioYear
+      ? localizedName(station, state.lang) + ' · ' + formatDistance(selected.station.distance) + scenarioYear
       : u.noMetro;
-    const placeName = selected.place && (state.lang === 'tr' ? selected.place.nameTr : selected.place.nameEn);
+    const placeName = selected.place && localizedName(selected.place, state.lang);
     $('panelTitle').textContent = selected.unverifiedPin ? u.sharedPin : placeName || zoneName;
     $('selectionJump').textContent =
-      (turkish ? 'Ayrıntılar · ' : 'View · ') + (placeName || (selectedZone ? zoneName : adminName));
+      tr().viewPlace + (placeName || (selectedZone ? zoneName : adminName));
     if (placeName && $('searchResults').hidden) $('placeSearch').value = placeName;
     const eventLabel = selectedCityEventLabel(selected.event);
     const mapYear = eventLabel ? u.year + ' ' + state.year : state.year;

@@ -120,6 +120,14 @@
         "Günün farklı saatlerinde ziyaret edin — gürültü, koku, trafik, komşular.",
         "Karar vermeden önce sigorta teklifi alın — sigortacı tereddüt ederse nedenini sorun.",
         "Fiyatta anlaşmadan önce en az 3 benzer ilanla karşılaştırın."
+      ],
+      "az": [
+        "Satıcıdan çıxarışı istəyin. Məlumatları daşınmaz əmlakın dövlət reyestrində və ya “ASAN xidmət” vasitəsilə yoxlayın.",
+        "Əmlakın rəsmi olaraq hansı rayona aid olduğunu dəqiqləşdirin. Xidmətlər və qaydalar rayondan asılı ola bilər.",
+        "Torpağın təyinatını və istifadə şərtlərini öyrənin. Burada tikintiyə, yenidənqurmaya və ya icarəyə icazə verilirmi?",
+        "Günün müxtəlif vaxtlarında əraziyə baş çəkin. Səs-küyə, qoxuya, nəqliyyatın hərəkətinə və qonşuluğa fikir verin.",
+        "Qərar verməzdən əvvəl sığorta haqqını öyrənin. Sığorta şirkəti tərəddüd edirsə, səbəbini soruşun.",
+        "Qiymətdə razılığa gəlməzdən əvvəl əmlakı ən azı üç oxşar elanla müqayisə edin."
       ]
     },
     "med": [
@@ -136,7 +144,8 @@
           40.379
         ],
         "en": "metro 2030",
-        "tr": "metro 2030"
+        "tr": "metro 2030",
+        "az": "2030-cu ildə metro ola bilər"
       },
       {
         "ll": [
@@ -144,7 +153,8 @@
           40.363
         ],
         "en": "seafront",
-        "tr": "deniz kıyısı"
+        "tr": "deniz kıyısı",
+        "az": "Dəniz kənarı"
       },
       {
         "ll": [
@@ -152,7 +162,8 @@
           40.371
         ],
         "en": "5 min to center",
-        "tr": "merkeze 5 dk"
+        "tr": "merkeze 5 dk",
+        "az": "Mərkəzə 5 dəqiqə"
       }
     ],
     "evidence": [
@@ -167,7 +178,10 @@
         "investmentMeaning": "This supports a real transport catalyst, but the property premium still depends on delivery and station access.",
         "url": "https://www.aiib.org/en/projects/details/2025/_download/Azerbaijan/Baku-Metro-ESMPF-281125-to-Disclose.pdf",
         "claimTr": "Genişleme çerçevesi Xətai'den Həzi Aslanov'a uzanan dört Yeşil Hat istasyonunu belgeler ve Y14'ü Ağ Şəhər/Xətai'de tanımlar; inşaat takvimi proje planına bağlıdır.",
-        "investmentMeaningTr": "Bu gerçek bir ulaşım katalizörünü destekler; ancak mülk priminin oluşması teslimata ve istasyona erişime bağlıdır."
+        "investmentMeaningTr": "Bu gerçek bir ulaşım katalizörünü destekler; ancak mülk priminin oluşması teslimata ve istasyona erişime bağlıdır.",
+        "sourceAz": "AIIB · Bakı Metropoliteninin genişləndirilməsi üzrə çərçivə sənədi",
+        "claimAz": "Sənəddə Yaşıl xətt üzrə “Xətai”dən “Həzi Aslanov” istiqamətində dörd stansiya nəzərdə tutulur. Y14 stansiyası Xətai rayonunda, Ağ Şəhərdə göstərilir. Tikintinin vaxtı layihənin icra qrafikindən asılıdır.",
+        "investmentMeaningAz": "Stansiya rəsmi sənədə daxil edilib. Əmlakın bahalaşıb-bahalaşmayacağı isə işlərin başa çatmasından və stansiyaya çıxışdan asılıdır."
       },
       {
         "id": "whitecity.atkins-white-city",
@@ -180,23 +194,32 @@
         "investmentMeaning": "Regeneration can support demand, but new-build supply and delivery quality still matter.",
         "url": "https://www.atkinsrealis.com/en/projects/baku-white-city",
         "claimTr": "White City büyük bir eski sanayi dönüşümü ve sahil mahallesi programıdır; East Quarter planlama alanı 220 hektardır.",
-        "investmentMeaningTr": "Dönüşüm talebi destekleyebilir; ancak yeni konut arzı ve teslim kalitesi önemini korur."
+        "investmentMeaningTr": "Dönüşüm talebi destekleyebilir; ancak yeni konut arzı ve teslim kalitesi önemini korur.",
+        "sourceAz": "AtkinsRéalis · Bakı Ağ Şəhər layihəsi",
+        "claimAz": "Ağ Şəhər layihəsi keçmiş sənaye sahələrinin yenilənməsini və sahilboyu məhəllələrin salınmasını əhatə edir. Şərq məhəlləsinin planlaşdırma sahəsi 220 hektardır.",
+        "investmentMeaningAz": "Yenilənmə tələbatı artıra bilər. Eyni vaxtda nə qədər yeni mənzilin təhvil veriləcəyi və tikintinin keyfiyyəti də vacibdir."
       }
     ],
     "scenarioFactors": [
       {
         "id": "transport-programmed",
         "role": "dependency",
-        "evidenceIds": ["whitecity.aiib-metro-y14"],
+        "evidenceIds": [
+          "whitecity.aiib-metro-y14"
+        ],
         "en": "An official plan or programme documents planned transport work; timing, delivery, and useful access remain dependencies.",
-        "tr": "Resmî bir plan veya program planlanan ulaşım çalışmasını belgeler; zamanlama, teslim ve işe yarar erişim hâlâ bağımlılıktır."
+        "tr": "Resmî bir plan veya program planlanan ulaşım çalışmasını belgeler; zamanlama, teslim ve işe yarar erişim hâlâ bağımlılıktır.",
+        "az": "Nəqliyyat layihəsi rəsmi plana və ya proqrama daxil edilib. Nəticə işlərin nə vaxt və necə başa çatacağından, eləcə də nəqliyyata çıxışın rahatlığından asılıdır."
       },
       {
         "id": "development-anchor",
         "role": "support",
-        "evidenceIds": ["whitecity.atkins-white-city"],
+        "evidenceIds": [
+          "whitecity.atkins-white-city"
+        ],
         "en": "A named regeneration or private development anchor is documented; reported plans or targets are not independent market forecasts.",
-        "tr": "Adı belirtilen bir yenileme veya özel gelişim odağı belgelenmiştir; bildirilen planlar veya hedefler bağımsız piyasa tahminleri değildir."
+        "tr": "Adı belirtilen bir yenileme veya özel gelişim odağı belgelenmiştir; bildirilen planlar veya hedefler bağımsız piyasa tahminleri değildir.",
+        "az": "Ərazinin yenilənməsi və ya özəl tikinti layihəsi barədə məlumat var. Elan olunmuş hədəflər müstəqil bazar proqnozu sayılmır."
       }
     ],
     "officialPlan": {
@@ -220,7 +243,43 @@
       "en": "The official plan places White City in the wider central-Baku industrial-regeneration and green-corridor context; it is not a zone-specific price forecast.",
       "tr": "Rəsmi plan Ağ Şəhəri mərkəzi Bakının sənaye ərazilərinin yenilənməsi və yaşıl dəhlizlər kontekstində göstərir; bu, zona üzrə qiymət proqnozu deyil.",
       "cautionEn": "A plan context does not prove delivery, access or property-price growth.",
-      "cautionTr": "Plan konteksti icranı, əlçatanlığı və ya əmlak qiymət artımını sübut etmir."
+      "cautionTr": "Plan konteksti icranı, əlçatanlığı və ya əmlak qiymət artımını sübut etmir.",
+      "az": "Bakının Baş Planında Ağ Şəhər mərkəzdəki sənaye sahələrinin yenilənməsi və yaşıl dəhlizlərin yaradılması çərçivəsində göstərilir.",
+      "cautionAz": "Planın mövcudluğu işlərin başa çatacağına, rahat gediş-gəlişə və ya əmlakın bahalaşacağına zəmanət vermir."
+    },
+    "nameAz": "Ağ Şəhər / Xətai",
+    "az": {
+      "now": "Yeni tikililərdə 2.500–4.000 $/m²",
+      "proj": "ssenari üzrə",
+      "yield": "5–7% (xərclər çıxılmadan)",
+      "vol": "Orta",
+      "inv": [
+        [
+          "2026",
+          "Yaşıl xəttin Y14–Y17 stansiyaları metronun genişləndirilməsi üzrə rəsmi proqrama daxildir. Layihələndirmə gedir. Stansiyaların təxminən 2030-cu ildə açılması nəzərdə tutulur.",
+          "plan",
+          "green-y14-y17"
+        ],
+        [
+          "2026–29",
+          "Ağ Şəhərdə yaşayış və ofis binalarının tikintisi davam edir, bulvar şərqə doğru uzadılır.",
+          "fund",
+          "white-city-redevelopment"
+        ],
+        [
+          "Təxminən 2030",
+          "Ssenaridə Ağ Şəhərin Y14–Y17 stansiyaları vasitəsilə metroya bağlanacağı fərz edilir. Açılış tarixləri dəyişə bilər.",
+          "note"
+        ],
+        [
+          "2030-cu illər",
+          "Ssenariyə görə, keçmiş Qara Şəhərin qalan sənaye sahələri də yenilənir və tikinti sıxlığı baş planda nəzərdə tutulan səviyyəyə çatır.",
+          "note"
+        ]
+      ],
+      "thesis": "Ağ Şəhər dəniz kənarındakı keçmiş sənaye zonasında salınır. Yaşıl xətt üzrə burada nəzərdə tutulan stansiya bəzi sakinlərin işə gedib-gəlməsini asanlaşdıra bilər.",
+      "risk": "Stansiyanın nə vaxt açılacağı və ona piyada necə çatmaq olacağı vacibdir. Eyni vaxtda çox mənzil kirayəyə çıxarılsa, kirayəçi tapmaq çətinləşə bilər.",
+      "act": "Gələcək stansiyalardan təxminən 800 metrədək məsafədə olan hazır və ya təhvilə yaxın mənzillərin təkrar satış qiymətlərini tikintinin ilkin mərhələsindəki qiymətlərlə müqayisə edin."
     }
   },
   {
@@ -341,6 +400,14 @@
         "Günün farklı saatlerinde ziyaret edin — gürültü, koku, trafik, komşular.",
         "Karar vermeden önce sigorta teklifi alın — sigortacı tereddüt ederse nedenini sorun.",
         "Fiyatta anlaşmadan önce en az 3 benzer ilanla karşılaştırın."
+      ],
+      "az": [
+        "Satıcıdan çıxarışı istəyin. Məlumatları daşınmaz əmlakın dövlət reyestrində və ya “ASAN xidmət” vasitəsilə yoxlayın.",
+        "Əmlakın rəsmi olaraq hansı rayona aid olduğunu dəqiqləşdirin. Xidmətlər və qaydalar rayondan asılı ola bilər.",
+        "Torpağın təyinatını və istifadə şərtlərini öyrənin. Burada tikintiyə, yenidənqurmaya və ya icarəyə icazə verilirmi?",
+        "Günün müxtəlif vaxtlarında əraziyə baş çəkin. Səs-küyə, qoxuya, nəqliyyatın hərəkətinə və qonşuluğa fikir verin.",
+        "Qərar verməzdən əvvəl sığorta haqqını öyrənin. Sığorta şirkəti tərəddüd edirsə, səbəbini soruşun.",
+        "Qiymətdə razılığa gəlməzdən əvvəl əmlakı ən azı üç oxşar elanla müqayisə edin."
       ]
     },
     "med": [
@@ -357,7 +424,8 @@
           40.397
         ],
         "en": "metro 2026",
-        "tr": "metro 2026"
+        "tr": "metro 2026",
+        "az": "2026-cı il üçün metro planı"
       },
       {
         "ll": [
@@ -365,7 +433,8 @@
           40.372
         ],
         "en": "center next door",
-        "tr": "merkez bitişik"
+        "tr": "merkez bitişik",
+        "az": "Mərkəzə yaxın"
       }
     ],
     "evidence": [
@@ -380,16 +449,22 @@
         "investmentMeaning": "A real construction programme is stronger evidence than a map-only concept, but opening timing can still move.",
         "url": "https://static.president.az/upload/Files/2025/01/31/4f32a6bd6ffc6b39efcfb5153e868c88_5073315.pdf",
         "claimTr": "Devlet Programı, on yeni metro istasyonu arasında Mor Hat üzerindeki B4–B8 istasyonlarını sayar; tasarım, inşaat ve işletmeye alma 2025–2030 dönemine planlanmıştır.",
-        "investmentMeaningTr": "Gerçek inşaat programı yalnızca harita üzerindeki bir fikirden daha güçlü kanıttır; açılış tarihi yine değişebilir."
+        "investmentMeaningTr": "Gerçek inşaat programı yalnızca harita üzerindeki bir fikirden daha güçlü kanıttır; açılış tarihi yine değişebilir.",
+        "sourceAz": "Dövlət Proqramını təsdiq edən Prezident sərəncamı (PDF)",
+        "claimAz": "Dövlət Proqramındakı on yeni metro stansiyasına Bənövşəyi xəttin B4–B8 stansiyaları da daxildir. Layihələndirmə, tikinti və istismara verilmə 2025–2030-cu illər üçün nəzərdə tutulur.",
+        "investmentMeaningAz": "Layihənin dövlət proqramına salınması onun icrası üçün daha ciddi əsas yaradır. Bununla belə, açılış vaxtı dəyişə bilər."
       }
     ],
     "scenarioFactors": [
       {
         "id": "transport-programmed",
         "role": "dependency",
-        "evidenceIds": ["yasamal.state-programme-purple-b4-b8"],
+        "evidenceIds": [
+          "yasamal.state-programme-purple-b4-b8"
+        ],
         "en": "An official plan or programme documents planned transport work; timing, delivery, and useful access remain dependencies.",
-        "tr": "Resmî bir plan veya program planlanan ulaşım çalışmasını belgeler; zamanlama, teslim ve işe yarar erişim hâlâ bağımlılıktır."
+        "tr": "Resmî bir plan veya program planlanan ulaşım çalışmasını belgeler; zamanlama, teslim ve işe yarar erişim hâlâ bağımlılıktır.",
+        "az": "Nəqliyyat layihəsi rəsmi plana və ya proqrama daxil edilib. Nəticə işlərin nə vaxt və necə başa çatacağından, eləcə də nəqliyyata çıxışın rahatlığından asılıdır."
       }
     ],
     "officialPlan": {
@@ -411,7 +486,42 @@
       "en": "No zone-specific role or project assignment was identified in the reviewed official plan pages for Yasamal.",
       "tr": "Yasamal üçün nəzərdən keçirilmiş rəsmi plan səhifələrində zona üzrə ayrıca rol və ya layihə təyinatı müəyyən edilmədi.",
       "cautionEn": "Absence of a zone-specific entry is not evidence that nothing can change locally.",
-      "cautionTr": "Zona üzrə ayrıca qeydin olmaması yerli dəyişikliklərin olmayacağına dəlil deyil."
+      "cautionTr": "Zona üzrə ayrıca qeydin olmaması yerli dəyişikliklərin olmayacağına dəlil deyil.",
+      "az": "Baş Planın nəzərdən keçirilən bölmələrində Yasamal üçün ayrıca layihə və ya xüsusi funksiya müəyyən edilməyib.",
+      "cautionAz": "Ayrıca qeydin olmaması ərazidə dəyişiklik olmayacağı demək deyil."
+    },
+    "nameAz": "Yasamal (Yeni Yasamal)",
+    "az": {
+      "now": "1.500–2.500 $/m²",
+      "proj": "ssenari üzrə",
+      "yield": "6–8% (xərclər çıxılmadan)",
+      "vol": "Orta",
+      "inv": [
+        [
+          "2026",
+          "Bənövşəyi xəttin B-4 stansiyasında yekun işlər nəzərdə tutulur.",
+          "fund",
+          "purple-b4"
+        ],
+        [
+          "2026–30",
+          "Köhnə mikrorayonlarda binaların sökülərək yerində çoxmərtəbəli evlərin tikilməsi sürətlənə bilər.",
+          "note"
+        ],
+        [
+          "2027–32",
+          "Planlaşdırılan ofislər Yeni Yasamalın işgüzar mərkəzə çevrilməsinə şərait yarada bilər.",
+          "note"
+        ],
+        [
+          "2030-cu illər",
+          "Ofislər açılsa, yaxınlıqdakı binalarda boş qalan sahələrin payını və müqavilələrdəki kirayə haqlarını müqayisə edin.",
+          "note"
+        ]
+      ],
+      "thesis": "Dövlət proqramında Bənövşəyi xətt üzrə yeni stansiyalar nəzərdə tutulur. Yeni Yasamalda mənzil seçərkən bu stansiyaların işə gedib-gəlmək üçün sərf etdiyiniz vaxta necə təsir edəcəyini hesablayın.",
+      "risk": "Stansiyalar gec açıla bilər. Tikinti işləri küçələrdə hərəkəti çətinləşdirə bilər. İndiki dayanacaqlara gedən yolu yoxlayın.",
+      "act": "B-4 və “8 Noyabr” yaxınlığında 2015-ci ildən sonra tikilən binaların kirayə haqlarını genişləndirilmiş küçələrdəki birinci mərtəbə mağazalarının icarə haqları ilə müqayisə edin. Mağazalara tələbat yeni ofislərin açılmasından nə dərəcədə asılıdır?"
     }
   },
   {
@@ -532,6 +642,14 @@
         "Günün farklı saatlerinde ziyaret edin — gürültü, koku, trafik, komşular.",
         "Karar vermeden önce sigorta teklifi alın — sigortacı tereddüt ederse nedenini sorun.",
         "Fiyatta anlaşmadan önce en az 3 benzer ilanla karşılaştırın."
+      ],
+      "az": [
+        "Satıcıdan çıxarışı istəyin. Məlumatları daşınmaz əmlakın dövlət reyestrində və ya “ASAN xidmət” vasitəsilə yoxlayın.",
+        "Əmlakın rəsmi olaraq hansı rayona aid olduğunu dəqiqləşdirin. Xidmətlər və qaydalar rayondan asılı ola bilər.",
+        "Torpağın təyinatını və istifadə şərtlərini öyrənin. Burada tikintiyə, yenidənqurmaya və ya icarəyə icazə verilirmi?",
+        "Günün müxtəlif vaxtlarında əraziyə baş çəkin. Səs-küyə, qoxuya, nəqliyyatın hərəkətinə və qonşuluğa fikir verin.",
+        "Qərar verməzdən əvvəl sığorta haqqını öyrənin. Sığorta şirkəti tərəddüd edirsə, səbəbini soruşun.",
+        "Qiymətdə razılığa gəlməzdən əvvəl əmlakı ən azı üç oxşar elanla müqayisə edin."
       ]
     },
     "med": [
@@ -548,7 +666,8 @@
           40.386
         ],
         "en": "better metro 2027",
-        "tr": "metro iyileşiyor 2027"
+        "tr": "metro iyileşiyor 2027",
+        "az": "2027-ci ildə metroda dəyişikliklər"
       },
       {
         "ll": [
@@ -556,7 +675,8 @@
           40.373
         ],
         "en": "center adjacent",
-        "tr": "merkeze komşu"
+        "tr": "merkeze komşu",
+        "az": "Mərkəzə yaxın"
       }
     ],
     "evidence": [
@@ -571,16 +691,22 @@
         "investmentMeaning": "Established demand can make income and resale easier, while upside may be less dramatic than in an early-stage corridor.",
         "url": "https://aqp.gov.az/bazar-tehlili/may-2026",
         "claimTr": "Burası yerleşik bir merkezi piyasa bölgesidir; tarihli şehir geneli karşılaştırma yararlı bağlam sağlar, ancak bölgeye özel fiyat liderliğini kanıtlamaz.",
-        "investmentMeaningTr": "Yerleşik talep kira ve yeniden satış kolaylığı sağlayabilir; erken aşamadaki koridorlar kadar yüksek artış beklenmemelidir."
+        "investmentMeaningTr": "Yerleşik talep kira ve yeniden satış kolaylığı sağlayabilir; erken aşamadaki koridorlar kadar yüksek artış beklenmemelidir.",
+        "sourceAz": "Azərbaycan Qiymətləndiricilər Palatasının bazar hesabatı",
+        "claimAz": "Nərimanov şəhərin mərkəzə yaxın, bazarı formalaşmış rayonlarındandır. Hesabatda Bakı üzrə verilən göstərici rayonun qiymət artımına görə öndə olduğunu təsdiqləmir.",
+        "investmentMeaningAz": "Davamlı tələbat mənzili kirayəyə verməyi və yenidən satmağı asanlaşdıra bilər. Qiymət artımı isə yeni inkişaf edən yerlərə nisbətən daha zəif ola bilər."
       }
     ],
     "scenarioFactors": [
       {
         "id": "market-context-only",
         "role": "unknown",
-        "evidenceIds": ["narimanov.aqp-market-may-2026"],
+        "evidenceIds": [
+          "narimanov.aqp-market-may-2026"
+        ],
         "en": "The cited market source provides citywide context, not a zone-specific price lead or causal estimate.",
-        "tr": "Atıf yapılan piyasa kaynağı şehir geneli bağlam sağlar; bölgeye özgü fiyat liderliği veya nedensel tahmin sağlamaz."
+        "tr": "Atıf yapılan piyasa kaynağı şehir geneli bağlam sağlar; bölgeye özgü fiyat liderliği veya nedensel tahmin sağlamaz.",
+        "az": "Mənbə bütövlükdə Bakı bazarını təsvir edir. Bu ərazidə qiymətlərin daha sürətlə artıb-artmadığı və buna hansı amillərin təsir etdiyi araşdırılmayıb."
       }
     ],
     "officialPlan": {
@@ -602,7 +728,42 @@
       "en": "The plan identifies former industrial areas across Narimanov, Nizami and Khatai as a wider regeneration context; it does not establish a Narimanov-wide price increase.",
       "tr": "Plan Nərimanov, Nizami və Xətai boyunca keçmiş sənaye ərazilərini daha geniş yenilənmə kontekstində göstərir; Nərimanov üzrə ümumi qiymət artımı müəyyən etmir.",
       "cautionEn": "A nearby regeneration direction is not proof that every part of the district benefits equally.",
-      "cautionTr": "Yaxınlıqdakı yenilənmə istiqaməti rayonun hər hissəsinin eyni dərəcədə faydalanacağını sübut etmir."
+      "cautionTr": "Yaxınlıqdakı yenilənmə istiqaməti rayonun hər hissəsinin eyni dərəcədə faydalanacağını sübut etmir.",
+      "az": "Baş Planda Nərimanov, Nizami və Xətai rayonlarındakı keçmiş sənaye zonalarının yenilənməsinə birlikdə baxılır. Nərimanov üzrə qiymət artımı göstərilmir.",
+      "cautionAz": "Yaxınlıqda yenidənqurma aparılması rayonun hər yerinə eyni dərəcədə fayda verməyə bilər."
+    },
+    "nameAz": "Nərimanov",
+    "az": {
+      "now": "Təxminən 3.200 $/m² (5.525 AZN)",
+      "proj": "ssenari üzrə",
+      "yield": "6–8% (xərclər çıxılmadan)",
+      "vol": "Orta",
+      "inv": [
+        [
+          "2025",
+          "Atlasda bu dövr üzrə rayondakı mənzillərin faktiki satış qiymətləri barədə məlumat yoxdur.",
+          "note"
+        ],
+        [
+          "2026–28",
+          "“28 May” və “Gənclik” ətrafında xətlərin ayrılması Qırmızı və Yaşıl xətlərdə hərəkəti yaxşılaşdıra bilər.",
+          "fund",
+          "line-separation"
+        ],
+        [
+          "2026–31",
+          "Mərkəzə yaxın ərazilərdə sovet dövründən qalan binaların yenilənməsi davam edir.",
+          "note"
+        ],
+        [
+          "2030-cu illər",
+          "Yenilənən ərazilərdə kirayə haqlarının digər mərkəzi rayonlardakı qədər artıb-artmadığını yoxlayın.",
+          "note"
+        ]
+      ],
+      "thesis": "Baş Planda Nərimanovun bəzi keçmiş sənaye sahələrinin yenilənməsi nəzərdə tutulur. AQP-nin bazar hesabatında Bakı üzrə ümumi göstəricilər verilir. Rayondakı qiymət dəyişikliyi ayrıca ölçülməyib.",
+      "risk": "Mənzil nəzərdə tutulan işlərdən uzaqda ola bilər. Qonşu küçələrdəki oxşar binalarda son satış qiymətlərini və razılaşdırılmış kirayə haqlarını öyrənin.",
+      "act": "Yenilənən küçələrdə evlərin kirayə haqları və mağazaların icarə haqları necə dəyişir? Obyektlər nə qədər boş qalır? 2030-cu ilə yaxın hansı göstəriciləri yenidən yoxlayardınız?"
     }
   },
   {
@@ -693,6 +854,14 @@
         "Günün farklı saatlerinde ziyaret edin — gürültü, koku, trafik, komşular.",
         "Karar vermeden önce sigorta teklifi alın — sigortacı tereddüt ederse nedenini sorun.",
         "Fiyatta anlaşmadan önce en az 3 benzer ilanla karşılaştırın."
+      ],
+      "az": [
+        "Satıcıdan çıxarışı istəyin. Məlumatları daşınmaz əmlakın dövlət reyestrində və ya “ASAN xidmət” vasitəsilə yoxlayın.",
+        "Əmlakın rəsmi olaraq hansı rayona aid olduğunu dəqiqləşdirin. Xidmətlər və qaydalar rayondan asılı ola bilər.",
+        "Torpağın təyinatını və istifadə şərtlərini öyrənin. Burada tikintiyə, yenidənqurmaya və ya icarəyə icazə verilirmi?",
+        "Günün müxtəlif vaxtlarında əraziyə baş çəkin. Səs-küyə, qoxuya, nəqliyyatın hərəkətinə və qonşuluğa fikir verin.",
+        "Qərar verməzdən əvvəl sığorta haqqını öyrənin. Sığorta şirkəti tərəddüd edirsə, səbəbini soruşun.",
+        "Qiymətdə razılığa gəlməzdən əvvəl əmlakı ən azı üç oxşar elanla müqayisə edin."
       ]
     },
     "med": [
@@ -709,7 +878,8 @@
           40.356
         ],
         "en": "the Boulevard",
-        "tr": "Bulvar"
+        "tr": "Bulvar",
+        "az": "Dənizkənarı bulvar"
       },
       {
         "ll": [
@@ -717,7 +887,8 @@
           40.372
         ],
         "en": "tourists & offices",
-        "tr": "turist ve ofisler"
+        "tr": "turist ve ofisler",
+        "az": "Turistlər və ofislər"
       }
     ],
     "evidence": [
@@ -732,16 +903,22 @@
         "investmentMeaning": "Central scarcity may support rents and liquidity; use local comparables before treating the benchmark as a Sabail price.",
         "url": "https://aqp.gov.az/bazar-tehlili/may-2026",
         "claimTr": "Mayıs 2026 raporu daire, ticari mülk ve müstakil evler için tarihli Baku geneli piyasa karşılaştırması sunuyor.",
-        "investmentMeaningTr": "Merkezdeki arz kıtlığı kira ve likiditeyi destekleyebilir; bu rakamı Sabail fiyatı saymadan önce yerel ilanlarla karşılaştırın."
+        "investmentMeaningTr": "Merkezdeki arz kıtlığı kira ve likiditeyi destekleyebilir; bu rakamı Sabail fiyatı saymadan önce yerel ilanlarla karşılaştırın.",
+        "sourceAz": "Azərbaycan Qiymətləndiricilər Palatasının bazar hesabatı",
+        "claimAz": "2026-cı ilin may hesabatında mənzillər, qeyri-yaşayış obyektləri və fərdi yaşayış evləri üzrə bütün Bakını əhatə edən göstəricilər verilir.",
+        "investmentMeaningAz": "Mərkəzdə təklifin məhdud olması kirayə haqlarını yüksək saxlaya və satışı asanlaşdıra bilər. Səbaildə qiyməti müəyyən etmək üçün rayondakı oxşar əmlaklarla da müqayisə aparın."
       }
     ],
     "scenarioFactors": [
       {
         "id": "market-context-only",
         "role": "unknown",
-        "evidenceIds": ["sabail.aqp-market-may-2026"],
+        "evidenceIds": [
+          "sabail.aqp-market-may-2026"
+        ],
         "en": "The cited market source provides citywide context, not a zone-specific price lead or causal estimate.",
-        "tr": "Atıf yapılan piyasa kaynağı şehir geneli bağlam sağlar; bölgeye özgü fiyat liderliği veya nedensel tahmin sağlamaz."
+        "tr": "Atıf yapılan piyasa kaynağı şehir geneli bağlam sağlar; bölgeye özgü fiyat liderliği veya nedensel tahmin sağlamaz.",
+        "az": "Mənbə bütövlükdə Bakı bazarını təsvir edir. Bu ərazidə qiymətlərin daha sürətlə artıb-artmadığı və buna hansı amillərin təsir etdiyi araşdırılmayıb."
       }
     ],
     "officialPlan": {
@@ -765,7 +942,32 @@
       "en": "Sabail sits within the central-Baku planning context, including a Central Planning District and a special protection area.",
       "tr": "Səbail Mərkəzi Planlaşdırma Rayonu və xüsusi mühafizə zonası daxil olmaqla mərkəzi Bakı planlaşdırma kontekstində yerləşir.",
       "cautionEn": "Centrality and heritage controls can support demand but can also limit redevelopment options.",
-      "cautionTr": "Mərkəzilik və irs qaydaları tələbi dəstəkləyə bilər, lakin yenidənqurma imkanlarını məhdudlaşdıra da bilər."
+      "cautionTr": "Mərkəzilik və irs qaydaları tələbi dəstəkləyə bilər, lakin yenidənqurma imkanlarını məhdudlaşdıra da bilər.",
+      "az": "Baş Planda Səbailə Bakının mərkəzi, o cümlədən Mərkəzi Planlaşdırma Rayonu və xüsusi mühafizə zonası çərçivəsində baxılır.",
+      "cautionAz": "Mərkəzdə yerləşmə və tarixi mühit tələbatı artıra bilər. Mühafizə qaydaları isə yenidənqurma imkanlarını məhdudlaşdıra bilər."
+    },
+    "nameAz": "Səbail (mərkəz)",
+    "az": {
+      "now": "Təxminən 4.700 $/m² (8.012 AZN), şəhərin ən yüksək qiymətlərindən biri",
+      "proj": "ssenari üzrə",
+      "yield": "6–9% (xərclər çıxılmadan)",
+      "vol": "Aşağı",
+      "inv": [
+        [
+          "Davam edir",
+          "Bulvar və tarixi ərazi qorunur. Binaların hündürlüyünə və tarixi görkəmin saxlanmasına ciddi tələblər qoyulur.",
+          "done",
+          "boulevard-conservation"
+        ],
+        [
+          "2026–36",
+          "Nə qədər yeni mənzilin tikilə biləcəyini hesablamazdan əvvəl yerli tikinti məhdudiyyətlərini öyrənin.",
+          "note"
+        ]
+      ],
+      "thesis": "Səbailə mərkəzi küçələr və mühafizə olunan tarixi ərazilər daxildir. Bakı üzrə bazar hesabatı burada konkret mənzilin qiyməti barədə yalnız ümumi təsəvvür yaradır.",
+      "risk": "Tarixi irsin qorunması ilə bağlı qaydalar təmir imkanlarını məhdudlaşdıra bilər. Kirayə gəlirini hesablamazdan əvvəl binanın statusunu, tələb olunan icazələri və təmir xərclərini yoxlayın.",
+      "act": "Bulvara yaxın mənzillərdə boş qalan dövrləri və xərcləri nəzərə alıb qısamüddətli və uzunmüddətli kirayədən gəliri müqayisə edin. Binada günlük kirayəyə icazə verilirmi?"
     }
   },
   {
@@ -874,6 +1076,14 @@
         "Günün farklı saatlerinde ziyaret edin — gürültü, koku, trafik, komşular.",
         "Karar vermeden önce sigorta teklifi alın — sigortacı tereddüt ederse nedenini sorun.",
         "Fiyatta anlaşmadan önce en az 3 benzer ilanla karşılaştırın."
+      ],
+      "az": [
+        "Satıcıdan çıxarışı istəyin. Məlumatları daşınmaz əmlakın dövlət reyestrində və ya “ASAN xidmət” vasitəsilə yoxlayın.",
+        "Əmlakın rəsmi olaraq hansı rayona aid olduğunu dəqiqləşdirin. Xidmətlər və qaydalar rayondan asılı ola bilər.",
+        "Torpağın təyinatını və istifadə şərtlərini öyrənin. Burada tikintiyə, yenidənqurmaya və ya icarəyə icazə verilirmi?",
+        "Günün müxtəlif vaxtlarında əraziyə baş çəkin. Səs-küyə, qoxuya, nəqliyyatın hərəkətinə və qonşuluğa fikir verin.",
+        "Qərar verməzdən əvvəl sığorta haqqını öyrənin. Sığorta şirkəti tərəddüd edirsə, səbəbini soruşun.",
+        "Qiymətdə razılığa gəlməzdən əvvəl əmlakı ən azı üç oxşar elanla müqayisə edin."
       ]
     },
     "med": [
@@ -890,7 +1100,8 @@
           40.421
         ],
         "en": "metro running ✓",
-        "tr": "metro çalışıyor ✓"
+        "tr": "metro çalışıyor ✓",
+        "az": "Metro işləyir"
       },
       {
         "ll": [
@@ -898,7 +1109,8 @@
           40.4
         ],
         "en": "20 min to city",
-        "tr": "şehre 20 dk"
+        "tr": "şehre 20 dk",
+        "az": "Şəhərə 20 dəqiqə"
       }
     ],
     "evidence": [
@@ -913,23 +1125,32 @@
         "investmentMeaning": "Existing access is tangible; the next uplift depends on the unfinished extension rather than a guaranteed 2025–26 completion.",
         "url": "https://www.aiib.org/en/projects/details/2025/_download/Azerbaijan/Baku-Metro-ESMPF-281125-to-Disclose.pdf",
         "claimTr": "Çerçeve, Xocəsən'i devam eden geliştirme çalışmaları olan faal bir Mor Hat deposu olarak tanımlar; Mor Hat uzatması ayrı bir planlı programdır ve sonraki değer artışı tamamlanmamış işlere bağlıdır.",
-        "investmentMeaningTr": "Mevcut erişim somuttur; sonraki değer artışı tamamlanmamış uzantıya bağlıdır."
+        "investmentMeaningTr": "Mevcut erişim somuttur; sonraki değer artışı tamamlanmamış uzantıya bağlıdır.",
+        "sourceAz": "AIIB · Bakı Metropoliteninin genişləndirilməsi üzrə çərçivə sənədi",
+        "claimAz": "Sənəddə Bənövşəyi xəttin Xocəsən deposunun işlədiyi və inkişaf etdirildiyi qeyd olunur. Xəttin uzadılması isə ayrıca planlaşdırılan layihədir.",
+        "investmentMeaningAz": "Mövcud metrodan artıq istifadə etmək olur. Əlavə fayda xəttin uzadılmasından asılıdır. İşlərin 2025–2026-cı illərdə bitəcəyinə zəmanət verilməyib."
       }
     ],
     "scenarioFactors": [
       {
         "id": "transport-existing",
         "role": "support",
-        "evidenceIds": ["khojasan.aiib-purple-depot"],
+        "evidenceIds": [
+          "khojasan.aiib-purple-depot"
+        ],
         "en": "Existing transport access is documented here. The cited source does not measure a zone-level property premium.",
-        "tr": "Mevcut ulaşım erişimi burada belgelenmiştir. Atıf yapılan kaynak bölgeye özgü bir mülk primini ölçmez."
+        "tr": "Mevcut ulaşım erişimi burada belgelenmiştir. Atıf yapılan kaynak bölgeye özgü bir mülk primini ölçmez.",
+        "az": "Nəqliyyat əlaqəsi artıq mövcuddur. Bunun yerli əmlakın qiymətini nə qədər artırdığı ölçülməyib."
       },
       {
         "id": "transport-programmed",
         "role": "dependency",
-        "evidenceIds": ["khojasan.aiib-purple-depot"],
+        "evidenceIds": [
+          "khojasan.aiib-purple-depot"
+        ],
         "en": "An official plan or programme documents planned transport work; timing, delivery, and useful access remain dependencies.",
-        "tr": "Resmî bir plan veya program planlanan ulaşım çalışmasını belgeler; zamanlama, teslim ve işe yarar erişim hâlâ bağımlılıktır."
+        "tr": "Resmî bir plan veya program planlanan ulaşım çalışmasını belgeler; zamanlama, teslim ve işe yarar erişim hâlâ bağımlılıktır.",
+        "az": "Nəqliyyat layihəsi rəsmi plana və ya proqrama daxil edilib. Nəticə işlərin nə vaxt və necə başa çatacağından, eləcə də nəqliyyata çıxışın rahatlığından asılıdır."
       }
     ],
     "officialPlan": {
@@ -952,7 +1173,38 @@
       "en": "The plan proposes a large public park and lake-restoration context around Khojasan, with open-space and water-management work listed among early priorities.",
       "tr": "Plan Xocahəsən ətrafında böyük ictimai park və gölün bərpası kontekstini, açıq məkan və su ehtiyatlarının idarə edilməsini ilkin prioritetlər arasında göstərir.",
       "cautionEn": "The proposal is a planning direction; the source does not establish a completed park or guaranteed local uplift.",
-      "cautionTr": "Təklif planlaşdırma istiqamətidir; mənbə tamamlanmış parkı və ya zəmanətli yerli artımı təsdiq etmir."
+      "cautionTr": "Təklif planlaşdırma istiqamətidir; mənbə tamamlanmış parkı və ya zəmanətli yerli artımı təsdiq etmir.",
+      "az": "Baş Planda Xocəsən ətrafında böyük ictimai parkın salınması və gölün bərpası nəzərdə tutulur. Açıq məkanların və su ehtiyatlarının idarə edilməsi ilkin prioritetlərdəndir.",
+      "cautionAz": "Park hələ təklif mərhələsindədir. Mənbə onun hazır olduğunu və ya yerli qiymətlərin mütləq artacağını təsdiqləmir."
+    },
+    "nameAz": "Xocəsən / Bənövşəyi xətt",
+    "az": {
+      "now": "Təxminən 1.100 $/m²",
+      "proj": "ssenari üzrə",
+      "yield": "7–9% (xərclər çıxılmadan)",
+      "vol": "Ortadan yüksək",
+      "inv": [
+        [
+          "23 dekabr 2022",
+          "Bənövşəyi xəttin “Xocəsən” stansiyası sərnişinlərin istifadəsinə verilib.",
+          "done",
+          "khojasan-terminus"
+        ],
+        [
+          "2026–29",
+          "İşləyən stansiyaların yaxınlığındakı boş sahələrdə yaşayış binalarının tikintisi sürətlənə bilər.",
+          "note"
+        ],
+        [
+          "2030-cu illər",
+          "Bənövşəyi xətt tam çəkilərsə, qərb istiqamətində daha çox sakin metro ilə işə gedib-gələ bilər.",
+          "plan",
+          "purple-extension"
+        ]
+      ],
+      "thesis": "Xocəsəndə sərnişin stansiyası ilə yanaşı, Bənövşəyi xəttin ayrıca deposu var. Metronun genişləndirilməsi sənədlərində xəttin uzadılması ayrıca layihə kimi göstərilir.",
+      "risk": "Depoya yaxın evdən stansiyanın girişinə piyada yol uzun ola bilər. Xəttin uzadılmasına arxalanmazdan əvvəl indiki marşrutu və qatarların hərəkətini yoxlayın.",
+      "act": "Son stansiyaya on dəqiqəyə piyada çatmaq olurmu? İşə gedib-gələnlərin kirayə götürdüyü kiçik mənzillərin kirayə haqqını və nə qədər boş qaldığını öyrənin."
     }
   },
   {
@@ -1064,6 +1316,15 @@
         "Karar vermeden önce sigorta teklifi alın — sigortacı tereddüt ederse nedenini sorun.",
         "Fiyatta anlaşmadan önce en az 3 benzer ilanla karşılaştırın.",
         "Maketten mi? Almayın. Teyitli kavşak yakınında arsa ya da bitmiş daire alın."
+      ],
+      "az": [
+        "Satıcıdan çıxarışı istəyin. Məlumatları daşınmaz əmlakın dövlət reyestrində və ya “ASAN xidmət” vasitəsilə yoxlayın.",
+        "Əmlakın rəsmi olaraq hansı rayona aid olduğunu dəqiqləşdirin. Xidmətlər və qaydalar rayondan asılı ola bilər.",
+        "Torpağın təyinatını və istifadə şərtlərini öyrənin. Burada tikintiyə, yenidənqurmaya və ya icarəyə icazə verilirmi?",
+        "Günün müxtəlif vaxtlarında əraziyə baş çəkin. Səs-küyə, qoxuya, nəqliyyatın hərəkətinə və qonşuluğa fikir verin.",
+        "Qərar verməzdən əvvəl sığorta haqqını öyrənin. Sığorta şirkəti tərəddüd edirsə, səbəbini soruşun.",
+        "Qiymətdə razılığa gəlməzdən əvvəl əmlakı ən azı üç oxşar elanla müqayisə edin.",
+        "Tikintisi başa çatmamış mənzil almağı düşünürsünüz? Təhvil riskini nəzərə alın. Hazır mənzili və ya yeri təsdiqlənmiş yol qovşağı yaxınlığında torpağı da müqayisə edin."
       ]
     },
     "med": [
@@ -1080,7 +1341,8 @@
           40.5
         ],
         "en": "new road 2028",
-        "tr": "yeni yol 2028"
+        "tr": "yeni yol 2028",
+        "az": "2028-ci ildə yeni yol ehtimalı"
       },
       {
         "ll": [
@@ -1088,7 +1350,8 @@
           40.425
         ],
         "en": "Baku overflow",
-        "tr": "Bakü taşması"
+        "tr": "Bakü taşması",
+        "az": "Bakıdan gələn alıcılar"
       }
     ],
     "evidence": [
@@ -1103,16 +1366,22 @@
         "investmentMeaning": "Rail and road access can widen the renter pool, but congestion and agricultural-land documentation risk remain property-level checks.",
         "url": "https://ticket.ady.az/en/stations-and-stops/routes",
         "claimTr": "Khirdalan mevcut Abşeron Dairesel Demiryolu ağındadır; yol ve ekspres otobüs iyileştirmeleri yoğun banliyö koridorunu rahatlatmayı amaçlıyor.",
-        "investmentMeaningTr": "Demiryolu ve yol erişimi kiracı havuzunu genişletebilir; yoğunluk ve tarım arazisi belgeleri parsel bazında kontrol edilmelidir."
+        "investmentMeaningTr": "Demiryolu ve yol erişimi kiracı havuzunu genişletebilir; yoğunluk ve tarım arazisi belgeleri parsel bazında kontrol edilmelidir.",
+        "sourceAz": "ADY · Abşeron dairəvi dəmir yolu üzrə marşrutlar",
+        "claimAz": "Xırdalan Abşeron dairəvi dəmir yoluna daxildir. Avtomobil yollarının və ekspres avtobus xidmətinin yaxşılaşdırılması bu istiqamətdə sıxlığı azaltmağa yönəlib.",
+        "investmentMeaningAz": "Qatar və avtomobil yolu daha çox kirayəçi cəlb edə bilər. Konkret ünvanda tıxacları, torpağın sənədlərini və kənd təsərrüfatı təyinatlı olub-olmadığını yoxlayın."
       }
     ],
     "scenarioFactors": [
       {
         "id": "transport-existing",
         "role": "support",
-        "evidenceIds": ["khirdalan.ady-absheron-rail"],
+        "evidenceIds": [
+          "khirdalan.ady-absheron-rail"
+        ],
         "en": "Existing transport access is documented here. The cited source does not measure a zone-level property premium.",
-        "tr": "Mevcut ulaşım erişimi burada belgelenmiştir. Atıf yapılan kaynak bölgeye özgü bir mülk primini ölçmez."
+        "tr": "Mevcut ulaşım erişimi burada belgelenmiştir. Atıf yapılan kaynak bölgeye özgü bir mülk primini ölçmez.",
+        "az": "Nəqliyyat əlaqəsi artıq mövcuddur. Bunun yerli əmlakın qiymətini nə qədər artırdığı ölçülməyib."
       }
     ],
     "officialPlan": {
@@ -1135,7 +1404,38 @@
       "en": "Khirdalan is identified as a local centre and is marked as outside the administrative boundary of Baku in the plan centre hierarchy.",
       "tr": "Xırdalan planın mərkəzlər iyerarxiyasında yerli mərkəz kimi göstərilir və Bakı inzibati sərhədlərindən kənarda qeyd olunur.",
       "cautionEn": "The plan regional role does not prove that a particular parcel has services, title or transport access.",
-      "cautionTr": "Planın regional rolu konkret parselin xidmət, çıxarış və ya nəqliyyat əlçatanlığını sübut etmir."
+      "cautionTr": "Planın regional rolu konkret parselin xidmət, çıxarış və ya nəqliyyat əlçatanlığını sübut etmir.",
+      "az": "Baş Planda Xırdalan Bakının inzibati sərhədlərindən kənarda yerləşən yerli mərkəz kimi göstərilir.",
+      "cautionAz": "Bu status konkret sahənin çıxarışının, kommunal xətlərinin və ya nəqliyyata çıxışının olduğunu təsdiqləmir."
+    },
+    "nameAz": "Xırdalan–Masazır–Saray",
+    "az": {
+      "now": "Yeni tikililərdə 400–700 $/m²",
+      "proj": "Torpaq üzrə ssenari. Mənzillərdə artım daha zəif ola bilər.",
+      "yield": "8–10% (xərclər çıxılmadan)",
+      "vol": "Yüksək",
+      "inv": [
+        [
+          "2026–29",
+          "Təklif olunan Bakı–Sumqayıt yolu qovşaqların yaxınlığındakı torpaq sahələrinə gediş-gəlişi dəyişə bilər.",
+          "plan",
+          "baku-sumgayit-road"
+        ],
+        [
+          "2026–33",
+          "Kütləvi mənzil tikintisi Bakıda büdcəsinə uyğun ev tapmayan alıcılara daha çox seçim verə bilər.",
+          "note"
+        ],
+        [
+          "2030-cu illər",
+          "Şimal-qərb istiqamətində şəhərətrafı qatarların hərəkəti yaxşılaşa bilər.",
+          "plan",
+          "northwest-rail"
+        ]
+      ],
+      "thesis": "Xırdalan Abşeron dairəvi dəmir yolu üzərindədir. Masazırdan və Saraydan işə gedənlər üçün səfərin ümumi müddəti stansiyaya nə qədər tez çata bildiklərindən çox asılıdır.",
+      "risk": "Pik saatlarda tıxac qatarla qənaət etdiyiniz vaxtı itirə bilər. Torpaq alanda onun sənəddəki təyinatını və ev tikməyə icazənin olub-olmadığını yoxlayın.",
+      "act": "Yeni yolun yeri təsdiqlənmiş qovşağından təxminən 1 km məsafədə torpaq alırsınızsa, çıxarışı və yola faktiki çıxışı yoxlayın. Tikilməkdə olan mənzil üçün təhvil şərtlərini öyrənin."
     }
   },
   {
@@ -1241,6 +1541,14 @@
         "Günün farklı saatlerinde ziyaret edin — gürültü, koku, trafik, komşular.",
         "Karar vermeden önce sigorta teklifi alın — sigortacı tereddüt ederse nedenini sorun.",
         "Fiyatta anlaşmadan önce en az 3 benzer ilanla karşılaştırın."
+      ],
+      "az": [
+        "Satıcıdan çıxarışı istəyin. Məlumatları daşınmaz əmlakın dövlət reyestrində və ya “ASAN xidmət” vasitəsilə yoxlayın.",
+        "Əmlakın rəsmi olaraq hansı rayona aid olduğunu dəqiqləşdirin. Xidmətlər və qaydalar rayondan asılı ola bilər.",
+        "Torpağın təyinatını və istifadə şərtlərini öyrənin. Burada tikintiyə, yenidənqurmaya və ya icarəyə icazə verilirmi?",
+        "Günün müxtəlif vaxtlarında əraziyə baş çəkin. Səs-küyə, qoxuya, nəqliyyatın hərəkətinə və qonşuluğa fikir verin.",
+        "Qərar verməzdən əvvəl sığorta haqqını öyrənin. Sığorta şirkəti tərəddüd edirsə, səbəbini soruşun.",
+        "Qiymətdə razılığa gəlməzdən əvvəl əmlakı ən azı üç oxşar elanla müqayisə edin."
       ]
     },
     "med": [
@@ -1257,7 +1565,8 @@
           40.535
         ],
         "en": "existing rail access",
-        "tr": "demiryolu 2029"
+        "tr": "demiryolu 2029",
+        "az": "Dəmir yolu var"
       },
       {
         "ll": [
@@ -1265,7 +1574,8 @@
           40.5
         ],
         "en": "new road 2028",
-        "tr": "yeni yol 2028"
+        "tr": "yeni yol 2028",
+        "az": "2028-ci ildə yeni yol ehtimalı"
       }
     ],
     "evidence": [
@@ -1280,16 +1590,22 @@
         "investmentMeaning": "The jobs base supports a real housing thesis beyond a cheap-seafront story; industrial adjacency and pollution history need checking.",
         "url": "https://economiczones.gov.az/en/post/ssp-media-tour-29-01",
         "claimTr": "Sanayi parkı 39 yerleşik şirket, 5,6 milyar AZN üzeri yatırım ve 6.000’den fazla kalıcı iş bildiriyor.",
-        "investmentMeaningTr": "Bu, ucuz sahil hikâyesinin ötesinde gerçek bir konut talebi temeli sağlar; sanayi komşuluğu ve kirlilik geçmişi kontrol edilmelidir."
+        "investmentMeaningTr": "Bu, ucuz sahil hikâyesinin ötesinde gerçek bir konut talebi temeli sağlar; sanayi komşuluğu ve kirlilik geçmişi kontrol edilmelidir.",
+        "sourceAz": "Sumqayıt Sənaye Parkı · İqtisadi zonalar üzrə rəsmi məlumat",
+        "claimAz": "Sənaye parkının məlumatına görə, 39 rezident şirkət qeydiyyatdan keçib, 5,6 milyard manatdan çox sərmayə qoyulub və 6 mindən çox daimi iş yeri yaradılıb.",
+        "investmentMeaningAz": "İş yerləri mənzilə tələbat yarada bilər. Sənaye obyektlərinin yaxınlığını və torpağın əvvəllər çirklənib-çirklənmədiyini araşdırın."
       }
     ],
     "scenarioFactors": [
       {
         "id": "employment-anchor",
         "role": "support",
-        "evidenceIds": ["sumgayit.economic-zones-industrial-park"],
+        "evidenceIds": [
+          "sumgayit.economic-zones-industrial-park"
+        ],
         "en": "Current industrial, logistics, or jobs activity is documented; it does not automatically imply residential price growth.",
-        "tr": "Mevcut sanayi, lojistik veya istihdam faaliyeti belgelenmiştir; bu durum otomatik olarak konut fiyat artışı anlamına gelmez."
+        "tr": "Mevcut sanayi, lojistik veya istihdam faaliyeti belgelenmiştir; bu durum otomatik olarak konut fiyat artışı anlamına gelmez.",
+        "az": "Ərazidə sənaye, logistika və ya məşğulluqla bağlı fəaliyyət təsdiqlənib. Bu, mənzillərin mütləq bahalaşacağı demək deyil."
       }
     ],
     "officialPlan": {
@@ -1312,7 +1628,37 @@
       "en": "Sumgayit is identified as a regional centre connected to central Baku by existing or planned transport infrastructure.",
       "tr": "Sumqayıt mövcud və ya planlaşdırılan nəqliyyat infrastrukturu ilə mərkəzi Bakıya bağlanan regional mərkəz kimi göstərilir.",
       "cautionEn": "A regional-centre designation does not prove the timing or local effect of every planned connection.",
-      "cautionTr": "Regional mərkəz statusu hər planlaşdırılan bağlantının vaxtını və yerli təsirini sübut etmir."
+      "cautionTr": "Regional mərkəz statusu hər planlaşdırılan bağlantının vaxtını və yerli təsirini sübut etmir.",
+      "az": "Baş Planda Sumqayıt mövcud və planlaşdırılan nəqliyyat xətləri ilə Bakının mərkəzinə bağlanan regional mərkəz kimi göstərilir.",
+      "cautionAz": "Bu status ayrı-ayrı nəqliyyat layihələrinin icra vaxtını və yerli təsirini müəyyən etmir."
+    },
+    "nameAz": "Sumqayıtın sahilyanı ərazisi",
+    "az": {
+      "now": "410–650 $/m² (Sahil Parkda 530–650 $/m²)",
+      "proj": "ssenari üzrə",
+      "yield": "8–10% (xərclər çıxılmadan)",
+      "vol": "Orta",
+      "inv": [
+        [
+          "2026–30",
+          "Mövcud dəmir yolu və avtomobil yolları işə gedib-gəlməyə imkan verir. Əlavə işlərin nə vaxt görüləcəyini dəqiqləşdirin.",
+          "note"
+        ],
+        [
+          "2026–33",
+          "Kimya Sənaye Parkının genişlənməsi və texnoparkda iş yerlərinin artması nəzərdə tutulur.",
+          "done",
+          "sumgayit-industrial-park"
+        ],
+        [
+          "2028–36",
+          "Sahil Park yaxınlığında təklif olunan işlərin sakinlərin dəniz kənarına çıxışına necə təsir edəcəyini yoxlayın.",
+          "note"
+        ]
+      ],
+      "thesis": "Sumqayıt Sənaye Parkı şəhərdə daimi iş yerlərinin olduğunu bildirir. İşçilərin dəniz kənarında ev kirayələməsi qismən də hər binadan iş yerinə yolun rahatlığından asılıdır.",
+      "risk": "Sənaye obyektlərinə məsafə və torpağın əvvəlki istifadə təyinatı sahilboyu dəyişir. Sahənin ekoloji keçmişini və yaxınlıqdakı yaşayış binalarında kirayə haqlarını öyrənin.",
+      "act": "Dəniz kənarındakı mənzillər şəhərin içərisindəki oxşar mənzillərdən bahadırmı? Dəmir yolu stansiyasından 1 km-dək məsafədə torpaq seçirsinizsə, platformaya gedən yolu yoxlayın."
     }
   },
   {
@@ -1403,6 +1749,14 @@
         "Günün farklı saatlerinde ziyaret edin — gürültü, koku, trafik, komşular.",
         "Karar vermeden önce sigorta teklifi alın — sigortacı tereddüt ederse nedenini sorun.",
         "Fiyatta anlaşmadan önce en az 3 benzer ilanla karşılaştırın."
+      ],
+      "az": [
+        "Satıcıdan çıxarışı istəyin. Məlumatları daşınmaz əmlakın dövlət reyestrində və ya “ASAN xidmət” vasitəsilə yoxlayın.",
+        "Əmlakın rəsmi olaraq hansı rayona aid olduğunu dəqiqləşdirin. Xidmətlər və qaydalar rayondan asılı ola bilər.",
+        "Torpağın təyinatını və istifadə şərtlərini öyrənin. Burada tikintiyə, yenidənqurmaya və ya icarəyə icazə verilirmi?",
+        "Günün müxtəlif vaxtlarında əraziyə baş çəkin. Səs-küyə, qoxuya, nəqliyyatın hərəkətinə və qonşuluğa fikir verin.",
+        "Qərar verməzdən əvvəl sığorta haqqını öyrənin. Sığorta şirkəti tərəddüd edirsə, səbəbini soruşun.",
+        "Qiymətdə razılığa gəlməzdən əvvəl əmlakı ən azı üç oxşar elanla müqayisə edin."
       ]
     },
     "med": [
@@ -1418,7 +1772,8 @@
           40.545
         ],
         "en": "beach plots",
-        "tr": "plaj arsaları"
+        "tr": "plaj arsaları",
+        "az": "Çimərliyə yaxın torpaq sahələri"
       },
       {
         "ll": [
@@ -1426,7 +1781,8 @@
           40.47
         ],
         "en": "Baku weekenders",
-        "tr": "Bakülü yazlıkçı"
+        "tr": "Bakülü yazlıkçı",
+        "az": "Həftəsonu Bakıdan gələnlər"
       }
     ],
     "evidence": [
@@ -1441,23 +1797,32 @@
         "investmentMeaning": "Access is a current advantage; any Sea Breeze spillover is an analytical inference, not a guaranteed price effect.",
         "url": "https://ayna.gov.az/az/news/baki-ve-abseron-yarimadasinda-movcud-neqliyyat-problemlerinin-koklu-helli-ucun-muhum-addimlar-atilir-1060",
         "claimTr": "Novkhani mevcut demiryolu erişimine sahip ve Pirshagi–Novkhani–Khirdalan–M4 kuzey yol iyileştirme koridorundadır.",
-        "investmentMeaningTr": "Erişim bugünün avantajıdır; Sea Breeze etkisi ise garanti değil, analitik bir çıkarımdır."
+        "investmentMeaningTr": "Erişim bugünün avantajıdır; Sea Breeze etkisi ise garanti değil, analitik bir çıkarımdır.",
+        "sourceAz": "ADY və şimal istiqamətində yolların yenilənməsi proqramı",
+        "claimAz": "Novxanıya dəmir yolu ilə getmək mümkündür. Qəsəbə Pirşağı, Novxanı, Xırdalan və M4 magistralını birləşdirən yolun yenilənməsi layihəsinə də daxildir.",
+        "investmentMeaningAz": "Nəqliyyata çıxış indiki üstünlükdür. “Sea Breeze”in yaxınlıqdakı qiymətlərə müsbət təsir edəcəyi isə hələ fərziyyədir."
       }
     ],
     "scenarioFactors": [
       {
         "id": "transport-existing",
         "role": "support",
-        "evidenceIds": ["novkhani.ayna-northern-corridor"],
+        "evidenceIds": [
+          "novkhani.ayna-northern-corridor"
+        ],
         "en": "Existing transport access is documented here. The cited source does not measure a zone-level property premium.",
-        "tr": "Mevcut ulaşım erişimi burada belgelenmiştir. Atıf yapılan kaynak bölgeye özgü bir mülk primini ölçmez."
+        "tr": "Mevcut ulaşım erişimi burada belgelenmiştir. Atıf yapılan kaynak bölgeye özgü bir mülk primini ölçmez.",
+        "az": "Nəqliyyat əlaqəsi artıq mövcuddur. Bunun yerli əmlakın qiymətini nə qədər artırdığı ölçülməyib."
       },
       {
         "id": "transport-programmed",
         "role": "dependency",
-        "evidenceIds": ["novkhani.ayna-northern-corridor"],
+        "evidenceIds": [
+          "novkhani.ayna-northern-corridor"
+        ],
         "en": "An official plan or programme documents planned transport work; timing, delivery, and useful access remain dependencies.",
-        "tr": "Resmî bir plan veya program planlanan ulaşım çalışmasını belgeler; zamanlama, teslim ve işe yarar erişim hâlâ bağımlılıktır."
+        "tr": "Resmî bir plan veya program planlanan ulaşım çalışmasını belgeler; zamanlama, teslim ve işe yarar erişim hâlâ bağımlılıktır.",
+        "az": "Nəqliyyat layihəsi rəsmi plana və ya proqrama daxil edilib. Nəticə işlərin nə vaxt və necə başa çatacağından, eləcə də nəqliyyata çıxışın rahatlığından asılıdır."
       }
     ],
     "officialPlan": {
@@ -1479,7 +1844,32 @@
       "en": "No zone-specific role or project assignment was identified in the reviewed official plan pages for Novkhani.",
       "tr": "Novxanı üçün nəzərdən keçirilmiş rəsmi plan səhifələrində zona üzrə ayrıca rol və ya layihə təyinatı müəyyən edilmədi.",
       "cautionEn": "Transport or private development evidence must be assessed separately from the citywide plan.",
-      "cautionTr": "Nəqliyyat və ya özəl inkişaf sübutları şəhər üzrə plandan ayrıca qiymətləndirilməlidir."
+      "cautionTr": "Nəqliyyat və ya özəl inkişaf sübutları şəhər üzrə plandan ayrıca qiymətləndirilməlidir.",
+      "az": "Baş Planın nəzərdən keçirilən bölmələrində Novxanı üçün ayrıca layihə və ya xüsusi funksiya müəyyən edilməyib.",
+      "cautionAz": "Nəqliyyat və özəl tikinti layihələri barədə məlumatları şəhərin Baş Planından ayrıca qiymətləndirmək lazımdır."
+    },
+    "nameAz": "Novxanı",
+    "az": {
+      "now": "Sahilə yaxın yerlərdə təxminən 800–1.200 $",
+      "proj": "ssenari üzrə",
+      "yield": "Mövsümdən asılıdır",
+      "vol": "Orta",
+      "inv": [
+        [
+          "2026–32",
+          "Şimal sahilinin şərq hissəsində “Sea Breeze” ətrafında istirahət zonası genişlənə bilər.",
+          "note"
+        ],
+        [
+          "2027–33",
+          "Şimal-qərb sahilində avtomobil yollarının yaxşılaşdırılması nəzərdə tutulur.",
+          "plan",
+          "northwest-coast-road"
+        ]
+      ],
+      "thesis": "Novxanıya qatarla getmək olur. Qəsəbə həm də şimal istiqamətində yenilənən yolun üzərindədir. Stansiyadan torpaq sahəsinə və oradan sahilə piyada nə qədər vaxta çatdığınızı yoxlayın.",
+      "risk": "Yayda müraciətlərin çox olması ilboyu eyni tələbatın olacağı demək deyil. Mövsümdən kənar vaxtlarda evlərin nə qədər dolu olduğunu və çimərliyə çıxışı oxşar olan sahələrin son satış qiymətlərini öyrənin.",
+      "act": "Dənizə yaxın torpağın çıxarışını yoxlayın. Son alqı-satqılara görə əsas alıcılar bağ evi axtaranlardır, yoxsa gündəlik işə gedib-gələnlər?"
     }
   },
   {
@@ -1590,6 +1980,15 @@
         "Karar vermeden önce sigorta teklifi alın — sigortacı tereddüt ederse nedenini sorun.",
         "Fiyatta anlaşmadan önce en az 3 benzer ilanla karşılaştırın.",
         "Kompleksin ücret ve kurallarını istemiyorsanız parselin master plan sınırının dışında olduğunu teyit edin."
+      ],
+      "az": [
+        "Satıcıdan çıxarışı istəyin. Məlumatları daşınmaz əmlakın dövlət reyestrində və ya “ASAN xidmət” vasitəsilə yoxlayın.",
+        "Əmlakın rəsmi olaraq hansı rayona aid olduğunu dəqiqləşdirin. Xidmətlər və qaydalar rayondan asılı ola bilər.",
+        "Torpağın təyinatını və istifadə şərtlərini öyrənin. Burada tikintiyə, yenidənqurmaya və ya icarəyə icazə verilirmi?",
+        "Günün müxtəlif vaxtlarında əraziyə baş çəkin. Səs-küyə, qoxuya, nəqliyyatın hərəkətinə və qonşuluğa fikir verin.",
+        "Qərar verməzdən əvvəl sığorta haqqını öyrənin. Sığorta şirkəti tərəddüd edirsə, səbəbini soruşun.",
+        "Qiymətdə razılığa gəlməzdən əvvəl əmlakı ən azı üç oxşar elanla müqayisə edin.",
+        "İstirahət kompleksinin qaydalarına və xidmət haqlarına tabe olmaq istəmirsinizsə, sahənin kompleksin baş planından kənarda qaldığını dəqiqləşdirin."
       ]
     },
     "med": [
@@ -1605,7 +2004,8 @@
           58
         ],
         "en": "Sea Breeze anchor",
-        "tr": "Sea Breeze çıpası"
+        "tr": "Sea Breeze çıpası",
+        "az": "“Sea Breeze” kompleksi"
       },
       {
         "px": [
@@ -1613,7 +2013,8 @@
           80
         ],
         "en": "premium shore",
-        "tr": "prestijli kıyı"
+        "tr": "prestijli kıyı",
+        "az": "Bahalı sahilyanı ərazi"
       }
     ],
     "evidence": [
@@ -1628,7 +2029,10 @@
         "investmentMeaning": "A real private anchor can attract demand, but reported targets are not independent market forecasts.",
         "url": "https://president.az/en/articles/view/69296",
         "claimTr": "Sea Breeze tamamlanan projeler, yatırım, iş ve nüfus artışı bildiriyor; bu rakamlar geliştirici/hükümet kaynaklıdır.",
-        "investmentMeaningTr": "Gerçek bir özel proje talep çekebilir; bildirilen hedefler bağımsız piyasa tahmini değildir."
+        "investmentMeaningTr": "Gerçek bir özel proje talep çekebilir; bildirilen hedefler bağımsız piyasa tahmini değildir.",
+        "sourceAz": "“Sea Breeze” və layihə barədə rəsmi dövlət məlumatı",
+        "claimAz": "Kompleksdə görülmüş işlər, qoyulan sərmayə, yaradılan iş yerləri və sakinlərin sayındakı artım barədə məlumatları şirkət və dövlət qurumları açıqlayıb.",
+        "investmentMeaningAz": "İstirahət kompleksi əraziyə marağı artıra bilər. Şirkətin hədəfləri müstəqil bazar proqnozu deyil."
       },
       {
         "id": "bilgah.state-programme-tram",
@@ -1641,23 +2045,32 @@
         "investmentMeaning": "Treat it as a useful access signal, not as funded-and-guaranteed construction.",
         "url": "https://static.president.az/upload/Files/2025/01/30/43f94b6c04a0a641801825e9b02009f6_8145345.pdf",
         "claimTr": "Sea Breeze–Pirshagi tramvay bağlantısı 2027–2029 ulaşım programında planlanan altyapı olarak yer alıyor.",
-        "investmentMeaningTr": "Bu yararlı bir erişim sinyalidir; finanse edilmiş ve kesinleşmiş inşaat olarak görülmemelidir."
+        "investmentMeaningTr": "Bu yararlı bir erişim sinyalidir; finanse edilmiş ve kesinleşmiş inşaat olarak görülmemelidir.",
+        "sourceAz": "Nəqliyyat üzrə Dövlət Proqramı",
+        "claimAz": "“Sea Breeze” ilə Pirşağı arasında tramvay xəttinin çəkilməsi 2027–2029-cu illər üçün nəqliyyat proqramına daxil edilib.",
+        "investmentMeaningAz": "Xətt gediş-gəlişi asanlaşdıra bilər. Proqrama daxil edilməsi bütün vəsaitin ayrıldığını və tikintinin mütləq başa çatacağını göstərmir."
       }
     ],
     "scenarioFactors": [
       {
         "id": "development-anchor",
         "role": "support",
-        "evidenceIds": ["bilgah.sea-breeze-development"],
+        "evidenceIds": [
+          "bilgah.sea-breeze-development"
+        ],
         "en": "A named regeneration or private development anchor is documented; reported plans or targets are not independent market forecasts.",
-        "tr": "Adı belirtilen bir yenileme veya özel gelişim odağı belgelenmiştir; bildirilen planlar veya hedefler bağımsız piyasa tahminleri değildir."
+        "tr": "Adı belirtilen bir yenileme veya özel gelişim odağı belgelenmiştir; bildirilen planlar veya hedefler bağımsız piyasa tahminleri değildir.",
+        "az": "Ərazinin yenilənməsi və ya özəl tikinti layihəsi barədə məlumat var. Elan olunmuş hədəflər müstəqil bazar proqnozu sayılmır."
       },
       {
         "id": "transport-programmed",
         "role": "dependency",
-        "evidenceIds": ["bilgah.state-programme-tram"],
+        "evidenceIds": [
+          "bilgah.state-programme-tram"
+        ],
         "en": "An official plan or programme documents planned transport work; timing, delivery, and useful access remain dependencies.",
-        "tr": "Resmî bir plan veya program planlanan ulaşım çalışmasını belgeler; zamanlama, teslim ve işe yarar erişim hâlâ bağımlılıktır."
+        "tr": "Resmî bir plan veya program planlanan ulaşım çalışmasını belgeler; zamanlama, teslim ve işe yarar erişim hâlâ bağımlılıktır.",
+        "az": "Nəqliyyat layihəsi rəsmi plana və ya proqrama daxil edilib. Nəticə işlərin nə vaxt və necə başa çatacağından, eləcə də nəqliyyata çıxışın rahatlığından asılıdır."
       }
     ],
     "officialPlan": {
@@ -1679,7 +2092,38 @@
       "en": "No zone-specific role or project assignment was identified in the reviewed official plan pages for Bilgah.",
       "tr": "Bilgəh üçün nəzərdən keçirilmiş rəsmi plan səhifələrində zona üzrə ayrıca rol və ya layihə təyinatı müəyyən edilmədi.",
       "cautionEn": "Private development claims must not be presented as official-plan commitments.",
-      "cautionTr": "Özəl inkişaf iddiaları rəsmi plan öhdəliyi kimi təqdim edilməməlidir."
+      "cautionTr": "Özəl inkişaf iddiaları rəsmi plan öhdəliyi kimi təqdim edilməməlidir.",
+      "az": "Baş Planın nəzərdən keçirilən bölmələrində Bilgəh üçün ayrıca layihə və ya xüsusi funksiya müəyyən edilməyib.",
+      "cautionAz": "Özəl şirkətin elan etdiyi planlar dövlətin rəsmi öhdəliyi kimi qəbul edilməməlidir."
+    },
+    "nameAz": "Bilgəh / Sea Breeze",
+    "az": {
+      "now": "Sahilə yaxın yerlərdə təxminən 1.000–1.800 $",
+      "proj": "ssenari üzrə",
+      "yield": "5–8% (istirahət zonasında kirayə)",
+      "vol": "Yüksək, neft gəlirlərindən asılıdır",
+      "inv": [
+        [
+          "2026–30",
+          "“Sea Breeze”in genişlənmə planına yaşayış binaları, otellər, yaxta limanı və məktəblər daxildir.",
+          "plan",
+          "sea-breeze"
+        ],
+        [
+          "2027–33",
+          "Şimal sahilində yolların və kommunal xətlərin yenilənməsi nəzərdə tutulur.",
+          "plan",
+          "north-coast-utilities"
+        ],
+        [
+          "2030-cu illər",
+          "İstirahət kompleksindən ilboyu istifadə edənlərin sayını mövsümi ziyarətçilərin sayı ilə müqayisə edin.",
+          "note"
+        ]
+      ],
+      "thesis": "“Sea Breeze” rəhbərliyi kompleksin bir hissəsinin artıq istifadəyə verildiyini bildirir. Pirşağıya tramvay xətti nəqliyyat proqramına daxil edilib. Xəttin nə vaxt açılacağı dəqiq məlum deyil.",
+      "risk": "Kompleksdəki xidmətlər və kirayə şərtləri qonşu qəsəbələrdəkindən fərqlənə bilər. Əmlak sahibinin hansı xidmətlərdən istifadə edə biləcəyini və yaydan kənar aylarda kirayə haqqını öyrənin.",
+      "act": "“Sea Breeze”də və qonşu qəsəbələrdə oxşar torpaq sahələrini və bağ evlərini müqayisə edin. Kompleksdən kənarda yaşayanlar onun hansı imkanlarından yararlana bilirlər?"
     }
   },
   {
@@ -1788,6 +2232,14 @@
         "Günün farklı saatlerinde ziyaret edin — gürültü, koku, trafik, komşular.",
         "Karar vermeden önce sigorta teklifi alın — sigortacı tereddüt ederse nedenini sorun.",
         "Fiyatta anlaşmadan önce en az 3 benzer ilanla karşılaştırın."
+      ],
+      "az": [
+        "Satıcıdan çıxarışı istəyin. Məlumatları daşınmaz əmlakın dövlət reyestrində və ya “ASAN xidmət” vasitəsilə yoxlayın.",
+        "Əmlakın rəsmi olaraq hansı rayona aid olduğunu dəqiqləşdirin. Xidmətlər və qaydalar rayondan asılı ola bilər.",
+        "Torpağın təyinatını və istifadə şərtlərini öyrənin. Burada tikintiyə, yenidənqurmaya və ya icarəyə icazə verilirmi?",
+        "Günün müxtəlif vaxtlarında əraziyə baş çəkin. Səs-küyə, qoxuya, nəqliyyatın hərəkətinə və qonşuluğa fikir verin.",
+        "Qərar verməzdən əvvəl sığorta haqqını öyrənin. Sığorta şirkəti tərəddüd edirsə, səbəbini soruşun.",
+        "Qiymətdə razılığa gəlməzdən əvvəl əmlakı ən azı üç oxşar elanla müqayisə edin."
       ]
     },
     "med": [
@@ -1803,7 +2255,8 @@
           110
         ],
         "en": "sub-centre plan",
-        "tr": "alt merkez planı"
+        "tr": "alt merkez planı",
+        "az": "Regional mərkəz planı"
       },
       {
         "px": [
@@ -1811,7 +2264,8 @@
           132
         ],
         "en": "airport next door",
-        "tr": "havalimanı bitişik"
+        "tr": "havalimanı bitişik",
+        "az": "Hava limanına yaxın"
       }
     ],
     "evidence": [
@@ -1826,23 +2280,32 @@
         "investmentMeaning": "Regional-centre direction and rail can support long-term demand, but this is not a near-term circular-metro commitment.",
         "url": "https://arxkom.gov.az/en/bakinin-bas-plani?plan=coxmerkezli-seher-ve-demoqrafiya",
         "claimTr": "Mardakan resmî çok merkezli planda bölgesel merkez olarak tanımlanıyor; planlanan demiryolu restorasyonu dış koridorun erişim tezini güçlendiriyor.",
-        "investmentMeaningTr": "Bölgesel merkez yönü ve demiryolu uzun vadeli talebi destekleyebilir; bu yakın vadeli dairesel metro taahhüdü değildir."
+        "investmentMeaningTr": "Bölgesel merkez yönü ve demiryolu uzun vadeli talebi destekleyebilir; bu yakın vadeli dairesel metro taahhüdü değildir.",
+        "sourceAz": "Bakının 2040-cı ilədək Baş Planı və nəqliyyat planları",
+        "claimAz": "Çoxmərkəzli inkişaf planında Mərdəkan regional mərkəz kimi göstərilir. Dəmir yolunun bərpası şəhərdən uzaq ərazilərə gediş-gəlişi asanlaşdıra bilər.",
+        "investmentMeaningAz": "Regional mərkəzin inkişafı və dəmir yolu uzun müddətdə tələbatı artıra bilər. Dairəvi metronun yaxın vaxtlarda çəkiləcəyi ilə bağlı öhdəlik yoxdur."
       }
     ],
     "scenarioFactors": [
       {
         "id": "centre-plan-direction",
         "role": "support",
-        "evidenceIds": ["mardakan.polycentric-plan"],
+        "evidenceIds": [
+          "mardakan.polycentric-plan"
+        ],
         "en": "An official plan assigns a local-centre, regional-centre, or corridor role; implementation and local demand remain dependencies.",
-        "tr": "Resmî bir plan yerel merkez, bölgesel merkez veya koridor rolü tanımlar; uygulama ve yerel talep hâlâ bağımlılıktır."
+        "tr": "Resmî bir plan yerel merkez, bölgesel merkez veya koridor rolü tanımlar; uygulama ve yerel talep hâlâ bağımlılıktır.",
+        "az": "Baş Planda əraziyə yerli və ya regional mərkəz, yaxud nəqliyyat dəhlizi kimi yer ayrılıb. Nəticə planın icrasından və yerli tələbatdan asılıdır."
       },
       {
         "id": "transport-programmed",
         "role": "dependency",
-        "evidenceIds": ["mardakan.polycentric-plan"],
+        "evidenceIds": [
+          "mardakan.polycentric-plan"
+        ],
         "en": "An official plan or programme documents planned transport work; timing, delivery, and useful access remain dependencies.",
-        "tr": "Resmî bir plan veya program planlanan ulaşım çalışmasını belgeler; zamanlama, teslim ve işe yarar erişim hâlâ bağımlılıktır."
+        "tr": "Resmî bir plan veya program planlanan ulaşım çalışmasını belgeler; zamanlama, teslim ve işe yarar erişim hâlâ bağımlılıktır.",
+        "az": "Nəqliyyat layihəsi rəsmi plana və ya proqrama daxil edilib. Nəticə işlərin nə vaxt və necə başa çatacağından, eləcə də nəqliyyata çıxışın rahatlığından asılıdır."
       }
     ],
     "officialPlan": {
@@ -1865,7 +2328,38 @@
       "en": "Mardakan is identified as a regional centre intended to provide more self-sufficient services and connect to central Baku through transport infrastructure.",
       "tr": "Mərdəkan daha özünütəmin edən xidmətlər göstərməsi və nəqliyyat infrastrukturu ilə mərkəzi Bakıya bağlanması nəzərdə tutulan regional mərkəz kimi göstərilir.",
       "cautionEn": "The centre designation is a long-range planning direction, not a guaranteed construction schedule or price signal.",
-      "cautionTr": "Mərkəz statusu uzunmüddətli planlaşdırma istiqamətidir, zəmanətli tikinti qrafiki və ya qiymət siqnalı deyil."
+      "cautionTr": "Mərkəz statusu uzunmüddətli planlaşdırma istiqamətidir, zəmanətli tikinti qrafiki və ya qiymət siqnalı deyil.",
+      "az": "Baş Plana görə, Mərdəkan sakinlərin gündəlik xidmətlərə ehtiyacını yerində ödəyən və Bakının mərkəzi ilə nəqliyyat əlaqəsi olan regional mərkəz kimi inkişaf etməlidir.",
+      "cautionAz": "Bu, uzunmüddətli istiqamətdir. Tikintinin dəqiq vaxtı və qiymətlərin necə dəyişəcəyi buradan məlum olmur."
+    },
+    "nameAz": "Mərdəkan–Şüvəlan–Buzovna",
+    "az": {
+      "now": "Təxminən 800–1.400 $. Bağ sahələrinin qiyməti yerindən asılıdır.",
+      "proj": "Əsasən torpağın bahalaşdığı ssenari",
+      "yield": "5–7%",
+      "vol": "Orta",
+      "inv": [
+        [
+          "2026–31",
+          "Baş Plana əsasən regional mərkəzdə yolların, kommunal xətlərin və xidmətlərin inkişafı nəzərdə tutulur.",
+          "plan",
+          "mardakan-regional-centre"
+        ],
+        [
+          "2027–34",
+          "Dəmir yolunun planlaşdırılan bərpası və regional mərkəzin inkişafı şimal-şərq istiqamətində gediş-gəlişi asanlaşdıra bilər.",
+          "plan",
+          "northeast-rail"
+        ],
+        [
+          "2030-cu illər",
+          "Dairəvi metro xətti uzunmüddətli ideyadır. Yaxın illər üçün qərar verərkən xəttin açılacağına arxalanmayın.",
+          "note"
+        ]
+      ],
+      "thesis": "Baş Planda Mərdəkan regional mərkəz kimi göstərilir. Dəmir yolunun bərpası bu istiqamətdəki bəzi qəsəbələrdən Bakıya gediş-gəlişi asanlaşdıra bilər.",
+      "risk": "Dəmir yolunun nə vaxt işə düşəcəyi dəqiq bilinmir. Bağ evi üçün torpaq seçəndə indiki yolu, kommunal xətlərə qoşulma imkanını və tikintiyə icazəni yoxlayın.",
+      "act": "Artıq məskunlaşmış küçədə çıxarışlı bağ sahəsi ilə mənzili müqayisə edin. On il ərzində xərclər və sonradan satmaq imkanları necə fərqlənə bilər?"
     }
   },
   {
@@ -1973,6 +2467,15 @@
         "Karar vermeden önce sigorta teklifi alın — sigortacı tereddüt ederse nedenini sorun.",
         "Fiyatta anlaşmadan önce en az 3 benzer ilanla karşılaştırın.",
         "Fiyat konuşmadan önce parselin çevresel/ıslah durumunu yazılı olarak isteyin."
+      ],
+      "az": [
+        "Satıcıdan çıxarışı istəyin. Məlumatları daşınmaz əmlakın dövlət reyestrində və ya “ASAN xidmət” vasitəsilə yoxlayın.",
+        "Əmlakın rəsmi olaraq hansı rayona aid olduğunu dəqiqləşdirin. Xidmətlər və qaydalar rayondan asılı ola bilər.",
+        "Torpağın təyinatını və istifadə şərtlərini öyrənin. Burada tikintiyə, yenidənqurmaya və ya icarəyə icazə verilirmi?",
+        "Günün müxtəlif vaxtlarında əraziyə baş çəkin. Səs-küyə, qoxuya, nəqliyyatın hərəkətinə və qonşuluğa fikir verin.",
+        "Qərar verməzdən əvvəl sığorta haqqını öyrənin. Sığorta şirkəti tərəddüd edirsə, səbəbini soruşun.",
+        "Qiymətdə razılığa gəlməzdən əvvəl əmlakı ən azı üç oxşar elanla müqayisə edin.",
+        "Qiymət təklif etməzdən əvvəl torpağın ekoloji vəziyyəti və təmizlənməsi barədə yazılı məlumat alın."
       ]
     },
     "med": [
@@ -1988,7 +2491,8 @@
           40.455
         ],
         "en": "airport jobs",
-        "tr": "havalimanı işleri"
+        "tr": "havalimanı işleri",
+        "az": "Hava limanında iş yerləri"
       },
       {
         "ll": [
@@ -1996,7 +2500,8 @@
           40.47
         ],
         "en": "road effect proven ✓",
-        "tr": "yol etkisi kanıtlı ✓"
+        "tr": "yol etkisi kanıtlı ✓",
+        "az": "Yeni yol açılıb"
       }
     ],
     "evidence": [
@@ -2011,16 +2516,22 @@
         "investmentMeaning": "Current connections are more dependable than an “airport city” label; logistics and service upside remains location-specific.",
         "url": "https://president.az/az/articles/view/67223",
         "claimTr": "Havalimanı–Zabrat–Balakhany–Sabunchu koridorunda mevcut demiryolu ve kuzey yol ağı içinde kanıtlanmış bir yol katalizörü var.",
-        "investmentMeaningTr": "Mevcut bağlantılar “havalimanı şehri” etiketinden daha güvenilirdir; lojistik ve hizmet artışı konuma bağlıdır."
+        "investmentMeaningTr": "Mevcut bağlantılar “havalimanı şehri” etiketinden daha güvenilirdir; lojistik ve hizmet artışı konuma bağlıdır.",
+        "sourceAz": "ADY · Abşeron dəmir yolu və yeni yolun açılışı barədə rəsmi məlumat",
+        "claimAz": "Hava limanı–Zabrat–Balaxanı–Sabunçu istiqamətində dəmir yolu var. Şimalda açılmış avtomobil yolu da ərazinin nəqliyyat şəbəkəsinə qoşulub.",
+        "investmentMeaningAz": "Qiymətləndirmədə mövcud yollara əsaslanmaq daha etibarlıdır. Logistika və xidmət sahələri üçün imkanlar hər ünvan üzrə fərqlənir."
       }
     ],
     "scenarioFactors": [
       {
         "id": "transport-existing",
         "role": "support",
-        "evidenceIds": ["airport.president-northern-corridor"],
+        "evidenceIds": [
+          "airport.president-northern-corridor"
+        ],
         "en": "Existing transport access is documented here. The cited source does not measure a zone-level property premium.",
-        "tr": "Mevcut ulaşım erişimi burada belgelenmiştir. Atıf yapılan kaynak bölgeye özgü bir mülk primini ölçmez."
+        "tr": "Mevcut ulaşım erişimi burada belgelenmiştir. Atıf yapılan kaynak bölgeye özgü bir mülk primini ölçmez.",
+        "az": "Nəqliyyat əlaqəsi artıq mövcuddur. Bunun yerli əmlakın qiymətini nə qədər artırdığı ölçülməyib."
       }
     ],
     "officialPlan": {
@@ -2043,7 +2554,37 @@
       "en": "The plan identifies new service-sector development near the international airport as an early development priority.",
       "tr": "Plan beynəlxalq hava limanı yaxınlığında yeni xidmət sahələrinin inkişafını ilkin inkişaf prioriteti kimi göstərir.",
       "cautionEn": "A citywide airport-area priority does not establish the value or legal status of an individual property.",
-      "cautionTr": "Şəhər üzrə hava limanı prioriteti konkret mülkün dəyərini və hüquqi statusunu müəyyən etmir."
+      "cautionTr": "Şəhər üzrə hava limanı prioriteti konkret mülkün dəyərini və hüquqi statusunu müəyyən etmir.",
+      "az": "Baş Planda beynəlxalq hava limanı yaxınlığında yeni xidmət sahələrinin yaradılması ilkin prioritetlərdən biri kimi göstərilir.",
+      "cautionAz": "Bu prioritet konkret əmlakın dəyərini və hüquqi statusunu müəyyən etmir."
+    },
+    "nameAz": "Hava limanı ətrafı · Zabrat, Balaxanı, Sabunçu",
+    "az": {
+      "now": "400–600 $/m²",
+      "proj": "Torpaq təmizlənərsə",
+      "yield": "7–9%",
+      "vol": "Çox yüksək",
+      "inv": [
+        [
+          "7 noyabr 2024",
+          "Məhəmmədli yaxınlığından keçən Böyükşor–Pirşağı yolu açılıb. Yerli qiymətlərə təsiri hələ məlum deyil.",
+          "done",
+          "beyukshor-pirshagi"
+        ],
+        [
+          "2026–31",
+          "Hava limanı yaxınlığında logistika və xidmət sahələrinin inkişafı mümkün ssenaridir. Burada “hava limanı şəhərciyi”nin tikintisi ilə bağlı təsdiqlənmiş öhdəlik yoxdur.",
+          "note"
+        ],
+        [
+          "2026–36",
+          "Balaxanı ətrafında neftlə çirklənmiş torpaqların təmizlənməsi həlledici amildir.",
+          "note"
+        ]
+      ],
+      "thesis": "Hava limanı istiqamətində avtomobil və dəmir yolu əlaqələri artıq var. Baş Planda hava limanı yaxınlığında xidmət sahələrinin inkişafına üstünlük verilir. Bu, əsas yola birbaşa çıxışı olan sahələr üçün əhəmiyyətli ola bilər.",
+      "risk": "Keçmiş sənaye sahələrinin təmizlənməsinə ehtiyac ola bilər. Xərcləri hesablamazdan əvvəl torpaqdan əvvəllər necə istifadə edildiyini, torpaq analizinin nəticələrini və nəzərdə tutduğunuz fəaliyyətə icazə verilib-verilmədiyini yoxlayın.",
+      "act": "Torpağın hündürlüyünü, göl sahillərinə və məlum çirklənmə ocaqlarına məsafəni öyrənin. Bəzi sahələr iki rayonun sərhədinə düşdüyündən çıxarışı və kadastr məlumatlarını yoxlayın."
     }
   },
   {
@@ -2153,6 +2694,16 @@
         "Fiyatta anlaşmadan önce en az 3 benzer ilanla karşılaştırın.",
         "Parseli yürüyün: yüksek, kuzey tarafta mı? Böyükşor Gölü yakınındaki alçak zeminden kaçının.",
         "Parselin hangi rayonda kayıtlı olduğunu kontrol edin — Məhəmmədli, Abşeron ile Sabunçu arasında kalır."
+      ],
+      "az": [
+        "Satıcıdan çıxarışı istəyin. Məlumatları daşınmaz əmlakın dövlət reyestrində və ya “ASAN xidmət” vasitəsilə yoxlayın.",
+        "Əmlakın rəsmi olaraq hansı rayona aid olduğunu dəqiqləşdirin. Xidmətlər və qaydalar rayondan asılı ola bilər.",
+        "Torpağın təyinatını və istifadə şərtlərini öyrənin. Burada tikintiyə, yenidənqurmaya və ya icarəyə icazə verilirmi?",
+        "Günün müxtəlif vaxtlarında əraziyə baş çəkin. Səs-küyə, qoxuya, nəqliyyatın hərəkətinə və qonşuluğa fikir verin.",
+        "Qərar verməzdən əvvəl sığorta haqqını öyrənin. Sığorta şirkəti tərəddüd edirsə, səbəbini soruşun.",
+        "Qiymətdə razılığa gəlməzdən əvvəl əmlakı ən azı üç oxşar elanla müqayisə edin.",
+        "Əraziyə özünüz baxın. Sahə şimaldakı yüksəklikdədirmi? Böyükşor gölü yaxınlığındakı çökək yerlərdə riskləri yoxlayın.",
+        "Məhəmmədli Abşeronla Sabunçunun sərhədinə yaxındır. Torpaq sahəsinin hansı rayonda qeydiyyata alındığını yoxlayın."
       ]
     },
     "med": [
@@ -2168,7 +2719,8 @@
           40.468
         ],
         "en": "new road ✓",
-        "tr": "yeni yol ✓"
+        "tr": "yeni yol ✓",
+        "az": "Yeni yol açılıb"
       },
       {
         "ll": [
@@ -2176,7 +2728,8 @@
           40.457
         ],
         "en": "airport city 2029",
-        "tr": "havalimanı şehri 2029"
+        "tr": "havalimanı şehri 2029",
+        "az": "2029-cu ildə hava limanı ətrafında mümkün inkişaf"
       },
       {
         "ll": [
@@ -2184,7 +2737,8 @@
           40.52
         ],
         "en": "beach axis",
-        "tr": "plaj ekseni"
+        "tr": "plaj ekseni",
+        "az": "Sahil istiqaməti"
       }
     ],
     "evidence": [
@@ -2199,16 +2753,22 @@
         "investmentMeaning": "The road catalyst is verified; any repricing or spillover is an investment interpretation, not a measured transaction result.",
         "url": "https://president.az/az/articles/view/67223",
         "claimTr": "Böyükşor–Pirshagi yolu Kasım 2024’te açıldı ve Mohammadi dâhil kuzey yerleşimlerinin içinden veya yakınından geçiyor.",
-        "investmentMeaningTr": "Yol katalizörü doğrulanmıştır; değer artışı veya çevreye taşma ölçülmüş işlem sonucu değil, yatırım yorumudur."
+        "investmentMeaningTr": "Yol katalizörü doğrulanmıştır; değer artışı veya çevreye taşma ölçülmüş işlem sonucu değil, yatırım yorumudur.",
+        "sourceAz": "Azərbaycan Prezidentinin rəsmi saytı · Böyükşor–Pirşağı yolunun açılışı",
+        "claimAz": "Böyükşor–Pirşağı yolu 2024-cü ilin noyabrında istifadəyə verilib. Yol şimal qəsəbələrindən və onların yaxınlığından, o cümlədən Məhəmmədli ətrafından keçir.",
+        "investmentMeaningAz": "Yolun açıldığı təsdiqlənib. Yaxınlıqdakı qiymətlərin bunun nəticəsində dəyişdiyi faktiki satışlar əsasında ölçülməyib."
       }
     ],
     "scenarioFactors": [
       {
         "id": "transport-existing",
         "role": "support",
-        "evidenceIds": ["mohammadi.president-bogushor-pirshagi-road"],
+        "evidenceIds": [
+          "mohammadi.president-bogushor-pirshagi-road"
+        ],
         "en": "Existing transport access is documented here. The cited source does not measure a zone-level property premium.",
-        "tr": "Mevcut ulaşım erişimi burada belgelenmiştir. Atıf yapılan kaynak bölgeye özgü bir mülk primini ölçmez."
+        "tr": "Mevcut ulaşım erişimi burada belgelenmiştir. Atıf yapılan kaynak bölgeye özgü bir mülk primini ölçmez.",
+        "az": "Nəqliyyat əlaqəsi artıq mövcuddur. Bunun yerli əmlakın qiymətini nə qədər artırdığı ölçülməyib."
       }
     ],
     "officialPlan": {
@@ -2230,7 +2790,37 @@
       "en": "No zone-specific role or project assignment was identified in the reviewed official plan pages for Mohammadi.",
       "tr": "Məhəmmədli üçün nəzərdən keçirilmiş rəsmi plan səhifələrində zona üzrə ayrıca rol və ya layihə təyinatı müəyyən edilmədi.",
       "cautionEn": "The road evidence for this place must be kept separate from official-plan claims.",
-      "cautionTr": "Bu yer üzrə yol sübutu rəsmi plan iddialarından ayrı saxlanılmalıdır."
+      "cautionTr": "Bu yer üzrə yol sübutu rəsmi plan iddialarından ayrı saxlanılmalıdır.",
+      "az": "Baş Planın nəzərdən keçirilən bölmələrində Məhəmmədli üçün ayrıca layihə və ya xüsusi funksiya müəyyən edilməyib.",
+      "cautionAz": "Yolun açılması barədə məlumatı Baş Planda nəzərdə tutulan işlərdən ayrı qiymətləndirmək lazımdır."
+    },
+    "nameAz": "Məhəmmədli",
+    "az": {
+      "now": "Kənar hissələrdə torpaq təxminən 20–25 $/m², evlər 55–77 min AZN",
+      "proj": "torpaq üzrə ssenari (2–3 dəfə)",
+      "yield": "Torpaq üçün tətbiq edilmir",
+      "vol": "Çox yüksək",
+      "inv": [
+        [
+          "7 noyabr 2024",
+          "Məhəmmədli yaxınlığından keçən Böyükşor–Pirşağı yolu açılıb. Yerli qiymətlərə təsiri hələ məlum deyil.",
+          "done",
+          "beyukshor-pirshagi"
+        ],
+        [
+          "2026–31",
+          "Qonşu Sabunçu rayonunda hava limanı ətrafı inkişaf etsə, şərq istiqamətində yeni iş yerləri açıla bilər.",
+          "note"
+        ],
+        [
+          "2027–34",
+          "Şəhər şimal sahilinə doğru böyüdükcə Məhəmmədlidən Bakıya gündəlik gedib-gələnlərin sayı arta bilər.",
+          "note"
+        ]
+      ],
+      "thesis": "2024-cü ilin noyabrında açılan Böyükşor–Pirşağı yolu Məhəmmədli ətrafından keçir. Açılışla bağlı rəsmi məlumatda yerli satış qiymətlərinin necə dəyişdiyi barədə göstərici yoxdur.",
+      "risk": "Yola çıxışın olması torpağın sənədlərinin qaydasında olduğunu göstərmir. Xüsusilə Abşeronla Sabunçunun sərhədində qeydiyyat rayonunu, çıxarışı və torpağın təyinatını dəqiqləşdirin.",
+      "act": "Şimaldakı hündür sahələrdən magistrala və ya Kürdəxanı yoluna məsafə 1 km-dən azdırmı? Çıxarışı və satıcının mülkiyyət hüququnu dövlət reyestrində yoxlayın. Beş-on il gözləmək sizə neçəyə başa gələr?"
     }
   },
   {
@@ -2336,6 +2926,14 @@
         "Günün farklı saatlerinde ziyaret edin — gürültü, koku, trafik, komşular.",
         "Karar vermeden önce sigorta teklifi alın — sigortacı tereddüt ederse nedenini sorun.",
         "Fiyatta anlaşmadan önce en az 3 benzer ilanla karşılaştırın."
+      ],
+      "az": [
+        "Satıcıdan çıxarışı istəyin. Məlumatları daşınmaz əmlakın dövlət reyestrində və ya “ASAN xidmət” vasitəsilə yoxlayın.",
+        "Əmlakın rəsmi olaraq hansı rayona aid olduğunu dəqiqləşdirin. Xidmətlər və qaydalar rayondan asılı ola bilər.",
+        "Torpağın təyinatını və istifadə şərtlərini öyrənin. Burada tikintiyə, yenidənqurmaya və ya icarəyə icazə verilirmi?",
+        "Günün müxtəlif vaxtlarında əraziyə baş çəkin. Səs-küyə, qoxuya, nəqliyyatın hərəkətinə və qonşuluğa fikir verin.",
+        "Qərar verməzdən əvvəl sığorta haqqını öyrənin. Sığorta şirkəti tərəddüd edirsə, səbəbini soruşun.",
+        "Qiymətdə razılığa gəlməzdən əvvəl əmlakı ən azı üç oxşar elanla müqayisə edin."
       ]
     },
     "med": [
@@ -2351,7 +2949,8 @@
           40.36
         ],
         "en": "jobs moving east",
-        "tr": "işler doğuya kayıyor"
+        "tr": "işler doğuya kayıyor",
+        "az": "Şərqdə yeni iş imkanları"
       },
       {
         "ll": [
@@ -2359,7 +2958,8 @@
           40.383
         ],
         "en": "rising neighbour",
-        "tr": "yükselen komşu"
+        "tr": "yükselen komşu",
+        "az": "İnkişaf edən qonşu ərazi"
       }
     ],
     "evidence": [
@@ -2374,16 +2974,22 @@
         "investmentMeaning": "Rail restoration is the practical access trigger; a circular metro should not be treated as the near-term base case.",
         "url": "https://static.president.az/upload/Files/2025/01/31/4f32a6bd6ffc6b39efcfb5153e868c88_5073315.pdf",
         "claimTr": "Devlet Programı, Yeni Suraxanı–Hövsan demiryolu hattının altyapı ve sinyalizasyon çalışmalarıyla birlikte 2026–2027'de restore edilmesini ve yolcu hizmetinin yeniden başlatılmasını planlıyor.",
-        "investmentMeaningTr": "Pratik erişim tetikleyicisi demiryolu restorasyonudur; dairesel metro yakın vadeli temel senaryo sayılmamalıdır."
+        "investmentMeaningTr": "Pratik erişim tetikleyicisi demiryolu restorasyonudur; dairesel metro yakın vadeli temel senaryo sayılmamalıdır.",
+        "sourceAz": "Dövlət Proqramını təsdiq edən Prezident sərəncamı (PDF)",
+        "claimAz": "Dövlət Proqramında 2026–2027-ci illərdə Yeni Suraxanı–Hövsan dəmir yolunun və sərnişin daşımalarının bərpası nəzərdə tutulur. Buraya infrastruktur və siqnalizasiya işləri də daxildir.",
+        "investmentMeaningAz": "Gediş-gəliş üçün əsas məsələ dəmir yolunun bərpasıdır. Yaxın illər üçün hesablamanı dairəvi metro xəttinin açılmasına əsaslandırmayın."
       }
     ],
     "scenarioFactors": [
       {
         "id": "transport-programmed",
         "role": "dependency",
-        "evidenceIds": ["hovsan.state-programme-rail"],
+        "evidenceIds": [
+          "hovsan.state-programme-rail"
+        ],
         "en": "An official plan or programme documents planned transport work; timing, delivery, and useful access remain dependencies.",
-        "tr": "Resmî bir plan veya program planlanan ulaşım çalışmasını belgeler; zamanlama, teslim ve işe yarar erişim hâlâ bağımlılıktır."
+        "tr": "Resmî bir plan veya program planlanan ulaşım çalışmasını belgeler; zamanlama, teslim ve işe yarar erişim hâlâ bağımlılıktır.",
+        "az": "Nəqliyyat layihəsi rəsmi plana və ya proqrama daxil edilib. Nəticə işlərin nə vaxt və necə başa çatacağından, eləcə də nəqliyyata çıxışın rahatlığından asılıdır."
       }
     ],
     "officialPlan": {
@@ -2406,7 +3012,37 @@
       "en": "Zigh/Hovsan is identified as a local-centre context at the edge of Central Baku, intended to be served by public transport and primary roads.",
       "tr": "Zığ/Hövsan Mərkəzi Bakının kənarında ictimai nəqliyyat və əsas yollarla xidmət göstərilməsi nəzərdə tutulan yerli mərkəz kontekstidir.",
       "cautionEn": "The local-centre designation does not prove that planned transport or services are already available.",
-      "cautionTr": "Yerli mərkəz statusu planlaşdırılan nəqliyyatın və xidmətlərin artıq mövcud olduğunu sübut etmir."
+      "cautionTr": "Yerli mərkəz statusu planlaşdırılan nəqliyyatın və xidmətlərin artıq mövcud olduğunu sübut etmir.",
+      "az": "Baş Planda Zığ və Hövsana birlikdə yerli mərkəz kimi baxılır. Buraya ictimai nəqliyyatın və əsas avtomobil yollarının çəkilməsi nəzərdə tutulur.",
+      "cautionAz": "Yerli mərkəz statusu planlaşdırılan xidmətlərin və nəqliyyatın artıq mövcud olması demək deyil."
+    },
+    "nameAz": "Hövsan–Zığ–Türkan",
+    "az": {
+      "now": "500–800 $/m², mərkəzdən 25 km-dək məsafədə daha münasib sahilyanı ərazilərdən biri",
+      "proj": "2030-cu ildən sonra",
+      "yield": "7–9%",
+      "vol": "Yüksək",
+      "inv": [
+        [
+          "2026–30",
+          "Liman və logistika fəaliyyətinin şərqə yönəlməsi yeni iş yerləri yarada bilər.",
+          "note"
+        ],
+        [
+          "2027–33",
+          "Yerli mərkəzin inkişafı üçün kommunal xətlərin yenilənməsi və aerasiya qurğularının ətrafındakı çirklənmənin aradan qaldırılması nəzərdə tutulur.",
+          "plan",
+          "hovsan-utilities"
+        ],
+        [
+          "2030-cu illər",
+          "Qərar verərkən dəmir yolunun bərpası və ya yol proqramının təsdiqi barədə rəsmi məlumatı yoxlayın.",
+          "note"
+        ]
+      ],
+      "thesis": "Dövlət proqramında Yeni Suraxanı–Hövsan dəmir yolu xəttinin sərnişin daşımaları üçün bərpası nəzərdə tutulur. Sahildə yaşayanların bundan nə qədər faydalanacağı stansiyaya gediş-gəlişdən asılıdır.",
+      "risk": "Sərnişin daşımaları gec başlaya bilər. Hazırkı avtobus marşrutlarını, küçədə yağış sularının necə axıdıldığını və kommunal xidmətləri yoxlayın.",
+      "act": "Stansiyanın yeri rəsmi təsdiqlənibmi? Kommunal xətlərin çəkilməsi üçün müqavilə bağlanıbmı? Gecikmə əmlaka necə təsir edər?"
     }
   },
   {
@@ -2497,6 +3133,14 @@
         "Günün farklı saatlerinde ziyaret edin — gürültü, koku, trafik, komşular.",
         "Karar vermeden önce sigorta teklifi alın — sigortacı tereddüt ederse nedenini sorun.",
         "Fiyatta anlaşmadan önce en az 3 benzer ilanla karşılaştırın."
+      ],
+      "az": [
+        "Satıcıdan çıxarışı istəyin. Məlumatları daşınmaz əmlakın dövlət reyestrində və ya “ASAN xidmət” vasitəsilə yoxlayın.",
+        "Əmlakın rəsmi olaraq hansı rayona aid olduğunu dəqiqləşdirin. Xidmətlər və qaydalar rayondan asılı ola bilər.",
+        "Torpağın təyinatını və istifadə şərtlərini öyrənin. Burada tikintiyə, yenidənqurmaya və ya icarəyə icazə verilirmi?",
+        "Günün müxtəlif vaxtlarında əraziyə baş çəkin. Səs-küyə, qoxuya, nəqliyyatın hərəkətinə və qonşuluğa fikir verin.",
+        "Qərar verməzdən əvvəl sığorta haqqını öyrənin. Sığorta şirkəti tərəddüd edirsə, səbəbini soruşun.",
+        "Qiymətdə razılığa gəlməzdən əvvəl əmlakı ən azı üç oxşar elanla müqayisə edin."
       ]
     },
     "med": [
@@ -2512,7 +3156,8 @@
           40.383
         ],
         "en": "White City next door",
-        "tr": "White City bitişik"
+        "tr": "White City bitişik",
+        "az": "Ağ Şəhərə yaxın"
       },
       {
         "ll": [
@@ -2520,7 +3165,8 @@
           40.358
         ],
         "en": "logistics corridor",
-        "tr": "lojistik koridoru"
+        "tr": "lojistik koridoru",
+        "az": "Logistika dəhlizi"
       }
     ],
     "evidence": [
@@ -2535,23 +3181,32 @@
         "investmentMeaning": "The location can benefit from better access and local services, but industrial adjacency makes micro-location decisive.",
         "url": "https://arxkom.gov.az/en/bakinin-bas-plani/plans/neqliyyat-sebekesi",
         "claimTr": "Zikh yerel merkez ve doğu koridoru planlama yönünde yer alıyor; dairesel metro vaadinden çok yol ve demiryolu bağlantıları önemlidir.",
-        "investmentMeaningTr": "Daha iyi erişim ve yerel hizmetlerden faydalanabilir; sanayi komşuluğu sokak seçimini belirler."
+        "investmentMeaningTr": "Daha iyi erişim ve yerel hizmetlerden faydalanabilir; sanayi komşuluğu sokak seçimini belirler.",
+        "sourceAz": "Bakının 2040-cı ilədək Baş Planı və nəqliyyat planları",
+        "claimAz": "Zığ yerli mərkəzin və şərq istiqamətində nəqliyyat dəhlizinin inkişaf planına daxildir. Hazırda avtomobil və dəmir yolu əlaqələri dairəvi metro təklifindən daha aktualdır.",
+        "investmentMeaningAz": "Nəqliyyat və yerli xidmətlər yaxşılaşsa, əraziyə maraq arta bilər. Sənaye obyektlərinə yaxınlıq səbəbindən konkret ünvanı diqqətlə seçmək vacibdir."
       }
     ],
     "scenarioFactors": [
       {
         "id": "centre-plan-direction",
         "role": "support",
-        "evidenceIds": ["zikh.polycentric-transport-plan"],
+        "evidenceIds": [
+          "zikh.polycentric-transport-plan"
+        ],
         "en": "An official plan assigns a local-centre, regional-centre, or corridor role; implementation and local demand remain dependencies.",
-        "tr": "Resmî bir plan yerel merkez, bölgesel merkez veya koridor rolü tanımlar; uygulama ve yerel talep hâlâ bağımlılıktır."
+        "tr": "Resmî bir plan yerel merkez, bölgesel merkez veya koridor rolü tanımlar; uygulama ve yerel talep hâlâ bağımlılıktır.",
+        "az": "Baş Planda əraziyə yerli və ya regional mərkəz, yaxud nəqliyyat dəhlizi kimi yer ayrılıb. Nəticə planın icrasından və yerli tələbatdan asılıdır."
       },
       {
         "id": "transport-programmed",
         "role": "dependency",
-        "evidenceIds": ["zikh.polycentric-transport-plan"],
+        "evidenceIds": [
+          "zikh.polycentric-transport-plan"
+        ],
         "en": "An official plan or programme documents planned transport work; timing, delivery, and useful access remain dependencies.",
-        "tr": "Resmî bir plan veya program planlanan ulaşım çalışmasını belgeler; zamanlama, teslim ve işe yarar erişim hâlâ bağımlılıktır."
+        "tr": "Resmî bir plan veya program planlanan ulaşım çalışmasını belgeler; zamanlama, teslim ve işe yarar erişim hâlâ bağımlılıktır.",
+        "az": "Nəqliyyat layihəsi rəsmi plana və ya proqrama daxil edilib. Nəticə işlərin nə vaxt və necə başa çatacağından, eləcə də nəqliyyata çıxışın rahatlığından asılıdır."
       }
     ],
     "officialPlan": {
@@ -2574,7 +3229,32 @@
       "en": "Zigh/Hovsan is included in the local-centre hierarchy and the first-phase list for open spaces and water-resource management around Zigh and Khojasan lakes.",
       "tr": "Zığ/Hövsan yerli mərkəzlər iyerarxiyasına və Zığ və Xocahəsən gölləri ətrafında açıq məkanlar və su ehtiyatlarının idarə edilməsi üzrə ilkin mərhələ siyahısına daxildir.",
       "cautionEn": "The first-phase listing is not proof that every listed project is funded, contracted or complete.",
-      "cautionTr": "İlkin mərhələ siyahısı sadalanan hər layihənin maliyyələşdiyini, müqavilələndiyini və ya tamamlandığını sübut etmir."
+      "cautionTr": "İlkin mərhələ siyahısı sadalanan hər layihənin maliyyələşdiyini, müqavilələndiyini və ya tamamlandığını sübut etmir.",
+      "az": "Zığ və Hövsan yerli mərkəzlər sırasındadır. İlkin mərhələdə Zığ və Xocəsən gölləri ətrafında açıq məkanların və su ehtiyatlarının idarə edilməsi nəzərdə tutulur.",
+      "cautionAz": "İlkin mərhələyə salınan hər layihə üzrə vəsait ayrıldığı, müqavilə bağlandığı və ya işin bitdiyi nəticəsinə gəlmək olmaz."
+    },
+    "nameAz": "Zığ",
+    "az": {
+      "now": "500–700 $/m²",
+      "proj": "Hövsandakı dəyişiklikdən asılıdır",
+      "yield": "7–9%",
+      "vol": "Yüksək",
+      "inv": [
+        [
+          "2026–30",
+          "Şərq sahilində logistika və nəqliyyat əlaqələrinin yaxşılaşması mümkün ssenaridir. Əraziyə köçənlərin sayı ilə bağlı ölçülmüş göstərici yoxdur.",
+          "note"
+        ],
+        [
+          "2027–33",
+          "Baş Planda Zığ və Hövsan birlikdə yerli mərkəz kimi göstərilir.",
+          "plan",
+          "zikh-centre"
+        ]
+      ],
+      "thesis": "Baş Planda Zığ və Hövsan vahid yerli mərkəz kimi göstərilir, Zığ gölü ətrafında işlər nəzərdə tutulur. Avtomobil və dəmir yollarına çıxış sakinlərin işə gedib-gəlməsinə təsir edə bilər.",
+      "risk": "Göl ətrafında görüləcək işlər hələ plan mərhələsindədir. Seçdiyiniz ünvanın sənaye obyektlərinə və hərəkətin sıx olduğu yollara nə qədər yaxın olduğunu yoxlayın.",
+      "act": "Torpaq sahəsi magistralın dəniz tərəfindədirmi? Fəaliyyətdə olan sənaye obyektləri nə qədər yaxındır?"
     }
   },
   {
@@ -2665,6 +3345,14 @@
         "Günün farklı saatlerinde ziyaret edin — gürültü, koku, trafik, komşular.",
         "Karar vermeden önce sigorta teklifi alın — sigortacı tereddüt ederse nedenini sorun.",
         "Fiyatta anlaşmadan önce en az 3 benzer ilanla karşılaştırın."
+      ],
+      "az": [
+        "Satıcıdan çıxarışı istəyin. Məlumatları daşınmaz əmlakın dövlət reyestrində və ya “ASAN xidmət” vasitəsilə yoxlayın.",
+        "Əmlakın rəsmi olaraq hansı rayona aid olduğunu dəqiqləşdirin. Xidmətlər və qaydalar rayondan asılı ola bilər.",
+        "Torpağın təyinatını və istifadə şərtlərini öyrənin. Burada tikintiyə, yenidənqurmaya və ya icarəyə icazə verilirmi?",
+        "Günün müxtəlif vaxtlarında əraziyə baş çəkin. Səs-küyə, qoxuya, nəqliyyatın hərəkətinə və qonşuluğa fikir verin.",
+        "Qərar verməzdən əvvəl sığorta haqqını öyrənin. Sığorta şirkəti tərəddüd edirsə, səbəbini soruşun.",
+        "Qiymətdə razılığa gəlməzdən əvvəl əmlakı ən azı üç oxşar elanla müqayisə edin."
       ]
     },
     "med": [
@@ -2680,7 +3368,8 @@
           40.352
         ],
         "en": "city spillover",
-        "tr": "şehir taşması"
+        "tr": "şehir taşması",
+        "az": "Bakıdan artan tələbat"
       },
       {
         "ll": [
@@ -2688,7 +3377,8 @@
           40.285
         ],
         "en": "Alat road upgrades",
-        "tr": "Ələt yolu iyileşiyor"
+        "tr": "Ələt yolu iyileşiyor",
+        "az": "Ələt yolunun yenilənməsi"
       }
     ],
     "evidence": [
@@ -2703,7 +3393,10 @@
         "investmentMeaning": "The thesis is gradual city spillover plus access, not a single guaranteed repricing event.",
         "url": "https://arxkom.gov.az/en/bakinin-bas-plani?plan=coxmerkezli-seher-ve-demoqrafiya",
         "claimTr": "Lokbatan yerel merkez olarak tanımlanıyor; planlanan demiryolu ve dış çevre yolu bağlantıları güneybatı koridorunu destekliyor.",
-        "investmentMeaningTr": "Tez tek bir ani değer artışı değil, kademeli şehir taşması ve erişimdir."
+        "investmentMeaningTr": "Tez tek bir ani değer artışı değil, kademeli şehir taşması ve erişimdir.",
+        "sourceAz": "Bakının 2040-cı ilədək Baş Planı · Nəqliyyat şəbəkəsi",
+        "claimAz": "Lökbatan yerli mərkəz kimi göstərilir. Cənub-qərb istiqamətində dəmir yolu və xarici dairəvi yolla bağlantılar planlaşdırılır.",
+        "investmentMeaningAz": "Şəhər genişləndikcə və gediş-gəliş asanlaşdıqca tələbat tədricən arta bilər. Tək bir layihə qiymət artımına zəmanət vermir."
       }
     ],
     "localPlaces": [
@@ -2712,37 +3405,49 @@
         "nameTr": "ASAN xıdmət",
         "status": "open",
         "en": "Check the walking route to the service centre from the property.",
-        "tr": "Mülkten hizmet merkezine yürüyüş güzergâhını kontrol edin."
+        "tr": "Mülkten hizmet merkezine yürüyüş güzergâhını kontrol edin.",
+        "nameAz": "ASAN xidmət",
+        "az": "Əmlakdan xidmət mərkəzinə gedən piyada yolunu yoxlayın."
       },
       {
         "nameEn": "McDonald's",
         "nameTr": "McDonald's",
         "status": "building",
         "en": "Check the opening date and nearby traffic at meal times.",
-        "tr": "Açılış tarihini ve yemek saatlerinde çevredeki trafiği kontrol edin."
+        "tr": "Açılış tarihini ve yemek saatlerinde çevredeki trafiği kontrol edin.",
+        "nameAz": "McDonald’s",
+        "az": "Açılış tarixini dəqiqləşdirin, nahar və şam vaxtı ətrafdakı nəqliyyat sıxlığına baxın."
       },
       {
         "nameEn": "KFC",
         "nameTr": "KFC",
         "status": "building",
         "en": "Visit nearby homes in the evening to check delivery traffic and noise.",
-        "tr": "Teslimat trafiğini ve gürültüyü değerlendirmek için akşam saatlerinde yakındaki evleri ziyaret edin."
+        "tr": "Teslimat trafiğini ve gürültüyü değerlendirmek için akşam saatlerinde yakındaki evleri ziyaret edin.",
+        "nameAz": "KFC",
+        "az": "Axşam saatlarında yaxınlıqdakı evlərə baş çəkin. Çatdırılma nəqliyyatının yaratdığı hərəkətə və səs-küyə fikir verin."
       }
     ],
     "scenarioFactors": [
       {
         "id": "centre-plan-direction",
         "role": "support",
-        "evidenceIds": ["lokbatan.polycentric-plan"],
+        "evidenceIds": [
+          "lokbatan.polycentric-plan"
+        ],
         "en": "An official plan assigns a local-centre, regional-centre, or corridor role; implementation and local demand remain dependencies.",
-        "tr": "Resmî bir plan yerel merkez, bölgesel merkez veya koridor rolü tanımlar; uygulama ve yerel talep hâlâ bağımlılıktır."
+        "tr": "Resmî bir plan yerel merkez, bölgesel merkez veya koridor rolü tanımlar; uygulama ve yerel talep hâlâ bağımlılıktır.",
+        "az": "Baş Planda əraziyə yerli və ya regional mərkəz, yaxud nəqliyyat dəhlizi kimi yer ayrılıb. Nəticə planın icrasından və yerli tələbatdan asılıdır."
       },
       {
         "id": "transport-programmed",
         "role": "dependency",
-        "evidenceIds": ["lokbatan.polycentric-plan"],
+        "evidenceIds": [
+          "lokbatan.polycentric-plan"
+        ],
         "en": "An official plan or programme documents planned transport work; timing, delivery, and useful access remain dependencies.",
-        "tr": "Resmî bir plan veya program planlanan ulaşım çalışmasını belgeler; zamanlama, teslim ve işe yarar erişim hâlâ bağımlılıktır."
+        "tr": "Resmî bir plan veya program planlanan ulaşım çalışmasını belgeler; zamanlama, teslim ve işe yarar erişim hâlâ bağımlılıktır.",
+        "az": "Nəqliyyat layihəsi rəsmi plana və ya proqrama daxil edilib. Nəticə işlərin nə vaxt və necə başa çatacağından, eləcə də nəqliyyata çıxışın rahatlığından asılıdır."
       }
     ],
     "officialPlan": {
@@ -2765,7 +3470,32 @@
       "en": "Lokbatan is identified as a local centre; the plan also describes a possible long-term southward extension of the Khojasan green-park system toward Lokbatan and the Caspian.",
       "tr": "Lökbatan yerli mərkəz kimi göstərilir; plan həmçinin Xocahəsən yaşıl park sisteminin uzunmüddətli perspektivdə Lökbatan və Xəzər istiqamətində genişlənə biləcəyini təsvir edir.",
       "cautionEn": "The possible extension is long-range and does not establish a delivered park boundary or property premium.",
-      "cautionTr": "Mümkün genişlənmə uzunmüddətlidir və salınmış park sərhədini və ya əmlak primini müəyyən etmir."
+      "cautionTr": "Mümkün genişlənmə uzunmüddətlidir və salınmış park sərhədini və ya əmlak primini müəyyən etmir.",
+      "az": "Lökbatan yerli mərkəz kimi göstərilir. Gələcəkdə Xocəsən ətrafındakı parklar şəbəkəsinin Lökbatan və Xəzər dənizi istiqamətində genişləndirilməsi də mümkündür.",
+      "cautionAz": "Bu, uzunmüddətli ehtimaldır. Parkın faktiki sərhədləri və əmlakın qiymətinə təsiri dəqiqləşməyib."
+    },
+    "nameAz": "Lökbatan",
+    "az": {
+      "now": "Təxminən 400 $/m²",
+      "proj": "ssenari üzrə",
+      "yield": "8–10%",
+      "vol": "Aşağı və orta arası",
+      "inv": [
+        [
+          "2026–31",
+          "Cənub-qərbdə Ələt istiqamətində yolların yenilənməsi nəzərdə tutulur.",
+          "plan",
+          "southwest-road"
+        ],
+        [
+          "2026–36",
+          "Bakı cənub-qərbə doğru genişləndikcə Lökbatanda mənzilə tələbat arta bilər.",
+          "note"
+        ]
+      ],
+      "thesis": "Baş Planda Lökbatan Bakının cənub-qərbində yerli mərkəz kimi göstərilir. Təklif olunan dəmir yolu və dairəvi yol bağlantıları sakinlərin şəhərə gediş-gəlişini dəyişə bilər.",
+      "risk": "Yeni nəqliyyat xətlərinin nə vaxt açılacağı dəqiq bilinmir. İndiki marşrutu pik saatlarda sınayın və dayanacaqlara yaxın evlərin kirayə haqlarını müqayisə edin.",
+      "act": "Daha ucuz mənzili uzun müddət kirayə versəniz, boş qaldığı ayları və saxlanma xərclərini nəzərə aldıqdan sonra nə qədər gəliriniz qalar?"
     }
   },
   {
@@ -2874,6 +3604,14 @@
         "Günün farklı saatlerinde ziyaret edin — gürültü, koku, trafik, komşular.",
         "Karar vermeden önce sigorta teklifi alın — sigortacı tereddüt ederse nedenini sorun.",
         "Fiyatta anlaşmadan önce en az 3 benzer ilanla karşılaştırın."
+      ],
+      "az": [
+        "Satıcıdan çıxarışı istəyin. Məlumatları daşınmaz əmlakın dövlət reyestrində və ya “ASAN xidmət” vasitəsilə yoxlayın.",
+        "Əmlakın rəsmi olaraq hansı rayona aid olduğunu dəqiqləşdirin. Xidmətlər və qaydalar rayondan asılı ola bilər.",
+        "Torpağın təyinatını və istifadə şərtlərini öyrənin. Burada tikintiyə, yenidənqurmaya və ya icarəyə icazə verilirmi?",
+        "Günün müxtəlif vaxtlarında əraziyə baş çəkin. Səs-küyə, qoxuya, nəqliyyatın hərəkətinə və qonşuluğa fikir verin.",
+        "Qərar verməzdən əvvəl sığorta haqqını öyrənin. Sığorta şirkəti tərəddüd edirsə, səbəbini soruşun.",
+        "Qiymətdə razılığa gəlməzdən əvvəl əmlakı ən azı üç oxşar elanla müqayisə edin."
       ]
     },
     "med": [
@@ -2889,7 +3627,8 @@
           505
         ],
         "en": "port & free zone",
-        "tr": "liman + serbest bölge"
+        "tr": "liman + serbest bölge",
+        "az": "Liman və azad iqtisadi zona"
       },
       {
         "px": [
@@ -2897,7 +3636,8 @@
           527
         ],
         "en": "Middle Corridor trade",
-        "tr": "Orta Koridor ticareti"
+        "tr": "Orta Koridor ticareti",
+        "az": "Orta Dəhliz üzrə ticarət"
       }
     ],
     "evidence": [
@@ -2912,7 +3652,10 @@
         "investmentMeaning": "Industrial land and employment can appreciate before housing; this is a logistics thesis, not an immediate residential one.",
         "url": "https://portofbaku.com/en/news/2442/muasir-baki-limani-tarixinde-ilk-defe-olaraq-illik-yukasirma-hecmi-76-milyon-tona-catib",
         "claimTr": "Liman 2024’te 7,6 milyon ton yük işledi; mevcut kapasite yaklaşık 15 milyon ton ve 100.000 TEU’dur.",
-        "investmentMeaningTr": "Sanayi arazisi ve istihdam konuttan önce değer kazanabilir; bu hemen konut tezi değildir."
+        "investmentMeaningTr": "Sanayi arazisi ve istihdam konuttan önce değer kazanabilir; bu hemen konut tezi değildir.",
+        "sourceAz": "Bakı Limanı",
+        "claimAz": "2024-cü ildə limanda 7,6 milyon ton yük aşırılıb. Limanın illik ötürmə qabiliyyəti təxminən 15 milyon ton yük və 100 min TEU-dur (20 futluq konteyner ekvivalenti).",
+        "investmentMeaningAz": "Mənzil bazarından əvvəl sənaye torpaqlarına tələbat və iş yerlərinin sayı arta bilər. Logistikanın inkişafı mənzillərin dərhal bahalaşacağı demək deyil."
       },
       {
         "id": "alat.afez-master-plan",
@@ -2925,7 +3668,10 @@
         "investmentMeaning": "Look for employment and industrial demand first; do not price apartments as if a mature housing market already exists.",
         "url": "https://afez.az/",
         "claimTr": "AFEZ 719 hektarlık ana plan alanına sahip ve güneş paneli üretimi gibi sanayi projeleri duyurdu.",
-        "investmentMeaningTr": "Önce istihdam ve sanayi talebine bakın; daireleri olgun bir konut piyasası varmış gibi fiyatlamayın."
+        "investmentMeaningTr": "Önce istihdam ve sanayi talebine bakın; daireleri olgun bir konut piyasası varmış gibi fiyatlamayın.",
+        "sourceAz": "Ələt Azad İqtisadi Zonası",
+        "claimAz": "Ələt Azad İqtisadi Zonasının baş planı 719 hektarı əhatə edir. Günəş panellərinin istehsalı da daxil olmaqla bir sıra sənaye layihələri elan olunub.",
+        "investmentMeaningAz": "Əvvəlcə yeni iş yerlərini və sənaye sahələrinə tələbatı araşdırın. Mənzil bazarının artıq tam formalaşdığını fərz etmək qiyməti şişirdə bilər."
       }
     ],
     "scenarioFactors": [
@@ -2937,7 +3683,8 @@
           "alat.afez-master-plan"
         ],
         "en": "Current industrial, logistics, or jobs activity is documented; it does not automatically imply residential price growth.",
-        "tr": "Mevcut sanayi, lojistik veya istihdam faaliyeti belgelenmiştir; bu durum otomatik olarak konut fiyat artışı anlamına gelmez."
+        "tr": "Mevcut sanayi, lojistik veya istihdam faaliyeti belgelenmiştir; bu durum otomatik olarak konut fiyat artışı anlamına gelmez.",
+        "az": "Ərazidə sənaye, logistika və ya məşğulluqla bağlı fəaliyyət təsdiqlənib. Bu, mənzillərin mütləq bahalaşacağı demək deyil."
       }
     ],
     "officialPlan": {
@@ -2960,7 +3707,38 @@
       "en": "Alat is identified as a regional centre and is included in early priorities for the Free Economic Zone, new housing and coastal development.",
       "tr": "Ələt regional mərkəz kimi göstərilir və Azad İqtisadi Zona, yeni yaşayış və sahilyanı inkişaf üzrə ilkin prioritetlərə daxildir.",
       "cautionEn": "Economic-zone and housing plans depend on implementation, employment and supporting infrastructure; they are not direct price forecasts.",
-      "cautionTr": "İqtisadi zona və yaşayış planları icra, məşğulluq və dəstəkləyici infrastruktura bağlıdır; bunlar birbaşa qiymət proqnozu deyil."
+      "cautionTr": "İqtisadi zona və yaşayış planları icra, məşğulluq və dəstəkləyici infrastruktura bağlıdır; bunlar birbaşa qiymət proqnozu deyil.",
+      "az": "Ələt regional mərkəz kimi göstərilir. Azad İqtisadi Zonanın, yeni yaşayış sahələrinin və sahilyanı ərazilərin inkişafı ilkin prioritetlər sırasındadır.",
+      "cautionAz": "İqtisadi zona və yaşayış layihələri işlərin gedişindən, məşğulluqdan və infrastrukturdan asılıdır. Bu planlarla qiyməti proqnozlaşdırmaq olmaz."
+    },
+    "nameAz": "Ələt (liman və azad iqtisadi zona)",
+    "az": {
+      "now": "Təxminən 300 $/m² və daha aşağı",
+      "proj": "Uzunmüddətli torpaq sərmayəsi. Mənzilə tələbat daha gec arta bilər.",
+      "yield": "Məlumat yoxdur",
+      "vol": "Çox yüksək",
+      "inv": [
+        [
+          "2026–31",
+          "Ələtdəki Bakı Limanının ötürmə qabiliyyəti və Orta Dəhlizlə daşınan yüklərin həcmi arta bilər.",
+          "fund",
+          "alat-port"
+        ],
+        [
+          "2026–33",
+          "Ələt Azad İqtisadi Zonasında əvvəlcə anbar və emal müəssisələrinin fəaliyyətə başlaması gözlənilir.",
+          "done",
+          "alat-afez"
+        ],
+        [
+          "2032–36",
+          "Mənzilə tələbatın artması işçilərin burada daimi məskunlaşmasından asılıdır.",
+          "note"
+        ]
+      ],
+      "thesis": "Liman yük qəbul edir, azad iqtisadi zonada sənaye layihələri elan olunub. Anbarlara tələbat yük dövriyyəsindən, mənzillərə tələbat isə işçilərin harada yaşayacağından asılıdır.",
+      "risk": "Limanın fəaliyyəti mənzilə tələbatı müəyyən etmək üçün kifayət etmir. Neçə işçinin burada yaşadığını, torpağın təyinatını və lazımi kommunal xətlərin olub-olmadığını yoxlayın.",
+      "act": "Liman və azad iqtisadi zonanın girişlərinə yaxın torpaqlarda ticarət və ya sənaye fəaliyyətinə icazə verilirmi? Yerli mənzil tələbatını ayrıca hansı məlumatlar təsdiqləyir?"
     }
   }
 ]

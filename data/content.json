@@ -8,9 +8,14 @@
         "scenarioBaseline": "June 2025"
       },
       "tr": {
-        "data": "A\u011fustos 2026",
-        "projectStatus": "A\u011fustos 2026",
+        "data": "Ağustos 2026",
+        "projectStatus": "Ağustos 2026",
         "scenarioBaseline": "Haziran 2025"
+      },
+      "az": {
+        "data": "avqust 2026",
+        "projectStatus": "avqust 2026",
+        "scenarioBaseline": "iyun 2025"
       }
     }
   },
@@ -410,7 +415,8 @@
         "y": 2024,
         "openingDate": "2024-11-07",
         "en": "Böyükşor–Pirşağı road opened near Mohammadi. Its effect on prices is uncertain.",
-        "tr": "Böyükşor–Pirşağı yolu Məhəmmədli yakınında açıldı. Fiyatlara etkisi belirsiz."
+        "tr": "Böyükşor–Pirşağı yolu Məhəmmədli yakınında açıldı. Fiyatlara etkisi belirsiz.",
+        "az": "Məhəmmədli yaxınlığından keçən Böyükşor–Pirşağı yolu istifadəyə verilib. Bunun qiymətlərə təsiri hələ məlum deyil."
       },
       {
         "id": "metro-b4",
@@ -421,7 +427,8 @@
         ],
         "y": 2027,
         "en": "Metro B-4 station (Purple Line) opens",
-        "tr": "Metro B-4 istasyonu (Mor Hat) açılıyor"
+        "tr": "Metro B-4 istasyonu (Mor Hat) açılıyor",
+        "az": "Bənövşəyi xəttin B-4 stansiyası açılır."
       },
       {
         "id": "khojasan-terminus",
@@ -432,7 +439,8 @@
         "y": 2022,
         "openingDate": "2022-12-23",
         "en": "Khojasan station opened to passengers on the Purple Line.",
-        "tr": "Mor Hat’taki Xocəsən istasyonu yolcu hizmetine açıldı."
+        "tr": "Mor Hat’taki Xocəsən istasyonu yolcu hizmetine açıldı.",
+        "az": "Bənövşəyi xəttin “Xocəsən” stansiyası sərnişinlərin istifadəsinə verilib."
       },
       {
         "id": "metro-28-may",
@@ -443,7 +451,8 @@
         ],
         "y": 2027,
         "en": "28 May line separation — better Red/Green service",
-        "tr": "28 May hat ayrışması — daha iyi Kırmızı/Yeşil servis"
+        "tr": "28 May hat ayrışması — daha iyi Kırmızı/Yeşil servis",
+        "az": "“28 May” stansiyasında xətlər ayrılır. Qırmızı və Yaşıl xətlərdə qatarların hərəkəti yaxşılaşır."
       },
       {
         "id": "sumgayit-road",
@@ -454,7 +463,8 @@
         ],
         "y": 2028,
         "en": "New Baku–Sumgayit main road",
-        "tr": "Yeni Bakü–Sumgayıt ana yolu"
+        "tr": "Yeni Bakü–Sumgayıt ana yolu",
+        "az": "Bakı ilə Sumqayıtı birləşdirən yeni magistral yol açılır."
       },
       {
         "id": "airport-city",
@@ -464,7 +474,8 @@
         ],
         "y": 2029,
         "en": "Sabunchu \"airport city\" takes shape",
-        "tr": "Sabunçu \"havalimanı şehri\" şekilleniyor"
+        "tr": "Sabunçu \"havalimanı şehri\" şekilleniyor",
+        "az": "Sabunçuda hava limanı ətrafında yeni şəhərcik formalaşır."
       },
       {
         "id": "sumgayit-rail",
@@ -475,7 +486,8 @@
         ],
         "y": 2029,
         "en": "Baku–Sumgayit rail doubled — faster commute",
-        "tr": "Bakü–Sumgayıt demiryolu çiftlendi — daha hızlı ulaşım"
+        "tr": "Bakü–Sumgayıt demiryolu çiftlendi — daha hızlı ulaşım",
+        "az": "Bakı–Sumqayıt dəmir yolunda ikinci xətt işə düşür və gediş-gəliş sürətlənir."
       },
       {
         "id": "metro-y14-y17",
@@ -486,7 +498,8 @@
         ],
         "y": 2030,
         "en": "Green Line scenario connecting White City via Y14, Y15, Y16 and Y17",
-        "tr": "Yeşil Hat senaryosunda White City bağlantısı Y14, Y15, Y16 ve Y17 üzerinden sağlanıyor"
+        "tr": "Yeşil Hat senaryosunda White City bağlantısı Y14, Y15, Y16 ve Y17 üzerinden sağlanıyor",
+        "az": "Ssenariyə görə, Yaşıl xəttin Y14, Y15, Y16 və Y17 stansiyaları Ağ Şəhəri metro şəbəkəsinə bağlayır."
       },
       {
         "id": "zikh-logistics",
@@ -496,7 +509,8 @@
         ],
         "y": 2030,
         "en": "Logistics jobs shift east through Zikh",
-        "tr": "Lojistik işleri Zığ üzerinden doğuya kayıyor"
+        "tr": "Lojistik işleri Zığ üzerinden doğuya kayıyor",
+        "az": "Zığ istiqamətində logistika sahəsində yeni iş yerləri açılır."
       },
       {
         "id": "hovsan-centre",
@@ -506,7 +520,8 @@
         ],
         "y": 2032,
         "en": "Hovsan sub-centre infrastructure lands",
-        "tr": "Hovsan alt merkez altyapısı geliyor"
+        "tr": "Hovsan alt merkez altyapısı geliyor",
+        "az": "Hövsanda yeni yerli mərkəzin infrastrukturu qurulur."
       },
       {
         "id": "circular-north",
@@ -517,7 +532,8 @@
         ],
         "y": 2033,
         "en": "Circular line works reach the north-east",
-        "tr": "Çevre hattı çalışmaları kuzeydoğuya ulaşıyor"
+        "tr": "Çevre hattı çalışmaları kuzeydoğuya ulaşıyor",
+        "az": "Dairəvi metro xəttinin tikintisi şəhərin şimal-şərqinə çatır."
       }
     ]
   },
@@ -917,7 +933,8 @@
         "y": 2024,
         "openingDate": "2024-11-07",
         "en": "Böyükşor–Pirşağı road opened near Mohammadi. Its effect on prices is uncertain.",
-        "tr": "Böyükşor–Pirşağı yolu Məhəmmədli yakınında açıldı. Fiyatlara etkisi belirsiz."
+        "tr": "Böyükşor–Pirşağı yolu Məhəmmədli yakınında açıldı. Fiyatlara etkisi belirsiz.",
+        "az": "Məhəmmədli yaxınlığından keçən Böyükşor–Pirşağı yolu istifadəyə verilib. Bunun qiymətlərə təsiri hələ məlum deyil."
       },
       {
         "id": "metro-b4",
@@ -928,7 +945,8 @@
         ],
         "y": 2027,
         "en": "Metro B-4 station (Purple Line) opens",
-        "tr": "Metro B-4 istasyonu (Mor Hat) açılıyor"
+        "tr": "Metro B-4 istasyonu (Mor Hat) açılıyor",
+        "az": "Bənövşəyi xəttin B-4 stansiyası açılır."
       },
       {
         "id": "khojasan-terminus",
@@ -939,7 +957,8 @@
         "y": 2022,
         "openingDate": "2022-12-23",
         "en": "Khojasan station opened to passengers on the Purple Line.",
-        "tr": "Mor Hat’taki Xocəsən istasyonu yolcu hizmetine açıldı."
+        "tr": "Mor Hat’taki Xocəsən istasyonu yolcu hizmetine açıldı.",
+        "az": "Bənövşəyi xəttin “Xocəsən” stansiyası sərnişinlərin istifadəsinə verilib."
       },
       {
         "id": "metro-28-may",
@@ -950,7 +969,8 @@
         ],
         "y": 2027,
         "en": "28 May line separation — better Red/Green service",
-        "tr": "28 May hat ayrışması — daha iyi Kırmızı/Yeşil servis"
+        "tr": "28 May hat ayrışması — daha iyi Kırmızı/Yeşil servis",
+        "az": "“28 May” stansiyasında xətlər ayrılır. Qırmızı və Yaşıl xətlərdə qatarların hərəkəti yaxşılaşır."
       },
       {
         "id": "sumgayit-road",
@@ -961,7 +981,8 @@
         ],
         "y": 2028,
         "en": "New Baku–Sumgayit main road",
-        "tr": "Yeni Bakü–Sumgayıt ana yolu"
+        "tr": "Yeni Bakü–Sumgayıt ana yolu",
+        "az": "Bakı ilə Sumqayıtı birləşdirən yeni magistral yol açılır."
       },
       {
         "id": "airport-city",
@@ -971,7 +992,8 @@
         ],
         "y": 2029,
         "en": "Sabunchu \"airport city\" takes shape",
-        "tr": "Sabunçu \"havalimanı şehri\" şekilleniyor"
+        "tr": "Sabunçu \"havalimanı şehri\" şekilleniyor",
+        "az": "Sabunçuda hava limanı ətrafında yeni şəhərcik formalaşır."
       },
       {
         "id": "sumgayit-rail",
@@ -982,7 +1004,8 @@
         ],
         "y": 2029,
         "en": "Baku–Sumgayit rail doubled — faster commute",
-        "tr": "Bakü–Sumgayıt demiryolu çiftlendi — daha hızlı ulaşım"
+        "tr": "Bakü–Sumgayıt demiryolu çiftlendi — daha hızlı ulaşım",
+        "az": "Bakı–Sumqayıt dəmir yolunda ikinci xətt işə düşür və gediş-gəliş sürətlənir."
       },
       {
         "id": "metro-y14-y17",
@@ -993,7 +1016,8 @@
         ],
         "y": 2030,
         "en": "Green Line scenario connecting White City via Y14, Y15, Y16 and Y17",
-        "tr": "Yeşil Hat senaryosunda White City bağlantısı Y14, Y15, Y16 ve Y17 üzerinden sağlanıyor"
+        "tr": "Yeşil Hat senaryosunda White City bağlantısı Y14, Y15, Y16 ve Y17 üzerinden sağlanıyor",
+        "az": "Ssenariyə görə, Yaşıl xəttin Y14, Y15, Y16 və Y17 stansiyaları Ağ Şəhəri metro şəbəkəsinə bağlayır."
       },
       {
         "id": "zikh-logistics",
@@ -1003,7 +1027,8 @@
         ],
         "y": 2030,
         "en": "Logistics jobs shift east through Zikh",
-        "tr": "Lojistik işleri Zığ üzerinden doğuya kayıyor"
+        "tr": "Lojistik işleri Zığ üzerinden doğuya kayıyor",
+        "az": "Zığ istiqamətində logistika sahəsində yeni iş yerləri açılır."
       },
       {
         "id": "hovsan-centre",
@@ -1013,7 +1038,8 @@
         ],
         "y": 2032,
         "en": "Hovsan sub-centre infrastructure lands",
-        "tr": "Hovsan alt merkez altyapısı geliyor"
+        "tr": "Hovsan alt merkez altyapısı geliyor",
+        "az": "Hövsanda yeni yerli mərkəzin infrastrukturu qurulur."
       },
       {
         "id": "circular-north",
@@ -1024,7 +1050,535 @@
         ],
         "y": 2033,
         "en": "Circular line works reach the north-east",
-        "tr": "Çevre hattı çalışmaları kuzeydoğuya ulaşıyor"
+        "tr": "Çevre hattı çalışmaları kuzeydoğuya ulaşıyor",
+        "az": "Dairəvi metro xəttinin tikintisi şəhərin şimal-şərqinə çatır."
+      }
+    ]
+  },
+  "az": {
+    "howTo": {
+      "title": "Xəritədən necə istifadə etməli?",
+      "intro": "Əvvəlcə xəritədə sizi maraqlandıran yeri seçin. Elana qiymət verməzdən əvvəl ərazi haqqında qısa məlumatı oxuyun və riskləri nəzərdən keçirin.",
+      "steps": [
+        "Xəritədə dairəyə toxunun və ya yerin adını axtarın.",
+        "Hansı layihələrin başa çatdığını, hansına vəsait ayrıldığını və hansının hələ plan mərhələsində olduğunu öyrənin.",
+        "Qərar verməzdən əvvəl riskləri və yoxlama siyahısını nəzərdən keçirin."
+      ],
+      "video": {
+        "linkLabel": "Xəritədən istifadə qaydasına baxın · 20 san.",
+        "pageTitle": "Xəritədən necə istifadə etməli?",
+        "pageIntro": "Bu qısa, səssiz videoda xəritənin əsas imkanları göstərilir.",
+        "description": "Videoda Ağ Şəhəri axtarır, xəritədə 2032-ci ili seçir və 70 m²-lik mənzilin elan qiymətini yoxlayırıq. Video səssizdir.",
+        "back": "Xəritəyə qayıt",
+        "fallback": "Brauzeriniz bu videonu aça bilmir."
+      }
+    },
+    "simulation": {
+      "checkpoints": {
+        "2026": "2026-cı ilin xəritəsindən başlayaq. Növbəti dörd mərhələdə Bakının necə dəyişə biləcəyinə baxacağıq.",
+        "2028": "Yeni yol Bakı ilə Sumqayıt arasında bəzi səfərləri qısalda bilər. Hansı məhəllələrdən bu yola çıxmaq rahat olacaq?",
+        "2030": "Ağ Şəhər yaxınlığında yeni metro stansiyaları açılsa, sakinlər stansiyaya çatmaq üçün nə qədər piyada getməli olacaqlar?",
+        "2033": "İndi xəritənin şimalına və şərqinə baxaq. Dairəvi metro xətti buradan keçə bilər.",
+        "2036": "Qiymətlər düşsə, hansı layihələr sizin üçün yenə də vacib olacaq? Hər ərazi üzrə fərziyyələri mənbələrdəki məlumatlarla tutuşdurun."
+      },
+      "controls": {
+        "pause": "Fasilə ver",
+        "resume": "Davam et",
+        "skip": "Keç",
+        "finish": "Xəritəyə keç",
+        "progress": "Göstərilən il"
+      }
+    },
+    "sections": {
+      "time": {
+        "yearSliderHint": "İli irəli çəkdikcə qiymət artımı dairələri böyüdür, azalma isə kiçildir. Qiymət dəyişmirsə, dairə eyni ölçüdə qalır.",
+        "title": "Bakı on il ərzində · 2026–2036",
+        "description": "Layihələrin nə vaxt başa çata biləcəyinə və seçdiyiniz şərtlərdə qiymətlərin necə dəyişəcəyinə baxın.",
+        "whatThisMeans": "Xəritədə qiymət dəyişikliyi on il üzrə bərabər paylanır. Əslində qiymətlər gah arta, gah da azala bilər. Layihələr gecikə və ya ləğv oluna bilər."
+      },
+      "scenarios": {
+        "title": "Şərtlər dəyişsə, nə olar?",
+        "description": "Artım ssenarilərini qiymətlərin sabit qaldığı, təklifin tələbi üstələdiyi və ya bazarın kəskin gerilədiyi hallarla müqayisə edin. Layihə ləğv olunsa və ya manat ucuzlaşsa, nəticə necə dəyişər?",
+        "whatThisMeans": "Ehtiyatlı ssenaridə ərazi üçün nəzərdə tutulan artımın dörddə biri, nikbin ssenaridə isə hamısı nəzərə alınır. Sabit bazarda ilkin dəyişiklik 0%, təklif artıqlığında −20%, kəskin enişdə isə −40% götürülür. Sonra neft, infrastruktur və məzənnə amilləri 2036-cı il üçün hesablanmış qiymətin tamamına tətbiq edilir."
+      },
+      "planner": {
+        "title": "Büdcənizi planlaşdırın",
+        "description": "Alıcı profilini və büdcənizi seçin. Mənzil və torpaq üçün təxmini xərcləri müqayisə edin.",
+        "whatThisMeans": "Minimum büdcəni atlasın müəllifləri təxmini müəyyən ediblər. Hesablamada qiymət aralığının orta nöqtəsi götürülür. Atlasda faktiki satış qiymətlərinin medianı və satışda olan əmlakların siyahısı yoxdur."
+      },
+      "deal": {
+        "title": "Elandakı qiyməti yoxlayın",
+        "description": "Qiyməti və sahəni daxil edin. Bir kvadratmetrin qiymətini həmin ərazi üzrə təxmini qiymət aralığı ilə müqayisə edin.",
+        "whatThisMeans": "Qiymətin aşağı olması əmlakın vəziyyəti, yeri və ya sənədləri ilə bağlı ola bilər."
+      },
+      "shortlist": {
+        "title": "Seçdiyiniz əraziləri müqayisə edin",
+        "description": "Maraqlandığınız yerləri ulduzla işarələyin. Bu cihazda saxladığınız əraziləri yanaşı müqayisə edə bilərsiniz.",
+        "whatThisMeans": "Siyahı seçimlərinizi bir yerdə saxlamağa kömək edir. Ərazini siyahıya əlavə etmək onun sərmayə üçün tövsiyə olunduğu anlamına gəlmir."
+      },
+      "sources": {
+        "title": "Mənbələr və məhdudiyyətlər",
+        "description": "Xəritənin hansı məlumatlara əsaslandığını və ondan hansı nəticələri çıxarmağın mümkün olduğunu öyrənin.",
+        "whatThisMeans": "Xətlər inzibati rayonların sərhədlərini, dairələr isə ərazilərin təxmini yerini göstərir. Dairələrin ölçüsü qiymət ssenarisinə görə dəyişir. Torpaq sahəsinin sərhədlərini bu dairələrə əsasən müəyyən etmək olmur.",
+        "marketTitle": "Qiymət aralıqları haradan götürülüb?",
+        "marketBody": "Bir kvadratmetr üçün ABŞ dolları ilə göstərilən təxmini qiymətlər atlasın ilk versiyasından (v1) götürülüb. Məlumatın nə vaxt və neçə nümunə əsasında toplandığı məlum deyil. Elan qiymətləri ilə faktiki satış qiymətləri ayrılmayıb. Atlasda elanlar və satışlar real vaxtda yenilənmir, kirayə gəlirliliyi də təsdiqlənməyib. Layihələrin yoxlanma tarixi yalnız mənbələrə nə vaxt baxıldığını göstərir. Qiymətlərin hansı dövrə aid olduğunu bu tarixdən bilmək olmur. AQP-nin 2026-cı ilin mayına aid hesabatına yalnız Nərimanov və Səbail bölmələrində istinad edilir. Hesabat bütövlükdə Bakını əhatə edir, ayrı-ayrı rayonlardakı qiymətləri təsdiqləmir.",
+        "scenarioMethodTitle": "Ssenarilər necə hesablanır?",
+        "scenarioMethodBody": "Atlasın müəllifləri hər ərazi üçün onillik qiymət artımı fərz ediblər. İlkin seçim olan ehtiyatlı ssenaridə bu artımın dörddə biri, nikbin ssenaridə isə hamısı götürülür. Digər başlanğıc göstəriciləri sabit bazar üçün 0%, təklif artıqlığı üçün −20%, kəskin eniş üçün −40%-dir. Neft, infrastruktur və məzənnə əmsalları 2036-cı il üçün hesablanan qiymətin tamamına tətbiq edilir. Məsələn, layihə ləğv ediləndə qiymət 0,60-a vurulur. Ümumi dəyişiklik 0,1 faiz bəndinədək yuvarlaqlaşdırılır. Bu rəqəmlər müxtəlif ehtimalları sınamaq üçün seçilib. Mənbələr layihələri təsvir edir, onların qiymətə təsirini ölçmür. Model faktiki alqı-satqı məlumatları əsasında qurulmayıb."
+      }
+    },
+    "labels": {
+      "open": "Aç",
+      "close": "Bağla",
+      "scenarioInsight": "Mənbələr ətrafda hansı dəyişikliklərin ola biləcəyini göstərir. Qiymətdəki dəyişiklik “Şərtlər dəyişsə, nə olar?” bölməsində seçdiyiniz fərziyyələr əsasında hesablanır.",
+      "currentPrice": "Təxmini qiymət",
+      "comparisonEntry": "Təxmini qiymət aralığı",
+      "comparisonIntro": "Siyahıdan üçədək ərazini yanaşı müqayisə edin. Qiymətlər təxminidir, hansı dövrə aid olduğu məlum deyil. Ərazilər üstünlük sırası ilə düzülməyib.",
+      "possibleUpside": "Bu ssenaridə qiymət dəyişikliyi",
+      "mainRisk": "Əsas risk",
+      "evidenceStrength": "Layihə və ərazi üzrə məlumatların etibarlılığı",
+      "comparisonEvidence": "Layihə və ərazi üzrə mənbələr",
+      "sourceCount": "mənbə",
+      "locationDetails": "Məkan haqqında",
+      "learnMore": "Bu nə deməkdir?",
+      "built": "Hazırdır və ya iş gedir",
+      "funded": "Vəsait ayrılıb və ya öhdəlik götürülüb",
+      "planned": "Planlaşdırılır",
+      "scenario": "Yalnız ssenaridə",
+      "whatHappening": "Ərazidə nə dəyişir?",
+      "whyMatters": "Bu ərazi niyə maraq doğurur?",
+      "riskQuestion": "Nə çətinlik yarada bilər?",
+      "nextStep": "Nəyi dəqiqləşdirmək lazımdır?",
+      "checklist": "Almazdan əvvəl yoxlayın",
+      "shortlist": "Seçilmişlər",
+      "add": "Siyahıya əlavə et",
+      "remove": "Siyahıdan çıxar",
+      "play": "On ili göstər",
+      "pause": "Fasilə ver",
+      "budget": "Büdcəm (ABŞ dolları)",
+      "oil": "Neft bazarı",
+      "infrastructure": "İnfrastruktur",
+      "currency": "Məzənnə",
+      "price": "Elan qiyməti (ABŞ dolları)",
+      "size": "Sahə (m²)",
+      "scenarioOutput": "təxmini qiymət dəyişikliyi",
+      "profile": "Alıcı profili",
+      "noProfile": "Profil seçilməyib",
+      "howToRead": "Nəticəni necə şərh etməli?",
+      "total": "Cəmi",
+      "amount": "Məbləğ",
+      "priceExample": "Məsələn, 85000",
+      "sizeExample": "Məsələn, 70",
+      "plannerBelowEntry": "Təxmini minimumdan azdır",
+      "editorialBaseline": "İlkin fərziyyə",
+      "activeModifiers": "Bütün qiymətə tətbiq olunan əmsallar",
+      "calculatedResult": "2036-cı ilədək ümumi dəyişiklik",
+      "scenarioDelta": "Fərq",
+      "scenarioPercentagePoints": "faiz bəndi",
+      "scenarioChangeExplanation": "“__GROUP__” üzrə əvvəlki seçim “__FROM__”, yeni seçim isə “__TO__” oldu. Nəticə __DELTA__ dəyişdi. Layihə barədə mənbələr eyni qaldı.",
+      "roundingRule": "0,1 faiz bəndinədək yuvarlaqlaşdırılıb",
+      "scenarioMethodWarning": "Atlas ssenarilərin başvermə ehtimalını hesablamır. Bu hesablamalarla əmlakı qiymətləndirmək və ya gələcək qiyməti proqnozlaşdırmaq olmaz.",
+      "plannerAreaEstimate": "Qiymət aralığının orta nöqtəsinə görə təxminən __N__ m²",
+      "geography": "Coğrafi məlumatlar",
+      "geographyNote": "Bakı və Abşeronun inzibati sərhədləri, PMTiles formatlı əsas xəritə və yer adları siyahısı data/ qovluğunda saxlanılır.",
+      "projects": "Layihələr",
+      "projectsNote": "Ərazi haqqında məlumatda görülən işlər, maliyyə öhdəlikləri və planlar ayrıca göstərilir. Xəritədə gələcək açılış tarixləri şərtidir. Qiymət fərziyyəsini dəyişdikdə layihələrin təqvimi dəyişmir.",
+      "howToReadCircles": "Dairələrin mənası",
+      "check": "Hesabla",
+      "noData": "Əvvəlcə xəritədə yer seçin.",
+      "saved": "Bu cihazda saxlanılıb",
+      "sensitivity": "2036-cı il üçün qiymət ssenariləri",
+      "noAdvice": "Maliyyə məsləhəti deyil",
+      "evidence": "Əsaslandırma",
+      "evidenceHint": "Hansı məlumat təsdiqlənib, mənbə nədir və bu, əmlaka necə təsir edə bilər?",
+      "source": "Mənbə",
+      "checked": "Yoxlanılıb",
+      "confidence": "Etibarlılıq",
+      "investmentMeaning": "Əmlaka mümkün təsiri",
+      "readSource": "Mənbəyə bax",
+      "operational": "İstifadəyə verilib",
+      "contracted": "Tikilir və ya müqavilə bağlanıb",
+      "programmed": "Rəsmi proqramdadır",
+      "privatePlan": "Özəl şirkətin planıdır",
+      "concept": "Uzunmüddətli konsepsiyadır",
+      "high": "Yüksək",
+      "medium": "Orta",
+      "low": "Aşağı",
+      "evidenceLegend": "Layihənin vəziyyəti",
+      "builtLegend": "İstifadəyə verilib",
+      "contractedLegend": "Tikilir və ya müqavilə bağlanıb",
+      "programmedLegend": "Rəsmi proqramdadır",
+      "privateLegend": "Özəl şirkətin planıdır",
+      "localPlaces": "Yaxınlıqdakı yeni obyektlər",
+      "localOpen": "Açıqdır",
+      "localBuilding": "Tikilir",
+      "factorLedger": "Bu ssenarini nə gücləndirir, nə zəiflədir?",
+      "factorSupport": "Müsbət amil",
+      "factorRisk": "Risk",
+      "factorDependency": "Nədən asılıdır?",
+      "factorUnknown": "Çatışmayan məlumat",
+      "factorEvidence": "Mənbə",
+      "toolUnderstand": "Araşdırın",
+      "toolPlan": "Planlaşdırın",
+      "toolVerify": "Yoxlayın",
+      "comparisonType": "Əmlakın növü",
+      "comparisonLand": "Torpaq",
+      "comparisonApartment": "Mənzil",
+      "comparisonOpportunity": "Əsas imkan",
+      "comparisonRisk": "Əsas risk",
+      "comparisonDependency": "Həlledici amil",
+      "comparisonSensitivity": "Ssenaridən asılı olaraq dəyişiklik",
+      "quickSummary": "Qısa icmal",
+      "noEvidence": "Mənbə göstərilməyib"
+    },
+    "disclaimer": "Bu ssenarilər əmlakın bazar dəyərini və gələcək qiymətini müəyyən etmir. Nəticə yerli şəraitdən, xərclərdən və əmlakın xüsusiyyətlərindən asılıdır. Almazdan əvvəl çıxarışı, kadastr məlumatlarını və torpağın təyinatını dövlət reyestrində yoxlayın. Atlas maliyyə məsləhəti vermir. Əsas xəritənin müəllif hüquqları müvafiq nəşriyyata məxsusdur. Xəritə şəxsi araşdırma üçün nəzərdə tutulub. Açıq mənbələr əsasında 2026-cı ilin avqustunda hazırlanıb.",
+    "ui": {
+      "kicker": "Daşınmaz əmlak üzrə interaktiv atlas",
+      "title": "Bakı <span>2036</span> · Qiymətlər harada dəyişə bilər?",
+      "meta": "Avqust 2026 · Ssenari dövrü 2026–2036<br>Mənbələr arasında AIIB-nin metro sənədləri və Bakının 2040-cı ilədək Baş Planı var. Qiymət aralıqları təxminidir, hansı dövrə aid olduğu məlum deyil.",
+      "st1": "Bakıda mənzil qiymətlərinin artımı, 2024–2025 (istehlak qiymətləri artımının 2,6 misli)",
+      "st2": "Metro stansiyalarının indiki və planlaşdırılan sayı",
+      "st3": "AIIB-nin dəstəklədiyi metronun genişləndirilməsi proqramı",
+      "st4": "Abşeronda gözlənilən əhali artımı",
+      "st5": "Sökülüb yenidən tikilməsi nəzərdə tutulan binalar",
+      "clickzone": "Xəritədən ərazi seçin",
+      "fAll": "Hamısı",
+      "fHot": "Yüksək potensiallı",
+      "fEst": "Formalaşmış",
+      "fFr": "Yeni inkişaf edən",
+      "lEst": "Formalaşmış bazar və gəlir",
+      "legend": "Dairənin ölçüsü potensialı, nişan ilk onluqdakı yeri göstərir. Kənardakı əraziləri seçmək üçün oxlara toxunun.",
+      "mapDisclaimer": "Dairələr ərazilərin təxmini yerini göstərir. Əmlakın dəqiq sərhədləri xəritədə göstərilmir.",
+      "emptyT": "Rayon və ya ərazi seçin",
+      "emptyB": "Layihələrə, qiymətlərə və risklərə baxmaq üçün xəritədəki dairələrdən birinə toxunun. Sumqayıt, Bilgəh, Mərdəkan və Ələt üçün kənardakı oxlardan istifadə edə bilərsiniz.",
+      "trayT": "Seçdiyiniz ərazilərin müqayisəsi",
+      "foot": "Bu ssenarilər əmlakın bazar dəyərini və gələcək qiymətini müəyyən etmir. Nəticə yerli şəraitdən, xərclərdən və əmlakın xüsusiyyətlərindən asılıdır. Almazdan əvvəl çıxarışı, kadastr məlumatlarını və torpağın təyinatını dövlət reyestrində yoxlayın. Atlas maliyyə məsləhəti vermir. Əsas xəritənin müəllif hüquqları müvafiq nəşriyyata məxsusdur. Xəritə şəxsi araşdırma üçün nəzərdə tutulub. Açıq mənbələr əsasında 2026-cı ilin avqustunda hazırlanıb.",
+      "entry": "Təxmini qiymət",
+      "scen": "2036-cı il üçün ssenari",
+      "yld": "İllik kirayə gəlirliliyi",
+      "secInv": "2036-cı ilədək nəzərdə tutulan investisiyalar",
+      "secTh": "Sərmayə üçün əsaslar",
+      "secSig": "Göstəricilər",
+      "secRisk": "Əsas risk",
+      "secAct": "Nəyi yoxlamaq lazımdır?",
+      "mApp": "2036-cı ilədək mümkün qiymət dəyişikliyi",
+      "mVol": "Qiymət dəyişkənliyi və icra riski",
+      "bDone": "başa çatıb və ya iş gedir",
+      "bFund": "maliyyə öhdəliyi götürülüb",
+      "bPlan": "planlaşdırılır",
+      "star": "☆ Siyahıya əlavə et",
+      "starred": "★ Siyahıdadır",
+      "copyLink": "Keçidi köçür",
+      "linkCopied": "✓ Keçid köçürüldü",
+      "rank": "İlk onluqda yeri №",
+      "thZone": "Ərazi",
+      "thTier": "Kateqoriya",
+      "thEntry": "Təxmini qiymət",
+      "thScen": "2036-cı il üçün ssenari",
+      "thYld": "Gəlirlilik",
+      "thRisk": "Risk",
+      "remove": "Çıxar ✕",
+      "to": "–",
+      "tier": {
+        "hot": "Yüksək potensiallı",
+        "est": "Formalaşmış bazar və gəlir",
+        "fr": "Yeni inkişaf edən"
+      },
+      "howT": "Üç addımla başlayın",
+      "howB": "1. Layihələrə baxmaq üçün dairəyə toxunun. 2. “Şərtlər dəyişsə, nə olar?” bölməsində mənfi ssenariləri sınayın. 3. Elan tapmısınızsa, qiyməti və sahəni “Elandakı qiyməti yoxlayın” bölməsinə daxil edin.",
+      "scT": "Şərtlər dəyişsə, nə olar?",
+      "scOil": "Neft gəlirləri",
+      "scInfra": "Metro və yollar",
+      "scCur": "Manat",
+      "scNorm": "Adi səviyyədə",
+      "scBad": "Azalır",
+      "scGood": "Kəskin artır",
+      "scOn": "Vaxtında başa çatır",
+      "scLate": "Bir neçə il gecikir",
+      "scStable": "Sabit qalır",
+      "scWeak": "Ucuzlaşır",
+      "scNoteWeak": "Manatın ucuzlaşdığı ssenaridə 2036-cı il üçün ABŞ dolları ilə hesablanmış qiymət bütövlükdə 20% azalır.",
+      "scAdj": "seçdiyiniz şərtlərdə",
+      "scBase": "hər şey plan üzrə getsə",
+      "dealT": "Elan qiymətini müqayisə edin",
+      "dealSub": "Eyni növ əmlak üçün bir kvadratmetrin elan qiymətini təxmini aralıqla müqayisə edin. Qiymətlərin hansı dövrə aid olduğu məlum deyil. Xərcləri dəyişib nəticəyə baxın.",
+      "dZone": "Ərazi",
+      "dPrice": "Elan qiyməti (ABŞ dolları)",
+      "dArea": "Sahə (m²)",
+      "dGo": "Hesabla",
+      "dNeed": "Qiyməti və sahəni daxil edin.",
+      "dPay": "Təxmini qiymət",
+      "dPerM": "hər m² üçün.",
+      "dGood": "Bir kvadratmetrin elan qiyməti təxmini aralığın aşağı həddindən azdır.",
+      "dFair": "Bir kvadratmetrin elan qiyməti təxmini aralıqdadır.",
+      "dHigh": "Bir kvadratmetrin elan qiyməti təxmini aralığın yuxarı həddini aşır.",
+      "dGrow": "Bu ssenariyə görə qiymət təxminən",
+      "dBy": "ola bilər (2036-cı il, xərclər çıxılmadan).",
+      "dCaveat": "Atlasda bu ərazi üzrə təsdiqlənmiş satış nümunələri yoxdur. Bu müqayisə ilə bazar dəyərini müəyyən etmək olmur. Oxşar əmlakların son satış qiymətlərini, əmlakın vəziyyətini, dəqiq yerini və çıxarışını yoxlayın.",
+      "ddT": "Almazdan əvvəl yoxlayın",
+      "ddSub": "Yoxladığınız bəndləri işarələyin. Siyahı bu cihazda avtomatik saxlanılır. Onu çap edib əmlaka baxmağa gedən şəxsə verə bilərsiniz.",
+      "ddPrint": "Siyahını çap et",
+      "msT": "Hansı layihələr başa çatıb?",
+      "msSub": "Həyata keçirilən layihələri işarələyin. Ərazinin inkişaf göstəricisi ona uyğun yenilənəcək.",
+      "msOn": "plan üzrə gedir",
+      "msWait": "əksəriyyəti hələ başa çatmayıb",
+      "pfT": "Ümumi sərmayəniz",
+      "pfTotal": "Ayırdığınız ümumi məbləğ",
+      "pfRet": "Qiymətlər nəzərdə tutulduğu kimi artsa, məbləğ təxminən",
+      "pfBy": "ola bilər (2036-cı il üçün ilkin hesab).",
+      "pfWarnOil": "Vəsaitinizin çoxu neft gəlirlərindən asılı olan ərazilərə yönəlib. Gəlirlər azalsa, bu ərazilərdə qiymətlər eyni vaxtda düşə bilər. Başqa gəlir mənbələri olan əraziləri də nəzərdən keçirin.",
+      "pfOK": "Seçdiyiniz ərazilərin inkişafı müxtəlif amillərdən asılıdır.",
+      "pfAmt": "Ayırdığınız məbləğ (ABŞ dolları)",
+      "ddG1": "Satıcıdan çıxarışı istəyin. Məlumatları daşınmaz əmlakın dövlət reyestrində və ya “ASAN xidmət” vasitəsilə yoxlayın.",
+      "ddG2": "Əmlakın rəsmi olaraq hansı rayona aid olduğunu dəqiqləşdirin. Xidmətlər və qaydalar rayondan asılı ola bilər.",
+      "ddG3": "Torpağın təyinatını və istifadə şərtlərini öyrənin. Burada tikintiyə, yenidənqurmaya və ya icarəyə icazə verilirmi?",
+      "ddG4": "Günün müxtəlif vaxtlarında əraziyə baş çəkin. Səs-küyə, qoxuya, nəqliyyatın hərəkətinə və qonşuluğa fikir verin.",
+      "ddG5": "Qərar verməzdən əvvəl sığorta haqqını öyrənin. Sığorta şirkəti tərəddüd edirsə, səbəbini soruşun.",
+      "ddG6": "Qiymətdə razılığa gəlməzdən əvvəl əmlakı ən azı üç oxşar elanla müqayisə edin.",
+      "planT": "Büdcənizi planlaşdırın",
+      "planL": "Profil və büdcə seçin. Təxmini sahəni hesablamaq üçün büdcəniz hər ərazi üzrə qiymət aralığının orta nöqtəsinə bölünür.",
+      "budT": "Büdcəmə nə ala bilərəm?",
+      "budClr": "Təmizlə",
+      "budNote": "Minimum büdcə təxmini hesablanıb. Orta nöqtə göstərilən iki qiymətin ədədi ortasıdır. Atlasda faktiki satış qiymətlərinin medianı və hazırda satışda olan əmlaklar barədə məlumat yoxdur.",
+      "plannerReachable": "Büdcənizə uyğun ərazilər",
+      "plannerAboveBudget": "Profilinizə uyğun, lakin büdcənizi aşan ərazilər",
+      "plannerAboveBudgetAny": "Büdcənizi aşan digər ərazilər",
+      "plannerLandEstimate": "Yalnız torpaq. Qiymət aralığının orta nöqtəsinə görə təxminən __N__ sot (__M__ m²). Bu büdcəyə həmin ölçüdə torpaq tapacağınıza zəmanət yoxdur.",
+      "planHint": "İstəyə görə profilinizi və büdcənizi seçin, mümkün nəticələrə baxın.",
+      "tmTitle": "⏳ İllər üzrə dəyişikliklər",
+      "tmNew": "Bu ilin yenilikləri",
+      "tmMovers": "İndiyədək ən çox bahalaşanlar",
+      "tmDone": "başa çatıb",
+      "tourBtn": "▶ Xəritə ilə tanışlıq (1 dəq.)",
+      "tourExit": "Çıxmaq üçün istənilən yerə toxunun",
+      "tourStop": "Dayanacaq",
+      "heatBtn": "Qiymət xəritəsi",
+      "heatLeg": "İsti rənglər 2036-cı ilədək sürətli, soyuq rənglər isə zəif artımı göstərir.",
+      "metroBtn": "Metro xətləri",
+      "metroLeg": "Nöqtələr stansiyaları, xətlər Bakı 2036 ssenarisindəki marşrutları göstərir. Gələcək marşrutlar nəzərdə tutulan ilədək qırıq xətlə çəkilib.",
+      "view3dBtn": "3D görünüş",
+      "view2dBtn": "2D görünüş",
+      "zoomHint": "Miqyası dəyişmək üçün siçanın çarxından və ya iki barmağınızdan istifadə edin. Xəritəni sürüşdürmək üçün dartın.",
+      "proofK": "Həyata keçirilən işlər",
+      "proof": {
+        "mohammadi": "2024-cü ildə şimal qəsəbələrindən keçən Böyükşor–Pirşağı yolu açılıb. Yolun istifadəyə verildiyi təsdiqlənib, əmlak qiymətlərinə təsiri isə ölçülməyib.",
+        "whitecity": "2010-cu illərdən bəri neftlə çirklənmiş ərazi təmizlənib və Bakının ən bahalı məhəllələrindən birinə çevrilib. İndi diqqət metro layihəsinə yönəlib.",
+        "narimanov": "AQP-nin 2026-cı ilin may hesabatı bütün Bakını əhatə edir. Bu hesabat Nərimanovda qiymətlərin 20% artdığını və rayonun artım üzrə birinci olduğunu təsdiqləmir."
+      },
+      "tourEnd": "Tanışlıq bitdi. İndi xəritədə istənilən dairəyə toxunun və ya illər üzrə dəyişikliklərə baxın.",
+      "tour": {
+        "whitecity": "Keçmiş sənaye ərazisinin böyük hissəsində indi Ağ Şəhər salınıb. Metro geciksə, hər gün işə gedib-gələn sakinlərə bu necə təsir edər?",
+        "mohammadi": "Böyükşor–Pirşağı yolu Məhəmmədli yaxınlığından keçir. Yolun vaxta nə qədər qənaət etməsi və torpağın qiymətinə təsiri konkret sahədən yola çıxışın rahatlığından asılıdır.",
+        "bilgah": "Yeni istirahət mərkəzləri Bilgəhə daha çox qonaq cəlb edə bilər. Yaxınlıqdakı evlərə kirayə tələbi yayda və qışda xeyli fərqlənə bilər.",
+        "sumgayit": "Sumqayıtda həm iş imkanları, həm də dənizkənarı istirahət yerləri var. Bakıda işləyənlər üçün qatarların hərəkət tezliyi və stansiyaya çatmaq üçün lazım olan vaxt daha vacib ola bilər.",
+        "hovsan": "Hövsanda dəniz kənarında ev almağı düşünürsünüzsə, yolların və kommunal xətlərin çəkilməsi bir neçə il geciksə, qərarınız dəyişərmi?"
+      },
+      "tmY": {
+        "2026": "Başlanğıc ili kimi 2026-cı ili götürün. Artıq icrasına başlanmış layihələri hələ qərar gözləyən layihələrlə müqayisə edin.",
+        "2027": "Alıcılar gələcək metro stansiyasının yaxınlığındakı əmlaka stansiya açılmamış da daha çox pul ödəyə bilərlər. Açılış geciksə, nə baş verər?",
+        "2028": "Yeni Bakı–Sumqayıt yolu bəzi səfərləri qısalda bilər. Yol qovşağına rahat çıxış düz xətt üzrə məsafədən daha vacibdir.",
+        "2029": "Qatarlar daha tez-tez işləsə, Sumqayıtdan işə gedib-gəlmək asanlaşar. Bunun sərfəli olub-olmaması qatarların hərəkət tezliyindən və gediş haqqından asılıdır.",
+        "2030": "Təxminən bu vaxt Ağ Şəhərə metro çəkilə bilər. Stansiya açılsa belə, eyni vaxtda çoxlu yeni mənzilin satışa çıxması qiymət artımını zəiflədə bilər.",
+        "2031": "Zığ yaxınlığında logistika sahəsində yeni iş yerləri kirayəçiləri şəhərin şərqinə cəlb edə bilər. Bəs həmin ərazidə kirayəyə neçə yeni ev veriləcək?",
+        "2032": "Yolların və kommunal xidmətlərin yaxşılaşması Hövsanda yaşayışı rahatlaşdıra bilər. Sizi maraqlandıran torpaq sahəsinə hansı xətlər çəkiləcək?",
+        "2033": "Xəritədə şimal-şərqdən keçə biləcək dairəvi metro xətti görünür. Marşrut və tikinti müddəti hələ dəqiqləşməyib.",
+        "2034": "Yeni evlər tikildikcə şəhərdən uzaq qəsəbədə Bakıya gündəlik gedib-gələnlərin sayı arta bilər. Yerli tələbat tikinti sürətindən geri qala bilər.",
+        "2035": "Qiymət artsa da, evin boş qaldığı aylar, təmir və satış xərcləri qazancı azalda bilər. Bu xərcləri elanın hesablamasına əlavə edin.",
+        "2036": "Son qiyməti ilkin qiymətlə müqayisə edin. Bazar geriləsə və ya layihə ləğv olunsa, əldə edəcəyiniz məbləğ xərcləri ödəyərmi?"
+      },
+      "calcT": "2036-cı ildə əmlakınızın dəyəri üçün üç ssenari",
+      "calcSP": "Bu təxmini hesablamaya yalnız əmlakın dəyəri daxildir. Kirayə gəliri nəzərə alınmır. “Şərtlər dəyişsə, nə olar?” bölməsindəki seçimlər nəticəni dəyişir. Bunlar yalnız ehtimallardır.",
+      "ocGlo": "Bədbin",
+      "ocExp": "Əsas",
+      "ocSun": "Nikbin",
+      "bankCmp": "Müqayisə üçün həmin məbləği illik təxminən 3,5%-lə banka yerləşdirsəniz →",
+      "buysWith": "Büdcəniz",
+      "buysHere": "Bu ərazidə",
+      "buysBelow": "Bu məbləğ təxmini minimumdan (__MIN__ $) aşağıdır. Qonşu ərazilərdə daha münasib variantlara baxın və ya büdcənizi artırmağı düşünün.",
+      "buysLand": "təxminən __N__ sot çıxarışlı torpaq (1 sot = 100 m²)",
+      "buysApt0": "Bu məbləğ mənzil üçün kifayət etməyə bilər. Dayanacaq yeri, əmlakda pay və ya mərkəzdən daha uzaqda torpaq variantına baxa bilərsiniz.",
+      "buysApt1": "kiçik studiya tipli mənzil (təxminən __N__ m²)",
+      "buysApt2": "1–2 otaqlı mənzil (təxminən __N__ m²)",
+      "buysApt3": "ikiotaqlı ailə mənzili (təxminən __N__ m²)",
+      "buysApt4": "geniş üçotaqlı mənzil (təxminən __N__ m²)",
+      "buysApt5": "bir böyük və ya kirayə vermək üçün iki kiçik mənzil (cəmi təxminən __N__ m²)",
+      "buysCaveat": "(qiymət aralığının orta nöqtəsinə əsasən hesablanıb, elanlarda qiymətlər fərqlənə bilər)",
+      "prT": "Sizə uyğun profili seçin",
+      "pr1T": "Təxminən 25 min dollarım var, az risk istəyirəm",
+      "pr1D": "Asanlıqla kirayə verilən hazır mənzil. Qiymətlərin tədricən dəyişdiyi ərazilər.",
+      "pr2T": "Tələsmirəm, 10 il gözləyə bilərəm",
+      "pr2D": "İri layihələrin planlaşdırıldığı yerlərdə münasib qiymətə torpaq.",
+      "pr3T": "İstəyirəm bağ evimin dəyəri də artsın",
+      "pr3D": "İstirahət mərkəzlərinin yaxınlığında sahilyanı ərazilər və bağ massivləri.",
+      "pr4T": "Hər ay kirayədən gəlir götürmək istəyirəm",
+      "pr4D": "Kirayəçi tapmaq daha asan olan və gəlir potensialı yüksək ərazilər.",
+      "prClear": "✕ Profili sil",
+      "prSet": "Profil seçildi. Büdcə və uyğun ərazilər yeniləndi. İstədiyiniz əraziləri özünüz siyahıya əlavə edə bilərsiniz."
+    },
+    "profiles": {
+      "safe": {
+        "zones": [
+          "lokbatan",
+          "khirdalan",
+          "khojasan"
+        ],
+        "bud": 25000
+      },
+      "patient": {
+        "zones": [
+          "mohammadi",
+          "hovsan",
+          "airport",
+          "alat"
+        ],
+        "bud": 30000
+      },
+      "summer": {
+        "zones": [
+          "novkhani",
+          "bilgah",
+          "mardakan"
+        ],
+        "bud": 60000
+      },
+      "rent": {
+        "zones": [
+          "sumgayit",
+          "khojasan",
+          "lokbatan",
+          "narimanov"
+        ],
+        "bud": 40000
+      }
+    },
+    "events": [
+      {
+        "id": "beyukshor-pirshagi",
+        "ll": [
+          49.85,
+          40.47
+        ],
+        "y": 2024,
+        "openingDate": "2024-11-07",
+        "en": "Böyükşor–Pirşağı road opened near Mohammadi. Its effect on prices is uncertain.",
+        "tr": "Böyükşor–Pirşağı yolu Məhəmmədli yakınında açıldı. Fiyatlara etkisi belirsiz.",
+        "az": "Məhəmmədli yaxınlığından keçən Böyükşor–Pirşağı yolu istifadəyə verilib. Bunun qiymətlərə təsiri hələ məlum deyil."
+      },
+      {
+        "id": "metro-b4",
+        "transport": true,
+        "ll": [
+          49.8282314,
+          40.3937251
+        ],
+        "y": 2027,
+        "en": "Metro B-4 station (Purple Line) opens",
+        "tr": "Metro B-4 istasyonu (Mor Hat) açılıyor",
+        "az": "Bənövşəyi xəttin B-4 stansiyası açılır."
+      },
+      {
+        "id": "khojasan-terminus",
+        "ll": [
+          49.7789656,
+          40.4211926
+        ],
+        "y": 2022,
+        "openingDate": "2022-12-23",
+        "en": "Khojasan station opened to passengers on the Purple Line.",
+        "tr": "Mor Hat’taki Xocəsən istasyonu yolcu hizmetine açıldı.",
+        "az": "Bənövşəyi xəttin “Xocəsən” stansiyası sərnişinlərin istifadəsinə verilib."
+      },
+      {
+        "id": "metro-28-may",
+        "transport": true,
+        "ll": [
+          49.852,
+          40.386
+        ],
+        "y": 2027,
+        "en": "28 May line separation — better Red/Green service",
+        "tr": "28 May hat ayrışması — daha iyi Kırmızı/Yeşil servis",
+        "az": "“28 May” stansiyasında xətlər ayrılır. Qırmızı və Yaşıl xətlərdə qatarların hərəkəti yaxşılaşır."
+      },
+      {
+        "id": "sumgayit-road",
+        "transport": true,
+        "ll": [
+          49.72,
+          40.5
+        ],
+        "y": 2028,
+        "en": "New Baku–Sumgayit main road",
+        "tr": "Yeni Bakü–Sumgayıt ana yolu",
+        "az": "Bakı ilə Sumqayıtı birləşdirən yeni magistral yol açılır."
+      },
+      {
+        "id": "airport-city",
+        "ll": [
+          49.965,
+          40.455
+        ],
+        "y": 2029,
+        "en": "Sabunchu \"airport city\" takes shape",
+        "tr": "Sabunçu \"havalimanı şehri\" şekilleniyor",
+        "az": "Sabunçuda hava limanı ətrafında yeni şəhərcik formalaşır."
+      },
+      {
+        "id": "sumgayit-rail",
+        "transport": true,
+        "ll": [
+          49.716,
+          40.535
+        ],
+        "y": 2029,
+        "en": "Baku–Sumgayit rail doubled — faster commute",
+        "tr": "Bakü–Sumgayıt demiryolu çiftlendi — daha hızlı ulaşım",
+        "az": "Bakı–Sumqayıt dəmir yolunda ikinci xətt işə düşür və gediş-gəliş sürətlənir."
+      },
+      {
+        "id": "metro-y14-y17",
+        "transport": true,
+        "ll": [
+          49.885,
+          40.379
+        ],
+        "y": 2030,
+        "en": "Green Line scenario connecting White City via Y14, Y15, Y16 and Y17",
+        "tr": "Yeşil Hat senaryosunda White City bağlantısı Y14, Y15, Y16 ve Y17 üzerinden sağlanıyor",
+        "az": "Ssenariyə görə, Yaşıl xəttin Y14, Y15, Y16 və Y17 stansiyaları Ağ Şəhəri metro şəbəkəsinə bağlayır."
+      },
+      {
+        "id": "zikh-logistics",
+        "ll": [
+          49.99,
+          40.36
+        ],
+        "y": 2030,
+        "en": "Logistics jobs shift east through Zikh",
+        "tr": "Lojistik işleri Zığ üzerinden doğuya kayıyor",
+        "az": "Zığ istiqamətində logistika sahəsində yeni iş yerləri açılır."
+      },
+      {
+        "id": "hovsan-centre",
+        "ll": [
+          50.04,
+          40.382
+        ],
+        "y": 2032,
+        "en": "Hovsan sub-centre infrastructure lands",
+        "tr": "Hovsan alt merkez altyapısı geliyor",
+        "az": "Hövsanda yeni yerli mərkəzin infrastrukturu qurulur."
+      },
+      {
+        "id": "circular-north",
+        "transport": true,
+        "ll": [
+          49.93,
+          40.43
+        ],
+        "y": 2033,
+        "en": "Circular line works reach the north-east",
+        "tr": "Çevre hattı çalışmaları kuzeydoğuya ulaşıyor",
+        "az": "Dairəvi metro xəttinin tikintisi şəhərin şimal-şərqinə çatır."
       }
     ]
   }

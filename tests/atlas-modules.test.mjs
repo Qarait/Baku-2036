@@ -75,10 +75,11 @@ test('translating a selected area keeps its ID, data record and link destination
   const state = atlas();
   const area = state.zones.find(zone => zone.id === 'whitecity');
   state.selected = resolveLocation(state, area.coords, {}, { zone: area });
-  for (const lang of ['en', 'tr']) {
+  const names = { en: 'White City / Khatai', tr: 'White City / Xətai', az: 'Ağ Şəhər / Xətai' };
+  for (const lang of Object.keys(names)) {
     state.lang = lang;
     const spot = buildZoneLayers(state).investments.find(feature => feature.properties.id === area.id);
-    assert.equal(spot.properties.label, lang === 'tr' ? 'White City / Xətai' : 'White City / Khatai');
+    assert.equal(spot.properties.label, names[lang]);
     assert.equal(state.selectedZone, area);
     assert.equal(createState(viewHash(state)).hashZone, area.id);
   }

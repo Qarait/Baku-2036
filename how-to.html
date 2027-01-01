@@ -18,34 +18,42 @@
     </header>
     <section class="howto-video-card" aria-labelledby="howToPageTitle">
       <video id="howToVideo" controls playsinline preload="metadata" aria-describedby="howToVideoDescription">
-        <source src="assets/how-to-use.webm" type="video/webm">
+        <source type="video/webm">
         Your browser cannot play this video.
       </video>
       <p id="howToVideoDescription">Silent screen recording: search for a place, open its details, and move through the map tools.</p>
     </section>
   </main>
-  <script>
-    const language = new URLSearchParams(window.location.search).get('lang') === 'tr' ? 'tr' : 'en';
+  <script type="module">
+    import { isLanguage, copy } from './modules/language.mjs';
+    const requested = new URLSearchParams(window.location.search).get('lang');
+    const language = isLanguage(requested) ? requested : 'en';
     document.documentElement.lang = language;
-    const escapeHtml = value => String(value).replace(/[&<>'"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[character]));
+    const player = document.getElementById('howToVideo');
+    player.querySelector('source').src = language === 'az'
+      ? 'assets/how-to-use-az.webm'
+      : 'assets/how-to-use.webm';
+    player.load();
     const loadCopy = async () => {
       try {
-        const response = await fetch('data/content.json');
+        const response = await fetch('data/content.json?rev=azerbaijani-1');
         if (!response.ok) throw new Error('content request failed');
         const content = await response.json();
         const video = content?.[language]?.howTo?.video;
         if (!video) return;
-        document.title = video.pageTitle + ' · Baku 2036';
+        document.title = video.pageTitle + ' · ' + copy[language].brand;
+        document.querySelector('meta[name=description]').content = video.description;
+        document.querySelector('.eyebrow').textContent = copy[language].brand;
         document.getElementById('howToPageTitle').textContent = video.pageTitle;
         document.getElementById('howToPageIntro').textContent = video.pageIntro;
         document.getElementById('howToVideoDescription').textContent = video.description;
         document.getElementById('howToBack').textContent = video.back;
-        document.getElementById('howToVideo').lastChild.textContent = video.fallback;
+        player.lastChild.textContent = video.fallback;
       } catch (error) {
         document.documentElement.dataset.copyError = 'true';
       }
     };
-    document.getElementById('howToBack').href = './?lang=' + language;
+    document.getElementById('howToBack').href = './' + language + '/';
     loadCopy();
   </script>
 </body>

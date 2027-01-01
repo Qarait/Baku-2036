@@ -31,7 +31,7 @@ test('a pin or searched place stays distinct from the nearby investment zone aft
 });
 
 test('invalid link values fall back to defaults and fixed-language pages override the hash', () => {
-  const invalid = '#y=2036.5&lang=az&pin=0,0&heat=yes&metro=no&market=constructor&infra=__proto__&cur=missing';
+  const invalid = '#y=2036.5&lang=zz&pin=0,0&heat=yes&metro=no&market=constructor&infra=__proto__&cur=missing';
   assert.deepEqual(readHash(invalid), readHash(''));
   assert.equal(readHash('#lang=tr', 'en').lang, 'en');
   assert.equal(readHash('#pin=49.8,40.4,5').hashPoint, null);

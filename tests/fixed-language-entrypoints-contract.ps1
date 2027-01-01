@@ -7,7 +7,8 @@ function Assert-True([bool]$condition, [string]$message) {
 
 foreach ($entry in @(
   @{ Path = 'en\index.html'; Language = 'en'; Label = 'English' },
-  @{ Path = 'tr\index.html'; Language = 'tr'; Label = 'Türkçe' }
+  @{ Path = 'tr\index.html'; Language = 'tr'; Label = 'Türkçe' },
+  @{ Path = 'az\index.html'; Language = 'az'; Label = 'Azərbaycan dili' }
 )) {
   $path = Join-Path $root $entry.Path
   Assert-True (Test-Path -LiteralPath $path) "missing $($entry.Path)"

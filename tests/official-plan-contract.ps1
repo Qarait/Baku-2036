@@ -33,6 +33,8 @@ foreach ($zone in $zones) {
   if ([string]::IsNullOrWhiteSpace([string]$plan.checkedAt)) { Fail "zone $($zone.id) is missing checkedAt" }
   if ([string]::IsNullOrWhiteSpace([string]$plan.en)) { Fail "zone $($zone.id) is missing English plan statement" }
   if ([string]::IsNullOrWhiteSpace([string]$plan.tr)) { Fail "zone $($zone.id) is missing Turkish plan statement" }
+  if ([string]::IsNullOrWhiteSpace([string]$plan.az)) { Fail "zone $($zone.id) is missing Azerbaijani plan statement" }
+  if ([string]::IsNullOrWhiteSpace([string]$plan.cautionAz)) { Fail "zone $($zone.id) is missing Azerbaijani caution" }
   if ([string]::IsNullOrWhiteSpace([string]$plan.cautionEn)) { Fail "zone $($zone.id) is missing English caution" }
   if ([string]::IsNullOrWhiteSpace([string]$plan.cautionTr)) { Fail "zone $($zone.id) is missing Turkish caution" }
 }

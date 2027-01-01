@@ -1,3 +1,4 @@
+import { localizedName } from './language.mjs';
 import { $, escapeHtml } from './format.mjs';
 import { budgetMatches, plannerBudgetValue } from './state.mjs';
 import { plannerEstimate } from './valuation.mjs';
@@ -11,7 +12,7 @@ export function createPlanner(state, format, { selectZone, setBudget, setProfile
     const estimate = plannerEstimate(zone, budget);
     if (estimate.status === 'missingRange') return marketRange(zone);
     if (estimate.status === 'missingEntry')
-      return state.lang === 'tr' ? 'Giriş tutarı bilinmiyor' : 'Entry cost unknown';
+      return format.tr().entryUnknown;
     if (estimate.status === 'belowEntry')
       return (labels.plannerBelowEntry || 'Below rough entry point') + ' (' + formatMoney(zone.mint) + ')';
     if (estimate.unit === 'sot') {
@@ -19,8 +20,8 @@ export function createPlanner(state, format, { selectZone, setBudget, setProfile
       // Round once so both displayed units describe exactly the same plot.
       const metres = Math.round(estimate.size * 100);
       return String(ui.plannerLandEstimate || 'Land only. Roughly __N__ sot (__M__ m²).')
-        .replace('__N__', (metres / 100).toLocaleString(state.lang))
-        .replace('__M__', metres.toLocaleString(state.lang));
+        .replace('__N__', format.formatNumber(metres / 100))
+        .replace('__M__', format.formatNumber(metres));
     }
     return String(labels.plannerAreaEstimate || 'About __N__ m² at the rough midpoint').replace('__N__', estimate.size);
   }
@@ -28,15 +29,11 @@ export function createPlanner(state, format, { selectZone, setBudget, setProfile
   function plannerListHtml(budget, candidateZones) {
     return candidateZones
       .map(zone => {
-        const name = state.lang === 'tr' ? zone.nameTr : zone.nameEn;
+        const name = localizedName(zone, state.lang);
         const reference = zone.med ? escapeHtml(marketRange(zone)) + '<br>' : '';
         const action = state.mapUnavailable
-          ? state.lang === 'tr'
-            ? 'Bölgeyi incele'
-            : 'View area'
-          : state.lang === 'tr'
-            ? 'Haritada göster'
-            : 'View on map';
+          ? format.tr().viewArea
+          : format.tr().viewMap;
         return (
           '<button type="button" class="zone-result" data-pick-zone="' +
           escapeHtml(zone.id) +
@@ -72,7 +69,7 @@ export function createPlanner(state, format, { selectZone, setBudget, setProfile
       group('plannerOutOfReach', title, outOfReach) +
       group(
         'plannerUnknown',
-        state.lang === 'tr' ? 'Bütçe karşılaştırması için veri yetersiz' : 'Insufficient data for a budget comparison',
+        format.tr().budgetUnknown,
         unknown
       )
     );
@@ -122,9 +119,7 @@ export function createPlanner(state, format, { selectZone, setBudget, setProfile
         )
         .join('') +
       '</select></label><p class="tool-note">' +
-      (state.lang === 'tr'
-        ? 'Profil seçimi önerilen bütçeyi ve sonuçları değiştirir. Listenize otomatik olarak bölge eklenmez.'
-        : 'Profiles suggest a budget and filter the results. Your shortlist changes only when you save an area.') +
+      format.tr().profileHelp +
       '</p><button type="button" id="saveProfileMatches" class="secondary-action" hidden></button><p class="tool-note">' +
       escapeHtml(ui.budNote || content.sections.planner.whatThisMeans) +
       '</p></div><div class="tool-card"><h3>' +
@@ -144,14 +139,9 @@ export function createPlanner(state, format, { selectZone, setBudget, setProfile
     button.hidden = !state.profile || !reachable.length;
     const saved = reachable.every(zone => state.shortlist[zone.id]);
     button.disabled = saved;
-    const turkish = state.lang === 'tr';
     button.textContent = saved
-      ? turkish
-        ? 'Bütçenize uygun bölgeler listenizde'
-        : 'All matches within budget saved'
-      : turkish
-        ? 'Bütçenize uygun bölgeleri kaydedin'
-        : 'Save matches within budget';
+      ? format.tr().matchesSaved
+      : format.tr().saveMatches;
   }
 
   function updatePlannerResults() {

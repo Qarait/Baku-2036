@@ -10,7 +10,7 @@ const dataFiles = [
 
 async function waitForMap(page) {
   await expect(page.locator('#v2Map canvas')).toBeVisible({ timeout: 30000 });
-  await expect(page.locator('#mapStatus')).toHaveText(/Click a location|Coğrafyayı/, { timeout: 30000 });
+  await expect(page.locator('#mapStatus')).toHaveText(/Click a location|Coğrafyayı|Məlumat almaq üçün/, { timeout: 30000 });
 }
 
 async function clickCenteredPin(page) {
@@ -1550,7 +1550,7 @@ test('mobile controls expose 44px touch targets', async ({ page }) => {
   await page.locator('#layersToggle').evaluate(element => element.click());
   await expect(page.locator('#layerMenu')).toHaveClass(/open/);
   const selectors = [
-    '.search-box', '.search-result', '#langEn', '#langTr', '.map-button:not(.layer-button):not(#layersToggle)', '#layersToggle',
+    '.search-box', '.search-result', '#langEn', '#langTr', '#langAz', '.map-button:not(.layer-button):not(#layersToggle)', '#layersToggle',
     '.layer-menu .layer-button', '#collapseDetails', '#closeDetails', '.drawer-action', '#clearSelection',
     '.show-me', '.primary-action', '.secondary-action', '.city-story-actions button', '.tour-close', '#timeYear', '.howto-video-link'
   ];
@@ -2858,4 +2858,93 @@ test('Khojasan passenger station and planned Y17 are distinct from the depot and
   await expect(station).toContainText('Həzi Aslanov');
   await page.locator('#yearSelect').selectOption('2030');
   await expect(station).toHaveText('Y17 · 0 m · senaryo 2030');
+});
+
+test('Azerbaijani switches the current area, map labels, scenario and search without losing the listing', async ({ page }) => {
+  await page.goto('./#z=whitecity&y=2032&lang=en&market=flat');
+  await waitForMap(page);
+  await page.locator('[data-tool=deal]').click();
+  await page.locator('#dealPrice').fill('90000');
+  await page.locator('#langAz').click({ timeout: 5000 });
+  await expect(page.locator('html')).toHaveAttribute('lang', 'az');
+  await expect(page.locator('#langAz')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#langEn')).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('#panelTitle')).toHaveText('Ağ Şəhər / Xətai');
+  await expect(page.locator('#zoneBrief')).toContainText('çıxarış');
+  await expect(page.locator('#zoneBrief .evidence-claim').first()).toContainText('Yaşıl xətt');
+  await expect(page.locator('#dealPrice')).toHaveValue('90000');
+  await expect(page.locator('#dealCheck')).toHaveText('Hesabla');
+  await expect(page).toHaveURL(/z=whitecity&y=2032&lang=az.*market=flat/);
+  await page.reload();
+  await waitForMap(page);
+  await expect(page.locator('#appTitle')).toContainText('Bakı');
+  await page.locator('#placeSearch').fill('Ag Seher');
+  await expect(page.getByRole('option').filter({hasText:'Ağ Şəhər / Xətai'}).first()).toBeVisible();
+  await page.locator('#placeSearch').fill('Hava limanı');
+  await expect(page.locator('#searchResults')).toContainText('Heydər Əliyev Beynəlxalq Hava Limanı');
+  await page.locator('#langTr').click();
+  await expect(page.locator('#panelTitle')).toHaveText('White City / Xətai');
+});
+
+test('Azerbaijani fixed page, guide and return link respect the language', async ({ page }) => {
+  await page.goto('./az/#z=bilgah&lang=tr');
+  await waitForMap(page);
+  await expect(page.locator('#languageLock')).toHaveText('Azərbaycan dili');
+  await expect(page.locator('html')).toHaveAttribute('lang','az');
+  await expect(page.locator('#panelTitle')).toContainText('Bilgəh');
+  await expect(page.locator('#howToVideoLink')).toHaveAttribute('href','how-to.html?lang=az');
+  await page.goto('./how-to.html?lang=az');
+  await expect(page.locator('#howToPageTitle')).toHaveText('Xəritədən necə istifadə etməli?');
+  const guide = page.locator('#howToVideo');
+  await expect.poll(() => guide.evaluate(video => video.currentSrc)).toContain('assets/how-to-use-az.webm');
+  await expect.poll(() => guide.evaluate(video => video.duration)).toBeGreaterThan(0);
+  await page.locator('#howToBack').click();
+  await waitForMap(page);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'az');
+});
+
+test('Azerbaijani uses local decimals, transport dates and a readable three-button header', async ({page}) => {
+  await page.setViewportSize({width: 320,height: 760});
+  await page.goto('./?lang=az#pin=49.85,40.47&event=beyukshor-pirshagi&y=2026');
+  await waitForMap(page);
+  await expect(page.locator('#panelIntro')).toContainText('7 noyabr 2024');
+  const title = await page.locator('#appTitle').boundingBox();
+  const group = await page.locator('.language-switch').boundingBox();
+  expect(title.x + title.width).toBeLessThanOrEqual(group.x);
+  await expect(page.locator('#centreMetric')).toHaveText(/\d+,\d km/);
+  await page.locator('[data-tool=planner]').click();
+  await page.locator('#profileSelect').selectOption('summer');
+  await expect(page.locator('#plannerResults')).toContainText('0,43 sot (43 m²)');
+  await expect(page.locator('#budgetOutput')).toHaveText(/60[.\s]000 \$/);
+  await expect(page.locator('#plannerResults')).not.toContainText('Land only');
+  await page.locator('#langEn').click();
+  await expect(page.locator('#panelIntro')).toContainText('7 November 2024');
+  await page.locator('#langAz').click();
+  await expect(page.locator('#panelIntro')).toContainText('7 noyabr 2024');
+});
+
+test('Azerbaijani accepts decimal commas in listings and savings even on English keyboards', async ({page}) => {
+  await page.goto('./#z=bilgah&lang=az');
+  await waitForMap(page);
+  await page.locator('[data-zone-star]').click();
+  await page.locator('[data-tool=shortlist]').click();
+  const amount = page.locator('[data-shortlist-amount]:visible').first();
+  await amount.pressSequentially('125,50');
+  await expect(page.locator('#shortlistTotal')).toHaveText('125,5 $');
+  await page.locator('[data-tool=deal]').click();
+  await page.locator('#dealUnit').selectOption('sot');
+  await page.locator('#dealArea').pressSequentially('0,4');
+  await page.locator('#dealPrice').fill('60.000,00');
+  await page.locator('#dealCheck').click();
+  await expect(page.locator('#dealResult')).toContainText('1.500 $ / m²');
+  await page.locator('#dealUnit').selectOption('m2');
+  await expect(page.locator('#dealArea')).toHaveValue('40');
+  await page.locator('#dealCosts > summary').click();
+  await page.locator('#dealYield').fill('5,5');
+  await page.locator('#dealCheck').click();
+  await expect(page.locator('#dealAnnualCash')).toHaveText('3.300 $');
+  await page.locator('#langEn').click();
+  await expect(page.locator('#dealPrice')).toHaveValue('60000');
+  await expect(page.locator('#dealYield')).toHaveValue('5.5');
+  await expect(page.locator('#dealAnnualCash')).toHaveText('$3,300');
 });

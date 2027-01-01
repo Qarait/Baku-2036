@@ -1,3 +1,4 @@
+import { localizedName } from './language.mjs';
 import { $, escapeHtml } from './format.mjs';
 import { citySimulationSnapshot } from './simulation.mjs';
 
@@ -60,7 +61,7 @@ export function createPlayback(state, format, { reducedMotion, selectZone, setYe
 
   function cityStoryProjectSummaryText(snapshot) {
     const checked = state.data.content.meta?.checked?.[state.lang]?.projectStatus;
-    const label = state.lang === 'tr' ? 'Proje durumu' : 'Project status';
+    const label = tr().projectStatusLabel;
     return (
       [label, checked].filter(Boolean).join(' · ') +
       ' — ' +
@@ -102,7 +103,7 @@ export function createPlayback(state, format, { reducedMotion, selectZone, setYe
     const last = state.cityStory.index === cityCheckpointYears().length - 1;
     const playback = last
       ? "<button type='button' class='secondary-action' id='cityStoryRestart'>" +
-        (state.lang === 'tr' ? 'Turu yeniden başlat' : 'Restart tour') +
+        tr().restartTour +
         '</button>'
       : "<button type='button' class='secondary-action' id='cityStoryPause' aria-pressed='" +
         String(!state.cityStory.paused) +
@@ -262,7 +263,7 @@ export function createPlayback(state, format, { reducedMotion, selectZone, setYe
     if (zone) selectZone(stopId, false);
     const overlay = $('tourOverlay');
     if (!overlay) return;
-    const name = zone ? (state.lang === 'tr' ? zone.nameTr : zone.nameEn) : '';
+    const name = zone ? localizedName(zone, state.lang) : '';
     const story = ui.tour?.[stopId] || '';
     const last = state.tourIndex >= state.tourStops.length - 1;
     overlay.innerHTML =
@@ -277,7 +278,7 @@ export function createPlayback(state, format, { reducedMotion, selectZone, setYe
       '</h2><p>' +
       escapeHtml(story) +
       '</p><button type="button" class="primary-action" data-tour-next>' +
-      escapeHtml(last ? ui.tourEnd || 'Explore the map' : state.lang === 'tr' ? 'Sonraki' : 'Next') +
+      escapeHtml(last ? ui.tourEnd || 'Explore the map' : tr().next) +
       '</button><button type="button" class="tour-close" data-tour-close>' +
       escapeHtml(ui.tourExit || 'Close tour') +
       '</button></div>';

@@ -1,3 +1,5 @@
+import { decimalText, localizeDecimals, readDecimal } from './decimal.mjs';
+import { localizedName } from './language.mjs';
 import { $, escapeHtml } from './format.mjs';
 import { scenarioGrowth } from './simulation.mjs';
 
@@ -18,11 +20,9 @@ export function createShortlist(state, format, { preferences, toggleShortlist })
       ? zone.scenarioFactors.filter(factor => factor.role === 'dependency')
       : [];
     return factors.length
-      ? factors.map(factor => (state.lang === 'tr' ? factor.tr || factor.en : factor.en)).join(' · ')
+      ? factors.map(factor => (factor[state.lang] || factor.en)).join(' · ')
       : labels.comparisonNoDependency ||
-          (state.lang === 'tr'
-            ? 'Kanıt defterinde adlandırılmış bağımlılık yok.'
-            : 'No named dependency in the evidence ledger.');
+          format.tr().dependencyUnknown;
   }
 
   function comparisonSensitivity(zone) {
@@ -32,7 +32,7 @@ export function createShortlist(state, format, { preferences, toggleShortlist })
     if (growth === null) return market + ' · ' + format.noGrowthLabel(zone);
     const current = formatScenarioPercent(growth);
     const output =
-      labels.scenarioOutput || (state.lang === 'tr' ? 'örnek büyüme duyarlılığı' : 'illustrative growth sensitivity');
+      labels.scenarioOutput || format.tr().sensitivity;
     return market + ' · ' + current + ' ' + output;
   }
 
@@ -44,32 +44,32 @@ export function createShortlist(state, format, { preferences, toggleShortlist })
       ['entry', labels.comparisonEntry || labels.currentPrice, marketRange(zone)],
       [
         'type',
-        labels.comparisonType || (state.lang === 'tr' ? 'Mülk türü' : 'Property type'),
+        labels.comparisonType || format.tr().propertyType,
         comparisonPropertyType(zone)
       ],
       [
         'opportunity',
-        labels.comparisonOpportunity || (state.lang === 'tr' ? 'Ana fırsat' : 'Main opportunity'),
+        labels.comparisonOpportunity || format.tr().opportunity,
         detail.thesis || detail.act || '—'
       ],
       [
         'risk',
-        labels.comparisonRisk || (state.lang === 'tr' ? 'Ana risk' : 'Main risk'),
+        labels.comparisonRisk || format.tr().mainRisk,
         detail.risk || zone.risk || '—'
       ],
       [
         'evidence',
-        labels.comparisonEvidence || (state.lang === 'tr' ? 'Kanıt durumu' : 'Evidence status'),
+        labels.comparisonEvidence || format.tr().evidenceStatusLabel,
         zoneEvidenceStrength(zone)
       ],
       [
         'dependency',
-        labels.comparisonDependency || (state.lang === 'tr' ? 'Kritik bağımlılık' : 'Critical dependency'),
+        labels.comparisonDependency || format.tr().criticalDependency,
         comparisonDependency(zone)
       ],
       [
         'sensitivity',
-        labels.comparisonSensitivity || (state.lang === 'tr' ? 'Senaryo duyarlılığı' : 'Scenario sensitivity'),
+        labels.comparisonSensitivity || format.tr().scenarioSensitivity,
         comparisonSensitivity(zone)
       ]
     ];
@@ -77,9 +77,9 @@ export function createShortlist(state, format, { preferences, toggleShortlist })
 
   function comparisonPlaceHtml(zone, mobile = false) {
     const content = atlasCopy();
-    const name = state.lang === 'tr' ? zone.nameTr : zone.nameEn;
+    const name = localizedName(zone, state.lang);
     const amount = Number(state.shortlistAmounts[zone.id]);
-    const remove = state.lang === 'tr' ? 'Kaldır' : 'Remove';
+    const remove = format.tr().remove;
     const label = (content.labels.amount || 'Amount') + ' (USD)';
     return (
       '<div class="' +
@@ -119,9 +119,7 @@ export function createShortlist(state, format, { preferences, toggleShortlist })
     if (!ids.length) {
       state.shortlistPage = 1;
       const help =
-        state.lang === 'tr'
-          ? 'Kısa listeniz boş. Bir bölge seçip “Kısa listeye ekle” düğmesine basın.'
-          : 'Your shortlist is empty. Select an area and choose “Add to shortlist”.';
+        format.tr().emptyList;
       body.innerHTML = '<div class="shortlist-empty" tabindex="-1">' + help + '</div>';
       return;
     }
@@ -132,9 +130,9 @@ export function createShortlist(state, format, { preferences, toggleShortlist })
     if (totalOnly && $('shortlistTotal')) {
       body.querySelectorAll('[data-shortlist-amount]').forEach(input => {
         const value = state.shortlistAmounts[input.dataset.shortlistAmount] ?? '';
-        if (input.value === String(value)) return;
-        if (input !== document.activeElement) input.value = value;
-        else if (input.validity.valid && (input.value === '' || input.valueAsNumber !== value)) {
+        if (input.value === decimalText(input, value)) return;
+        if (input !== document.activeElement) input.value = decimalText(input, value);
+        else if (readDecimal(input).valid && (input.value === '' || readDecimal(input).number !== value)) {
           // A tab can keep its focused input while another tab edits the same
           // amount. Preserve a live edit only until the user leaves the field.
           input.dataset.reconcile = 'true';
@@ -189,7 +187,7 @@ export function createShortlist(state, format, { preferences, toggleShortlist })
           '</h4><div class="comparison-values">' +
           comparisonZones
             .map(zone => {
-              const name = state.lang === 'tr' ? zone.nameTr : zone.nameEn;
+              const name = localizedName(zone, state.lang);
               const value = comparisonFields(zone).find(item => item[0] === field.key)?.[2] || '—';
               return (
                 '<div class="comparison-value" data-zone-id="' +
@@ -205,8 +203,7 @@ export function createShortlist(state, format, { preferences, toggleShortlist })
           '</div></section>'
       )
       .join('');
-    const turkish = state.lang === 'tr';
-    const count = ids.length + (turkish ? ' yer' : ids.length === 1 ? ' place' : ' places');
+    const count = ids.length + (ids.length === 1 ? format.tr().onePlace : format.tr().manyPlaces);
     const summary =
       '<p class="shortlist-summary"><span>' +
       escapeHtml(content.labels.saved) +
@@ -224,10 +221,10 @@ export function createShortlist(state, format, { preferences, toggleShortlist })
           '<button type="button" class="secondary-action" data-shortlist-page="-1" aria-controls="shortlistComparison" aria-describedby="shortlistPageInfo"' +
           (start ? '' : ' disabled') +
           '>' +
-          (turkish ? 'Önceki' : 'Previous') +
+          format.tr().previous +
           '</button>' +
           '<span id="shortlistPageInfo">' +
-          (turkish ? 'Sayfa ' : 'Page ') +
+          format.tr().page +
           state.shortlistPage +
           ' / ' +
           pageCount +
@@ -235,7 +232,7 @@ export function createShortlist(state, format, { preferences, toggleShortlist })
           '<button type="button" class="secondary-action" data-shortlist-page="1" aria-controls="shortlistComparison" aria-describedby="shortlistPageInfo"' +
           (state.shortlistPage === pageCount ? ' disabled' : '') +
           '>' +
-          (turkish ? 'Sonraki' : 'Next') +
+          format.tr().next +
           '</button></div>'
         : '';
     body.innerHTML =
@@ -258,6 +255,7 @@ export function createShortlist(state, format, { preferences, toggleShortlist })
       '<div class="tool-note">' +
       escapeHtml(content.labels.noAdvice || 'Not financial advice') +
       '</div></div>';
+    localizeDecimals(body, state.lang);
   }
 
   function reconcileAmount(input) {
@@ -265,14 +263,12 @@ export function createShortlist(state, format, { preferences, toggleShortlist })
     delete input.dataset.reconcile;
     const id = input.dataset.shortlistAmount;
     const value = state.shortlistAmounts[id] ?? '';
-    if (input.value === String(value)) return;
-    input.value = value;
+    if (input.value === decimalText(input, value)) return;
+    input.value = decimalText(input, value);
     const notice = $('shortlistUpdate');
     const zone = state.zones.find(item => item.id === id);
     notice.textContent =
-      state.lang === 'tr'
-        ? zone.nameTr + ' için diğer sekmede kaydedilen son tutar gösteriliyor.'
-        : 'Showing the latest amount saved in another tab for ' + zone.nameEn + '.';
+      format.tr().savedInTab.replace('__PLACE__', localizedName(zone, state.lang));
     notice.hidden = false;
   }
 
@@ -282,17 +278,19 @@ export function createShortlist(state, format, { preferences, toggleShortlist })
     shortlist?.addEventListener('input', async event => {
       const input = event.target;
       const zoneId = input.dataset.shortlistAmount;
-      if (!zoneId || !input.validity.valid) return;
+      if (!zoneId) return;
+      const parsed = readDecimal(input);
+      if (!parsed.valid) return;
       delete input.dataset.reconcile;
       $('shortlistUpdate').hidden = true;
-      const value = input.value === '' ? null : input.valueAsNumber;
+      const value = parsed.value === '' ? null : parsed.number;
       state.shortlistAmounts = await preferences.saveAmounts({ [zoneId]: value });
       renderShortlist(true);
     });
     shortlist?.addEventListener('change', event => {
       const input = event.target;
       const zoneId = input.dataset.shortlistAmount;
-      if (zoneId && !input.validity.valid) input.value = state.shortlistAmounts[zoneId] ?? '';
+      if (zoneId && !readDecimal(input).valid) input.value = decimalText(input, state.shortlistAmounts[zoneId] ?? '');
     });
     shortlist?.addEventListener('click', async event => {
       const button = event.target.closest('button');

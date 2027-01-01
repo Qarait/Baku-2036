@@ -238,10 +238,10 @@ export function validatePlacesData(places) {
 export async function loadData(fetcher = fetch) {
   const paths = [
     'data/admin-absheron-5dp.geojson',
-    'data/metro.json?rev=passenger-stops-2',
-    'data/places.json?rev=settlement-2',
-    'data/zones.json?rev=projects-3',
-    'data/content.json?rev=events-3'
+    'data/metro.json?rev=azerbaijani-1',
+    'data/places.json?rev=azerbaijani-1',
+    'data/zones.json?rev=azerbaijani-1',
+    'data/content.json?rev=azerbaijani-1'
   ];
   const [admin, metro, places, rawZones, content] = await Promise.all(
     paths.map(async path => {

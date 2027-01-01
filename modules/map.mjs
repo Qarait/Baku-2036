@@ -1,3 +1,4 @@
+import { copy, localizedName } from './language.mjs';
 import {
   NEARBY_ZONE_KM,
   adminLabelFeatures,
@@ -333,7 +334,7 @@ export function buildZoneLayers(state) {
   const heat = [];
   state.zones.forEach((zone, index) => {
     const growth = projections[index];
-    const label = state.lang === 'tr' ? zone.nameTr : zone.nameEn;
+    const label = localizedName(zone, state.lang);
     investments.push(
       pointFeature(zone.coords, {
         id: zone.id,
@@ -409,7 +410,7 @@ export function createMapRenderer(state, display, { onLoaded, onFailure, onClick
     return metroStations(state.metroNetwork.stations).map(station =>
       pointFeature(station.coords, {
         id: station.id,
-        label: state.lang === 'tr' ? station.nameTr : station.nameEn,
+        label: localizedName(station, state.lang),
         line: isImportedMetroRecord(station) ? 'unclassified' : station.line,
         color: isImportedMetroRecord(station) ? '#64748b' : station.color,
         source: station.source,
@@ -438,7 +439,7 @@ export function createMapRenderer(state, display, { onLoaded, onFailure, onClick
     instance.setLayoutProperty(
       'admin-label',
       'text-field',
-      state.lang === 'tr' ? ['coalesce', ['get', 'nameAz'], ['get', 'nameEn']] : ['get', 'nameEn']
+      state.lang === 'en' ? ['get', 'nameEn'] : ['coalesce', ['get', 'nameAz'], ['get', 'nameEn']]
     );
     visibility('investment-zones', state.investments);
     visibility('investment-labels', state.investments);
@@ -477,11 +478,11 @@ export function createMapRenderer(state, display, { onLoaded, onFailure, onClick
     if (!active && gestures.isEnabled()) gestures.disable();
     // MapLibre constructs the help overlay each time cooperative gestures are enabled.
     const help = $('v2Map').querySelector('.maplibregl-mobile-message');
-    if (help)
-      help.textContent =
-        state.lang === 'tr'
-          ? 'Haritayı hareket ettirmek için iki parmağınızı kullanın'
-          : 'Use two fingers to move the map';
+    if (help) help.textContent = copy[state.lang].mapGesture;
+    const desktopHelp = $('v2Map').querySelector('.maplibregl-desktop-message');
+    if (desktopHelp) desktopHelp.textContent = copy[state.lang].desktopGesture;
+    const canvas = $('v2Map').querySelector('canvas');
+    if (canvas) canvas.setAttribute('aria-label', copy[state.lang].mapLabel);
   }
 
   function syncMapPadding(map) {

@@ -1,3 +1,4 @@
+import { isLanguage } from './modules/language.mjs';
 import { createState, resolveLocation } from './modules/state.mjs';
 import { loadData } from './modules/validation.mjs';
 import { createPreferences, readHash, viewHash } from './modules/preferences.mjs';
@@ -15,7 +16,14 @@ import { createInterface } from './modules/interface.mjs';
 import { readDisplay } from './modules/display.mjs';
 
 const fixedLanguage = window.__BakuFixedLanguage;
-const state = createState(location.hash, fixedLanguage);
+// Fixed editions take precedence over the map link, then any guide return query.
+function initialHash() {
+  const hash = new URLSearchParams(location.hash.slice(1));
+  const queryLanguage = new URLSearchParams(location.search).get('lang');
+  if (!hash.has('lang') && isLanguage(queryLanguage)) hash.set('lang', queryLanguage);
+  return hash.toString();
+}
+const state = createState(initialHash(), fixedLanguage);
 const preferences = createPreferences();
 const display = readDisplay(query => window.matchMedia(query));
 
@@ -97,7 +105,7 @@ function selectPlace(place) {
 
 function setLanguage(lang) {
   lang = fixedLanguage || lang;
-  if (lang !== 'en' && lang !== 'tr') return;
+  if (!isLanguage(lang)) return;
   state.lang = lang;
   map.syncMapGestures();
   ui.renderLanguage();
@@ -234,7 +242,7 @@ window.addEventListener('hashchange', () => {
   ui.stopTimeMachine();
   if (state.cityStory.active) ui.finishCityStory();
   if (state.tourReturnFocusId) ui.finishTour();
-  Object.assign(state, readHash(location.hash, fixedLanguage));
+  Object.assign(state, readHash(initialHash(), fixedLanguage));
   state.selected = null;
   state.scenarioAnimation = null;
   state.ready = false;
@@ -255,7 +263,7 @@ async function boot() {
   // A later tile failure can occur long after the initial link was consumed.
   // Resolve the current URL against the new data instead of retaining stale objects.
   if (attempt > 1) {
-    Object.assign(state, readHash(location.hash, fixedLanguage));
+    Object.assign(state, readHash(initialHash(), fixedLanguage));
     state.selected = null;
   }
   state.data = null;
