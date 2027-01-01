@@ -210,3 +210,36 @@ test('Azerbaijani mobile controls fit and calculate land prices in sot', async (
   await expect(page.locator('#dealReset')).toHaveText('Yeni elan');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 });
+
+test('WebKit keeps Turkish decimal keystrokes and consistent sot verdicts on mobile', async ({ page }) => {
+  await page.goto('./tr/#z=bilgah');
+  await waitForMap(page);
+  await page.locator('[data-tool=deal]').click();
+  await page.locator('#dealUnit').selectOption('sot');
+  await page.locator('#dealArea').pressSequentially('0,4');
+  await page.locator('#dealPrice').fill('60000');
+  await page.locator('#dealCheck').click();
+  await expect(page.locator('#dealResult')).toContainText('$1.500 / m²');
+  await page.locator('#dealArea').fill('2,3');
+  await page.locator('#dealPrice').fill('414000');
+  await page.locator('#dealCheck').click();
+  await expect(page.locator('#dealNetProfit')).toHaveText('$155.250');
+  await page.locator('#dealUnit').selectOption('m2');
+  await expect(page.locator('#dealArea')).toHaveValue('230');
+  await page.locator('#dealCheck').click();
+  await expect(page.locator('#dealNetProfit')).toHaveText('$155.250');
+});
+
+test('WebKit can find a metro station on an Azerbaijani phone and reopen its link', async ({ page }) => {
+  await page.goto('./az/');
+  await waitForMap(page);
+  await page.locator('#placeSearch').fill('İçərişəhər');
+  const station = page.locator('#searchResults [role=option]').first();
+  await expect(station).toContainText('Metro stansiyası');
+  await station.click();
+  await expect(page.locator('#stationMetric')).toHaveText('İçərişəhər · 0 m');
+  await page.reload();
+  await waitForMap(page);
+  await expect(page.locator('#panelTitle')).toHaveText('İçərişəhər');
+  await expect(page.locator('#stationMetric')).toHaveText('İçərişəhər · 0 m');
+});

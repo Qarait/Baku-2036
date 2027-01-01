@@ -4,6 +4,13 @@ import { $, escapeHtml } from './format.mjs';
 import { DEAL_COST_FIELDS, compareSample, evaluateDeal } from './valuation.mjs';
 import { scenarioGrowth } from './simulation.mjs';
 
+// Shift the decimal point before converting back to a number. In particular,
+// 2.3 sot must give the same 230 m² for a quote, an example and a unit switch.
+function convertLandArea(value, targetUnit) {
+  const [digits, exponent = '0'] = String(value).split('e');
+  return Number(digits + 'e' + (Number(exponent) + (targetUnit === 'sot' ? -2 : 2)));
+}
+
 export function createDealChecker(state, format) {
   const {
     atlasCopy,
@@ -24,14 +31,14 @@ export function createDealChecker(state, format) {
   function squareMetres() {
     const field = readDecimal($('dealArea'));
     if (!field.valid) return NaN;
-    return field.number * (dealDraft.unit === 'sot' ? 100 : 1);
+    return dealDraft.unit === 'sot' ? convertLandArea(field.number, 'm2') : field.number;
   }
 
   function convertArea(unit) {
     if (unit === dealDraft.unit) return;
     if (dealDraft.area) {
-      const converted = Number(dealDraft.area) * (unit === 'sot' ? 0.01 : 100);
-      dealDraft.area = Number.isFinite(converted) ? String(Number(converted.toPrecision(15))) : '';
+      const converted = convertLandArea(dealDraft.area, unit);
+      dealDraft.area = Number.isFinite(converted) ? String(converted) : '';
     }
     dealDraft.unit = unit;
   }
@@ -45,11 +52,23 @@ export function createDealChecker(state, format) {
     $('dealUnit').value = dealDraft.unit;
     area.min = sot ? '0.01' : '1';
     area.value = decimalText(area, dealDraft.area);
-    area.placeholder = sot ? (state.lang === 'az' ? '0,4' : '0.4') : labels.sizeExample || '70';
+    area.placeholder = sot ? decimalText(area, 0.4) : labels.sizeExample || '70';
     $('dealSizeLabel').textContent = sot ? format.tr().sizeSot : labels.size || ui.dArea || 'Size (m²)';
     $('dealAreaHint').hidden = !land;
     if (land) area.setAttribute('aria-describedby', 'dealAreaHint');
     else area.removeAttribute('aria-describedby');
+    updateAreaHint();
+  }
+
+  function updateAreaHint() {
+    const hint = $('dealAreaHint');
+    if (hint.hidden) return;
+    const metres = squareMetres();
+    const equivalent = dealDraft.unit === 'sot' && Number.isFinite(metres) && metres >= 1
+      ? decimalText($('dealArea'), readDecimal($('dealArea')).number) + ' sot = ' +
+        format.formatNumber(metres, { maximumFractionDigits: 10 }) + ' m²'
+      : '1 sot = 100 m²';
+    hint.textContent = format.tr().landOnly + ' · ' + equivalent;
   }
 
   function selectDealZone(zoneId) {
@@ -62,18 +81,37 @@ export function createDealChecker(state, format) {
     dealDraft.checked = false;
   }
 
-  function updateCostSummary() {
+  function warnAboutCost(key, focus = false) {
+    $('dealCosts').open = true;
+    $('dealResult').innerHTML = '<p class="inline-warning" id="costWarning">' +
+      escapeHtml(format.tr().invalidCosts) + '</p>';
+    if (focus) $('deal' + key).focus();
+  }
+
+  function updateCostSummary(restore = false) {
     const active = [];
+    let invalidKey;
     for (const { key, max } of DEAL_COST_FIELDS) {
       const input = $('deal' + key);
-      const parsed = readDecimal(input);
-      if (!parsed.valid || !parsed.number) continue;
+      const parsed = dealDraft.costs[key];
+      const invalid = parsed?.valid === false;
+      if (restore) input.value = invalid ? parsed.raw : decimalText(input, parsed?.value ?? '0');
+      input.setAttribute('aria-invalid', String(invalid));
+      if (invalid) {
+        invalidKey ??= key;
+        input.setAttribute('aria-describedby', 'dealResult');
+        continue;
+      }
+      input.removeAttribute('aria-describedby');
+      if (!parsed?.number) continue;
       const name = input.labels[0].textContent.replace(/ \(.+\)$/, '');
       const amount = max ? decimalText(input, parsed.value) + '%' : formatUnitPrice(parsed.number);
       active.push(name + ' ' + amount);
     }
     $('dealCostSummary').textContent = active.join(' · ');
     $('dealCostSummary').hidden = !active.length;
+    if (invalidKey && (restore || $('costWarning'))) warnAboutCost(invalidKey);
+    else if (!invalidKey) $('costWarning')?.remove();
   }
 
   function renderDealCosts() {
@@ -98,11 +136,9 @@ export function createDealChecker(state, format) {
         key +
         '" data-cost="' +
         key +
-        '" type="number" inputmode="decimal" step="any" min="0"' +
+        '" type="text" lang="' + state.lang + '" inputmode="decimal" step="any" min="0"' +
         (max ? ' max="' + max + '"' : '') +
-        ' value="' +
-        escapeHtml(dealDraft.costs[key] ?? '0') +
-        '"></label>'
+        '></label>'
     ).join('');
     return (
       '<details id="dealCosts"' +
@@ -358,8 +394,7 @@ export function createDealChecker(state, format) {
       '<div id="dealUnitGroup" hidden><label>' + format.tr().areaUnit +
       '<select id="dealUnit"><option value="m2">m²</option><option value="sot">sot</option></select>' +
       '</label></div></div>' +
-      '<p id="dealAreaHint" hidden>' + format.tr().landOnly +
-      ' · 1 sot = 100 m²</p><p id="dealSizeNotice" role="status" hidden></p>' +
+      '<p id="dealAreaHint" hidden></p><p id="dealSizeNotice" role="status" hidden></p>' +
       '<label>' +
       format.tr().independentValue +
       '<input id="dealValue" type="number" min="0.01" step="any" inputmode="decimal" aria-describedby="dealValueHint" value="' +
@@ -385,7 +420,9 @@ export function createDealChecker(state, format) {
 
   function editDeal(event) {
     const key = event.target.dataset.cost;
-    if (key) dealDraft.costs[key] = readDecimal(event.target).value;
+    // Keep malformed text separate from a deliberately empty cost. Only an
+    // edit can validate it again, even if the next locale would accept it.
+    if (key) dealDraft.costs[key] = { ...readDecimal(event.target), raw: event.target.value };
     const notice = $('dealSizeNotice');
     if (event.target.id === 'dealArea' && dealDraft.value && dealDraft.area &&
         Number(dealDraft.area) !== readDecimal(event.target).number) {
@@ -402,17 +439,14 @@ export function createDealChecker(state, format) {
       selectDealZone($('dealZone').value);
       syncAreaFields();
       $('dealValue').value = dealDraft.value;
-      for (const field of DEAL_COST_FIELDS) {
-        const input = $('deal' + field.key);
-        input.value = decimalText(input, dealDraft.costs[field.key] ?? '0');
-      }
     }
-    if (key || event.target.id === 'dealZone') updateCostSummary();
+    if (event.target.id === 'dealArea') updateAreaHint();
     dealDraft.price = readDecimal($('dealPrice')).value;
     dealDraft.area = readDecimal($('dealArea')).value;
     dealDraft.value = readDecimal($('dealValue')).value;
     dealDraft.checked = false;
-    $('dealResult').textContent = '';
+    if (!$('costWarning') || event.target.id === 'dealZone') $('dealResult').textContent = '';
+    if (key || event.target.id === 'dealZone') updateCostSummary(event.target.id === 'dealZone');
     if (event.target.id === 'dealZone') renderDealReferences();
     else updateSampleSummary();
   }
@@ -427,14 +461,14 @@ export function createDealChecker(state, format) {
     if (zone && readDecimal($('dealArea')).belowMinimum) {
       const message = format.tr().minArea;
       output.innerHTML = '<p class="inline-warning">' + message +
-        (zone.kind === 'land' ? (state.lang === 'az' ? ' 1 m² = 0,01 sot.' : ' 1 m² = 0.01 sot.') : '') + '</p>';
+        (zone.kind === 'land' ? ' 1 m² = ' + decimalText($('dealArea'), 0.01) + ' sot.' : '') + '</p>';
       $('dealArea').focus();
       return;
     }
     const costs = {};
     for (const { key } of DEAL_COST_FIELDS) {
-      const field = readDecimal($('deal' + key));
-      costs[key] = field.valid ? Number(field.value) : NaN;
+      const field = dealDraft.costs[key];
+      costs[key] = field?.valid === false ? NaN : Number(field?.value ?? 0);
     }
     const growth = zone ? scenarioGrowth(zone, state.scenarios) : null;
     const field = $('dealValue');
@@ -454,11 +488,7 @@ export function createDealChecker(state, format) {
       return;
     }
     if (result.error === 'cost') {
-      $('dealCosts').open = true;
-      $('deal' + result.field).focus();
-      const warning =
-        format.tr().invalidCosts;
-      output.innerHTML = '<p class="inline-warning">' + warning + '</p>';
+      warnAboutCost(result.field, true);
       return;
     }
     if (result.error === 'overflow') {
@@ -526,7 +556,7 @@ export function createDealChecker(state, format) {
     $('dealValue')?.addEventListener('input', editDeal);
     $('dealCosts')?.addEventListener('input', editDeal);
     $('dealCheck')?.addEventListener('click', checkDeal);
-    updateCostSummary();
+    updateCostSummary(true);
     renderDealReferences();
     if (dealDraft.checked) checkDeal();
   }

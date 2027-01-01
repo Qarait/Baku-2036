@@ -2,6 +2,7 @@ import { readHash } from './preferences.mjs';
 import {
   distanceKm,
   findAdministrativeProperties,
+  metroStations,
   nearestStation,
   nearestZone,
   NEARBY_ZONE_KM
@@ -25,6 +26,14 @@ export function createState(hash, fixedLanguage) {
     },
     get metroNetwork() {
       return scenarioMetro(this.data?.metro, this.scenarios.infra);
+    },
+    get places() {
+      // Search and shared links must use the same passenger stops as the map.
+      // Prefix IDs so that station and gazetteer records stay distinct.
+      const stops = metroStations(this.metroNetwork?.stations).map(station => ({
+        ...station, id: 'metro-' + station.id, type: 'metro-station'
+      }));
+      return [...(this.data?.places ?? []), ...stops];
     },
     get selectedZone() {
       return this.selected?.zone?.zone ?? null;

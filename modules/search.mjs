@@ -38,6 +38,7 @@ export function createSearch(state, format, { selectZone, selectPlace, revealSel
   const searchName = place => localizedName(place, state.lang);
 
   function searchType(place) {
+    if (place.type === 'metro-station') return format.stationLabel(place);
     const names = placeTypes[place.type] || ['Place', 'Yer', 'Yer'];
     return names[languageIndex(state.lang)];
   }
@@ -58,7 +59,7 @@ export function createSearch(state, format, { selectZone, selectPlace, revealSel
     if (!needle || !state.ready) return [];
     // An atlas anchor and the zone at its exact coordinates are one result.
     // Retain the anchor's place link and leave nearby settlements independent.
-    const places = [...state.data.places];
+    const places = state.places;
     for (const { id, coords, nameEn, nameTr, nameAz } of state.zones) {
       const index = places.findIndex(
         place => place.type === 'investment-zone' && place.coords[0] === coords[0] && place.coords[1] === coords[1]
@@ -73,6 +74,11 @@ export function createSearch(state, format, { selectZone, selectPlace, revealSel
       const names = [place.nameEn, place.nameTr, place.nameAz];
       if (place.zoneId) names.push(place.zoneId, ...(searchAliases[place.zoneId] || []));
       if (place.anchor) names.push(place.anchor.nameEn, place.anchor.nameTr, place.anchor.nameAz);
+      if (place.type === 'metro-station') {
+        const name = place.nameAz || place.nameEn;
+        names.push('metro ' + name, name + ' metro');
+        if (name === 'İçərişəhər') names.push('Icherisheher', 'Icheri Sheher');
+      }
       const keys = names.map(searchKey);
       let score = -1;
       if (keys.includes(needle)) score = 0;
@@ -86,6 +92,7 @@ export function createSearch(state, format, { selectZone, selectPlace, revealSel
         (a, b) =>
           a.score - b.score ||
           Number(!!b.place.zoneId) - Number(!!a.place.zoneId) ||
+          Number(b.place.type === 'metro-station') - Number(a.place.type === 'metro-station') ||
           searchName(a.place).localeCompare(searchName(b.place), state.lang)
       )
       .slice(0, 8)

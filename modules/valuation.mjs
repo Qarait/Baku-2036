@@ -100,7 +100,14 @@ export function evaluateDeal({ price, area, growth, range, costs = {}, startingV
   }
   const perM2 = price / area;
   let verdict = null;
-  if (range) verdict = perM2 < range[0] ? 'below' : perM2 > range[1] ? 'above' : 'within';
+  if (range) {
+    // A decimal area can put an exact endpoint one floating-point step
+    // outside the range. Allow only that noise, never round to display cents.
+    const [low, high] = range;
+    const below = low - perM2 > low * Number.EPSILON;
+    const above = perM2 - high > high * Number.EPSILON;
+    verdict = below ? 'below' : above ? 'above' : 'within';
+  }
   // An above-range offer alone cannot justify the same premium at resale.
   const needsValue = growth !== null && verdict === 'above' && startingValue === null;
   const flows = dealCashFlows(price, needsValue ? null : growth, amounts, startingValue ?? price);

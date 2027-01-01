@@ -152,6 +152,16 @@ function setScenario(key, value) {
   state.scenarios = next;
   if (key === 'infra') {
     if (state.selected) {
+      if (state.selected.place?.type === 'metro-station') {
+        // Reschedule the selected station too. When cancelled, keep its
+        // location as a pin without implying the station is still planned.
+        const place = state.places.find(item => item.id === state.selected.place.id);
+        if (place) state.selected.place = place;
+        else {
+          state.selected = resolveLocation(state, state.selected.coords);
+          ui.resetDrawer();
+        }
+      }
       state.selected.station = nearestStation(state.selected.coords, state.metroNetwork.stations, state.year);
       const event = state.events.find(item => item.id === state.selected.event?.id);
       state.selected.event = event ? cityEventProperties(event, state.year, state.lang) : null;
@@ -214,7 +224,7 @@ function setProfile(value) {
 // only after both are ready, and only once per successful load.
 async function activateMap() {
   if ((!map.loaded && !state.mapUnavailable) || !state.data || state.ready) return;
-  const place = state.data.places.find(item => item.id === state.hashPlace);
+  const place = state.hashPlace && state.places.find(item => item.id === state.hashPlace);
   const point = state.hashPoint;
   const eventId = state.hashEvent;
   const zone = state.zones.find(item => item.id === state.hashZone);

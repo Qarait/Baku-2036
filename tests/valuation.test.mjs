@@ -172,3 +172,15 @@ test('the minimum area applies to both the listing and the comparison sample', (
   assert.equal(compareSample({ ...sample, area: 0.4 }).differencePct, null);
   assert.equal(evaluateDeal({ price: 60000, area: 1, growth: 0 }).perM2, 60000);
 });
+
+test('a fractional area at either price boundary stays inside without masking a one-cent difference', () => {
+  // Independent checks for 80.07 × 1800 and 80.01 × 1000.
+  for (const [area, price, verdict] of [
+    [80.07, 144126, 'within'], [80.07, 144126.01, 'above'], [80.07, 144125.99, 'within'],
+    [80.01, 80010, 'within'], [80.01, 80009.99, 'below'], [80.01, 80010.01, 'within']
+  ]) {
+    const deal = evaluateDeal({ area, price, range: [1000, 1800], growth: 37.5 });
+    assert.equal(deal.verdict, verdict, String(price));
+    assert.equal(deal.needsValue, verdict === 'above');
+  }
+});

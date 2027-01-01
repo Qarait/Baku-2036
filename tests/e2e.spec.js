@@ -2015,7 +2015,8 @@ test('search handles dismissal, empty matches, and Turkish and Azerbaijani place
   await input.click();
   await input.fill('NƏRİMANOV');
   await expect(list).toHaveAttribute('aria-label', 'Arama sonuçları');
-  await expect(list.getByRole('option')).toContainText('Nərimanov');
+  await expect(list.getByRole('option').first()).toContainText('Nərimanov');
+  await expect(list.getByRole('option').nth(1)).toContainText('Metro istasyonu');
   await expect(list).toContainText('Yatırım noktası');
   const searchBox = await input.boundingBox();
   const resultsBox = await list.boundingBox();
@@ -2036,7 +2037,7 @@ test('search handles dismissal, empty matches, and Turkish and Azerbaijani place
   await page.locator('#appTitle').click();
   await expect(list).toBeHidden();
   await input.fill('nerimanov');
-  await list.getByRole('option').click();
+  await list.getByRole('option').filter({ hasText: 'Yatırım noktası' }).click();
   await expect(page.locator('#v2ZoneDrawer')).toHaveAttribute('data-zone-id', 'narimanov');
   await expect(page.locator('#panelTitle')).toHaveText('Nərimanov');
   await expect(page).toHaveURL(/#z=narimanov&y=2030&lang=tr/);
@@ -2060,7 +2061,8 @@ test('a query entered while loading is refreshed and all atlas areas are searcha
   await waitForMap(page);
   await expect(page.locator('#panelTitle')).toHaveText('Cheyildagh');
   await expect(input).toHaveValue('Xetai');
-  await expect(page.locator('#searchResults').getByRole('option')).toContainText('White City');
+  await expect(page.locator('#searchResults').getByRole('option').first()).toContainText('White City');
+  await expect(page.locator('#searchResults').getByRole('option').nth(1)).toContainText('Metro station');
   await input.press('Enter');
   await expect(page).toHaveURL(/#place=white-city&/);
   await expect(page.locator('#v2ZoneDrawer')).toHaveAttribute('data-zone-id', 'whitecity');
@@ -2334,18 +2336,19 @@ test('shortlist changes from two open tabs preserve saved places, amounts and re
     await tab.locator('[data-tool="shortlist"]').click();
   }
   const amount = (tab, id) => tab.locator('.comparison-desktop [data-shortlist-amount="' + id + '"]');
-  await Promise.all([amount(page, 'whitecity').fill('321.25'), amount(other, 'yasamal').fill('500')]);
-  await expect(amount(page, 'yasamal')).toHaveValue('500');
-  await expect(amount(other, 'whitecity')).toHaveValue('321.25');
-  await expect(page.locator('#shortlistTotal')).toHaveText('$821.25');
+  await Promise.all([amount(page, 'whitecity').fill('321.25'), amount(other, 'yasamal').fill('500,12')]);
+  await expect(amount(page, 'yasamal')).toHaveValue('500.12');
+  await expect(amount(other, 'whitecity')).toHaveValue('321,25');
+  await expect(page.locator('#shortlistTotal')).toHaveText('$821.37');
+  await expect(other.locator('#shortlistTotal')).toHaveText('$821,37');
   await page.reload();
   await waitForMap(page);
   await expect(page.locator('#savedCount')).toHaveText('2');
-  await expect(page.locator('#shortlistTotal')).toHaveText('$821.25');
+  await expect(page.locator('#shortlistTotal')).toHaveText('$821.37');
   await other.locator('.comparison-desktop [data-shortlist-remove="whitecity"]').click();
   await expect(page.locator('[data-zone-star="whitecity"]')).toHaveAttribute('aria-pressed', 'false');
   await expect(page.locator('#savedCount')).toHaveText('1');
-  await expect(page.locator('#shortlistTotal')).toHaveText('$500');
+  await expect(page.locator('#shortlistTotal')).toHaveText('$500.12');
   await other.close();
 });
 
@@ -2947,4 +2950,158 @@ test('Azerbaijani accepts decimal commas in listings and savings even on English
   await expect(page.locator('#dealPrice')).toHaveValue('60000');
   await expect(page.locator('#dealYield')).toHaveValue('5.5');
   await expect(page.locator('#dealAnnualCash')).toHaveText('$3,300');
+});
+
+test('Bilgəh range endpoints keep the same verdict and resale eligibility in sot and m²', async ({ page }) => {
+  await page.goto('./az/#z=bilgah');
+  await waitForMap(page);
+  await page.locator('[data-tool=deal]').click();
+  const unit = page.locator('#dealUnit');
+  await unit.selectOption('sot');
+  await page.locator('#dealArea').fill('2,3');
+  for (const [amount, verdict, blocked] of [
+    ['414000', 'aralıqdadır', false], ['413999,99', 'aralıqdadır', false],
+    ['414000,01', 'yuxarı həddini aşır', true], ['230000', 'aralıqdadır', false],
+    ['229999,99', 'aşağı həddindən azdır', false]
+  ]) {
+    await page.locator('#dealPrice').fill(amount);
+    await page.locator('#dealCheck').click();
+    const result = page.locator('#dealResult');
+    await expect(result).toContainText(verdict);
+    await expect(page.locator('#dealNetProfit')).toHaveCount(blocked ? 0 : 1);
+    const landResult = await result.innerText();
+    await unit.selectOption('m2');
+    await expect(page.locator('#dealArea')).toHaveValue('230');
+    await page.locator('#dealCheck').click();
+    await expect(result).toHaveText(landResult, { useInnerText: true });
+    await unit.selectOption('sot');
+    await expect(page.locator('#dealArea')).toHaveValue('2,3');
+  }
+});
+
+test('Turkish decimal commas work for sot, cash flow, examples and saved amounts', async ({ page }) => {
+  await page.goto('./#lang=tr&z=bilgah');
+  await waitForMap(page);
+  await page.locator('[data-zone-star]').click();
+  await page.locator('[data-tool=deal]').click();
+  await page.locator('#dealUnit').selectOption('sot');
+  await page.locator('#dealPrice').fill('60000');
+  await page.locator('#dealArea').pressSequentially('0,4');
+  await page.locator('#dealCheck').click();
+  await expect(page.locator('#dealResult')).toContainText('$1.500 / m²');
+  await expect(page.locator('#dealAreaHint')).toContainText('40 m²');
+  await page.locator('#dealPrice').fill('60.000,00');
+  await page.locator('#dealCosts summary').click();
+  await page.locator('#dealYield').fill('5,5');
+  await page.locator('#dealCheck').click();
+  await expect(page.locator('#dealAnnualCash')).toHaveText('$3.300');
+  await page.locator('#sampleMonth').fill('2025-12');
+  for (const [i, amount] of ['1450', '1.500,50', '1600'].entries()) {
+    await page.locator('[data-unit-price]').nth(i).fill(amount);
+  }
+  await expect(page.locator('#sampleSummary')).toContainText('$1.500,5');
+  await page.locator('#langEn').click();
+  await expect(page.locator('#dealPrice')).toHaveValue('60000');
+  await expect(page.locator('#dealArea')).toHaveValue('0.4');
+  await expect(page.locator('#dealYield')).toHaveValue('5.5');
+  await page.locator('#langTr').click();
+  await expect(page.locator('#dealArea')).toHaveValue('0,4');
+  await page.locator('[data-tool=shortlist]').click();
+  await page.locator('[data-shortlist-amount]:visible').first().pressSequentially('125,50');
+  await expect(page.locator('#shortlistTotal')).toHaveText('$125,5');
+});
+
+test('invalid cost drafts survive scenario and language changes until corrected or cleared', async ({ page }) => {
+  await page.goto('./#lang=az&z=bilgah');
+  await waitForMap(page);
+  const deal = page.locator('[data-tool=deal]');
+  const maintenance = page.locator('#dealMaintenance');
+  const check = page.locator('#dealCheck');
+  const error = page.locator('#dealResult .inline-warning');
+  await deal.click();
+  await page.locator('#dealPrice').fill('60000');
+  await page.locator('#dealArea').fill('40');
+  await page.locator('#dealCosts summary').click();
+  await maintenance.fill('1,000.25');
+  await check.click();
+  await expect(error).toBeVisible();
+  await page.locator('[data-tool=scenarios]').click();
+  await page.locator('#scenarioMarket').selectOption('flat');
+  await deal.click();
+  await expect(maintenance).toHaveValue('1,000.25');
+  await expect(maintenance).toHaveAttribute('aria-invalid', 'true');
+  await expect(error).toBeVisible();
+  await check.click();
+  await expect(page.locator('#dealNetProfit')).toHaveCount(0);
+  await page.locator('#langEn').click();
+  await expect(maintenance).toHaveValue('1,000.25');
+  await expect(error).toBeVisible();
+  await check.click();
+  await expect(maintenance).toBeFocused();
+  await expect(page.locator('#dealNetProfit')).toHaveCount(0);
+  await page.locator('#langAz').click();
+  await page.locator('#dealZone').selectOption('yasamal');
+  await expect(maintenance).toHaveValue('0');
+  await page.locator('#dealZone').selectOption('bilgah');
+  await expect(maintenance).toHaveValue('1,000.25');
+  await maintenance.fill('1.000,25');
+  await check.click();
+  await expect(page.locator('#dealNetProfit')).toHaveText('-10.003 $');
+  await maintenance.fill('');
+  await check.click();
+  await expect(page.locator('#dealNetProfit')).toHaveText('0 $');
+});
+
+test('metro search ranks 28 May station above settlements and restores the station link', async ({ page }) => {
+  await page.goto('./#lang=az');
+  await waitForMap(page);
+  const search = page.locator('#placeSearch');
+  const options = page.locator('#searchResults [role=option]');
+  for (const [query, station] of [['Iceriseher', 'İçərişəhər'], ['Koroğlu', 'Koroğlu'], ['28 May', '28 May']]) {
+    await search.fill(query);
+    await expect(options.first()).toContainText(station);
+    await expect(options.first()).toContainText('Metro stansiyası');
+  }
+  await expect(options).toHaveCount(3);
+  await expect(options.nth(1)).toContainText('Yaşayış məntəqəsi');
+  await search.press('Enter');
+  await expect(page.locator('#stationMetric')).toHaveText('28 May · 0 m');
+  await expect(page.locator('#coordinateMetric')).toHaveText('40.3799, 49.8486');
+  await page.reload();
+  await waitForMap(page);
+  await expect(page.locator('#panelTitle')).toHaveText('28 May');
+  await expect(page.locator('#stationMetric')).toHaveText('28 May · 0 m');
+  await page.locator('#langTr').click();
+  await search.fill('28 May');
+  await expect(options.first()).toContainText('Metro istasyonu');
+  await options.nth(1).click();
+  await expect(page).toHaveURL(/place=idda-4089/);
+  await expect(page.locator('#coordinateMetric')).toHaveText('40.4605, 49.6397');
+});
+
+test('planned metro search follows delayed and cancelled routes without counting exits or depots', async ({ page }) => {
+  await page.goto('./#lang=en&y=2030&infra=late');
+  await waitForMap(page);
+  const input = page.locator('#placeSearch');
+  const list = page.locator('#searchResults [role=option]');
+  await input.fill('B-4');
+  await expect(list).toHaveCount(1);
+  await expect(list).toContainText(/planned.*2030/i);
+  await input.fill('Y14');
+  await expect(list).toContainText(/planned.*2033/i);
+  await input.press('Enter');
+  await expect(page.locator('#panelIntro')).toContainText(/planned.*2033/i);
+  await expect(page.locator('#stationMetric')).not.toContainText('Y14');
+  await page.locator('#yearSelect').selectOption('2033');
+  await expect(page.locator('#stationMetric')).toContainText('Y14 · 0 m');
+  await page.locator('[data-tool=scenarios]').click();
+  await page.locator('#scenarioInfra').selectOption('cancelled');
+  await page.locator('[data-tool=map]').click();
+  await expect(page.locator('#panelIntro')).not.toContainText(/planned.*2033/i);
+  for (const query of ['B-4', 'Y14', 'Dərnəgül deposu', '28 May 2-ci çıxış']) {
+    await input.fill(query);
+    await expect(list).toHaveCount(0);
+  }
+  await input.fill('Koroglu metro');
+  await expect(list.first()).toContainText('Metro station');
 });
