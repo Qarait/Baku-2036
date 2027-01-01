@@ -70,6 +70,32 @@ export function yearProgress(year) {
   return Math.max(0, Math.min(1, (Number(year) - 2026) / 10));
 }
 
+// The delay is a stress-test assumption, independent of project evidence.
+export const TRANSPORT_DELAY_YEARS = 3;
+
+function schedule(records, infra, planned, yearKey) {
+  if (infra === 'cancelled') return records.filter(item => !planned(item));
+  if (infra === 'late') return records.map(item =>
+    planned(item) ? { ...item, [yearKey]: item[yearKey] + TRANSPORT_DELAY_YEARS } : item
+  );
+  return records;
+}
+
+export function scenarioMetro(metro, infra) {
+  if (!metro || infra === 'on') return metro;
+  const planned = item => item.status === 'planned';
+  // Resolve duplicate OSM rows first. Removing planned rows first would
+  // resurrect their duplicate station nodes as existing passenger stops.
+  return {
+    stations: schedule(metroStations(metro.stations), infra, planned, 'builtYear'),
+    lines: schedule(metro.lines ?? [], infra, planned, 'builtYear')
+  };
+}
+
+export function scenarioEvents(events, infra) {
+  return schedule(events, infra, event => event.transport && event.y > 2026, 'y');
+}
+
 export function isCitywideMarketReport(zone, item) {
   return zone.scenarioFactors.some(
     factor => factor.id === 'market-context-only' && factor.evidenceIds.includes(item.id)
@@ -78,12 +104,17 @@ export function isCitywideMarketReport(zone, item) {
 
 export function cityEventProperties(event, year, lang) {
   return {
+    id: event.id,
     year: event.y,
     phase: event.y <= year ? 'active' : 'future',
     label: lang === 'tr' ? event.tr : event.en,
     labelEn: event.en,
     labelTr: event.tr
   };
+}
+
+export function isProjectEntry(row) {
+  return Boolean(row?.[3]) && ['done', 'fund', 'plan'].includes(row[2]);
 }
 
 function cityProjectEvidenceCounts(zones) {
@@ -96,9 +127,12 @@ function cityProjectEvidenceCounts(zones) {
     programmedEvidence: 0,
     privatePlanEvidence: 0
   };
+  const projects = new Set();
   for (const zone of zones) {
     for (const project of zone.inv || []) {
-      const status = project[2] || 'plan';
+      if (!isProjectEntry(project) || projects.has(project[3])) continue;
+      projects.add(project[3]);
+      const status = project[2];
       if (status === 'done') snapshot.doneProjects += 1;
       else if (status === 'fund') snapshot.fundedProjects += 1;
       else if (status === 'plan') snapshot.plannedProjects += 1;

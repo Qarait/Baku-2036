@@ -5,7 +5,7 @@ import { createState, resolveLocation } from '../modules/state.mjs';
 
 test('shared links preserve the pending destination, layers and scenario while data loads', () => {
   const settings = '&lang=tr&y=2036&heat=1&metro=0&admin=0&investments=0&market=crash&oil=bad&infra=late&cur=weak';
-  for (const destination of ['z=whitecity', 'place=station', 'pin=49.85,40.4']) {
+  for (const destination of ['z=whitecity', 'place=station', 'pin=49.85,40.4', 'pin=49.828,40.394&event=metro-b4']) {
     const hash = '#' + destination + settings;
     const state = createState(hash);
     assert.equal(state.selected, null);
@@ -35,6 +35,8 @@ test('invalid link values fall back to defaults and fixed-language pages overrid
   assert.deepEqual(readHash(invalid), readHash(''));
   assert.equal(readHash('#lang=tr', 'en').lang, 'en');
   assert.equal(readHash('#pin=49.8,40.4,5').hashPoint, null);
+  assert.equal(readHash('#event=metro-b4').hashEvent, null);
+  assert.equal(readHash('#pin=49.8,40.4&event=%20').hashEvent, null);
 });
 
 test('each application instance owns its mutable state', () => {

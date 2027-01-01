@@ -106,6 +106,26 @@ test('absent optional costs default to zero, and full vacancy still incurs annua
 
 const listing = { price: 2500, area: 100, growth: 0, range: land.med };
 
+test('an above-range asking price cannot set its own projected resale value', () => {
+  const offer = { price: 600000, area: 100, range: [2500, 4000], growth: 35 };
+  const missing = evaluateDeal({ ...offer, costs: { Yield: 2 } });
+  assert.equal(missing.needsValue, true);
+  assert.equal(missing.perM2, 6000);
+  assert.deepEqual(missing.flows, { upfront: 600000, annualCash: 12000 });
+  for (const price of [300000, 400000, 600000]) {
+    const result = evaluateDeal({ ...offer, price, startingValue: 300000 });
+    assert.equal(result.needsValue, false);
+    assert.equal(result.flows.sale, 405000);
+    assert.equal(result.flows.netProfit, 405000 - price);
+    assert.equal(result.flows.realProfit, 405000 - price);
+  }
+  for (const startingValue of [0, -1, Infinity, NaN, '300000']) {
+    assert.equal(evaluateDeal({ ...offer, startingValue }).error, 'startingValue');
+  }
+  const noGrowth = evaluateDeal({ ...offer, growth: null, startingValue: 300000 });
+  assert.deepEqual(noGrowth.flows, { upfront: 600000, annualCash: 0 });
+});
+
 test('a missing growth assumption leaves the price comparison and rental income available', () => {
   const result = evaluateDeal({ price: 55000, area: 100, growth: null, range: [400, 700], costs: { Yield: 6 } });
   assert.equal(result.verdict, 'within');

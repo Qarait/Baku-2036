@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  citySimulationSnapshot, nearestCityEvent, scenarioBreakdown, scenarioGrowth, yearProgress
+  citySimulationSnapshot, nearestCityEvent, scenarioBreakdown, scenarioGrowth, scenarioEvents, scenarioMetro, yearProgress
 } from '../modules/simulation.mjs';
 
 const load = name => JSON.parse(readFileSync(new URL(`../data/${name}.json`, import.meta.url), 'utf8'));
@@ -60,6 +60,27 @@ test('city snapshots count each station once and activate events, stations and r
   assert.deepEqual([2025, 2031, 2037].map(yearProgress), [0, 0.5, 1]);
 });
 
+test('transport changes leave existing stations and unrelated events intact in both languages', () => {
+  assert.equal(new Set(events.map(item => item.id)).size, events.length);
+  assert.ok(events.every(item => /^[a-z0-9-]+$/.test(item.id)));
+  assert.deepEqual(load('content').tr.events, events);
+  const late = scenarioMetro(metro, 'late');
+  const laterEvents = scenarioEvents(events, 'late');
+  assert.deepEqual(late.lines.map(item => item.builtYear), [2033, 2034, 2036, 2038]);
+  assert.equal(laterEvents.find(item => item.id === 'metro-b4').y, 2030);
+  assert.equal(laterEvents.find(item => item.id === 'airport-city').y, 2029);
+  assert.equal(citySimulationSnapshot({ metro: late }, laterEvents, 2030).builtStations, 28);
+  const cancelled = scenarioMetro(metro, 'cancelled');
+  const remaining = scenarioEvents(events, 'cancelled');
+  assert.equal(remaining.length, 5);
+  assert.ok(remaining.every(item => !item.transport));
+  assert.equal(cancelled.stations.length, 27);
+  assert.equal(cancelled.lines.length, 0);
+  assert.equal(citySimulationSnapshot({ metro: cancelled }, remaining, 2036).builtStations, 27);
+  assert.deepEqual(metro, load('metro'));
+  assert.deepEqual(events, load('content').en.events);
+});
+
 test('the closest city event changes phase in its own year and uses the selected language', () => {
   const event = events.find(item => item.y === 2033);
   const before = nearestCityEvent(event.ll, events, 2032, 'en');
@@ -70,4 +91,27 @@ test('the closest city event changes phase in its own year and uses the selected
   assert.equal(after.label, event.tr);
   assert.equal(after.distance, 0);
   assert.equal(nearestCityEvent(event.ll, [], 2033, 'en'), null);
+});
+
+test('the project register counts a shared project once and never counts notes', () => {
+  const statuses = new Map();
+  for (const zone of zones) {
+    assert.deepEqual(zone.inv, zone.en.inv);
+    assert.deepEqual(zone.tr.inv.map(row => row.slice(2)), zone.inv.map(row => row.slice(2)));
+    for (const [, , status, id] of zone.inv) {
+      if (status === 'note') {
+        assert.equal(id, undefined);
+        continue;
+      }
+      assert.match(id, /^[a-z0-9-]+$/);
+      assert.ok(['done', 'fund', 'plan'].includes(status));
+      if (statuses.has(id)) assert.equal(statuses.get(id), status);
+      statuses.set(id, status);
+    }
+  }
+  const counts = citySimulationSnapshot({ zones, metro }, events, 2026);
+  assert.equal(counts.doneProjects + counts.fundedProjects + counts.plannedProjects, statuses.size);
+  const shared = citySimulationSnapshot({ zones: [zone('airport'), zone('mohammadi')] }, [], 2036);
+  assert.equal(shared.doneProjects, 1);
+  assert.equal(shared.plannedProjects, 0);
 });

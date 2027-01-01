@@ -5,11 +5,13 @@ export function viewHash(state) {
   // Keep a searched place or dropped pin distinct from its nearest investment spot.
   const selected = state.selected;
   if (selected?.place) params.set('place', selected.place.id);
-  else if (selected?.explicitZone) params.set('z', selected.explicitZone.id);
+  else if (selected?.explicitZone && !selected.event?.id) params.set('z', selected.explicitZone.id);
   else if (selected) params.set('pin', selected.coords.join(','));
   else if (state.hashPlace) params.set('place', state.hashPlace);
   else if (state.hashPoint) params.set('pin', state.hashPoint.join(','));
   else if (state.hashZone) params.set('z', state.hashZone);
+  const eventId = selected ? selected.event?.id : state.hashEvent;
+  if (params.has('pin') && eventId) params.set('event', eventId);
   params.set('y', String(state.year));
   params.set('lang', state.lang);
   params.set('heat', state.heat ? '1' : '0');
@@ -38,6 +40,8 @@ export function readHash(hash, fixedLanguage) {
   if (point?.length === 2 && point[0] >= 49.2 && point[0] <= 50.75 && point[1] >= 39.85 && point[1] <= 40.75) {
     state.hashPoint = point;
   }
+  const eventId = params.get('event');
+  state.hashEvent = state.hashPoint && /^[a-z0-9-]+$/.test(eventId || '') ? eventId : null;
   return state;
 }
 

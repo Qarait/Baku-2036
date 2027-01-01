@@ -31,3 +31,9 @@ OpenStreetMap data is © OpenStreetMap contributors and is used under the [ODbL]
 
 - Zone evidence entries were checked on 2026-08-13 against the supplied official planning, transport, railway, market, industrial, and developer sources. Statuses distinguish operational, contracted, programmed, private-plan, and concept claims; investment meaning remains analytical.
 - `zones.json` `officialPlan` records link each zone to the ARXKOM Baku Master Plan 2040, with a role, implementation status, phase, horizon, source section, PDF pages, bilingual statement, caution, and review date. These records describe planning context only and must not be read as property-price forecasts.
+
+### Investment locations and project counts
+
+The Mohammadi investment point uses the existing Məhəmmədli place record (OpenStreetMap node 1872317340). The separate IDDA town record for Mammadli (2913) falls within the same two-kilometre comparison radius. The old pin was about 200 metres from IDDA’s Mehdiabad point. These anchors indicate approximate locations and do not define property boundaries or substantiate local prices.
+
+Project rows in `inv` have a period, description, status and stable project ID. Each ID contributes once to the citywide project totals, including the Böyükşor–Pirşağı highway mentioned in two areas. Rows marked `note` contain checks, market observations or assumptions and carry no project ID. The totals describe the atlas at its stated project review date. Moving the map year changes the illustrative event timeline independently.

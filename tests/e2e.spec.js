@@ -798,8 +798,10 @@ test('deal checker removes stale results when the listing or zone changes', asyn
   await expect(result).toContainText('$270,000');
   await page.locator('#dealZone').selectOption('yasamal');
   await expect(result).toBeEmpty();
+  await page.locator('#dealValue').fill('200000');
   await page.locator('#dealCheck').click();
   await expect(result).toContainText('$265,000');
+  await page.locator('#dealValue').fill('');
   await page.locator('#dealPrice').fill('40000');
   await expect(result).toBeEmpty();
   await page.locator('#dealCheck').click();
@@ -1288,9 +1290,9 @@ test('city snapshot exposes the current project and evidence status totals', asy
   await waitForMap(page);
   await page.getByRole('button', { name: '▶ Show me (1 minute)' }).click();
   const story = page.locator('#cityStory');
-  await expect(story).toHaveAttribute('data-done-projects', '14');
-  await expect(story).toHaveAttribute('data-funded-projects', '10');
-  await expect(story).toHaveAttribute('data-planned-projects', '23');
+  await expect(story).toHaveAttribute('data-done-projects', '4');
+  await expect(story).toHaveAttribute('data-funded-projects', '5');
+  await expect(story).toHaveAttribute('data-planned-projects', '12');
   // The two references to the AQP market report are not built projects.
   await expect(story).toHaveAttribute('data-operational-evidence', '7');
   await expect(story).toHaveAttribute('data-contracted-evidence', '2');
@@ -1406,7 +1408,7 @@ test('nearest metro follows the year selector and timeline without reselecting t
   await page.goto('./?cache=e2e-metro-change#z=airport&y=2036&lang=en');
   await waitForMap(page);
   const station = page.locator('#stationMetric');
-  await expect(station).toHaveText('Circular North · 0 m');
+  await expect(station).toHaveText('Circular North · 0 m · scenario 2033');
 
   await page.locator('#yearSelect').selectOption('2032');
   await expect(station).toHaveText('Koroğlu metro stansiyası · 5.8 km');
@@ -1414,7 +1416,7 @@ test('nearest metro follows the year selector and timeline without reselecting t
   await page.locator('#accordion-time .accordion-summary').click();
   await page.locator('#timeYear').press('ArrowRight');
   await expect(page.locator('#yearSelect')).toHaveValue('2033');
-  await expect(station).toHaveText('Circular North · 0 m');
+  await expect(station).toHaveText('Circular North · 0 m · scenario 2033');
 });
 
 test('buyer profile separates unaffordable matches from reachable planner results', async ({ page }) => {
@@ -2348,13 +2350,13 @@ test('shortlist changes from two open tabs preserve saved places, amounts and re
 test('Mohammadi nearest metro and station markers exclude depots and standalone exits', async ({ page }) => {
   await page.goto('./?cache=e2e-passenger&testHooks=1#z=mohammadi&lang=en&y=2026');
   await waitForMap(page);
-  await expect(page.locator('#stationMetric')).toHaveText('Azadlıq prospekti · 7.7 km');
+  await expect(page.locator('#stationMetric')).toHaveText('Koroğlu metro stansiyası · 9.6 km');
   const { stations, activeStations, story } = await page.evaluate(() => window.__V3TestHooks.getMetroFeatures());
   expect(stations.map(s => s.label).join('|')).not.toMatch(/depo|çıxış/i);
   expect(activeStations).toHaveLength(story.builtStations);
   expect(activeStations.map(s => s.nameEn)).toEqual(expect.arrayContaining(['28 May', 'Dərnəgül']));
   await page.locator('#langTr').click();
-  await expect(page.locator('#stationMetric')).toHaveText('Azadlıq prospekti · 7.7 km');
+  await expect(page.locator('#stationMetric')).toHaveText('Koroğlu metro stansiyası · 9.6 km');
 });
 
 test('Skip map moves focus without replacing a shared view', async ({ page }) => {
@@ -2424,4 +2426,237 @@ test('the map tour restarts from 2036 and ends with usable controls on mobile', 
   await expect(page.locator('#cityStoryPause')).toHaveText('Devam et');
   await page.locator('#cityStoryFinish').click();
   await expect(page.locator('#cityStory')).toHaveCount(0);
+});
+
+test('a water click wins over a nearby investment marker at overview zoom', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const [settings, steps] of [['y=2026', 4], ['y=2036&market=upside&admin=0', 3]]) {
+    await page.goto('./?cache=bay-overlap#pin=49.85,40.36&lang=en&' + settings);
+    await waitForMap(page);
+    for (let i = 0; i < steps; i++) {
+      await page.locator('[data-action="zoom-out"]').click();
+      await page.waitForLoadState('networkidle');
+    }
+    await clickCenteredPin(page);
+    await expect(page.locator('#rayonMetric')).toHaveText('That’s the sea');
+    await expect(page.locator('#zoneMetric')).toHaveText('No nearby spot');
+    await expect(page.locator('#zoneBrief')).toBeHidden();
+    await expect(page.locator('#dealZone')).toHaveValue('');
+    await expect(page).toHaveURL(/#pin=/);
+    const location = await page.locator('#coordinateMetric').textContent();
+    await page.reload();
+    await waitForMap(page);
+    await expect(page.locator('#coordinateMetric')).toHaveText(location);
+    await expect(page.locator('#dealZone')).toHaveValue('');
+  }
+});
+
+test('costs and apartment yield never carry into a different property area', async ({ page }) => {
+  await page.goto('./?cache=rent-switch#z=whitecity&market=flat&lang=en');
+  await waitForMap(page);
+  await page.locator('[data-tool=deal]').click();
+  await page.locator('#dealPrice').fill('300000');
+  await page.locator('#dealArea').fill('100');
+  await page.locator('#dealCosts summary').click();
+  await page.locator('#dealYield').fill('6');
+  await page.locator('#dealCosts summary').click();
+  await page.locator('#dealCheck').click();
+  await expect(page.locator('#dealAnnualCash')).toHaveText('$18,000');
+  await page.locator('[data-tool=map]').click();
+  await page.locator('#placeSearch').fill('Bilgah');
+  await page.locator('#placeSearch').press('Enter');
+  await page.locator('[data-tool=deal]').click();
+  await expect(page.locator('#dealZone')).toHaveValue('bilgah');
+  await page.locator('#dealPrice').fill('120000');
+  await page.locator('#dealCheck').click();
+  await expect(page.locator('#dealAnnualCash')).toHaveText('$0');
+  await expect(page.locator('#dealNetProfit')).toHaveText('$0');
+  await page.locator('#dealCosts summary').click();
+  await page.locator('#dealTaxes').fill('900');
+  await page.locator('#dealZone').selectOption('yasamal');
+  await expect(page.locator('#dealTaxes')).toHaveValue('0');
+  await page.locator('#dealZone').selectOption('whitecity');
+  await expect(page.locator('#dealYield')).toHaveValue('6');
+  await expect(page.locator('#dealTaxes')).toHaveValue('0');
+});
+
+test('Mohammadi covers both local settlement records and excludes Mehdiabad', async ({ page }) => {
+  await page.goto('./?cache=mohammadi-search#z=mohammadi&lang=en');
+  await waitForMap(page);
+  await expect(page.locator('#coordinateMetric')).toHaveText('40.5060, 49.9020');
+  const search = page.locator('#placeSearch');
+  for (const [query, index] of [['Məhəmmədli', 0], ['Məhəmmədli', 1], ['Mammadli', 0]]) {
+    await search.fill(query);
+    await page.locator('#searchResults [role=option]').nth(index).click();
+    await expect(page.locator('#dealZone')).toHaveValue('mohammadi');
+    await expect(page.locator('#stationMetric')).toContainText('Koroğlu');
+  }
+  for (const index of [0, 1]) {
+    await search.fill('Mehdiabad');
+    await page.locator('#searchResults [role=option]').nth(index).click();
+    await expect(page.locator('#dealZone')).toHaveValue('');
+    await expect(page.locator('#zoneMetric')).toHaveText('No nearby spot');
+  }
+});
+
+test('project counts separate buyer notes and remain dated across map years', async ({ page }) => {
+  await page.goto('./?cache=source-notes#z=narimanov&lang=en');
+  await waitForMap(page);
+  await expect(page.locator('.brief-projects')).not.toContainText('undocumented');
+  await expect(page.locator('.brief-notes')).toContainText('undocumented');
+  await page.locator('#closeDetails').click();
+  await page.locator('#browseZones').selectOption('sabail');
+  await expect(page.locator('.brief-projects')).not.toContainText('Check local building restrictions');
+  await expect(page.locator('.brief-notes')).toContainText('Check local building restrictions');
+  await page.locator('#showMe').click();
+  const summary = page.locator('#cityStoryProjectSummary');
+  await expect(summary).toContainText('August 2026');
+  const text = await summary.textContent();
+  await page.locator('#yearSelect').selectOption('2036');
+  await expect(summary).toHaveText(text);
+  await page.locator('#langTr').click();
+  await expect(summary).toContainText('Ağustos 2026');
+  await expect(page.locator('.brief-notes')).not.toContainText('Check local building restrictions');
+});
+
+test('the same shortlist field reconciles a second tab edit on blur', async ({ page, context }) => {
+  await page.goto('./?cache=conflict#z=whitecity&lang=en');
+  await waitForMap(page);
+  await page.locator('[data-zone-star="whitecity"]').click();
+  await expect(page.locator('#savedCount')).toHaveText('1');
+  await page.locator('[data-tool=shortlist]').click();
+  const other = await context.newPage();
+  await other.goto('./tr/?cache=conflict#z=whitecity');
+  await waitForMap(other);
+  await other.locator('[data-tool=shortlist]').click();
+  const input = tab => tab.locator('.comparison-desktop [data-shortlist-amount=whitecity]');
+  await page.bringToFront();
+  await input(page).fill('30000');
+  await expect(input(other)).toHaveValue('30000');
+  await other.bringToFront();
+  await input(other).fill('50000');
+  await expect(page.locator('#shortlistTotal')).toHaveText('$50,000');
+  await page.bringToFront();
+  await page.keyboard.press('Tab');
+  await expect(input(page)).toHaveValue('50000');
+  await expect(page.locator('#shortlistUpdate')).toContainText('another tab');
+  await expect(page.locator('#shortlistTotal')).toHaveText('$50,000');
+  await expect(input(other)).toHaveValue('50000');
+  await other.close();
+});
+
+test('cancelled and delayed transport change access, markers and timeline together', async ({ page }) => {
+  await page.goto('./?cache=metro-scenarios&testHooks=1#pin=49.8282314,40.3937251&y=2027&lang=en');
+  await waitForMap(page);
+  const station = page.locator('#stationMetric');
+  const metro = () => page.evaluate(() => window.__V3TestHooks.getMetroFeatures());
+  await expect(station).toContainText('B-4 · 0 m');
+  await expect(station).toContainText('scenario 2027');
+  await page.locator('[data-tool=scenarios]').click();
+  await page.locator('#scenarioInfra').selectOption('cancelled');
+  await expect(station).toContainText('8 Noyabr');
+  await expect(page.locator('#timeStory')).toContainText('excludes planned stations');
+  const cancelled = await metro();
+  expect(cancelled.stations.some(s => s.label === 'B-4')).toBe(false);
+  expect(cancelled.lines).toHaveLength(0);
+  expect(cancelled.story.builtStations).toBe(27);
+  expect(cancelled.story.plannedStations).toBe(0);
+  await page.locator('#scenarioInfra').selectOption('late');
+  await expect(page.locator('#transportSchedule')).toContainText('3 years');
+  await expect(station).toContainText('8 Noyabr');
+  await page.locator('#yearSelect').selectOption('2030');
+  await expect(station).toContainText('B-4 · 0 m');
+  await expect(station).toContainText('scenario 2030');
+  await expect(page.locator('#timeStory')).toContainText('Metro B-4');
+  await expect(page.locator('#timeStory')).not.toContainText('White City');
+  expect((await metro()).story.builtStations).toBe(28);
+  await page.locator('#scenarioInfra').selectOption('on');
+  expect((await metro()).story.builtStations).toBe(30);
+  await page.goto('./tr/?cache=cancel-airport#z=airport&y=2033&infra=cancelled');
+  await waitForMap(page);
+  await expect(station).toContainText('Koroğlu');
+});
+
+test('a separate starting value makes the cost of overpaying visible', async ({ page }) => {
+  await page.goto('./?cache=overpay#z=whitecity&lang=en');
+  await waitForMap(page);
+  await page.locator('[data-tool=deal]').click();
+  await page.locator('#dealPrice').fill('600000');
+  await page.locator('#dealArea').fill('100');
+  await page.locator('#dealCheck').click();
+  await expect(page.locator('#dealBasis')).toContainText('asking price');
+  await expect(page.locator('#dealSale, #dealNetProfit')).toHaveCount(0);
+  await page.locator('#dealValue').fill('300000');
+  await expect(page.locator('#dealResult')).toBeEmpty();
+  await page.locator('#dealCheck').click();
+  await expect(page.locator('#dealSale')).toHaveText('$405,000');
+  await expect(page.locator('#dealNetProfit')).toHaveText('-$195,000');
+  await expect(page.locator('#dealBasis')).toContainText('$300,000');
+  await page.locator('#dealPrice').fill('300000');
+  await page.locator('#dealCheck').click();
+  await expect(page.locator('#dealSale')).toHaveText('$405,000');
+  await expect(page.locator('#dealNetProfit')).toHaveText('$105,000');
+  await page.locator('#langTr').click();
+  await expect(page.locator('#dealValue')).toHaveValue('300000');
+  await expect(page.locator('#dealSale')).toHaveText('$405.000');
+  await page.locator('#dealZone').selectOption('bilgah');
+  await expect(page.locator('#dealValue')).toHaveValue('');
+  await page.locator('#dealValue').fill('0');
+  await page.locator('#dealCheck').click();
+  await expect(page.locator('#dealResult .inline-warning')).toBeVisible();
+  await expect(page.locator('#dealSale')).toHaveCount(0);
+});
+
+test('an in-page shared link applies the full view and browser history', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./?cache=hash-view#z=whitecity&lang=en&y=2026');
+  await waitForMap(page);
+  await page.goto('./?cache=hash-view#z=khirdalan&lang=tr&y=2035&heat=1&admin=0&market=crash');
+  await expect(page.locator('#v2ZoneDrawer')).toHaveAttribute('data-zone-id', 'khirdalan');
+  await expect(page.locator('#dealZone')).toHaveValue('khirdalan');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
+  await expect(page.locator('#yearSelect')).toHaveValue('2035');
+  await expect(page.locator('#scenarioMarket')).toHaveValue('crash');
+  await expect(page.locator('[data-layer=heat]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('[data-layer=admin]')).toHaveAttribute('aria-pressed', 'false');
+  await page.goBack();
+  await expect(page.locator('#dealZone')).toHaveValue('whitecity');
+  await expect(page.locator('#yearSelect')).toHaveValue('2026');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await page.goForward();
+  await expect(page.locator('#dealZone')).toHaveValue('khirdalan');
+  await page.goto('./?cache=hash-view#y=2028&metro=0');
+  await expect(page.locator('#dealZone')).toHaveValue('');
+  await expect(page.locator('#yearSelect')).toHaveValue('2028');
+  await expect(page.locator('[data-layer=metro]')).toHaveAttribute('aria-pressed', 'false');
+  await page.goto('./?cache=hash-view#pin=49.85,40.36&y=2032');
+  await expect(page.locator('#rayonMetric')).toHaveText('That’s the sea');
+  await expect(page.locator('#dealZone')).toHaveValue('');
+});
+
+test('an event link restores its date without adding events to ordinary pins', async ({ page }) => {
+  await page.goto('./?cache=share-event#pin=49.8282314,40.3937251&y=2026&lang=en');
+  await waitForMap(page);
+  const intro = page.locator('#panelIntro');
+  await expect(intro).not.toContainText('B-4');
+  await clickCenteredPin(page);
+  await expect(intro).toContainText('Planned for 2027');
+  await expect(page).toHaveURL(/event=metro-b4/);
+  const url = page.url();
+  await page.reload();
+  await waitForMap(page);
+  await expect(page).toHaveURL(url);
+  await expect(intro).toContainText('Planned for 2027');
+  await expect(intro).toContainText('Metro B-4');
+  await page.locator('[data-tool=scenarios]').click();
+  await page.locator('#scenarioInfra').selectOption('late');
+  await expect(intro).toContainText('Planned for 2030');
+  await page.locator('#langTr').click();
+  await expect(intro).toContainText('2030 için planlandı');
+  await page.locator('#scenarioInfra').selectOption('cancelled');
+  await expect(intro).not.toContainText('açılıyor');
+  await expect(page).not.toHaveURL(/event=metro-b4/);
+  await page.goto('./?cache=share-event#pin=49.845,40.495&event=metro-b4');
+  await expect(page.locator('#coordinateMetric')).toHaveText('40.4950, 49.8450');
+  await expect(intro).not.toContainText('B-4');
 });

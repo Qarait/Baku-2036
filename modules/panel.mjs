@@ -1,6 +1,6 @@
 import { $, escapeHtml } from './format.mjs';
 import { distanceKm, CENTRE, AIRPORT } from './geography.mjs';
-import { isCitywideMarketReport, scenarioGrowth } from './simulation.mjs';
+import { isCitywideMarketReport, isProjectEntry, scenarioGrowth } from './simulation.mjs';
 
 export function createPanel(state, format, { preferences, toggleShortlist, showTool, isMobileViewport, updateMapKey }) {
   const {
@@ -223,6 +223,7 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
     const checklist = zone.dd?.[language] || [];
     const projects = Array.isArray(detail.inv) ? detail.inv : [];
     const projectHtml = projects
+      .filter(isProjectEntry)
       .map(
         project =>
           '<div class="brief-project" data-status="' +
@@ -236,6 +237,14 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
           '</span></div>'
       )
       .join('');
+    const notes = projects.filter(row => !isProjectEntry(row));
+    const notesHtml = notes.length
+      ? '<div class="brief-section brief-notes"><h4>' +
+        (language === 'tr' ? 'Bölge notları ve kontroller' : 'Area notes and checks') +
+        '</h4>' +
+        notes.map(([period, text]) => '<p>' + escapeHtml(period) + ' · ' + escapeHtml(text) + '</p>').join('') +
+        '</div>'
+      : '';
     const checklistHtml = checklist
       .map((item, index) => {
         const checked = preferences.isChecked(zone.id, index);
@@ -340,6 +349,7 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
       '</h4><div class="brief-projects">' +
       projectHtml +
       '</div></div>' +
+      notesHtml +
       renderLocalPlaces(zone) +
       renderEvidence(zone) +
       renderScenarioFactors(zone) +
@@ -432,7 +442,11 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
       $('panelContent').hidden = state.emptyPanelCollapsed;
       $('v2ZoneDrawer').classList.remove('is-collapsed');
       delete $('v2ZoneDrawer').dataset.zoneId;
-      $('panelTitle').textContent = state.mapUnavailable ? (turkish ? 'Bölge bilgileri' : 'Area details') : u.emptyTitle;
+      $('panelTitle').textContent = state.mapUnavailable
+        ? turkish
+          ? 'Bölge bilgileri'
+          : 'Area details'
+        : u.emptyTitle;
       $('panelIntro').hidden = false;
       $('panelNote').hidden = false;
       $('panelIntro').textContent = state.mapUnavailable ? u.directoryPrompt : u.emptyIntro;
@@ -482,8 +496,10 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
       $('showDetails').setAttribute('aria-label', u.showDetails);
     }
     const station = selected.station?.station;
+    const scenarioYear =
+      station?.status === 'planned' ? (turkish ? ' · senaryo ' : ' · scenario ') + station.builtYear : '';
     const stationName = station
-      ? (state.lang === 'tr' ? station.nameTr : station.nameEn) + ' · ' + formatDistance(selected.station.distance)
+      ? (turkish ? station.nameTr : station.nameEn) + ' · ' + formatDistance(selected.station.distance) + scenarioYear
       : u.noMetro;
     const placeName = selected.place && (state.lang === 'tr' ? selected.place.nameTr : selected.place.nameEn);
     $('panelTitle').textContent = selected.unverifiedPin ? u.sharedPin : placeName || zoneName;

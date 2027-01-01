@@ -162,7 +162,7 @@ export function createInterface(state, display, preferences, actions) {
   function renderTimeMachine() {
     const content = atlasCopy();
     const ui = content.ui || {};
-    const story = ui.tmY?.[String(state.year)] || '';
+    const story = format.timelineText(state.year, ui.tmY?.[String(state.year)] || '');
     const playLabel = state.timeTimer ? content.labels.pause || 'Pause' : content.labels.play || 'Play the decade';
     return (
       '<div class="tool-grid"><div class="tool-card"><h3>' +
@@ -434,7 +434,10 @@ export function createInterface(state, display, preferences, actions) {
     if ($('timeYearOutput')) $('timeYearOutput').textContent = String(value);
     if ($('timeStory'))
       $('timeStory').innerHTML =
-        '<strong>' + value + '</strong>' + escapeHtml(atlasCopy().ui?.tmY?.[String(value)] || '');
+        '<strong>' +
+        value +
+        '</strong>' +
+        escapeHtml(format.timelineText(value, atlasCopy().ui?.tmY?.[String(value)] || ''));
     if (state.cityStory.active) {
       const checkpointIndex = cityStoryCheckpointIndex(value);
       if (checkpointIndex >= 0) state.cityStory.index = checkpointIndex;
@@ -651,6 +654,8 @@ export function createInterface(state, display, preferences, actions) {
     renderLanguage,
     renderYear,
     startTour,
+    stopTimeMachine,
+    finishTour,
     finishCityStory,
     pauseCityStory,
     revealSelection,
