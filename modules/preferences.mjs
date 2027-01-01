@@ -73,21 +73,31 @@ export function createPreferences(getStorage = () => globalThis.localStorage) {
     }
   }
 
-  // Only change the places touched by this action. Read inside the lock so
-  // even two tabs saving at once use the latest list, including removals.
+  // Membership and amounts share a lock. A late edit from another tab
+  // must not resurrect an amount after its area has been removed.
   async function patch(key, changes) {
     const apply = () => {
-      const current = { ...read(key) };
+      const list = { ...read(saved) };
+      const allocations = { ...read(amounts) };
+      const current = key === saved ? list : allocations;
+      let cleared = false;
       for (const [id, value] of Object.entries(changes)) {
+        if (key === amounts && !list[id] && value !== null) continue;
+        // New entries can still have orphan amounts from older releases.
+        if (key === saved && (!list[id] || value === null) && Object.hasOwn(allocations, id)) {
+          delete allocations[id];
+          cleared = true;
+        }
         if (value === null) delete current[id];
         else current[id] = value;
       }
+      if (cleared) write(amounts, allocations);
       write(key, current);
       return current;
     };
     try {
       const locks = globalThis.navigator?.locks;
-      if (locks) return await locks.request(key, apply);
+      if (locks) return await locks.request(saved, apply);
     } catch {
       // Some private contexts reject lock requests. Merge the latest values
       // synchronously in that case, retaining the in-memory fallback above.
@@ -98,6 +108,7 @@ export function createPreferences(getStorage = () => globalThis.localStorage) {
   return {
     load: () => ({ shortlist: read(saved), shortlistAmounts: read(amounts) }),
     affectsShortlist: key => key === null || key === saved || key === amounts,
+    affectsChecklist: (key, zone) => Boolean(zone) && (key === null || key.startsWith(checklist(zone, ''))),
     saveShortlist: changes => patch(saved, changes),
     saveAmounts: changes => patch(amounts, changes),
     isChecked: (zone, index) => read(checklist(zone, index)).done === true,

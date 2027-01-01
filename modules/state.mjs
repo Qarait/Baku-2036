@@ -4,7 +4,6 @@ import {
   findAdministrativeProperties,
   nearestStation,
   nearestZone,
-  activeMetroStations,
   NEARBY_ZONE_KM
 } from './geography.mjs';
 import { plannerGroups } from './valuation.mjs';
@@ -63,8 +62,10 @@ export function resolveLocation(state, coords, hit = {}, options = {}) {
   // At overview zoom a marker can cover a large part of the bay. A click
   // on water is a pin, never a selection of the marker or district below it.
   const waterHit = Boolean(hit.waterHit);
-  const { zoneId, stationId, admin } = waterHit ? {} : hit;
-  const explicitZone = zoneId ? state.zones.find(zone => zone.id === zoneId) : options.zone;
+  // Overlapping symbols have a screen radius, not a geographic one. Only
+  // directory selections and named area links request a specific zone.
+  const admin = waterHit ? null : hit.admin;
+  const explicitZone = waterHit ? null : options.zone;
   // A raw coordinate needs a water check. Curated areas and gazetteer entries
   // have known locations and remain usable in the text-only directory.
   const unverifiedPin = state.mapUnavailable && !explicitZone && !options.place;
@@ -74,7 +75,6 @@ export function resolveLocation(state, coords, hit = {}, options = {}) {
       ? null
       : nearestZone(coords, state.zones);
   const stations = state.metroNetwork.stations;
-  const station = stationId ? activeMetroStations(stations, state.year).find(item => item.id === stationId) : null;
   // Only an explicitly selected event belongs to a shared pin. Look it up
   // again so that a new timetable cannot leave a stale event on the map.
   let event = null;
@@ -95,7 +95,7 @@ export function resolveLocation(state, coords, hit = {}, options = {}) {
     unverifiedPin,
     zone,
     admin: admin || (waterHit || unverifiedPin ? null : findAdministrativeProperties(coords, state.data.admin)),
-    station: station ? { station, distance: 0 } : nearestStation(coords, stations, state.year),
+    station: nearestStation(coords, stations, state.year),
     event
   };
 }

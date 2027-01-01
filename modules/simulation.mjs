@@ -106,6 +106,7 @@ export function cityEventProperties(event, year, lang) {
   return {
     id: event.id,
     year: event.y,
+    openingDate: event.openingDate,
     phase: event.y <= year ? 'active' : 'future',
     label: lang === 'tr' ? event.tr : event.en,
     labelEn: event.en,

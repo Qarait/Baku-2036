@@ -16,13 +16,46 @@ export function createDealChecker(state, format) {
 
   // A new map pick takes precedence over a manually chosen area. Other
   // redraws (including language and scenario changes) keep the listing.
-  const dealDraft = { selection: null, zoneId: '', price: '', area: '', value: '', costs: {}, checked: false };
+  const dealDraft = { selection: null, zoneId: '', price: '', area: '', unit: 'm2', value: '', costs: {}, checked: false };
   const costsByZone = new Map();
+
+  function squareMetres() {
+    const field = $('dealArea');
+    if (!field.validity.valid) return NaN;
+    return field.valueAsNumber * (dealDraft.unit === 'sot' ? 100 : 1);
+  }
+
+  function convertArea(unit) {
+    if (unit === dealDraft.unit) return;
+    if (dealDraft.area) {
+      const converted = Number(dealDraft.area) * (unit === 'sot' ? 0.01 : 100);
+      dealDraft.area = Number.isFinite(converted) ? String(Number(converted.toPrecision(15))) : '';
+    }
+    dealDraft.unit = unit;
+  }
+
+  function syncAreaFields() {
+    const land = state.zones.find(zone => zone.id === dealDraft.zoneId)?.kind === 'land';
+    const sot = dealDraft.unit === 'sot';
+    const turkish = state.lang === 'tr';
+    const { labels = {}, ui = {} } = atlasCopy();
+    const area = $('dealArea');
+    $('dealUnitGroup').hidden = !land;
+    $('dealUnit').value = dealDraft.unit;
+    area.min = sot ? '0.01' : '1';
+    area.value = dealDraft.area;
+    area.placeholder = sot ? '0.4' : labels.sizeExample || '70';
+    $('dealSizeLabel').textContent = sot ? (turkish ? 'Alan (sot)' : 'Size (sot)') : labels.size || ui.dArea || 'Size (m²)';
+    $('dealAreaHint').hidden = !land;
+    if (land) area.setAttribute('aria-describedby', 'dealAreaHint');
+    else area.removeAttribute('aria-describedby');
+  }
 
   function selectDealZone(zoneId) {
     if (zoneId === dealDraft.zoneId) return;
     costsByZone.set(dealDraft.zoneId, dealDraft.costs);
     dealDraft.zoneId = zoneId;
+    convertArea('m2');
     dealDraft.value = '';
     dealDraft.costs = costsByZone.get(zoneId) ?? {};
     dealDraft.checked = false;
@@ -248,7 +281,7 @@ export function createDealChecker(state, format) {
       month: month.validity.valid ? month.value : '',
       maxMonth: month.max,
       price: $('dealPrice').valueAsNumber,
-      area: $('dealArea').valueAsNumber
+      area: squareMetres()
     });
     if (sample.error === 'price') {
       summary.textContent = turkish
@@ -336,13 +369,13 @@ export function createDealChecker(state, format) {
       '" type="number" step="any" min="0" inputmode="decimal" placeholder="' +
       escapeHtml(labels.priceExample || 'e.g. 85000') +
       '"></label>' +
-      '<label>' +
-      escapeHtml(labels.size || ui.dArea || 'Size (m²)') +
-      '<input id="dealArea" value="' +
-      escapeHtml(dealDraft.area) +
-      '" type="number" step="any" min="1" inputmode="decimal" placeholder="' +
-      escapeHtml(labels.sizeExample || 'e.g. 70') +
-      '"></label>' +
+      '<div class="deal-size"><label><span id="dealSizeLabel"></span>' +
+      '<input id="dealArea" type="number" step="any" inputmode="decimal"></label>' +
+      '<div id="dealUnitGroup" hidden><label>' + (state.lang === 'tr' ? 'Birim' : 'Unit') +
+      '<select id="dealUnit"><option value="m2">m²</option><option value="sot">sot</option></select>' +
+      '</label></div></div>' +
+      '<p id="dealAreaHint" hidden>' + (state.lang === 'tr' ? 'Yalnızca arsa' : 'Land only') +
+      ' · 1 sot = 100 m²</p><p id="dealSizeNotice" role="status" hidden></p>' +
       '<label>' +
       (state.lang === 'tr' ? 'Bağımsız 2026 değer tahmini (toplam USD)' : 'Independent 2026 value (total USD)') +
       '<input id="dealValue" type="number" min="0.01" step="any" inputmode="decimal" aria-describedby="dealValueHint" value="' +
@@ -355,7 +388,8 @@ export function createDealChecker(state, format) {
       renderDealCosts() +
       '<div class="tool-actions"><button type="button" class="primary-action" id="dealCheck">' +
       escapeHtml(labels.check || ui.dGo || 'Check it') +
-      '</button></div>' +
+      '</button><button type="button" class="secondary-action" id="dealReset">' +
+      (state.lang === 'tr' ? 'Yeni ilan' : 'New listing') + '</button></div>' +
       '<div id="dealResult" class="tool-result" aria-live="polite"></div></div>' +
       '<div class="tool-card"><section id="buyerComparison"></section><h3>' +
       escapeHtml(labels.howToRead || 'How to read it') +
@@ -370,8 +404,23 @@ export function createDealChecker(state, format) {
   function editDeal(event) {
     const key = event.target.dataset.cost;
     if (key) dealDraft.costs[key] = event.target.value;
+    const notice = $('dealSizeNotice');
+    if (event.target.id === 'dealArea' && dealDraft.value && dealDraft.area &&
+        Number(dealDraft.area) !== event.target.valueAsNumber) {
+      $('dealValue').value = '';
+      notice.textContent = state.lang === 'tr'
+        ? 'Alan değiştiği için önceki değer tahmini temizlendi. Kira ve giderleri kontrol edin.'
+        : 'The size changed, so we cleared the previous valuation. Check rent and costs for this listing.';
+      notice.hidden = false;
+    }
+    if (event.target.id === 'dealValue' || event.target.id === 'dealZone') notice.hidden = true;
+    if (event.target.id === 'dealUnit') {
+      convertArea(event.target.value);
+      syncAreaFields();
+    }
     if (event.target.id === 'dealZone') {
       selectDealZone($('dealZone').value);
+      syncAreaFields();
       $('dealValue').value = dealDraft.value;
       for (const field of DEAL_COST_FIELDS) $('deal' + field.key).value = dealDraft.costs[field.key] ?? '0';
     }
@@ -389,9 +438,18 @@ export function createDealChecker(state, format) {
     const output = $('dealResult');
     const zone = state.zones.find(item => item.id === $('dealZone')?.value);
     const price = Number($('dealPrice')?.value);
-    const area = Number($('dealArea')?.value);
+    const area = squareMetres();
     const ui = atlasCopy().ui || {};
     if (!output) return;
+    if (zone && $('dealArea').validity.rangeUnderflow) {
+      const message = state.lang === 'tr'
+        ? 'En az 1 m² girin.'
+        : 'Enter at least 1 m².';
+      output.innerHTML = '<p class="inline-warning">' + message +
+        (zone.kind === 'land' ? ' 1 m² = 0.01 sot.' : '') + '</p>';
+      $('dealArea').focus();
+      return;
+    }
     const costs = {};
     for (const { key } of DEAL_COST_FIELDS) {
       const field = $('deal' + key);
@@ -466,7 +524,28 @@ export function createDealChecker(state, format) {
       '</div>';
   }
 
+  // A brief is an explicit area choice even if the map selection hasn't
+  // changed. Opening the tool from the navigation keeps the manual draft.
+  function selectBriefZone(zoneId) {
+    if (zoneId === dealDraft.zoneId) return;
+    selectDealZone(zoneId);
+    clearListing();
+  }
+
+  function clearListing() {
+    costsByZone.delete(dealDraft.zoneId);
+    Object.assign(dealDraft, { price: '', area: '', value: '', unit: 'm2', costs: {}, checked: false });
+    $('accordion-deal-body').innerHTML = renderDealChecker();
+    wireDealChecker();
+  }
+
   function wireDealChecker() {
+    syncAreaFields();
+    $('dealReset').addEventListener('click', () => {
+      clearListing();
+      $('dealPrice').focus();
+    });
+    $('dealUnit').addEventListener('change', editDeal);
     $('dealZone')?.addEventListener('change', editDeal);
     $('dealPrice')?.addEventListener('input', editDeal);
     $('dealArea')?.addEventListener('input', editDeal);
@@ -478,5 +557,5 @@ export function createDealChecker(state, format) {
     if (dealDraft.checked) checkDeal();
   }
 
-  return { renderDealChecker, wireDealChecker };
+  return { renderDealChecker, wireDealChecker, selectBriefZone };
 }

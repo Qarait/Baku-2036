@@ -42,7 +42,7 @@ export function compareSample({ prices, month, maxMonth, price, area }) {
   const sorted = [...prices].sort((a, b) => a - b);
   const middle = Math.floor(sorted.length / 2);
   const median = sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
-  const unitAsk = validPrice(price) && validPrice(area) ? price / area : null;
+  const unitAsk = validPrice(price) && validPrice(area) && area >= 1 ? price / area : null;
   const differencePct = validPrice(unitAsk) ? 100 * (unitAsk / median - 1) : null;
   return { median, min: sorted[0], max: sorted.at(-1), count: sorted.length, differencePct };
 }
@@ -88,7 +88,7 @@ export function dealCashFlows(price, growth, costs = {}, startingValue = price) 
 // A missing editorial range suppresses only the price comparison. The buyer
 // can still provide a separate starting value for the resale projection.
 export function evaluateDeal({ price, area, growth, range, costs = {}, startingValue = null }) {
-  if (!Number.isFinite(price) || price <= 0 || !Number.isFinite(area) || area <= 0) return { error: 'input' };
+  if (!Number.isFinite(price) || price <= 0 || !Number.isFinite(area) || area < 1) return { error: 'input' };
   if (startingValue !== null && !validPrice(startingValue)) return { error: 'startingValue' };
   const amounts = {};
   for (const { key, max } of DEAL_COST_FIELDS) {

@@ -31,7 +31,7 @@
         ],
         [
           "~2030",
-          "Y14–Y17 open — direct metro link from White City to the center",
+          "The scenario assumes a White City metro connection via Y14–Y17. Opening dates could change.",
           "note"
         ],
         [
@@ -64,7 +64,7 @@
         ],
         [
           "~2030",
-          "Y14–Y17 açılıyor — White City’den merkeze doğrudan metro bağlantısı",
+          "Senaryo, White City’ye Y14–Y17 üzerinden metro bağlantısı varsayıyor. Açılış tarihleri değişebilir.",
           "note"
         ],
         [
@@ -93,7 +93,7 @@
       ],
       [
         "~2030",
-        "Y14–Y17 open — direct metro link from White City to the center",
+        "The scenario assumes a White City metro connection via Y14–Y17. Opening dates could change.",
         "note"
       ],
       [
@@ -787,9 +787,9 @@
       "vol": "Medium-high",
       "inv": [
         [
-          "2025–26",
-          "Khojasan depot & terminus works complete on the Purple Line",
-          "fund",
+          "23 December 2022",
+          "Khojasan station opened to passengers on the Purple Line.",
+          "done",
           "khojasan-terminus"
         ],
         [
@@ -804,7 +804,7 @@
           "purple-extension"
         ]
       ],
-      "thesis": "Khojasan already has a working Purple Line depot. The metro expansion framework treats the line extension as a separate project.",
+      "thesis": "Khojasan has a passenger station and a separate Purple Line depot. The metro expansion framework treats the line extension as a separate project.",
       "risk": "An address near the depot can still be a long walk from a passenger entrance. Check the route and current service before counting on the extension.",
       "act": "Is the terminus within a 10-minute walk? Check rents and vacancy periods for small flats used by commuters."
     },
@@ -815,9 +815,9 @@
       "vol": "Medium-high",
       "inv": [
         [
-          "2025–26",
-          "Mor Hat’ta Xocəsən deposu ve son durak çalışmaları tamamlandı",
-          "fund",
+          "23 Aralık 2022",
+          "Mor Hat’taki Xocəsən istasyonu yolcu hizmetine açıldı.",
+          "done",
           "khojasan-terminus"
         ],
         [
@@ -832,16 +832,16 @@
           "purple-extension"
         ]
       ],
-      "thesis": "Xocəsən’de Mor Hat’ın tren deposu faal. Metro genişleme planında hattın uzatılması ayrı bir proje olarak ele alınıyor.",
+      "thesis": "Xocəsən’de Mor Hat’ın yolcu istasyonu ve ayrı bir tren deposu var. Metro genişleme planında hattın uzatılması ayrı bir proje olarak ele alınıyor.",
       "risk": "Depoya yakın bir adresten istasyonun yolcu girişine yürümek uzun sürebilir. Hattın uzatılmasına bel bağlamadan önce yürüyüş yolunu ve mevcut seferleri kontrol edin.",
       "act": "Son durağa yürüyerek 10 dakikada ulaşılabiliyor mu? İşe gidip gelenlerin kiraladığı küçük dairelerde kira bedellerini ve boş kalma sürelerini inceleyin."
     },
     "entry": "~$1,100/m²",
     "inv": [
       [
-        "2025–26",
-        "Khojasan depot & terminus works complete on the Purple Line",
-        "fund",
+        "23 December 2022",
+        "Khojasan station opened to passengers on the Purple Line.",
+        "done",
         "khojasan-terminus"
       ],
       [
@@ -1875,8 +1875,8 @@
     "tier": "fr",
     "rank": 7,
     "coords": [
-      49.94,
-      40.47
+      49.949111640789624,
+      40.478274899367136
     ],
     "radius": 12,
     "growthPct": 120,
@@ -1887,8 +1887,8 @@
       "vol": "Very high",
       "inv": [
         [
-          "2024–25",
-          "Beyukshor–Pirshagi highway delivered — a verified access catalyst near Mohammadi; any price effect is not measured in the cited source",
+          "7 November 2024",
+          "The Böyükşor–Pirşağı road opened near Mohammadi. Any effect on local prices remains uncertain.",
           "done",
           "beyukshor-pirshagi"
         ],
@@ -1914,8 +1914,8 @@
       "vol": "Very high",
       "inv": [
         [
-          "2024–25",
-          "Böyükşor–Pirşağı yolu tamamlandı — Məhəmmədli yakınında doğrulanmış ulaşım katalizörü; kaynakta değer etkisi ölçülmedi",
+          "7 Kasım 2024",
+          "Böyükşor–Pirşağı yolu Məhəmmədli yakınında açıldı. Yerel fiyatlara etkisi belirsiz.",
           "done",
           "beyukshor-pirshagi"
         ],
@@ -1937,8 +1937,8 @@
     "entry": "$400–600/m²",
     "inv": [
       [
-        "2024–25",
-        "Beyukshor–Pirshagi highway delivered — a verified access catalyst near Mohammadi; any price effect is not measured in the cited source",
+        "7 November 2024",
+        "The Böyükşor–Pirşağı road opened near Mohammadi. Any effect on local prices remains uncertain.",
         "done",
         "beyukshor-pirshagi"
       ],
@@ -2065,8 +2065,8 @@
       "vol": "Very high",
       "inv": [
         [
-          "2024–25",
-          "Beyukshor–Pirshagi road completed; spillover to nearby settlements is an analytical interpretation",
+          "7 November 2024",
+          "The Böyükşor–Pirşağı road opened near Mohammadi. Any effect on local prices remains uncertain.",
           "done",
           "beyukshor-pirshagi"
         ],
@@ -2092,8 +2092,8 @@
       "vol": "Very high",
       "inv": [
         [
-          "2024–25",
-          "Böyükşor–Pirşağı yolu tamamlandı; yakın yerleşimlere taşma, analitik bir yorumdur",
+          "7 Kasım 2024",
+          "Böyükşor–Pirşağı yolu Məhəmmədli yakınında açıldı. Yerel fiyatlara etkisi belirsiz.",
           "done",
           "beyukshor-pirshagi"
         ],
@@ -2115,8 +2115,8 @@
     "entry": "~$20–25/m² peripheral land; houses 55–77k AZN",
     "inv": [
       [
-        "2024–25",
-        "Beyukshor–Pirshagi road completed; spillover to nearby settlements is an analytical interpretation",
+        "7 November 2024",
+        "The Böyükşor–Pirşağı road opened near Mohammadi. Any effect on local prices remains uncertain.",
         "done",
         "beyukshor-pirshagi"
       ],

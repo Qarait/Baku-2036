@@ -74,7 +74,7 @@ test('the same budget and profile drive both map emphasis and planner results', 
 test('translating a selected area keeps its ID, data record and link destination', () => {
   const state = atlas();
   const area = state.zones.find(zone => zone.id === 'whitecity');
-  state.selected = resolveLocation(state, area.coords, { zoneId: area.id });
+  state.selected = resolveLocation(state, area.coords, {}, { zone: area });
   for (const lang of ['en', 'tr']) {
     state.lang = lang;
     const spot = buildZoneLayers(state).investments.find(feature => feature.properties.id === area.id);
@@ -124,4 +124,14 @@ test('the Mohammadi anchor, its area and its namesake settlement share one locat
     const place = data.places.find(item => item.id === id);
     assert.equal(resolveLocation(state, place.coords, {}, { place }).zone, null);
   }
+});
+
+test('a marker drawn over the pin cannot replace the nearest area or set a false zero distance', () => {
+  const state = atlas('#y=2036');
+  const coords = [49.877, 40.384046];
+  state.selected = resolveLocation(state, coords, { zoneId: 'narimanov', stationId: 'plan-y14' });
+  assert.equal(state.selectedZone.id, 'whitecity');
+  assert.deepEqual(createState(viewHash(state)).hashPoint, coords);
+  assert.equal(Math.round(state.selected.station.distance * 1000), 421);
+  assert.equal(resolveLocation(state, [49.6, 40.3], { zoneId: 'narimanov' }).zone, null);
 });

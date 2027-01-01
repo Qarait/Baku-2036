@@ -26,7 +26,7 @@ test('a pin or searched place stays distinct from the nearby investment zone aft
   assert.deepEqual(readHash(viewHash(state)), readHash('#pin=49.85,40.4'));
   state.selected = resolveLocation(state, coords, {}, { place: { id: 'station' } });
   assert.deepEqual(readHash(viewHash(state)), readHash('#place=station'));
-  state.selected = resolveLocation(state, coords, { zoneId: zone.id });
+  state.selected = resolveLocation(state, coords, {}, { zone });
   assert.deepEqual(readHash(viewHash(state)), readHash('#z=central'));
 });
 
@@ -97,4 +97,18 @@ test('corrupt values and inaccessible storage leave the application usable', asy
   assert.deepEqual(blocked.load().shortlist, { central: true });
   blocked.setChecked('central', 0, false);
   assert.equal(blocked.isChecked('central', 0), false);
+});
+
+test('removing a saved area clears only its amount and ignores writes from an outdated tab', async () => {
+  const values = new Map();
+  const storage = () => ({ getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) });
+  const a = createPreferences(storage);
+  const b = createPreferences(storage);
+  await a.saveShortlist({ whitecity: true, bilgah: true });
+  await a.saveAmounts({ whitecity: 75000, bilgah: 20000 });
+  await b.saveShortlist({ whitecity: null });
+  assert.deepEqual(a.load().shortlistAmounts, { bilgah: 20000 });
+  await a.saveAmounts({ whitecity: 80000 });
+  await b.saveShortlist({ whitecity: true, bilgah: true });
+  assert.deepEqual(a.load().shortlistAmounts, { bilgah: 20000 });
 });

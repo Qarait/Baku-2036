@@ -652,14 +652,11 @@ export function createMapRenderer(state, display, { onLoaded, onFailure, onClick
   function hitTest(point) {
     if (!instance || !point) return {};
     const features = instance.queryRenderedFeatures(point, {
-      layers: ['admin-fill', 'investment-zones', 'metro-stations', 'city-events-active', 'city-events-future']
+      layers: ['admin-fill', 'city-events-active', 'city-events-future']
     });
-    const feature = id => features.find(f => f.layer.id === id)?.properties;
     return {
       waterHit: overWater(point),
-      zoneId: feature('investment-zones')?.id,
-      stationId: features.find(f => f.layer.id === 'metro-stations' && f.properties.built)?.properties.id,
-      admin: feature('admin-fill'),
+      admin: features.find(f => f.layer.id === 'admin-fill')?.properties,
       event: features.find(f => f.layer.id.startsWith('city-events-'))?.properties
     };
   }
