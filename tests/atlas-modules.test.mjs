@@ -7,6 +7,7 @@ import { buildZoneLayers } from '../modules/map.mjs';
 import { scenarioBreakdown } from '../modules/simulation.mjs';
 import { evaluateDeal } from '../modules/valuation.mjs';
 import { createFormatters } from '../modules/format.mjs';
+import { createSearch } from '../modules/search.mjs';
 import { viewHash } from '../modules/preferences.mjs';
 
 // Exercise the same public boundaries as the browser, with local files in place
@@ -135,4 +136,30 @@ test('a marker drawn over the pin cannot replace the nearest area or set a false
   assert.deepEqual(createState(viewHash(state)).hashPoint, coords);
   assert.equal(Math.round(state.selected.station.distance * 1000), 421);
   assert.equal(resolveLocation(state, [49.6, 40.3], { zoneId: 'narimanov' }).zone, null);
+});
+
+test('search covers the passenger stations shown on the map and excludes facility and duplicate nodes', () => {
+  const state = atlas('#lang=az');
+  state.ready = true;
+  const { searchPlaces } = createSearch(state, createFormatters(state), {});
+  const stations = query => searchPlaces(query).filter(item => item.type === 'metro-station');
+  for (const lang of ['en', 'tr', 'az']) {
+    state.lang = lang;
+    assert.deepEqual(searchPlaces('28 May')[0].coords, [49.8486359, 40.3798619]);
+    for (const item of data.metro.stations) {
+      if (item.facility || item.id === 'osm-5996343785') continue;
+      const matches = stations(item.nameAz);
+      assert.ok(matches.some(match => match.coords[0] === item.coords[0] && match.coords[1] === item.coords[1]), item.id);
+    }
+    assert.equal(stations('B-4').length, 1);
+    assert.equal(stations('28 May').length, 1);
+    assert.equal(stations('Dərnəgül').length, 1);
+    assert.equal(stations('metro İçərişəhər').length, 1);
+    assert.equal(stations('Icherisheher').length, 1);
+  }
+  state.scenarios.infra = 'late';
+  assert.equal(stations('B-4')[0].builtYear, 2030);
+  state.scenarios.infra = 'cancelled';
+  assert.equal(stations('B-4').length, 0);
+  assert.equal(stations('28 May')[0].status, 'built');
 });

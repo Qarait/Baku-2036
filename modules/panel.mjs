@@ -496,10 +496,11 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
       tr().viewPlace + (placeName || (selectedZone ? zoneName : adminName));
     if (placeName && $('searchResults').hidden) $('placeSearch').value = placeName;
     const eventLabel = selectedCityEventLabel(selected.event);
+    const stationLabel = format.stationLabel(selected.place);
     const mapYear = eventLabel ? u.year + ' ' + state.year : state.year;
     $('panelIntro').textContent = selected.unverifiedPin
       ? u.unverifiedPin
-      : [adminName, mapYear, eventLabel].filter(Boolean).join(' · ');
+      : [stationLabel, adminName, mapYear, eventLabel].filter(Boolean).join(' · ');
     $('rayonMetric').textContent = adminName;
     $('zoneMetric').textContent = selected.unverifiedPin
       ? '—'
@@ -515,7 +516,7 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
     $('clearSelection').hidden = false;
     const collapsed = state.drawerCollapsed;
     $('v2ZoneDrawer').classList.toggle('is-collapsed', collapsed);
-    $('panelIntro').hidden = collapsed && !selected.event;
+    $('panelIntro').hidden = collapsed && !selected.event && !stationLabel;
     $('panelDetailsTitle').hidden = collapsed;
     $('panelGrid').hidden = collapsed;
     $('panelNote').hidden = collapsed;

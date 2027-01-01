@@ -10,7 +10,7 @@ The vector source is Geofabrik's Shortbread extract of OpenStreetMap data. Map d
 
 ## Exploring the map
 
-Search for a place or use **Browse all 16 areas**. The search results distinguish settlements from investment areas. Use the arrow keys and Enter to choose a result, or Escape to dismiss the list. On a phone, tap a spot and then **View** to read its summary. Under **Layers**, the map key follows the visible overlays. A copied URL includes the selection, year, language, scenarios and layer settings.
+Search for a place, metro station or investment area, or use **Browse all 16 areas**. The search results label each type. For example, **28 May** lists the metro station first and keeps the two settlement results. Planned stations show their scenario year and follow the delay and cancellation settings. Use the arrow keys and Enter to choose a result, or Escape to dismiss the list. On a phone, tap a spot and then **View** to read its summary. Under **Layers**, the map key follows the visible overlays. A copied URL includes the selection, year, language, scenarios and layer settings.
 
 The navigation bar links to **Scenarios**, **Budget**, **Shortlist** and **Check price**. Choose **View on map** in the budget results to inspect an area. The shortlist compares three places per page and totals amounts across all pages. Saved places and amounts stay in the same browser.
 
@@ -53,6 +53,8 @@ For example, White City's 140% upside becomes 35% in the cautious case. Weaker o
 The **Metro & roads** setting also changes the map, nearest station, timeline and tour. **Years late** adds an illustrative three years to planned station, route and transport event dates. **Cancelled** removes those future projects from the simulation. Existing stations and the dated project register stay unchanged.
 
 **Check a real listing** assumes a cash purchase in 2026. The initial outlay includes purchase fees and renovation. Annual rent equals the price times gross yield, reduced for vacancy, maintenance and taxes. These cash flows stay constant in USD. The model deducts the quick-sale discount before applying selling fees in 2036. It reports nominal profit and the profit in 2026 dollars after discounting each year-end cash flow and sale proceeds by the entered inflation rate. Optional inputs default to zero. Enter your own estimates to account for these costs and risks.
+
+Turkish and Azerbaijani accept decimal commas, including `0,4` sot (40 m²) and `60.000,50` dollars. The calculator shows the equivalent area in square metres when entering sot. Invalid costs stay highlighted through scenario and language changes. Correct the value or clear the field to use zero.
 
 Enter an independent estimate of the property's total 2026 value in USD to project resale from that amount. The asking price still determines the purchase outlay and gross rent. Without an independent estimate, the model assumes the asking price equals the starting value. If the price per m² exceeds the area's illustrative range, the calculator requires a separate estimate before showing resale and profit. Buyer examples never set this value automatically.
 

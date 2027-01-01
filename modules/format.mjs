@@ -39,6 +39,13 @@ export function createFormatters(state) {
 
   const tr = () => copy[state.lang];
 
+  function stationLabel(place) {
+    if (place?.type !== 'metro-station') return '';
+    return place.status === 'planned'
+      ? tr().plannedStation.replace('__YEAR__', place.builtYear)
+      : tr().metroStation;
+  }
+
   function atlasCopy() {
     return state.data?.content?.[state.lang] || { ui: copy[state.lang], labels: {} };
   }
@@ -190,6 +197,7 @@ export function createFormatters(state) {
 
   return {
     tr,
+    stationLabel,
     atlasCopy,
     transportSchedule,
     timelineText,

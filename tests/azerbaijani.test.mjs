@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { copy } from '../modules/language.mjs';
-import { parseAzerbaijaniNumber, readDecimal } from '../modules/decimal.mjs';
+import { parseCommaDecimal, readDecimal } from '../modules/decimal.mjs';
 import { readHash, viewHash } from '../modules/preferences.mjs';
 import { createFormatters } from '../modules/format.mjs';
 import { cityEventProperties } from '../modules/simulation.mjs';
@@ -71,9 +71,9 @@ test('Azerbaijani numeric inputs preserve decimals and enforce the same price an
   for (const [raw, expected] of [
     ['0,4', 0.4], ['0.4', 0.4], [',4', 0.4], ['60.000,50', 60000.5],
     ['60 000,50', 60000.5], ['1.200.000', 1200000], ['-1,25', -1.25]
-  ]) assert.equal(parseAzerbaijaniNumber(raw), expected);
+  ]) assert.equal(parseCommaDecimal(raw), expected);
   for (const raw of ['1,,5', '0,4,5', '60 00', '1.2,3', '1e5', '']) {
-    assert.ok(Number.isNaN(parseAzerbaijaniNumber(raw)), raw);
+    assert.ok(Number.isNaN(parseCommaDecimal(raw)), raw);
   }
   const input = { type: 'text', step: '0.01', min: '0.01', max: '100' };
   for (const value of ['-1', '0,001', '0', '100,01', '0,555']) {

@@ -1,6 +1,6 @@
 // Native number fields may silently drop the comma in “0,4” on an English
-// keyboard. In Azerbaijani keep the typed text until we have parsed it.
-export function parseAzerbaijaniNumber(text) {
+// keyboard. Keep Turkish and Azerbaijani input intact until it is parsed.
+export function parseCommaDecimal(text) {
   const raw = text.trim();
   if (!raw) return NaN;
   // Accept grouped local amounts (60.000,50 or 60 000,50) and plain decimals.
@@ -12,11 +12,11 @@ export function parseAzerbaijaniNumber(text) {
 
 export function decimalText(input, value) {
   const text = String(value);
-  return input.type === 'text' ? text.replace('.', ',') : text;
+  return input.type === 'text' && input.lang !== 'en' ? text.replace('.', ',') : text;
 }
 
 export function localizeDecimals(container, lang) {
-  if (lang !== 'az') return;
+  if (lang !== 'az' && lang !== 'tr') return;
   for (const input of container.querySelectorAll('input[type="number"][inputmode="decimal"]')) {
     const value = input.value;
     input.type = 'text';
@@ -33,7 +33,12 @@ export function readDecimal(input) {
     };
   }
   if (!input.value.trim()) return { value: '', number: NaN, valid: true, belowMinimum: false };
-  const number = parseAzerbaijaniNumber(input.value);
+  // Cost fields stay text inputs in every language so that rejected drafts
+  // also survive switching to English. A blank is the only implicit zero.
+  const raw = input.value.trim();
+  const number = input.lang === 'en'
+    ? (/^-?(?:\d+(?:\.\d*)?|\.\d+)$/.test(raw) ? Number(raw) : NaN)
+    : parseCommaDecimal(raw);
   const belowMinimum = input.min !== '' && number < Number(input.min);
   const valid = Number.isFinite(number) && !belowMinimum &&
     (input.max === '' || number <= Number(input.max)) &&

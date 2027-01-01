@@ -422,6 +422,7 @@ button { cursor: pointer; }
 #dealCosts summary { cursor: pointer; padding: 13px 0; font-weight: 700; color: var(--navy); font-size: 13px; }
 .deal-cost-grid { display: grid; gap: 0 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); padding-bottom: 14px; }
 .deal-cost-grid label { align-content: end; }
+.deal-cost-grid input[aria-invalid="true"] { border-color: #8c2727; box-shadow: inset 3px 0 #8c2727; }
 .deal-cashflows { margin: 12px 0; }
 .deal-cashflows div { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); }
 .deal-cashflows div:nth-last-child(-n+2) { font-weight: 700; }
