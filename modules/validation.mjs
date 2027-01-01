@@ -240,8 +240,8 @@ export async function loadData(fetcher = fetch) {
     'data/admin-absheron-5dp.geojson',
     'data/metro.json?rev=azerbaijani-1',
     'data/places.json?rev=azerbaijani-1',
-    'data/zones.json?rev=azerbaijani-1',
-    'data/content.json?rev=azerbaijani-1'
+    'data/zones.json?rev=buyer-tools-1',
+    'data/content.json?rev=buyer-tools-1'
   ];
   const [admin, metro, places, rawZones, content] = await Promise.all(
     paths.map(async path => {

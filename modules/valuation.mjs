@@ -4,30 +4,46 @@ export function hasBudgetData(zone) {
   return zonePriceRange(zone) !== null && validPrice(zone.mint);
 }
 
-export function plannerGroups(zones, budget, profileZoneIds) {
+function minimumBudget(zone, minArea = 0) {
+  if (!hasBudgetData(zone)) return null;
+  const [low, high] = zone.med;
+  // Test the requested area before the display rounds the estimate to whole m².
+  return Math.max(zone.mint, minArea * ((low + high) / 2));
+}
+
+function fitsBudget(needed, budget) {
+  return needed - budget <= needed * Number.EPSILON;
+}
+
+export function plannerGroups(zones, budget, profileZoneIds, { kind, minArea = 0 } = {}) {
   const groups = { reachable: [], outOfReach: [], unknown: [] };
+  if (!validPrice(budget) || !Number.isFinite(minArea) || minArea < 0) return groups;
   for (const zone of zones) {
     if (profileZoneIds && !profileZoneIds.includes(zone.id)) continue;
-    if (!hasBudgetData(zone)) groups.unknown.push(zone);
-    else if (zone.mint <= budget) groups.reachable.push(zone);
+    if (kind && kind !== zone.kind) continue;
+    const needed = minimumBudget(zone, minArea);
+    if (needed === null) groups.unknown.push(zone);
+    else if (fitsBudget(needed, budget)) groups.reachable.push(zone);
     else groups.outOfReach.push(zone);
   }
   for (const group of Object.values(groups)) {
-    group.sort((a, b) => (a.mint ?? Infinity) - (b.mint ?? Infinity));
+    group.sort((a, b) => (minimumBudget(a, minArea) ?? Infinity) - (minimumBudget(b, minArea) ?? Infinity));
   }
   return groups;
 }
 
-export function plannerEstimate(zone, budget) {
+export function plannerEstimate(zone, budget, minArea = 0) {
   const range = zonePriceRange(zone);
   if (!range) return { status: 'missingRange' };
   if (!validPrice(zone.mint)) return { status: 'missingEntry' };
+  const needed = minimumBudget(zone, minArea);
+  if (minArea && !fitsBudget(needed, budget)) return { status: 'tooSmall', needed };
   if (budget < zone.mint) return { status: 'belowEntry' };
   const midpoint = (range[0] + range[1]) / 2;
   // Both bounds are USD per square metre. One sot is 100 m².
   return zone.kind === 'land'
     ? { status: 'reachable', unit: 'sot', size: budget / (midpoint * 100) }
-    : { status: 'reachable', unit: 'm²', size: Math.max(1, Math.round(budget / midpoint)) };
+    : { status: 'reachable', unit: 'm²', size: Math.max(1, minArea ? budget / midpoint : Math.round(budget / midpoint)) };
 }
 
 // Prices come from a single month and price basis, selected by the caller.

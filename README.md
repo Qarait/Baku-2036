@@ -14,9 +14,9 @@ Search for a place, metro station or investment area, or use **Browse all 16 are
 
 The navigation bar links to **Scenarios**, **Budget**, **Shortlist** and **Check price**. Choose **View on map** in the budget results to inspect an area. The shortlist compares three places per page and totals amounts across all pages. Saved places and amounts stay in the same browser.
 
-Buyer profiles suggest a budget and filter the results. **Save matches within budget** adds only the areas that meet the entry threshold. Clearing the profile restores the last budget you entered. Shortlist edits sync between tabs in the same browser when local storage is available.
+Buyer profiles suggest a budget and filter the results. Type an exact USD amount to override the suggested amount, including budgets above $200,000. Moving the slider replaces the exact amount. Choose an apartment, finished house or plot and enter a minimum size in m². The planner, map highlights and **Save matches within budget** use the same filters. To qualify, an area must meet both its entry threshold and the minimum size at the illustrative midpoint. Finished houses have no comparable price ranges here, so the planner shows the maximum price per m² for the requested floor area. Shortlist edits sync between tabs in the same browser when local storage is available.
 
-The map shows each event’s scenario year separately from the year you select. Starting the tour at 2036 replays the decade from 2026. **Skip map** moves keyboard focus to the details panel and preserves the shared link.
+The map shows each event’s scenario year separately from the year you select. The price layer always shows the cumulative 2026–2036 scenario. Circle sizes follow the selected year. Each full area report includes the Baku Master Plan 2040, its page references and a local caveat. Starting the tour at 2036 replays the decade from 2026. **Skip map** moves keyboard focus to the details panel and preserves the shared link.
 
 Opening a shared link in the current tab or using Back and Forward restores the whole view. A selected event adds an `event` ID to its pin. The atlas restores the event only when it belongs to the current scenario and lies within 2 km of the pin. Ordinary pins stay independent of nearby events. When two tabs edit the same shortlist amount, the latest saved value applies when the field loses focus.
 
@@ -26,11 +26,11 @@ Water takes precedence when a marker overlaps the bay. Project totals describe t
 
 ## Market data and listing comparisons
 
-Prices in the atlas are undated editorial ranges in USD/m². The original figures have no recorded sample size or observation dates. The map and project review dates do not establish how recent these prices are. See [data sources and limitations](data/SOURCES.md).
+The model uses undated editorial ranges in USD/m². The original figures have no recorded sample size or observation dates. The [Narimanov report](https://qarait.github.io/Baku-2036/en/#z=narimanov) separately shows the November 2026 AQP median asking prices for older and new-build apartments. The original AZN figures appear alongside USD equivalents using a dated Central Bank rate. See [data sources and limitations](data/SOURCES.md).
 
 Select an area, open **Check a real listing** and enter the asking price and size. **Compare your own examples** accepts three to six prices per m² from similar properties in the same area and month. Choose asking prices or completed sales and keep the property type, condition and area measurement comparable. The tool reports the count, month, median, range and the percentage difference between your asking price per m² and that median. It cannot verify your inputs or determine whether the sample represents the area.
 
-The browser keeps each area's asking prices and sales separate in memory. A reload clears the examples. They never enter the URL, local storage, the public dataset or the scenario calculation. The research fixtures are synthetic and stay outside the published site.
+The browser keeps each area's asking prices and sales separate in memory, with independent samples in AZN and USD. The result names the listing area. Use **Use map area** to apply the map selection after a manual change. A reload clears the examples. They never enter the URL, local storage, the public dataset or the scenario calculation. The research fixtures are synthetic and stay outside the published site.
 
 ## Investment assumptions
 

@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="v3.css">
   <script src="vendor/pmtiles.js"></script>
   <script>window.__BakuFixedLanguage = 'az';</script>
-  <script type="module" src="v3.js?rev=azerbaijani-1"></script>
+  <script type="module" src="v3.js?rev=buyer-tools-1"></script>
 </head>
 <body>
   <div id="app">
@@ -80,7 +80,7 @@
             <button type="button" class="map-button layer-button active" data-layer="admin" aria-pressed="true">Rayon sərhədləri</button>
             <button type="button" class="map-button layer-button active" data-layer="investments" aria-pressed="true">İnvestisiya əraziləri</button>
             <button type="button" class="map-button layer-button active" data-layer="metro" aria-pressed="true">Metro</button>
-            <button type="button" class="map-button layer-button" data-layer="heat" aria-pressed="false">Ərazilər üzrə qiymət dəyişikliyi</button>
+            <button type="button" class="map-button layer-button" data-layer="heat" aria-pressed="false">Qiymət dəyişikliyi · 2026–2036</button>
             <div class="map-legend" id="mapLegend">
               <span><i class="legend-swatch rayon-swatch"></i><span id="rayonLegend">Rayon sərhədləri</span></span>
               <span><i class="legend-swatch area-swatch"></i><span id="areaLegend">İnvestisiya əraziləri</span></span>
@@ -92,6 +92,7 @@
           </div>
         </div>
         <button type="button" id="selectionJump" aria-controls="v2ZoneDrawer" hidden></button>
+        <div id="heatPeriod" hidden></div>
         <div class="map-status" id="mapStatus" role="status" aria-live="polite">Xəritə yüklənir…</div>
         <section id="mapFallback" aria-labelledby="directoryTitle" hidden>
           <h2 id="directoryTitle"></h2>

@@ -93,7 +93,7 @@ export function createScenarioView(state, format, { reducedMotion, setScenario }
         );
       })
       .join('');
-    const heading = format.tr().priceChange;
+    const heading = escapeHtml(localizedName(zone, state.lang)) + ' · ' + format.tr().priceChange;
     const note = format.tr().caseNote;
     return '<div class="case-comparison"><h4>' + heading + '</h4><ul>' + rows + '</ul><p>' + note + '</p></div>';
   }

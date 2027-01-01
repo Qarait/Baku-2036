@@ -19,6 +19,16 @@ The [May 2026 Azerbaijan Chamber of Appraisers (AQP) report](https://aqp.gov.az/
 
 The separate research workflow uses synthetic fixtures to test validation and reporting. The public atlas does not use those fixtures, raw observations, private files or research reports to set prices or yields.
 
+### Narimanov apartment asking prices
+
+The [Azerbaijan Chamber of Appraisers (AQP), Baku real estate market analysis, November 2026](https://aqp.gov.az/storage/documents/cec9fbc2-54fa-4c8e-840f-7efc39f1a06f.pdf#page=3) reports two district medians in the table on page 3. The older-building median is 3,133.3 AZN/m² and the new-build median is 3,304.5 AZN/m². Page 2 identifies these as advertised asking prices. The table gives neither a district listing count nor a minimum or maximum. Completed sale prices are unavailable. These two medians are separate segments, so they cannot serve as the endpoints of a price range.
+
+The [Central Bank of Azerbaijan, 30 November 2026](https://www.cbar.az/currencies/30.11.2026.xml) quotes 1 USD at 1.70 AZN. The atlas uses this fixed reference for display and for comparison with buyer-entered examples. It keeps the original units, converts before rounding and marks calculated equivalents with ≈. The rate remains fixed when the map year changes. It is neither a live rate nor a historical series for all sample months. The model still uses the original USD ranges. No exchange rate or report figure changes scenario growth.
+
+Source review on 1 January 2027 covered the report, exchange rate and [AQP usage terms](https://aqp.gov.az/storage/documents/5024ae3b-a48a-40e3-b59d-4ad0cb6ce3b8.pdf) §§5, 8.4 and 9.2–9.5. The educational comparison quotes only two unchanged aggregate indicators with attribution, segment, period and review date. The atlas calculates the USD equivalents separately. It contains no individual listings, personal information, copied databases or source documents. Commercial integration or substantial redistribution would need separate permission.
+
+For a buyer's own sample, the calculator reports month, count, median and observed range for three to six comparable prices in the chosen currency. Asking and completed-sale examples stay separate. These figures describe that sample only.
+
 ## Geography and project evidence
 
 - `admin-absheron.geojson` is the canonical filtered derivative of the official IDDA open-data GeoJSON “Regions of Azerbaijan”, created in April 2025 and updated in July 2025. It contains Baku city rayons plus Absheron, Khizi and Sumqayit context polygons. `admin-absheron-5dp.geojson` is a deterministic five-decimal coordinate derivative of that file used by the optimized preview map; it preserves feature order, properties, and closed polygon topology within a maximum 1.5 m coordinate displacement.
@@ -30,7 +40,7 @@ The separate research workflow uses synthetic fixtures to test validation and re
 OpenStreetMap data is © OpenStreetMap contributors and is used under the [ODbL](https://www.openstreetmap.org/copyright).
 
 - Zone evidence entries were checked on 2026-08-13 against the supplied official planning, transport, railway, market, industrial, and developer sources. Statuses distinguish operational, contracted, programmed, private-plan, and concept claims; investment meaning remains analytical.
-- `zones.json` `officialPlan` records link each zone to the ARXKOM Baku Master Plan 2040, with a role, implementation status, phase, horizon, source section, PDF pages, bilingual statement, caution, and review date. These records describe planning context only and must not be read as property-price forecasts.
+- `zones.json` `officialPlan` records link each zone to the [ARXKOM Baku Master Plan 2040](https://arxkom.gov.az/bakinin-bas-plani?plan=baki-seherinin-bas-plani-2040), with a role, implementation status, phase, horizon, source section, page references, statement and caution in all three languages, and review date. The original PDF address returned 404 on 1 January 2027. The current link opens ARXKOM’s official plan viewer. The page numbers refer to the 226-page edition reviewed on 25 August 2026. The plan describes planning intentions and does not establish a construction schedule or future prices.
 
 ### Investment locations and project counts
 

@@ -50,6 +50,7 @@ const ui = createInterface(state, display, preferences, {
   setScenario,
   toggleLayer,
   setBudget,
+  refreshPlanner,
   setProfile,
   toggleShortlist,
   updateShortlist,
@@ -205,11 +206,15 @@ function toggleShortlist(zoneId, add) {
   return updateShortlist({ [zoneId]: add ? true : null });
 }
 
-function setBudget(value, manual = true) {
-  state.plannerBudget = value == null ? null : Math.max(5000, Math.min(200000, Number(value) || 50000));
-  if (manual) state.manualBudget = state.plannerBudget;
+function refreshPlanner() {
   ui.updatePlannerResults();
   map.updateLayers();
+}
+
+function setBudget(value) {
+  state.manualBudget = state.plannerBudget = Number(value);
+  state.plannerFilters.exact = null;
+  refreshPlanner();
 }
 
 function setProfile(value) {
@@ -217,7 +222,8 @@ function setProfile(value) {
   const profile = value ? state.data.content[state.lang].profiles?.[value] : null;
   if (value && !Array.isArray(profile?.zones)) return;
   state.profile = value || null;
-  setBudget(profile?.bud ?? state.manualBudget, false);
+  state.plannerBudget = profile?.bud ?? state.manualBudget;
+  refreshPlanner();
 }
 
 // The basemap and the datasets can finish in either order. Resolve a deep link

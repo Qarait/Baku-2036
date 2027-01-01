@@ -3105,3 +3105,161 @@ test('planned metro search follows delayed and cancelled routes without counting
   await input.fill('Koroglu metro');
   await expect(list.first()).toContainText('Metro station');
 });
+
+test('district asking medians show original AZN, dated USD conversion and missing sales separately', async ({ page }) => {
+  await page.goto('./#z=narimanov&lang=en');
+  await waitForMap(page);
+  const prices = page.locator('#zoneBrief .district-prices');
+  await expect(prices).toContainText('November 2026');
+  await expect(prices).toContainText('3,133.3 AZN');
+  await expect(prices).toContainText('$1,843.12');
+  await expect(prices).toContainText('3,304.5 AZN');
+  await expect(prices).toContainText('Sample size');
+  await expect(prices).toContainText('Completed sales');
+  await expect(prices.locator('a[href*="aqp.gov.az"]')).toHaveAttribute('href', /pdf#page=3$/);
+  await expect(prices.locator('a[href*="cbar.az"]')).toContainText('30 November 2026');
+  await page.locator('#langAz').click();
+  await expect(prices).toContainText('3.304,5 AZN');
+  await page.locator('#clearSelection').click();
+  await page.locator('#browseZones').selectOption('bilgah');
+  await expect(prices).toHaveCount(0);
+});
+
+test('local price examples keep AZN and USD, asking prices and sales independent', async ({ page }) => {
+  await page.goto('./#z=narimanov&lang=en&market=flat');
+  await waitForMap(page);
+  await page.locator('[data-tool=deal]').click();
+  await expect(page.locator('#dealReference')).toContainText('3,133.3 AZN');
+  await page.locator('#dealPrice').fill('200000');
+  await page.locator('#dealArea').fill('100');
+  await page.locator('#sampleCurrency').selectOption('AZN');
+  await page.locator('#sampleMonth').fill('2026-11');
+  const examples = page.locator('[data-unit-price]');
+  for (const [i, n] of ['3060', '3400', '3570'].entries()) await examples.nth(i).fill(n);
+  const summary = page.locator('#sampleSummary');
+  await expect(summary).toContainText('Asking prices · 2026-11 · 3 examples');
+  await expect(summary).toContainText('Median 3,400 AZN / m²');
+  await expect(summary).toContainText('3,060–3,570 AZN');
+  await expect(summary).toContainText('$2,000');
+  await expect(summary).toContainText('$1,800–$2,100');
+  await expect(summary).toContainText('0%');
+  await page.locator('#sampleBasis').selectOption('sale');
+  await expect(examples.first()).toHaveValue('');
+  await page.locator('#sampleBasis').selectOption('asking');
+  await page.locator('#sampleCurrency').selectOption('USD');
+  await expect(examples.first()).toHaveValue('');
+  await page.locator('#sampleCurrency').selectOption('AZN');
+  await page.locator('#langAz').click();
+  await expect(examples.first()).toHaveValue('3060');
+  await expect(summary).toContainText('3.400 AZN');
+  await page.locator('#dealCheck').click();
+  await expect(page.locator('#dealSale')).toHaveText('200.000 $');
+});
+
+test('exact budgets and minimum plot sizes filter the map, results and saved matches together', async ({ page }) => {
+  await page.goto('./?testHooks=1#lang=az&z=whitecity');
+  await waitForMap(page);
+  await page.locator('[data-tool=planner]').click();
+  await page.locator('#profileSelect').selectOption('summer');
+  await page.locator('#plannerKind').selectOption('house');
+  const results = page.locator('#plannerResults');
+  await expect(results.locator('.zone-result')).toHaveCount(0);
+  await expect(page.locator('#plannerNotice')).toContainText('ev');
+  await expect(page.locator('#saveProfileMatches')).toBeHidden();
+  await page.locator('#plannerMinArea').fill('200');
+  await expect(page.locator('#plannerNotice')).toContainText('300 $');
+  await page.locator('#plannerKind').selectOption('land');
+  await expect(results.locator('.zone-result')).toHaveCount(0);
+  await expect(page.locator('#plannerOutOfReach')).toContainText('280.000 $');
+  await page.locator('#budgetExact').fill('279.999,99');
+  await expect(results.locator('.zone-result')).toHaveCount(2);
+  await expect(results).not.toContainText('Bilgəh');
+  const visibleZones = () => page.evaluate(async () =>
+    (await window.__V3TestHooks.getLayerFeatures()).investments.filter(zone => !zone.dim).map(zone => zone.id).sort());
+  await expect.poll(visibleZones).toEqual(['mardakan', 'novkhani']);
+  await page.locator('#saveProfileMatches').click();
+  await expect(page.locator('#savedCount')).toHaveText('2');
+  await page.locator('#langEn').click();
+  await expect(page.locator('#budgetExact')).toHaveValue('279999.99');
+  await expect(page.locator('#plannerKind')).toHaveValue('land');
+  await page.locator('#budgetExact').fill('280000');
+  await expect(results.locator('.zone-result')).toHaveCount(3);
+  await page.locator('#plannerMinArea').fill('-1');
+  await expect(page.locator('#plannerMinArea')).toHaveAttribute('aria-invalid', 'true');
+  await expect(results.locator('.zone-result')).toHaveCount(0);
+  await page.locator('#plannerMinArea').fill('200');
+  await page.locator('#profileSelect').selectOption('');
+  await expect(page.locator('#budgetOutput')).toHaveText('$280,000');
+  await page.locator('#plannerKind').selectOption('apt');
+  await expect(results).toContainText('Khirdalan');
+  await expect(results).not.toContainText('Bilgah');
+});
+
+test('different map and listing areas stay named with an explicit way to use the map area', async ({ page }) => {
+  await page.goto('./#lang=az&z=whitecity');
+  await waitForMap(page);
+  const deal = page.locator('[data-tool=deal]');
+  await deal.click();
+  await page.locator('#dealZone').selectOption('bilgah');
+  await page.locator('#dealPrice').fill('60000');
+  await page.locator('#dealArea').fill('40');
+  await page.locator('#dealCheck').click();
+  await page.locator('[data-tool=scenarios]').click();
+  await page.locator('#scenarioInfra').selectOption('cancelled');
+  await expect(page.locator('#scenarioOutput')).toContainText('Ağ Şəhər');
+  await expect(page.locator('#scenarioOutput')).toContainText('−19%');
+  await deal.click();
+  await expect(page.locator('#dealResult')).toContainText('Bilgəh');
+  await expect(page.locator('#dealScenario')).toContainText('−17,5%');
+  const useMap = page.locator('#dealUseMap');
+  await expect(useMap).toContainText('Ağ Şəhər');
+  await useMap.click();
+  await expect(page.locator('#dealZone')).toHaveValue('whitecity');
+  await expect(page.locator('#dealPrice')).toHaveValue('60000');
+  await expect(page.locator('#dealResult')).toBeEmpty();
+  await expect(useMap).toBeHidden();
+  await page.locator('#dealCheck').click();
+  await expect(page.locator('#dealResult')).toContainText('Ağ Şəhər');
+  await expect(page.locator('#dealScenario')).toContainText('−19%');
+});
+
+test('price map labels the fixed 2026–2036 scenario in every language and year', async ({ page }) => {
+  await page.goto('./#lang=az&heat=1&y=2026');
+  await waitForMap(page);
+  for (const [language, year] of [['Az', '2026'], ['En', '2033'], ['Tr', '2036']]) {
+    await page.locator('#lang' + language).click();
+    await page.locator('#yearSelect').selectOption(year);
+    await expect(page.locator('#heatPeriod')).toBeVisible();
+    await expect(page.locator('#heatPeriod')).toContainText('2026–2036');
+    await page.locator('#layersToggle').click();
+    await expect(page.locator('#heatLegend')).toContainText('2026–2036');
+    await expect(page.locator('[data-layer=heat]')).toContainText('2026–2036');
+    await page.keyboard.press('Escape');
+  }
+  await page.locator('#layersToggle').click();
+  await page.locator('[data-layer=heat]').click();
+  await expect(page.locator('#heatPeriod')).toBeHidden();
+});
+
+test('each full area report links the 2040 Master Plan and shows a local caution', async ({ page }) => {
+  test.slow();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./#lang=az&z=whitecity');
+  await waitForMap(page);
+  const plan = page.locator('#zoneBrief .official-plan');
+  await expect(plan).toContainText('2040');
+  await expect(plan).toContainText('211–213');
+  await expect(plan).toContainText('yaşıl dəhliz');
+  const zones = require('../data/zones.json');
+  for (const zone of zones) {
+    await page.locator('#clearSelection').click();
+    await page.locator('#browseZones').selectOption(zone.id);
+    await expect(plan).toContainText(zone.officialPlan.cautionAz);
+    await expect(plan).toContainText(String(zone.officialPlan.source.pages[0]));
+    await expect(plan.locator('a').first()).toHaveAttribute('href', /^https:\/\/arxkom\.gov\.az\//);
+  }
+  await page.locator('#langTr').click();
+  await expect(plan).toContainText('Serbest Ekonomi');
+  await page.locator('#langEn').click();
+  await expect(plan).toContainText('Free Economic Zone');
+});
