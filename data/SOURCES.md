@@ -34,6 +34,8 @@ OpenStreetMap data is © OpenStreetMap contributors and is used under the [ODbL]
 
 ### Investment locations and project counts
 
+The Airport area uses the Zabrat settlement point in `places.json` (IDDA 2912), one of the three settlements named in the area. The previous point fell on water in the bundled basemap. Circular North has a separate illustrative point on land along the existing scenario line, about 1.1 km from the area center. Its location and timing remain hypothetical.
+
 The Mohammadi investment point uses the existing Məhəmmədli place record (OpenStreetMap node 1872317340). The separate IDDA town record for Mammadli (2913) falls within the same two-kilometre comparison radius. The old pin was about 200 metres from IDDA’s Mehdiabad point. These anchors indicate approximate locations and do not define property boundaries or substantiate local prices.
 
 Project rows in `inv` have a period, description, status and stable project ID. Each ID contributes once to the citywide project totals, including the Böyükşor–Pirşağı highway mentioned in two areas. Rows marked `note` contain checks, market observations or assumptions and carry no project ID. The totals describe the atlas at its stated project review date. Moving the map year changes the illustrative event timeline independently.

@@ -1408,15 +1408,15 @@ test('nearest metro follows the year selector and timeline without reselecting t
   await page.goto('./?cache=e2e-metro-change#z=airport&y=2036&lang=en');
   await waitForMap(page);
   const station = page.locator('#stationMetric');
-  await expect(station).toHaveText('Circular North · 0 m · scenario 2033');
+  await expect(station).toHaveText('Circular North · 1.1 km · scenario 2033');
 
   await page.locator('#yearSelect').selectOption('2032');
-  await expect(station).toHaveText('Koroğlu metro stansiyası · 5.8 km');
+  await expect(station).toHaveText('Qara Qarayev · 6.9 km');
 
   await page.locator('#accordion-time .accordion-summary').click();
   await page.locator('#timeYear').press('ArrowRight');
   await expect(page.locator('#yearSelect')).toHaveValue('2033');
-  await expect(station).toHaveText('Circular North · 0 m · scenario 2033');
+  await expect(station).toHaveText('Circular North · 1.1 km · scenario 2033');
 });
 
 test('buyer profile separates unaffordable matches from reachable planner results', async ({ page }) => {
@@ -2574,7 +2574,7 @@ test('cancelled and delayed transport change access, markers and timeline togeth
   expect((await metro()).story.builtStations).toBe(30);
   await page.goto('./tr/?cache=cancel-airport#z=airport&y=2033&infra=cancelled');
   await waitForMap(page);
-  await expect(station).toContainText('Koroğlu');
+  await expect(station).toContainText('Qara Qarayev');
 });
 
 test('a separate starting value makes the cost of overpaying visible', async ({ page }) => {
@@ -2659,4 +2659,77 @@ test('an event link restores its date without adding events to ordinary pins', a
   await page.goto('./?cache=share-event#pin=49.845,40.495&event=metro-b4');
   await expect(page.locator('#coordinateMetric')).toHaveText('40.4950, 49.8450');
   await expect(intro).not.toContainText('B-4');
+});
+
+async function clickOverviewPin(page, pin, height) {
+  await page.setViewportSize({ width: 1280, height });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./#pin=' + pin + '&lang=en');
+  await waitForMap(page);
+  for (let i = 0; i < 4; i++) {
+    await page.locator('[data-action="zoom-out"]').click();
+    await page.waitForLoadState('networkidle');
+  }
+  await clickCenteredPin(page);
+}
+
+test('overview pin near White City uses the closest area before and after reload', async ({ page }) => {
+  await clickOverviewPin(page, '49.877,40.383&y=2036&market=upside', 1060);
+  await expect(page.locator('#dealZone')).toHaveValue('whitecity');
+  await expect(page.locator('#zoneBrief')).toContainText('+140%');
+  await expect(page).toHaveURL(/#pin=/);
+  const coords = await page.locator('#coordinateMetric').innerText();
+  await page.reload();
+  await waitForMap(page);
+  await expect(page.locator('#coordinateMetric')).toHaveText(coords);
+  await expect(page.locator('#dealZone')).toHaveValue('whitecity');
+});
+
+test('overview station symbol preserves the actual distance from the pin', async ({ page }) => {
+  await clickOverviewPin(page, '49.8357,40.3937251&y=2027&investments=0', 990);
+  const metric = page.locator('#stationMetric');
+  await expect(metric).toHaveText(/B-4 · 6\d\d m · scenario 2027/);
+  const before = await metric.innerText();
+  await page.reload();
+  await waitForMap(page);
+  await expect(metric).toHaveText(before);
+});
+
+test('Airport zone and Circular North each have a land pin and independent distances', async ({ page }) => {
+  const area = require('../data/zones.json').find(z => z.id === 'airport');
+  const stop = require('../data/metro.json').stations.find(s => s.id === 'plan-circular-north');
+  await page.goto('./#z=airport&lang=en&y=2033');
+  await waitForMap(page);
+  const station = page.locator('#stationMetric');
+  const distance = await station.innerText();
+  await page.goto('./?view=area#pin=' + area.coords + '&lang=en&y=2033');
+  await waitForMap(page);
+  await expect(page.locator('#rayonMetric')).toHaveText('Sabunchu');
+  await expect(page.locator('#dealZone')).toHaveValue('airport');
+  await expect(station).toHaveText(distance);
+  expect(distance).toBe('Circular North · 1.1 km · scenario 2033');
+  await page.goto('./?view=station#pin=' + stop.coords + '&lang=en&y=2033');
+  await waitForMap(page);
+  await expect(page.locator('#rayonMetric')).toHaveText('Sabunchu');
+  await expect(station).toHaveText('Circular North · 0 m · scenario 2033');
+});
+
+test('Check price inside a brief reselects its area after a manual calculation', async ({ page }) => {
+  await page.goto('./#z=whitecity&lang=en');
+  await waitForMap(page);
+  await page.locator('[data-tool=deal]').click();
+  await page.locator('#dealZone').selectOption('bilgah');
+  await page.locator('#dealPrice').fill('120000');
+  await page.locator('#dealArea').fill('100');
+  await page.locator('#dealCheck').click();
+  await expect(page.locator('#dealNetProfit')).toHaveText('$45,000');
+  await page.locator('[data-tool=map]').click();
+  await page.locator('[data-tool=deal]').click();
+  await expect(page.locator('#dealZone')).toHaveValue('bilgah');
+  await page.locator('[data-tool=map]').click();
+  await page.locator('#zoneBrief [data-open-tool]').click();
+  await expect(page.locator('#dealZone')).toHaveValue('whitecity');
+  await expect(page.locator('#dealResult')).toBeEmpty();
+  await expect(page.locator('#dealPrice')).toHaveValue('');
+  await expect(page.locator('#dealArea')).toHaveValue('');
 });

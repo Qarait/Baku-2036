@@ -7,8 +7,8 @@ import {
 } from '../modules/validation.mjs';
 
 const paths = [
-  'data/admin-absheron-5dp.geojson', 'data/metro.json?rev=passenger-stops-1', 'data/places.json?rev=settlement-2',
-  'data/zones.json?rev=projects-2', 'data/content.json?rev=events-2'
+  'data/admin-absheron-5dp.geojson', 'data/metro.json?rev=passenger-stops-2', 'data/places.json?rev=settlement-2',
+  'data/zones.json?rev=projects-3', 'data/content.json?rev=events-2'
 ];
 const fixtures = Object.fromEntries(paths.map(path => [
   path, JSON.parse(readFileSync(new URL('../' + path, import.meta.url), 'utf8'))

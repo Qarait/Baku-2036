@@ -16,7 +16,10 @@ export function createInterface(state, display, preferences, actions) {
   const { renderPanel } = createPanel(state, format, {
     preferences,
     toggleShortlist,
-    showTool,
+    showTool: (id, zoneId) => {
+      if (id === 'accordion-deal') selectBriefZone(zoneId);
+      showTool(id);
+    },
     isMobileViewport,
     updateMapKey
   });
@@ -25,7 +28,7 @@ export function createInterface(state, display, preferences, actions) {
     format,
     { selectZone, selectPlace, revealSelection }
   );
-  const { renderDealChecker, wireDealChecker } = createDealChecker(state, format);
+  const { renderDealChecker, wireDealChecker, selectBriefZone } = createDealChecker(state, format);
   const { renderShortlist, wireShortlist } = createShortlist(state, format, { preferences, toggleShortlist });
   const { renderScenarios, wireScenarios, showScenarioChange } = createScenarioView(state, format, {
     reducedMotion,

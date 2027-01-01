@@ -26,7 +26,7 @@ test('a pin or searched place stays distinct from the nearby investment zone aft
   assert.deepEqual(readHash(viewHash(state)), readHash('#pin=49.85,40.4'));
   state.selected = resolveLocation(state, coords, {}, { place: { id: 'station' } });
   assert.deepEqual(readHash(viewHash(state)), readHash('#place=station'));
-  state.selected = resolveLocation(state, coords, { zoneId: zone.id });
+  state.selected = resolveLocation(state, coords, {}, { zone });
   assert.deepEqual(readHash(viewHash(state)), readHash('#z=central'));
 });
 

@@ -466,6 +466,17 @@ export function createDealChecker(state, format) {
       '</div>';
   }
 
+  // A brief is an explicit area choice even if the map selection hasn't
+  // changed. Opening the tool from the navigation keeps the manual draft.
+  function selectBriefZone(zoneId) {
+    if (zoneId === dealDraft.zoneId) return;
+    selectDealZone(zoneId);
+    dealDraft.price = '';
+    dealDraft.area = '';
+    $('accordion-deal-body').innerHTML = renderDealChecker();
+    wireDealChecker();
+  }
+
   function wireDealChecker() {
     $('dealZone')?.addEventListener('change', editDeal);
     $('dealPrice')?.addEventListener('input', editDeal);
@@ -478,5 +489,5 @@ export function createDealChecker(state, format) {
     if (dealDraft.checked) checkDeal();
   }
 
-  return { renderDealChecker, wireDealChecker };
+  return { renderDealChecker, wireDealChecker, selectBriefZone };
 }

@@ -398,7 +398,7 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
     });
     host
       .querySelector('[data-open-tool]')
-      ?.addEventListener('click', event => showTool(event.currentTarget.dataset.openTool));
+      ?.addEventListener('click', event => showTool(event.currentTarget.dataset.openTool, zone.id));
     host.querySelectorAll('[data-check-key]').forEach(input =>
       input.addEventListener('change', event => {
         preferences.setChecked(zone.id, event.currentTarget.dataset.checkKey, event.currentTarget.checked);
