@@ -2336,18 +2336,19 @@ test('shortlist changes from two open tabs preserve saved places, amounts and re
     await tab.locator('[data-tool="shortlist"]').click();
   }
   const amount = (tab, id) => tab.locator('.comparison-desktop [data-shortlist-amount="' + id + '"]');
-  await Promise.all([amount(page, 'whitecity').fill('321.25'), amount(other, 'yasamal').fill('500')]);
-  await expect(amount(page, 'yasamal')).toHaveValue('500');
-  await expect(amount(other, 'whitecity')).toHaveValue('321.25');
-  await expect(page.locator('#shortlistTotal')).toHaveText('$821.25');
+  await Promise.all([amount(page, 'whitecity').fill('321.25'), amount(other, 'yasamal').fill('500,12')]);
+  await expect(amount(page, 'yasamal')).toHaveValue('500.12');
+  await expect(amount(other, 'whitecity')).toHaveValue('321,25');
+  await expect(page.locator('#shortlistTotal')).toHaveText('$821.37');
+  await expect(other.locator('#shortlistTotal')).toHaveText('$821,37');
   await page.reload();
   await waitForMap(page);
   await expect(page.locator('#savedCount')).toHaveText('2');
-  await expect(page.locator('#shortlistTotal')).toHaveText('$821.25');
+  await expect(page.locator('#shortlistTotal')).toHaveText('$821.37');
   await other.locator('.comparison-desktop [data-shortlist-remove="whitecity"]').click();
   await expect(page.locator('[data-zone-star="whitecity"]')).toHaveAttribute('aria-pressed', 'false');
   await expect(page.locator('#savedCount')).toHaveText('1');
-  await expect(page.locator('#shortlistTotal')).toHaveText('$500');
+  await expect(page.locator('#shortlistTotal')).toHaveText('$500.12');
   await other.close();
 });
 
