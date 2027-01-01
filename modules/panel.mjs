@@ -189,6 +189,12 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
     if (!event) return '';
     const turkish = state.lang === 'tr';
     const label = turkish ? event.labelTr || event.label : event.labelEn || event.label;
+    if (event.openingDate) {
+      const date = new Date(event.openingDate).toLocaleDateString(turkish ? 'tr-TR' : 'en-GB', {
+        timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric'
+      });
+      return date + ' · ' + label;
+    }
     const schedule =
       event.year > state.year
         ? turkish
@@ -540,5 +546,14 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
     $('zoneBrief').hidden = !selectedZone || (collapsed && !isMobileViewport());
   }
 
-  return { renderPanel };
+  function syncChecklist() {
+    const host = $('zoneBrief');
+    const zone = host.dataset.zoneId;
+    if (!zone) return;
+    for (const input of host.querySelectorAll('[data-check-key]')) {
+      input.checked = preferences.isChecked(zone, input.dataset.checkKey);
+    }
+  }
+
+  return { renderPanel, syncChecklist };
 }

@@ -171,3 +171,24 @@ test('WebKit presents shortlist comparison by criterion without horizontal overf
   await expect(comparison.locator('.comparison-mobile [data-comparison-criterion]')).toHaveCount(7);
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBeTruthy();
 });
+
+test('WebKit converts land units without losing a valuation and clears it on a size edit', async ({ page }) => {
+  await page.goto('./tr/#z=bilgah&market=flat');
+  await waitForMap(page);
+  await page.locator('[data-tool=deal]').click();
+  await page.locator('#dealUnit').selectOption('sot');
+  await page.locator('#dealArea').fill('0.4');
+  await page.locator('#dealPrice').fill('60000');
+  await page.locator('#dealValue').fill('55000');
+  await page.locator('#dealCheck').click();
+  await expect(page.locator('#dealResult')).toContainText('$1.500 / m²');
+  await page.locator('#dealUnit').selectOption('m2');
+  await expect(page.locator('#dealArea')).toHaveValue('40');
+  await expect(page.locator('#dealValue')).toHaveValue('55000');
+  await page.locator('#dealArea').fill('45');
+  await expect(page.locator('#dealValue')).toHaveValue('');
+  await expect(page.locator('#dealSizeNotice')).toBeVisible();
+  await page.locator('#dealZone').selectOption('whitecity');
+  await expect(page.locator('#dealArea')).not.toHaveAccessibleDescription(/sot/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});

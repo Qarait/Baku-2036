@@ -169,9 +169,12 @@ function syncShortlist() {
 
 window.addEventListener('storage', event => {
   if (preferences.affectsShortlist(event.key)) syncShortlist();
+  if (preferences.affectsChecklist(event.key, state.selectedZone?.id)) ui.syncChecklist();
 });
 window.addEventListener('pageshow', event => {
-  if (event.persisted) syncShortlist();
+  if (!event.persisted) return;
+  syncShortlist();
+  ui.syncChecklist();
 });
 
 async function updateShortlist(changes) {

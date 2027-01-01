@@ -16,9 +16,11 @@ export function createPlanner(state, format, { selectZone, setBudget, setProfile
       return (labels.plannerBelowEntry || 'Below rough entry point') + ' (' + formatMoney(zone.mint) + ')';
     if (estimate.unit === 'sot') {
       const ui = content.ui || {};
-      return String(
-        ui.plannerLandEstimate || 'Roughly __N__ sot at a rough midpoint estimate; not a guaranteed purchasable plot'
-      ).replace('__N__', estimate.size.toFixed(1));
+      // Round once so both displayed units describe exactly the same plot.
+      const metres = Math.round(estimate.size * 100);
+      return String(ui.plannerLandEstimate || 'Land only. Roughly __N__ sot (__M__ m²).')
+        .replace('__N__', (metres / 100).toLocaleString(state.lang))
+        .replace('__M__', metres.toLocaleString(state.lang));
     }
     return String(labels.plannerAreaEstimate || 'About __N__ m² at the rough midpoint').replace('__N__', estimate.size);
   }

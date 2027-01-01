@@ -54,9 +54,9 @@ test('city snapshots count each station once and activate events, stations and r
     const s = citySimulationSnapshot({ zones, metro }, events, year);
     return [s.activeEvents, s.futureEvents, s.builtStations, s.plannedStations, s.builtLines, s.plannedLines];
   };
-  assert.deepEqual(snapshot(2026), [2, 9, 27, 5, 0, 4]);
-  assert.deepEqual(snapshot(2030), [9, 2, 30, 2, 1, 3]);
-  assert.deepEqual(snapshot(2036), [11, 0, 32, 0, 4, 0]);
+  assert.deepEqual(snapshot(2026), [2, 9, 27, 7, 0, 4]);
+  assert.deepEqual(snapshot(2030), [9, 2, 32, 2, 1, 3]);
+  assert.deepEqual(snapshot(2036), [11, 0, 34, 0, 4, 0]);
   assert.deepEqual([2025, 2031, 2037].map(yearProgress), [0, 0.5, 1]);
 });
 
@@ -114,4 +114,27 @@ test('the project register counts a shared project once and never counts notes',
   const shared = citySimulationSnapshot({ zones: [zone('airport'), zone('mohammadi')] }, [], 2036);
   assert.equal(shared.doneProjects, 1);
   assert.equal(shared.plannedProjects, 0);
+});
+
+test('the Green Line route and event cover the same four planned stations', () => {
+  const line = metro.lines.find(l => l.id === 'planned-green-east');
+  const event = events.find(e => e.id === 'metro-y14-y17');
+  for (const name of ['Y14', 'Y15', 'Y16', 'Y17']) {
+    const stop = metro.stations.find(s => s.nameEn === name && s.status === 'planned');
+    assert.ok(stop, name);
+    assert.equal(stop.builtYear, event.y);
+    assert.equal(stop.line, line.line);
+    assert.ok(line.coordinates.some(([x, y]) => stop.coords[0] === x && stop.coords[1] === y), name);
+  }
+});
+
+test('the completed northern road has one opening year across the timeline and project registers', () => {
+  const road = events.find(e => e.id === 'beyukshor-pirshagi');
+  assert.equal(road.y, 2024);
+  for (const id of ['airport', 'mohammadi']) {
+    for (const lang of ['en', 'tr']) {
+      const period = zone(id)[lang].inv.find(row => row[3] === road.id)[0];
+      assert.match(period, /2024$/);
+    }
+  }
 });

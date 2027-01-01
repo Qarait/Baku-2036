@@ -292,7 +292,7 @@
       "plannerReachable": "What this budget reaches",
       "plannerAboveBudget": "Profile matches above this budget",
       "plannerAboveBudgetAny": "Other zones above this budget",
-      "plannerLandEstimate": "Roughly __N__ sot at a rough midpoint estimate; not a guaranteed purchasable plot",
+      "plannerLandEstimate": "Land only. Roughly __N__ sot (__M__ m²) at the rough midpoint estimate. This is not a guaranteed purchasable plot.",
       "planHint": "optional — who am I, what can I afford, what could it become",
       "tmTitle": "⏳ Time machine",
       "tmNew": "New this year:",
@@ -407,9 +407,10 @@
           49.85,
           40.47
         ],
-        "y": 2025,
-        "en": "Beyukshor–Pirshagi road — DONE. Verified access catalyst near Mohammadi; its price effect is an investment hypothesis.",
-        "tr": "Böyükşor–Pirşağı yolu — BİTTİ. Məhəmmədli yakınında doğrulanmış ulaşım katalizörü; değer etkisi yatırım hipotezidir."
+        "y": 2024,
+        "openingDate": "2024-11-07",
+        "en": "Böyükşor–Pirşağı road opened near Mohammadi. Its effect on prices is uncertain.",
+        "tr": "Böyükşor–Pirşağı yolu Məhəmmədli yakınında açıldı. Fiyatlara etkisi belirsiz."
       },
       {
         "id": "metro-b4",
@@ -425,12 +426,13 @@
       {
         "id": "khojasan-terminus",
         "ll": [
-          49.756,
-          40.421
+          49.7789656,
+          40.4211926
         ],
-        "y": 2026,
-        "en": "Khojasan depot & terminus complete",
-        "tr": "Xocəsən deposu ve son durak tamamlanıyor"
+        "y": 2022,
+        "openingDate": "2022-12-23",
+        "en": "Khojasan station opened to passengers on the Purple Line.",
+        "tr": "Mor Hat’taki Xocəsən istasyonu yolcu hizmetine açıldı."
       },
       {
         "id": "metro-28-may",
@@ -483,8 +485,8 @@
           40.379
         ],
         "y": 2030,
-        "en": "Metro Y14–Y17 open — White City connected",
-        "tr": "Metro Y14–Y17 açıldı — White City bağlandı"
+        "en": "Green Line scenario connecting White City via Y14, Y15, Y16 and Y17",
+        "tr": "Yeşil Hat senaryosunda White City bağlantısı Y14, Y15, Y16 ve Y17 üzerinden sağlanıyor"
       },
       {
         "id": "zikh-logistics",
@@ -797,7 +799,7 @@
       "plannerReachable": "Bu bütçeyle ulaşılabilenler",
       "plannerAboveBudget": "Bütçenin üzerindeki profil eşleşmeleri",
       "plannerAboveBudgetAny": "Bu bütçenin üzerindeki diğer bölgeler",
-      "plannerLandEstimate": "Yaklaşık __N__ sot; kaba orta fiyat tahmini, satın alınabilir parsel garantisi değildir",
+      "plannerLandEstimate": "Yalnızca arsa. Orta fiyat tahminiyle yaklaşık __N__ sot (__M__ m²). Bu büyüklükte bir parsel bulma garantisi yoktur.",
       "planHint": "isteğe bağlı — ben kimim, neye gücüm yeter, param neye dönüşür",
       "tmTitle": "⏳ Zaman makinesi",
       "tmNew": "Bu yıl yeni:",
@@ -912,9 +914,10 @@
           49.85,
           40.47
         ],
-        "y": 2025,
-        "en": "Beyukshor–Pirshagi road — DONE. Verified access catalyst near Mohammadi; its price effect is an investment hypothesis.",
-        "tr": "Böyükşor–Pirşağı yolu — BİTTİ. Məhəmmədli yakınında doğrulanmış ulaşım katalizörü; değer etkisi yatırım hipotezidir."
+        "y": 2024,
+        "openingDate": "2024-11-07",
+        "en": "Böyükşor–Pirşağı road opened near Mohammadi. Its effect on prices is uncertain.",
+        "tr": "Böyükşor–Pirşağı yolu Məhəmmədli yakınında açıldı. Fiyatlara etkisi belirsiz."
       },
       {
         "id": "metro-b4",
@@ -930,12 +933,13 @@
       {
         "id": "khojasan-terminus",
         "ll": [
-          49.756,
-          40.421
+          49.7789656,
+          40.4211926
         ],
-        "y": 2026,
-        "en": "Khojasan depot & terminus complete",
-        "tr": "Xocəsən deposu ve son durak tamamlanıyor"
+        "y": 2022,
+        "openingDate": "2022-12-23",
+        "en": "Khojasan station opened to passengers on the Purple Line.",
+        "tr": "Mor Hat’taki Xocəsən istasyonu yolcu hizmetine açıldı."
       },
       {
         "id": "metro-28-may",
@@ -988,8 +992,8 @@
           40.379
         ],
         "y": 2030,
-        "en": "Metro Y14–Y17 open — White City connected",
-        "tr": "Metro Y14–Y17 açıldı — White City bağlandı"
+        "en": "Green Line scenario connecting White City via Y14, Y15, Y16 and Y17",
+        "tr": "Yeşil Hat senaryosunda White City bağlantısı Y14, Y15, Y16 ve Y17 üzerinden sağlanıyor"
       },
       {
         "id": "zikh-logistics",

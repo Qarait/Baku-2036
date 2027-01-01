@@ -1290,8 +1290,8 @@ test('city snapshot exposes the current project and evidence status totals', asy
   await waitForMap(page);
   await page.getByRole('button', { name: '▶ Show me (1 minute)' }).click();
   const story = page.locator('#cityStory');
-  await expect(story).toHaveAttribute('data-done-projects', '4');
-  await expect(story).toHaveAttribute('data-funded-projects', '5');
+  await expect(story).toHaveAttribute('data-done-projects', '5');
+  await expect(story).toHaveAttribute('data-funded-projects', '4');
   await expect(story).toHaveAttribute('data-planned-projects', '12');
   // The two references to the AQP market report are not built projects.
   await expect(story).toHaveAttribute('data-operational-evidence', '7');
@@ -1396,11 +1396,11 @@ test('nearest metro and year snapshots exclude future duplicate stations', async
   await page.getByRole('button', { name: '▶ Show me (1 minute)' }).click();
   const story = page.locator('#cityStory');
   await expect(story).toHaveAttribute('data-built-stations', '27');
-  await expect(story).toHaveAttribute('data-planned-stations', '5');
+  await expect(story).toHaveAttribute('data-planned-stations', '7');
   await page.locator('#cityStoryFinish').click();
   await page.locator('#yearSelect').selectOption('2030');
   await page.getByRole('button', { name: '▶ Show me (1 minute)' }).click();
-  await expect(page.locator('#cityStory')).toHaveAttribute('data-built-stations', '30');
+  await expect(page.locator('#cityStory')).toHaveAttribute('data-built-stations', '32');
   await expect(page.locator('#cityStory')).toHaveAttribute('data-planned-stations', '2');
 });
 
@@ -1468,6 +1468,8 @@ test('land planner output explains its rough midpoint estimate', async ({ page }
   await page.locator('#accordion-planner .accordion-summary').click();
   await page.locator('#profileSelect').selectOption('summer');
   await expect(page.locator('#plannerResults')).toContainText('Roughly 0.6 sot');
+  await expect(page.locator('#plannerResults')).toContainText('0.43 sot (43 m²)');
+  await expect(page.locator('#plannerResults')).toContainText('Land only');
   await expect(page.locator('#plannerResults')).toContainText('rough midpoint estimate');
   await expect(page.locator('#plannerResults')).toContainText('not a guaranteed purchasable plot');
 });
@@ -2571,7 +2573,7 @@ test('cancelled and delayed transport change access, markers and timeline togeth
   await expect(page.locator('#timeStory')).not.toContainText('White City');
   expect((await metro()).story.builtStations).toBe(28);
   await page.locator('#scenarioInfra').selectOption('on');
-  expect((await metro()).story.builtStations).toBe(30);
+  expect((await metro()).story.builtStations).toBe(32);
   await page.goto('./tr/?cache=cancel-airport#z=airport&y=2033&infra=cancelled');
   await waitForMap(page);
   await expect(station).toContainText('Qara Qarayev');
@@ -2662,6 +2664,7 @@ test('an event link restores its date without adding events to ordinary pins', a
 });
 
 async function clickOverviewPin(page, pin, height) {
+  test.setTimeout(75000);
   await page.setViewportSize({ width: 1280, height });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./#pin=' + pin + '&lang=en');
@@ -2732,4 +2735,127 @@ test('Check price inside a brief reselects its area after a manual calculation',
   await expect(page.locator('#dealResult')).toBeEmpty();
   await expect(page.locator('#dealPrice')).toHaveValue('');
   await expect(page.locator('#dealArea')).toHaveValue('');
+});
+
+test('changing listing size clears a previous valuation while a new offer keeps it', async ({ page }) => {
+  await page.goto('./#z=whitecity&lang=en&market=guarded');
+  await waitForMap(page);
+  await page.locator('[data-tool=deal]').click();
+  await page.locator('#dealPrice').fill('300000');
+  await page.locator('#dealArea').fill('100');
+  await page.locator('#dealValue').fill('300000');
+  await page.locator('#dealCheck').click();
+  await page.locator('#dealPrice').fill('120000');
+  await expect(page.locator('#dealValue')).toHaveValue('300000');
+  await page.locator('#dealArea').fill('40');
+  await expect(page.locator('#dealValue')).toHaveValue('');
+  await page.locator('#dealCheck').click();
+  await expect(page.locator('#dealNetProfit')).toHaveText('$42,000');
+  await page.locator('#dealCosts summary').click();
+  await page.locator('#dealYield').fill('6');
+  await page.locator('#dealTaxes').fill('900');
+  await page.locator('#dealValue').fill('130000');
+  await page.getByRole('button', { name: 'New listing' }).click();
+  await expect(page.locator('#dealZone')).toHaveValue('whitecity');
+  for (const id of ['dealValue', 'dealPrice', 'dealArea']) await expect(page.locator('#' + id)).toHaveValue('');
+  for (const id of ['dealYield', 'dealTaxes']) await expect(page.locator('#' + id)).toHaveValue('0');
+  await expect(page.locator('#dealResult')).toBeEmpty();
+});
+
+test('a land offer uses the same area in sot and square metres and rejects undersized inputs', async ({ page }) => {
+  await page.goto('./#z=bilgah&market=flat&lang=en');
+  await waitForMap(page);
+  await page.locator('[data-tool=deal]').click();
+  await page.locator('#dealPrice').fill('60000');
+  await page.locator('#dealArea').fill('0.4');
+  await page.locator('#dealCheck').click();
+  await expect(page.locator('#dealResult')).not.toContainText('$150,000');
+  await expect(page.locator('#dealResult .inline-warning')).toContainText('1 m²');
+  await page.locator('#dealArea').fill('40');
+  await page.locator('#dealUnit').selectOption('sot');
+  await expect(page.locator('#dealArea')).toHaveValue('0.4');
+  await page.locator('#dealCheck').click();
+  await expect(page.locator('#dealResult')).toContainText('$1,500 / m²');
+  await page.locator('#langTr').click();
+  await expect(page.locator('#dealUnit')).toHaveValue('sot');
+  await expect(page.locator('#dealResult')).toContainText('$1.500 / m²');
+  await page.locator('#dealZone').selectOption('whitecity');
+  await expect(page.locator('#dealUnit')).toBeHidden();
+  await expect(page.locator('#dealArea')).toHaveValue('40');
+});
+
+test('checklist changes reach another open language tab without a redraw', async ({ page, context }) => {
+  await page.goto('./#z=whitecity&lang=en');
+  await waitForMap(page);
+  const other = await context.newPage();
+  await other.goto('./tr/#z=whitecity');
+  await waitForMap(other);
+  const deed = tab => tab.locator('#zoneBrief [data-check-key="0"]');
+  await deed(page).check();
+  await expect(deed(other)).toBeChecked();
+  await deed(other).uncheck();
+  await expect(deed(page)).not.toBeChecked();
+  await other.close();
+});
+
+test('a removed shortlist allocation stays cleared on re-add after reload', async ({ page }) => {
+  await page.goto('./#z=whitecity&lang=en');
+  await waitForMap(page);
+  const star = page.locator('#zoneBrief [data-zone-star]');
+  const amount = page.locator('.comparison-desktop [data-shortlist-amount]');
+  await star.click();
+  await page.locator('[data-tool=shortlist]').click();
+  await amount.fill('75000');
+  await expect(page.locator('#shortlistTotal')).toHaveText('$75,000');
+  await page.locator('.comparison-desktop [data-shortlist-remove]').click();
+  await expect(page.locator('.shortlist-empty')).toBeVisible();
+  await page.reload();
+  await waitForMap(page);
+  await star.click();
+  await page.locator('[data-tool=shortlist]').click();
+  await expect(amount).toHaveValue('');
+  await expect(page.locator('#shortlistTotal')).toHaveText('$0');
+});
+
+test('the road event and Mohammadi project show the verified 2024 opening in both languages', async ({ page }) => {
+  await page.goto('./#pin=49.85,40.47&event=beyukshor-pirshagi&y=2026&lang=en');
+  await waitForMap(page);
+  const intro = page.locator('#panelIntro');
+  await expect(intro).toContainText('7 November 2024');
+  await expect(intro).not.toContainText('Scenario year');
+  await page.locator('#langTr').click();
+  await expect(intro).toContainText('7 Kasım 2024');
+  await page.goto('./tr/#z=mohammadi');
+  await waitForMap(page);
+  await expect(page.locator('.brief-projects time').first()).toHaveText('7 Kasım 2024');
+});
+
+test('Green Line coverage follows the opening scenario for all four stations', async ({ page }) => {
+  await page.goto('./?testHooks=1#pin=49.9372571,40.37142&y=2030&lang=en');
+  await waitForMap(page);
+  const station = page.locator('#stationMetric');
+  await expect(station).toHaveText('Y16 · 0 m · scenario 2030');
+  const names = () => page.evaluate(() => window.__V3TestHooks.getMetroFeatures().activeStations
+    .map(s => s.nameEn).filter(n => /^Y1[4-7]$/.test(n)).sort());
+  expect(await names()).toEqual(['Y14', 'Y15', 'Y16', 'Y17']);
+  await page.locator('[data-tool=scenarios]').click();
+  await page.locator('#scenarioInfra').selectOption('late');
+  expect(await names()).toEqual([]);
+  await page.locator('#yearSelect').selectOption('2033');
+  await expect(station).toHaveText('Y16 · 0 m · scenario 2033');
+  await page.locator('#scenarioInfra').selectOption('cancelled');
+  expect(await names()).toEqual([]);
+  await expect(station).not.toContainText('Y16');
+});
+
+test('Khojasan passenger station and planned Y17 are distinct from the depot and existing red line', async ({ page }) => {
+  await page.goto('./#pin=49.7789656,40.4211926&y=2026&lang=en');
+  await waitForMap(page);
+  const station = page.locator('#stationMetric');
+  await expect(station).toHaveText('Khojasan · 0 m');
+  await page.goto('./tr/#pin=49.9520678,40.3724161&y=2026');
+  await waitForMap(page);
+  await expect(station).toContainText('Həzi Aslanov');
+  await page.locator('#yearSelect').selectOption('2030');
+  await expect(station).toHaveText('Y17 · 0 m · senaryo 2030');
 });

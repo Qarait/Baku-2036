@@ -13,7 +13,7 @@ export function createInterface(state, display, preferences, actions) {
   const { selectZone, selectPlace, setYear, setLanguage, toggleLayer, toggleShortlist, syncMapGestures } = actions;
   const format = createFormatters(state);
   const { atlasCopy, tr } = format;
-  const { renderPanel } = createPanel(state, format, {
+  const { renderPanel, syncChecklist } = createPanel(state, format, {
     preferences,
     toggleShortlist,
     showTool: (id, zoneId) => {
@@ -648,6 +648,7 @@ export function createInterface(state, display, preferences, actions) {
     toggleLayerMenu,
     renderAllContent,
     renderPanel,
+    syncChecklist,
     renderDataFreshness,
     renderLayer,
     renderShortlist,

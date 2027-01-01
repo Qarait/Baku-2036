@@ -162,7 +162,13 @@ test('invalid inputs and unsafe intermediate results cannot produce a listing ve
     assert.deepEqual(evaluateDeal({ ...listing, price: value }), { error: 'input' });
     assert.deepEqual(evaluateDeal({ ...listing, area: value }), { error: 'input' });
   }
-  assert.deepEqual(evaluateDeal({ ...listing, area: Number.MIN_VALUE }), { error: 'overflow' });
+  assert.deepEqual(evaluateDeal({ ...listing, area: Number.MIN_VALUE }), { error: 'input' });
   assert.deepEqual(evaluateDeal({ ...listing, costs: { Taxes: 1e15 } }), { error: 'overflow' });
   assert.deepEqual(evaluateDeal({ ...listing, growth: NaN }), { error: 'overflow' });
+});
+
+test('the minimum area applies to both the listing and the comparison sample', () => {
+  assert.deepEqual(evaluateDeal({ price: 60000, area: 0.4, growth: 0 }), { error: 'input' });
+  assert.equal(compareSample({ ...sample, area: 0.4 }).differencePct, null);
+  assert.equal(evaluateDeal({ price: 60000, area: 1, growth: 0 }).perM2, 60000);
 });

@@ -7,7 +7,7 @@ The original atlas supplies the illustrative ranges and budget assumptions in `z
 | Zone field | Meaning and limits |
 | --- | --- |
 | `med` | Lower and upper editorial estimates in USD per m². The planner uses their arithmetic midpoint. There is no observed median sale price behind this calculation. |
-| `kind` | The range applies to an apartment (`apt`) or land (`land`). A plot and a finished home require separate comparisons. The planner converts land area to sot using 1 sot = 100 m². |
+| `kind` | The range applies to an apartment (`apt`) or land (`land`). A plot and a finished home require separate comparisons. The planner and listing calculator use 1 sot = 100 m² and compare prices per m². |
 | `growthKind` | Property type covered by `growthPct`. Defaults to `kind`. When they differ, the atlas withholds projections that depend on that growth figure. |
 | `mint` | An illustrative entry threshold in USD for budget filtering. It gives no assurance that a property or a plot of the estimated size is available at that price. |
 | `en.now`, `tr.now`, `entry` | Legacy summaries may mention a single price, a different range, another property type or an amount in AZN. They supply no independent price observations. Use `med` with `kind` for consistent comparisons. |
@@ -34,8 +34,16 @@ OpenStreetMap data is © OpenStreetMap contributors and is used under the [ODbL]
 
 ### Investment locations and project counts
 
+The [Böyükşor–Pirşağı road announcement](https://president.az/az/articles/view/67223) dates the opening to 7 November 2024. Both project registers and the map event use this date. The location represents the corridor and the evidence does not establish a price effect.
+
 The Airport area uses the Zabrat settlement point in `places.json` (IDDA 2912), one of the three settlements named in the area. The previous point fell on water in the bundled basemap. Circular North has a separate illustrative point on land along the existing scenario line, about 1.1 km from the area center. Its location and timing remain hypothetical.
 
 The Mohammadi investment point uses the existing Məhəmmədli place record (OpenStreetMap node 1872317340). The separate IDDA town record for Mammadli (2913) falls within the same two-kilometre comparison radius. The old pin was about 200 metres from IDDA’s Mehdiabad point. These anchors indicate approximate locations and do not define property boundaries or substantiate local prices.
 
 Project rows in `inv` have a period, description, status and stable project ID. Each ID contributes once to the citywide project totals, including the Böyükşor–Pirşağı highway mentioned in two areas. Rows marked `note` contain checks, market observations or assumptions and carry no project ID. The totals describe the atlas at its stated project review date. Moving the map year changes the illustrative event timeline independently.
+
+### Passenger stations and the Green Line scenario
+
+The [Baku Metro station directory](https://metro.gov.az/en/stations) lists Khojasan on the Purple Line. [Passenger service started on 23 December 2022](https://www.azernews.az/nation/204127.html). The station and event use the [passenger station point](https://www.openstreetmap.org/node/14255299687), separate from the depot, entrance and train stopping position. The project count includes that opening as complete. Work on the wider extension remains a separate project.
+
+The [Baku Metro expansion framework](https://www.aiib.org/en/projects/details/2025/_download/Azerbaijan/Baku-Metro-ESMPF-281125-to-Disclose.pdf#page=104) describes four Green Line stations. The atlas uses OpenStreetMap construction points for [Y14](https://www.openstreetmap.org/node/5995369231), [Y15](https://www.openstreetmap.org/node/4802437812), [Y16](https://www.openstreetmap.org/node/6021588249) and [Y17](https://www.openstreetmap.org/node/4802441983). The last point is the Məhəmməd Hadi site at Həzi Aslanov identified in the framework on printed page 52. The existing [Red Line station](https://www.openstreetmap.org/node/670220993) remains active independently. Connecting segments are schematic. The atlas assumes a 2030 opening for all four stops and applies the selected transport scenario to the whole extension. Distances refer to mapped station points and are straight-line estimates.
