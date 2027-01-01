@@ -1,3 +1,4 @@
+import { localizedName } from './language.mjs';
 import { $, escapeHtml } from './format.mjs';
 import { MARKET_CASES, SCENARIO_MODIFIERS, scenarioBreakdown, scenarioGrowth } from './simulation.mjs';
 import { SCENARIO_ANIMATION_DURATION } from './display.mjs';
@@ -21,7 +22,7 @@ export function createScenarioView(state, format, { reducedMotion, setScenario }
   }
 
   function scenarioGroupLabel(ui, group) {
-    if (group === 'market') return state.lang === 'tr' ? 'Piyasa senaryosu' : 'Market case';
+    if (group === 'market') return format.tr().marketLabel;
     return group === 'oil'
       ? ui.scOil || 'Oil money'
       : group === 'infra'
@@ -62,7 +63,6 @@ export function createScenarioView(state, format, { reducedMotion, setScenario }
 
   function renderCaseComparison(zone, current, ui) {
     if (!zone) return '';
-    const turkish = state.lang === 'tr';
     const results = Object.keys(MARKET_CASES)
       .map(market => ({
         market,
@@ -93,10 +93,8 @@ export function createScenarioView(state, format, { reducedMotion, setScenario }
         );
       })
       .join('');
-    const heading = turkish ? '2036 fiyat değişimi (USD)' : '2036 price change in USD';
-    const note = turkish
-      ? 'Her satırda aynı petrol, altyapı ve döviz ayarları kullanılır.'
-      : 'Each case uses the same oil, infrastructure and currency settings.';
+    const heading = format.tr().priceChange;
+    const note = format.tr().caseNote;
     return '<div class="case-comparison"><h4>' + heading + '</h4><ul>' + rows + '</ul><p>' + note + '</p></div>';
   }
 
@@ -107,9 +105,7 @@ export function createScenarioView(state, format, { reducedMotion, setScenario }
     const ui = content.ui || {};
     const template =
       labels.scenarioChangeExplanation ||
-      (state.lang === 'tr'
-        ? '__GROUP__ değeri __FROM__ seçeneğinden __TO__ seçeneğine değişti; örnek sonuç __DELTA__ oynadı. Başlangıç varsayımı ve kanıt defteri değişmedi.'
-        : '__GROUP__ changed from __FROM__ to __TO__; the illustrative result moved __DELTA__. The baseline and evidence ledger are unchanged.');
+      format.tr().scenarioChange;
     return replaceScenarioTokens(template, {
       GROUP: scenarioGroupLabel(ui, change.group),
       FROM: scenarioOptionLabel(ui, change.group, change.previousOption),
@@ -125,9 +121,8 @@ export function createScenarioView(state, format, { reducedMotion, setScenario }
     const current = state.scenarios;
     const selectedZone = state.selectedZone;
     const breakdown = selectedZone ? scenarioBreakdown(selectedZone, current) : null;
-    const scenarioName = selectedZone ? (state.lang === 'tr' ? selectedZone.nameTr : selectedZone.nameEn) : '';
+    const scenarioName = selectedZone ? localizedName(selectedZone, state.lang) : '';
     const scenarioResult = breakdown?.roundedGrowth;
-    const turkish = state.lang === 'tr';
     const annual = breakdown?.annualGrowth ?? 0;
     const activeChange =
       state.scenarioAnimation && selectedZone && state.scenarioAnimation.zoneId === selectedZone.id
@@ -166,14 +161,14 @@ export function createScenarioView(state, format, { reducedMotion, setScenario }
               ': ' +
               escapeHtml(scenarioOptionLabel(ui, group, item.option)) +
               '</span><strong>×' +
-              item.multiplier.toFixed(2) +
+              (state.lang === 'az' ? item.multiplier.toFixed(2).replace('.', ',') : item.multiplier.toFixed(2)) +
               '</strong></div>'
           )
           .join('')
       : '';
     const changeHtml = activeChange
       ? '<p id="scenarioDelta" class="scenario-delta"><strong>' +
-        escapeHtml(labels.scenarioDelta || (state.lang === 'tr' ? 'Değişim' : 'Change')) +
+        escapeHtml(labels.scenarioDelta || format.tr().change) +
         ':</strong> ' +
         escapeHtml(formatScenarioDelta(activeChange.to - activeChange.from)) +
         '</p>' +
@@ -186,7 +181,7 @@ export function createScenarioView(state, format, { reducedMotion, setScenario }
         (activeChange?.group === 'market' ? ' is-changed' : '') +
         '" data-scenario-group="market"><span>' +
         escapeHtml(scenarioOptionLabel(ui, 'market', breakdown.market)) +
-        (turkish ? ' · çarpanlardan önce' : ' · before adjustments') +
+        format.tr().beforeAdjustments +
         '</span><strong>' +
         formatScenarioPercent(breakdown.startingGrowth, true) +
         '</strong></div>'
@@ -218,7 +213,7 @@ export function createScenarioView(state, format, { reducedMotion, setScenario }
         formatScenarioPercent(breakdown.roundedGrowth) +
         '</p>' +
         '<p><strong>' +
-        (turkish ? 'Yıllık bileşik değişim (2026–2036)' : 'Annualized change (2026–2036)') +
+        format.tr().annualized +
         '</strong> ' +
         formatScenarioPercent(annual, true) +
         '</p>' +

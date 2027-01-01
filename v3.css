@@ -512,12 +512,14 @@ button, select, summary, input, .zone-check { scroll-margin-block: 70px; }
   .atlas-nav button { padding: 6px 0; gap: 3px; min-height: 54px; flex-direction: column; font-size: clamp(10px, 2.75vw, 12px); }
   #savedCount { position: absolute; top: 2px; right: max(2px, 50% - 27px); font-size: 10px; min-width: 16px; padding: 1px 4px; }
 }
-@media (max-width: 355px) {
+@media (max-width: 410px) {
   .search-box svg { display: none; }
   .top-actions { display: grid; grid-template-columns: minmax(0,1fr) auto; }
   .place-lookup { width: 100%; }
   .language-switch, .language-lock { position: absolute; right: 10px; top: 9px; }
-  .brand-copy { margin-right: 92px; }
+  .brand-copy { margin-right: 148px; min-height: 48px; }
+  .language-lock { max-width: 140px; text-align: center; justify-content: center; }
+  .brand h1 { text-wrap: balance; }
   .brand h1 { font-size: 19px; }
 }
 

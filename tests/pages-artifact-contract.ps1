@@ -36,7 +36,7 @@ foreach ($marker in @('MapLibre contributors', 'v6.3.0', 'Protomaps LLC', 'PMTil
 }
 Assert-True ($ignore -notmatch '(?m)^THIRD_PARTY_NOTICES\.md$') 'Pages artifact must ship THIRD_PARTY_NOTICES.md'
 
-foreach ($entry in @('index.html', 'en/index.html', 'tr/index.html')) {
+foreach ($entry in @('index.html', 'en/index.html', 'tr/index.html', 'az/index.html')) {
   $entryPath = Join-Path $root $entry
   Assert-True (Test-Path -LiteralPath $entryPath) "$entry is missing"
   $html = [System.IO.File]::ReadAllText($entryPath)
@@ -49,7 +49,7 @@ foreach ($entry in @('index.html', 'en/index.html', 'tr/index.html')) {
 $map = [System.IO.File]::ReadAllText((Join-Path $root 'modules/map.mjs'))
 Assert-True ($map -match "(?s)basemap:\s*\{\s*type:\s*'vector',\s*url:\s*PMTILES_URL,\s*attribution:") 'MapLibre basemap source must carry explicit attribution'
 
-$sources = @('index.html', 'en/index.html', 'tr/index.html', 'v3.js')
+$sources = @('index.html', 'en/index.html', 'tr/index.html', 'az/index.html', 'v3.js')
 $sources += Get-ChildItem -LiteralPath (Join-Path $root 'modules') -Filter '*.mjs' -File -Recurse |
   ForEach-Object { [System.IO.Path]::GetRelativePath($root, $_.FullName) }
 foreach ($entry in $sources) {

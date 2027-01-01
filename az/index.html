@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <base href="../">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bakı 2036 · Daşınmaz əmlak xəritəsi</title>
+  <meta name="description" content="Bakı və Abşeronda əmlak qiymətlərinə, nəqliyyat layihələrinə və risklərə xəritədə baxın. Müxtəlif ssenarilərdə büdcənizi və elan qiymətlərini müqayisə edin.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/maplibre-gl.css">
+  <link rel="stylesheet" href="v3.css">
+  <script src="vendor/pmtiles.js"></script>
+  <script>window.__BakuFixedLanguage = 'az';</script>
+  <script type="module" src="v3.js?rev=azerbaijani-1"></script>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-copy">
+          <span class="eyebrow">BAKI 2036</span>
+          <h1 id="appTitle">Bakıda daşınmaz əmlak</h1>
+          <p id="appSubtitle">Bakı necə dəyişə bilər? Müxtəlif ssenarilərdə nə qədər qazana və ya itirə biləcəyinizi hesablayın.</p>
+        </div>
+        <div class="intro-links">
+          <button type="button" id="showMe" class="show-me" aria-label="Xəritə ilə tanışlıq (1 dəqiqə)">Tanışlıq · 1 dəq.</button>
+          <a id="howToVideoLink" class="howto-video-link top-howto-video-link" href="how-to.html?lang=az" target="_blank" rel="noopener"><span id="howToVideoLabel">Video · 20 san.</span></a>
+        </div>
+      </div>
+      <div class="top-actions quiet-controls" id="topControls">
+        <div class="place-lookup">
+          <label class="search-box" for="placeSearch">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <span class="sr-only" id="searchLabel">Bakı və Abşeronda yer axtarın</span>
+            <input id="placeSearch" type="search" role="combobox" aria-controls="searchResults" aria-expanded="false" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Yer axtarın…">
+          </label>
+          <div id="searchResults" class="search-results" role="listbox" aria-label="Axtarış nəticələri" hidden></div>
+          <span id="searchStatus" class="sr-only" role="status"></span>
+        </div>
+        <div class="year-control">
+          <label for="yearSelect" id="yearLabel">Xəritə ili</label>
+          <select id="yearSelect" aria-labelledby="yearLabel">
+            <option value="2026">2026</option>
+            <option value="2027">2027</option>
+            <option value="2028">2028</option>
+            <option value="2029">2029</option>
+            <option value="2030">2030</option>
+            <option value="2031">2031</option>
+            <option value="2032">2032</option>
+            <option value="2033">2033</option>
+            <option value="2034">2034</option>
+            <option value="2035">2035</option>
+            <option value="2036">2036</option>
+          </select>
+        </div>
+        <span class="language-lock" id="languageLock">Azərbaycan dili</span>
+      </div>
+    </header>
+
+    <nav class="atlas-nav" id="atlasNav" aria-label="Xəritə və alətlər">
+      <button type="button" data-tool="map" aria-current="location"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg><span>Xəritə</span></button>
+      <button type="button" data-tool="scenarios" aria-controls="accordion-scenarios"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v16h16M7 14l4-5 4 3 6-8M16 4h5v5"/></svg><span>Ssenari</span></button>
+      <button type="button" data-tool="planner" aria-controls="accordion-planner"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 8V3L5 5a2 2 0 0 0 0 4h16v12H5a2 2 0 0 1-2-2V7m18 6h-5v4h5"/></svg><span>Büdcə</span></button>
+      <button type="button" data-tool="shortlist" aria-controls="accordion-shortlist"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5z"/></svg><span>Siyahı</span><b id="savedCount" hidden></b></button>
+      <button type="button" data-tool="deal" aria-controls="accordion-deal"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8m-8 5h1m3 0h1m3 0h.2M8 15h1m3 0h1m3 0v3m-8 0h1m3 0h1"/></svg><span>Qiymət</span></button>
+    </nav>
+
+    <main class="map-shell" id="mapShell" tabindex="-1">
+      <div class="map-stage">
+        <a class="skip-map" href="#v2ZoneDrawer" id="skipMap">Xəritəni keç</a>
+        <div id="v2Map" aria-label="Bakı və Abşeronun interaktiv xəritəsi"></div>
+
+        <div class="map-toolbar quiet-controls" id="mapToolbar" aria-label="Xəritənin idarəetmə düymələri">
+          <button type="button" class="map-button" data-action="zoom-in" aria-label="Yaxınlaşdır">+</button>
+          <button type="button" class="map-button" data-action="zoom-out" aria-label="Uzaqlaşdır">−</button>
+          <button type="button" class="map-button" data-action="reset" aria-label="Bakı və Abşeronu bütöv göstər"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><circle cx="12" cy="12" r="3"/></svg></button>
+          <span class="toolbar-rule" aria-hidden="true"></span>
+          <button type="button" class="map-button layers-toggle" id="layersToggle" aria-expanded="false" aria-controls="layerMenu">Laylar</button>
+          <div id="layerMenu" class="layer-menu" hidden>
+            <button type="button" class="map-button layer-button active" data-layer="admin" aria-pressed="true">Rayon sərhədləri</button>
+            <button type="button" class="map-button layer-button active" data-layer="investments" aria-pressed="true">İnvestisiya əraziləri</button>
+            <button type="button" class="map-button layer-button active" data-layer="metro" aria-pressed="true">Metro</button>
+            <button type="button" class="map-button layer-button" data-layer="heat" aria-pressed="false">Ərazilər üzrə qiymət dəyişikliyi</button>
+            <div class="map-legend" id="mapLegend">
+              <span><i class="legend-swatch rayon-swatch"></i><span id="rayonLegend">Rayon sərhədləri</span></span>
+              <span><i class="legend-swatch area-swatch"></i><span id="areaLegend">İnvestisiya əraziləri</span></span>
+              <span><i class="legend-swatch metro-swatch"></i><span id="metroLegend">Metro stansiyaları və Bakı 2036 ssenarisi üzrə xətlər. Gələcək xətlər nəzərdə tutulan ilədək qırıq xətlə göstərilir.</span></span>
+              <span hidden><i class="legend-swatch heat-swatch"></i><span id="heatLegend"></span></span>
+              <span hidden><i class="legend-swatch ring-swatch"></i><span id="ringLegend"></span></span>
+              <span><i class="legend-swatch events-swatch"></i><span id="eventsLegend"></span></span>
+            </div>
+          </div>
+        </div>
+        <button type="button" id="selectionJump" aria-controls="v2ZoneDrawer" hidden></button>
+        <div class="map-status" id="mapStatus" role="status" aria-live="polite">Xəritə yüklənir…</div>
+        <section id="mapFallback" aria-labelledby="directoryTitle" hidden>
+          <h2 id="directoryTitle"></h2>
+          <div id="areaDirectory"></div>
+        </section>
+        <div id="cityStoryHost" class="city-story-host"></div>
+      </div>
+
+      <aside id="v2ZoneDrawer" class="info-panel" aria-labelledby="panelTitle" tabindex="-1">
+        <div class="panel-head">
+          <div class="panel-kicker" id="panelKicker">SEÇİLMİŞ YER</div>
+          <div class="panel-head-actions">
+            <button type="button" id="emptyPanelToggle" class="panel-toggle panel-empty-toggle" aria-controls="panelContent" aria-expanded="true" hidden>Paneli gizlət</button>
+            <button type="button" id="collapseDetails" class="panel-toggle" aria-controls="zoneBrief" aria-expanded="true" hidden>Təfərrüatı gizlət</button>
+            <button type="button" id="closeDetails" class="panel-close" hidden>Bağla</button>
+          </div>
+        </div>
+        <div id="panelContent" class="panel-content">
+        <h2 id="panelTitle">Xəritədə ərazi seçin</h2>
+        <p id="panelIntro">Ərazidə nələrin dəyişə biləcəyini görmək üçün dairəyə toxunun. Başqa bir yer haqqında məlumat almaq üçün həmin nöqtəni seçin.</p>
+        <div id="nextAction" class="next-action" data-state="choose" role="note" aria-labelledby="nextActionLabel" hidden>
+          <span id="nextActionLabel" class="next-action-label">Buradan başlayın</span>
+          <p id="nextActionText" class="next-action-text">Yer axtarın və ya xəritəyə toxunun.</p>
+        </div>
+        <label id="areaPicker" hidden><span id="browseLabel">İnvestisiya əraziləri</span><select id="browseZones"></select></label>
+        <div id="locationFacts">
+          <h3 class="panel-section-title" id="panelDetailsTitle" hidden>Məkan haqqında</h3>
+          <div class="panel-grid" id="panelGrid" hidden>
+            <div class="metric"><span id="rayonMetricLabel">Rayon</span><strong id="rayonMetric">—</strong></div>
+            <div class="metric"><span id="zoneMetricLabel">İnvestisiya ərazisi</span><strong id="zoneMetric">—</strong></div>
+            <div class="metric"><span id="stationMetricLabel">Xəritədə ən yaxın metro stansiyası (düz xətt üzrə)</span><strong id="stationMetric">—</strong></div>
+            <div class="metric"><span id="centreMetricLabel">Bakının mərkəzi</span><strong id="centreMetric">—</strong></div>
+            <div class="metric"><span id="airportMetricLabel">Hava limanı</span><strong id="airportMetric">—</strong></div>
+            <div class="metric"><span id="coordinateMetricLabel">Koordinatlar</span><strong id="coordinateMetric">—</strong></div>
+          </div>
+          <p class="panel-note" id="panelNote">Rayon xətləri rəsmi inzibati sərhədləri göstərir. İnvestisiya əraziləri təxmini işarələnib. Bunlara əsasən əmlakın sərhədlərini müəyyən etmək olmaz.</p>
+        </div>
+        <div id="zoneBrief" class="zone-brief" hidden></div>
+        <button type="button" id="showDetails" class="panel-toggle panel-review" aria-controls="zoneBrief" aria-expanded="false" hidden>Mənbələrə və risklərə bax</button>
+        <button type="button" id="clearSelection" class="text-button" hidden>Seçimi sil</button>
+        </div>
+      </aside>
+    </main>
+    <div class="map-notes">
+      <div class="data-freshness" id="dataFreshness" hidden></div>
+      <div class="attribution-note" id="attributionNote"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <a href="https://download.geofabrik.de/" target="_blank" rel="noopener">Geofabrik</a></div>
+    </div>
+
+    <section id="v2HowTo" class="v2-howto" aria-labelledby="howToTitle"></section>
+    <section id="v2Content" class="v2-content" aria-label="Bakı 2036 alətləri">
+      <h2 id="tool-group-understand" class="tool-group-title" data-tool-group="understand">Araşdırın</h2>
+      <article id="accordion-time" class="v2-accordion"></article>
+      <article id="accordion-scenarios" class="v2-accordion"></article>
+      <h2 id="tool-group-plan" class="tool-group-title" data-tool-group="plan">Planlaşdırın</h2>
+      <article id="accordion-planner" class="v2-accordion"></article>
+      <article id="accordion-shortlist" class="v2-accordion"></article>
+      <h2 id="tool-group-verify" class="tool-group-title" data-tool-group="verify">Yoxlayın</h2>
+      <article id="accordion-deal" class="v2-accordion"></article>
+      <article id="accordion-sources" class="v2-accordion">Hansı məlumatlar təsdiqlənib?</article>
+    </section>
+  </div>
+</body>
+</html>

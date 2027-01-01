@@ -108,9 +108,10 @@ export function cityEventProperties(event, year, lang) {
     year: event.y,
     openingDate: event.openingDate,
     phase: event.y <= year ? 'active' : 'future',
-    label: lang === 'tr' ? event.tr : event.en,
+    label: event[lang] || event.en,
     labelEn: event.en,
-    labelTr: event.tr
+    labelTr: event.tr,
+    labelAz: event.az
   };
 }
 

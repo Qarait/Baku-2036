@@ -1,3 +1,4 @@
+import { localizedName } from './language.mjs';
 import { $, escapeHtml, createFormatters } from './format.mjs';
 import { createPanel } from './panel.mjs';
 import { createSearch } from './search.mjs';
@@ -65,7 +66,7 @@ export function createInterface(state, display, preferences, actions) {
   }
 
   function renderDirectory() {
-    const name = zone => (state.lang === 'tr' ? zone.nameTr : zone.nameEn);
+    const name = zone => localizedName(zone, state.lang);
     const zones = [...state.zones].sort((a, b) => name(a).localeCompare(name(b), state.lang));
     $('directoryTitle').textContent = tr().directoryTitle;
     $('areaDirectory').replaceChildren(
@@ -99,7 +100,7 @@ export function createInterface(state, display, preferences, actions) {
     $('showMe').hidden = directory;
     if (directory) {
       localizeNavigation();
-      $('skipMap').textContent = state.lang === 'tr' ? 'Bölge bilgilerine geç' : 'Skip to area details';
+      $('skipMap').textContent = tr().skipToArea;
       renderDirectory();
     }
     if (!$('searchResults').hidden) renderSearchResults($('placeSearch').value);
@@ -108,7 +109,7 @@ export function createInterface(state, display, preferences, actions) {
       retry.id = 'retryData';
       retry.type = 'button';
       retry.className = 'retry-data';
-      retry.textContent = tr().retry || (state.lang === 'tr' ? 'Yeniden deneyin' : 'Retry');
+      retry.textContent = tr().retry;
       retry.addEventListener('click', actions.retry);
       host.append(' ', retry);
     }
@@ -137,15 +138,15 @@ export function createInterface(state, display, preferences, actions) {
     const how = atlasCopy().howTo;
     if (!$('v2HowTo') || !how) return;
     const video = how.video || {};
-    const videoHref = 'how-to.html?lang=' + (state.lang === 'tr' ? 'tr' : 'en');
+    const videoHref = 'how-to.html?lang=' + (state.lang);
     const videoLabel =
-      video.linkLabel || (state.lang === 'tr' ? 'Haritayı nasıl kullanacağınızı izle' : 'Watch how to use the map');
+      video.linkLabel || tr().watchGuide;
     const videoLink = $('howToVideoLink');
     if (videoLink) {
       videoLink.setAttribute('href', videoHref);
       const videoLabelNode = $('howToVideoLabel');
       videoLink.setAttribute('aria-label', videoLabel);
-      if (videoLabelNode) videoLabelNode.textContent = state.lang === 'tr' ? 'Video · 20 sn' : 'Video · 20 sec';
+      if (videoLabelNode) videoLabelNode.textContent = tr().videoDuration;
     }
     $('v2HowTo').innerHTML =
       '<h2 id="howToTitle">' +
@@ -177,7 +178,7 @@ export function createInterface(state, display, preferences, actions) {
       '</output><input id="timeYear" type="range" min="2026" max="2036" step="1" value="' +
       state.year +
       '" aria-label="' +
-      (state.lang === 'tr' ? 'Zaman çizelgesi yılı' : 'Timeline year') +
+      tr().timelineYear +
       '"></div><div class="tool-actions"><button type="button" class="primary-action" id="timePlay">' +
       escapeHtml(playLabel) +
       '</button><button type="button" class="secondary-action" id="zoneTourStart">' +
@@ -268,34 +269,28 @@ export function createInterface(state, display, preferences, actions) {
   }
 
   function localizeNavigation() {
-    const turkish = state.lang === 'tr';
-    const names = turkish
-      ? { map: 'Harita', scenarios: 'Senaryo', planner: 'Bütçe', shortlist: 'Liste', deal: 'Fiyat' }
-      : { map: 'Map', scenarios: 'Scenarios', planner: 'Budget', shortlist: 'Shortlist', deal: 'Check price' };
-    if (state.mapUnavailable) names.map = turkish ? 'Bölgeler' : 'Areas';
-    $('atlasNav').setAttribute('aria-label', turkish ? 'Harita ve araçlar' : 'Map and tools');
+    const names = { ...tr().navigation };
+    if (state.mapUnavailable) names.map = tr().directoryNav;
+    $('atlasNav').setAttribute('aria-label', tr().navLabel);
     $('atlasNav')
       .querySelectorAll('[data-tool]')
       .forEach(button => {
         button.querySelector('span').textContent = names[button.dataset.tool];
       });
-    const mapActions = turkish
-      ? { 'zoom-in': 'Yakınlaştır', 'zoom-out': 'Uzaklaştır', reset: 'Tüm bölgeleri göster' }
-      : { 'zoom-in': 'Zoom in', 'zoom-out': 'Zoom out', reset: 'Show all Baku and Absheron' };
-    $('mapToolbar').setAttribute('aria-label', turkish ? 'Harita kontrolleri' : 'Map controls');
+    const mapActions = tr().mapActions;
+    $('mapToolbar').setAttribute('aria-label', tr().mapControls);
     $('mapToolbar')
       .querySelectorAll('[data-action]')
       .forEach(button => {
         button.title = mapActions[button.dataset.action];
         button.setAttribute('aria-label', button.title);
       });
-    $('langEn')?.setAttribute('aria-pressed', String(!turkish));
-    $('langTr')?.setAttribute('aria-pressed', String(turkish));
+    document.querySelector('.language-switch')?.setAttribute('aria-label', tr().languageLabel);
     $('v2Map').setAttribute(
       'aria-label',
-      turkish ? 'Etkileşimli Bakü ve Abşeron haritası' : 'Interactive Baku and Absheron map'
+      tr().mapLabel
     );
-    $('v2Content').setAttribute('aria-label', turkish ? 'Bakü 2036 araçları' : 'Baku 2036 tools');
+    $('v2Content').setAttribute('aria-label', tr().toolsLabel);
   }
 
   function showTool(id) {
@@ -393,29 +388,39 @@ export function createInterface(state, display, preferences, actions) {
   function renderLanguage() {
     const lang = state.lang;
     const u = tr();
-    document.documentElement.lang = lang === 'tr' ? 'tr' : 'en';
+    document.documentElement.lang = lang;
+    document.title = u.pageTitle;
+    document.querySelector('meta[name=description]').content = u.description;
+    document.querySelector('.brand .eyebrow').textContent = u.brand;
+    $('howToVideoLabel').textContent = u.videoDuration;
+    $('howToVideoLink').setAttribute('href', 'how-to.html?lang=' + lang);
+    $('howToVideoLink').setAttribute('aria-label', u.watchGuide);
     closeSearch();
-    $('searchResults').setAttribute('aria-label', lang === 'tr' ? 'Arama sonuçları' : 'Search results');
+    $('searchResults').setAttribute('aria-label', tr().resultsLabel);
     const selectedSpot = state.selected?.explicitZone;
-    if (selectedSpot && [selectedSpot.nameEn, selectedSpot.nameTr].includes($('placeSearch').value)) {
+    if (selectedSpot && [selectedSpot.nameEn, selectedSpot.nameTr, selectedSpot.nameAz].includes($('placeSearch').value)) {
       $('placeSearch').value = searchName(selectedSpot);
     }
     $('appTitle').textContent = u.title;
     $('appSubtitle').textContent = u.subtitle;
-    $('showMe').textContent = lang === 'tr' ? 'Harita turu · 1 dk' : 'Map tour · 1 min';
+    $('showMe').textContent = tr().tourDuration;
     $('showMe').setAttribute('aria-label', u.showMe);
     $('placeSearch').placeholder = u.search;
     $('searchLabel').textContent = u.searchLabel;
+    $('browseLabel').textContent = u.investmentAreas;
     $('yearLabel').textContent = u.year;
     $('skipMap').textContent = u.skip;
-    $('layersToggle').textContent = u.layers || (state.lang === 'tr' ? 'Katmanlar' : 'Layers');
+    $('layersToggle').textContent = u.layers;
     localizeNavigation();
     updateMapKey();
     const status = $('mapStatus').dataset.status;
     if (status) setMapStatus(status, statusKey);
     $('clearSelection').textContent = u.clear;
-    $('langEn')?.classList.toggle('active', lang === 'en');
-    $('langTr')?.classList.toggle('active', lang === 'tr');
+    document.querySelectorAll('.lang-button').forEach(button => {
+      const active = button.dataset.lang === lang;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
     document.querySelector('[data-layer="admin"]').textContent = u.rayons;
     document.querySelector('[data-layer="investments"]').textContent = u.areas;
     document.querySelector('[data-layer="metro"]').textContent = u.metro;
@@ -456,7 +461,6 @@ export function createInterface(state, display, preferences, actions) {
   }
 
   function updateMapKey() {
-    const langTr = state.lang === 'tr';
     const key = (id, active, text) => {
       $(id).parentElement.hidden = !active;
       $(id).textContent = text;
@@ -465,26 +469,20 @@ export function createInterface(state, display, preferences, actions) {
     key(
       'areaLegend',
       state.investments,
-      langTr
-        ? 'Editoryal değerlendirme · Turuncu güçlü aday, mavi oturmuş, yeşil yeni yükselen. Boyut yıla ve senaryoya bağlıdır.'
-        : 'Editorial ratings · Orange for high conviction, blue for established, green for frontier. Size varies by year and scenario.'
+      tr().areaLegend
     );
     key('metroLegend', state.metro, tr().metroLegend);
     key(
       'heatLegend',
       state.heat,
-      langTr
-        ? 'Fiyat değişimi · Kırmızı düşüş, gri yatay, mavi ve yeşil artış'
-        : 'Price change · Red for loss, gray for flat, blue to green for gains'
+      tr().heatLegend
     );
     key(
       'ringLegend',
       state.selected,
-      langTr ? 'Seçilen noktaya 2, 5 ve 10 km uzaklık' : 'Rings at 2, 5 and 10 km from your selection'
+      tr().ringsLegend
     );
-    $('eventsLegend').textContent = langTr
-      ? 'Küçük turuncu noktalar · Dolu olanlar seçilen yıla kadar, boş olanlar daha sonraki senaryo olaylarını gösterir.'
-      : 'Small orange dots mark scenario events. Filled dots are through the selected year. Outlined dots are later.';
+    $('eventsLegend').textContent = tr().eventsLegend;
   }
 
   function setEngaged(value = true) {
@@ -560,13 +558,11 @@ export function createInterface(state, display, preferences, actions) {
     document
       .querySelectorAll('.quiet-controls')
       .forEach(element => element.addEventListener('focusin', () => setEngaged(true)));
-    $('langEn')?.addEventListener('click', () => {
-      setEngaged(true);
-      setLanguage('en');
-    });
-    $('langTr')?.addEventListener('click', () => {
-      setEngaged(true);
-      setLanguage('tr');
+    document.querySelectorAll('.lang-button').forEach(button => {
+      button.addEventListener('click', () => {
+        setEngaged(true);
+        setLanguage(button.dataset.lang);
+      });
     });
     $('yearSelect').addEventListener('focus', () => setEngaged(true));
     $('yearSelect').addEventListener('change', event => {

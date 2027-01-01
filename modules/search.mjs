@@ -1,42 +1,45 @@
+import { localizedName, languageIndex } from './language.mjs';
 import { $, escapeHtml } from './format.mjs';
 
 export function createSearch(state, format, { selectZone, selectPlace, revealSelection }) {
   const { tr } = format;
 
   const placeTypes = {
-    'investment-zone': ['Investment spot', 'Yatırım noktası'],
-    city: ['City', 'Şehir'],
-    town: ['Town', 'Kasaba'],
-    village: ['Village', 'Köy'],
-    suburb: ['Suburb', 'Semt'],
-    neighbourhood: ['Neighbourhood', 'Mahalle'],
-    settlement: ['Settlement', 'Yerleşim'],
-    hamlet: ['Hamlet', 'Mezra'],
-    locality: ['Locality', 'Mevki'],
-    square: ['Square', 'Meydan'],
-    state: ['Region', 'Bölge'],
-    center: ['City centre', 'Şehir merkezi'],
-    airport: ['Airport', 'Havalimanı'],
-    resort: ['Resort', 'Tatil beldesi'],
-    port: ['Port', 'Liman']
+    'investment-zone': ['Investment spot', 'Yatırım noktası', 'İnvestisiya ərazisi'],
+    city: ['City', 'Şehir', 'Şəhər'],
+    town: ['Town', 'Kasaba', 'Qəsəbə'],
+    village: ['Village', 'Köy', 'Kənd'],
+    suburb: ['Suburb', 'Semt', 'Şəhərətrafı ərazi'],
+    neighbourhood: ['Neighbourhood', 'Mahalle', 'Məhəllə'],
+    settlement: ['Settlement', 'Yerleşim', 'Yaşayış məntəqəsi'],
+    hamlet: ['Hamlet', 'Mezra', 'Kiçik kənd'],
+    locality: ['Locality', 'Mevki', 'Ərazi'],
+    square: ['Square', 'Meydan', 'Meydan'],
+    state: ['Region', 'Bölge', 'Bölgə'],
+    center: ['City centre', 'Şehir merkezi', 'Şəhər mərkəzi'],
+    airport: ['Airport', 'Havalimanı', 'Hava limanı'],
+    resort: ['Resort', 'Tatil beldesi', 'İstirahət mərkəzi'],
+    port: ['Port', 'Liman', 'Liman']
   };
 
   const searchAliases = {
     whitecity: ['Ağ Şəhər', 'Ag Sheher', 'Xatai'],
     yasamal: ['Yeni Yasamal'],
+    mohammadi: ['Məmmədli', 'Mehemmedli'],
+    khojasan: ['Xocahəsən'],
     sabail: ['Sabayil'],
-    airport: ['Havalimanı', 'Havaalanı'],
+    airport: ['Havalimanı', 'Havaalanı', 'Hava limanı', 'Aeroport'],
     alat: ['Alyat'],
     khirdalan: ['Xırdalan'],
     mardakan: ['Mərdəkan', 'Şüvəlan'],
     zikh: ['Zığ', 'Zigh']
   };
 
-  const searchName = place => (state.lang === 'tr' ? place.nameTr : place.nameEn);
+  const searchName = place => localizedName(place, state.lang);
 
   function searchType(place) {
-    const names = placeTypes[place.type] || ['Place', 'Yer'];
-    return names[state.lang === 'tr' ? 1 : 0];
+    const names = placeTypes[place.type] || ['Place', 'Yer', 'Yer'];
+    return names[languageIndex(state.lang)];
   }
 
   function searchKey(value) {
@@ -56,20 +59,20 @@ export function createSearch(state, format, { selectZone, selectPlace, revealSel
     // An atlas anchor and the zone at its exact coordinates are one result.
     // Retain the anchor's place link and leave nearby settlements independent.
     const places = [...state.data.places];
-    for (const { id, coords, nameEn, nameTr } of state.zones) {
+    for (const { id, coords, nameEn, nameTr, nameAz } of state.zones) {
       const index = places.findIndex(
         place => place.type === 'investment-zone' && place.coords[0] === coords[0] && place.coords[1] === coords[1]
       );
       const anchor = places[index];
-      const spot = { id: anchor?.id || id, type: 'investment-zone', zoneId: id, coords, nameEn, nameTr, anchor };
+      const spot = { id: anchor?.id || id, type: 'investment-zone', zoneId: id, coords, nameEn, nameTr, nameAz, anchor };
       if (anchor) places[index] = spot;
       else places.push(spot);
     }
     const matches = [];
     for (const place of places) {
-      const names = [place.nameEn, place.nameTr];
+      const names = [place.nameEn, place.nameTr, place.nameAz];
       if (place.zoneId) names.push(place.zoneId, ...(searchAliases[place.zoneId] || []));
-      if (place.anchor) names.push(place.anchor.nameEn, place.anchor.nameTr);
+      if (place.anchor) names.push(place.anchor.nameEn, place.anchor.nameTr, place.anchor.nameAz);
       const keys = names.map(searchKey);
       let score = -1;
       if (keys.includes(needle)) score = 0;
@@ -109,9 +112,7 @@ export function createSearch(state, format, { selectZone, selectPlace, revealSel
         ? $('mapStatus').dataset.status === 'error'
           ? tr().error
           : tr().loading
-        : state.lang === 'tr'
-          ? 'Aramanızla eşleşen yer bulunamadı.'
-          : tr().searchEmpty;
+        : tr().searchEmpty;
       const empty = document.createElement('div');
       empty.className = 'search-result';
       empty.setAttribute('aria-hidden', 'true');
@@ -121,9 +122,7 @@ export function createSearch(state, format, { selectZone, selectPlace, revealSel
       return;
     }
     $('searchStatus').textContent =
-      state.lang === 'tr'
-        ? matches.length + ' sonuç gösteriliyor.'
-        : matches.length + (matches.length === 1 ? ' result shown.' : ' results shown.');
+      (matches.length === 1 ? tr().oneResult : tr().manyResults).replace('__COUNT__', matches.length);
     matches.forEach((place, index) => {
       const button = document.createElement('button');
       button.type = 'button';

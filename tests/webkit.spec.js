@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test');
 
 async function waitForMap(page) {
   await expect(page.locator('#v2Map canvas')).toBeVisible({ timeout: 30000 });
-  await expect(page.locator('#mapStatus')).toHaveText(/Click a location|Coğrafyayı/, { timeout: 30000 });
+  await expect(page.locator('#mapStatus')).toHaveText(/Click a location|Coğrafyayı|Məlumat almaq üçün/, { timeout: 30000 });
 }
 
 test('WebKit loads the map without browser errors', async ({ page }) => {
@@ -77,10 +77,11 @@ test('WebKit can reach the map controls before tapping and open the selected pla
   await expect(page.locator('#layerMenu')).toHaveClass(/open/);
 });
 
-test('WebKit loads both fixed language entry points without asset errors', async ({ page }) => {
+test('WebKit loads all fixed language entry points without asset errors', async ({ page }) => {
   for (const entry of [
     { path: './en/', hash: '#lang=tr', lang: 'en', legend: 'District borders' },
-    { path: './tr/', hash: '#lang=en', lang: 'tr', legend: 'İlçe sınırları' }
+    { path: './tr/', hash: '#lang=en', lang: 'tr', legend: 'İlçe sınırları' },
+    { path: './az/', hash: '#lang=tr', lang: 'az', legend: 'Rayon sərhədləri' }
   ]) {
     const errors = [];
     page.on('response', response => {
@@ -95,10 +96,11 @@ test('WebKit loads both fixed language entry points without asset errors', async
   }
 });
 
-test('WebKit loads the silent how-to walkthrough in both languages', async ({ page }) => {
+test('WebKit loads the silent how-to walkthrough in all languages', async ({ page }) => {
   for (const entry of [
     { path: './how-to.html?lang=en', lang: 'en', title: 'How to use the map' },
-    { path: './how-to.html?lang=tr', lang: 'tr', title: 'Harita nasıl kullanılır?' }
+    { path: './how-to.html?lang=tr', lang: 'tr', title: 'Harita nasıl kullanılır?' },
+    { path: './how-to.html?lang=az', lang: 'az', title: 'Xəritədən necə istifadə etməli?' }
   ]) {
     const errors = [];
     page.on('response', response => {
@@ -191,4 +193,20 @@ test('WebKit converts land units without losing a valuation and clears it on a s
   await page.locator('#dealZone').selectOption('whitecity');
   await expect(page.locator('#dealArea')).not.toHaveAccessibleDescription(/sot/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+test('Azerbaijani mobile controls fit and calculate land prices in sot', async ({page}) => {
+  await page.setViewportSize({width: 360, height: 780});
+  await page.goto('./#z=bilgah&lang=az');
+  await waitForMap(page);
+  await expect(page.locator('#langAz')).toBeInViewport();
+  await expect(page.locator('#stationMetricLabel')).toContainText('metro');
+  await page.locator('[data-tool=deal]').click();
+  await page.locator('#dealUnit').selectOption('sot');
+  await page.locator('#dealArea').pressSequentially('0,4');
+  await page.locator('#dealPrice').fill('60000');
+  await page.locator('#dealCheck').click();
+  await expect(page.locator('#dealResult')).toContainText(/1[.\s]500 \$ \/ m²/);
+  await expect(page.locator('#dealReset')).toHaveText('Yeni elan');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 });

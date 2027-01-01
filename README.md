@@ -1,6 +1,8 @@
 # Baku 2036 — Investment Atlas
 
-Baku 2036 is an interactive investment atlas of Baku and the Absheron peninsula (EN/TR). The map uses MapLibre GL JS and a 9.4 MB PMTiles vector archive cropped to `49.20,39.85,50.75,40.75` (west, south, east, north), covering the atlas zones from Alat through Sumgayit and the Absheron coast.
+Baku 2036 is an interactive investment atlas of Baku and the Absheron peninsula (EN/TR/AZ). The map uses MapLibre GL JS and a 9.4 MB PMTiles vector archive cropped to `49.20,39.85,50.75,40.75` (west, south, east, north), covering the atlas zones from Alat through Sumgayit and the Absheron coast.
+
+Use the language switcher on the [main map](https://qarait.github.io/Baku-2036/) to keep the same selection and scenario in another language. Direct editions are available in [Azərbaycan dili](https://qarait.github.io/Baku-2036/az/), [English](https://qarait.github.io/Baku-2036/en/) and [Türkçe](https://qarait.github.io/Baku-2036/tr/).
 
 The site is a static GitHub Pages app. MapLibre, PMTiles, the map style, glyph ranges, and the cropped vector archive are stored locally in the repository. No application server, database, or tracking is used. The original atlas is archived in `v1/`.
 
@@ -66,6 +68,7 @@ The browser loads [v3.js](v3.js) as a native JavaScript module. It creates one [
 | Geographic calculations | [geography.mjs](modules/geography.mjs) | Distances, district boundaries, nearby areas and metro opening dates |
 | Data validation | [validation.mjs](modules/validation.mjs) | Loading datasets, checking records and preparing area data |
 | User preferences | [preferences.mjs](modules/preferences.mjs) | Shared links, shortlist amounts, checklists and fallback storage for the current tab |
+| Language and formatting | [language.mjs](modules/language.mjs), [format.mjs](modules/format.mjs), [decimal.mjs](modules/decimal.mjs) | Interface text, names, date and number formats, and localized decimal inputs |
 | Interface rendering | [interface.mjs](modules/interface.mjs) | Controls, language and status messages, plus coordination of the individual views |
 
 Keep calculations in the domain modules so each view uses the same values. For example, changing a market case calls `setScenario` in `v3.js`. The map, area brief and listing checker then read the same scenario and use the same growth calculation. [The integration tests](tests/atlas-modules.test.mjs) check this agreement across all areas and market cases.
@@ -96,7 +99,8 @@ Before promoting `preview` to `main`, confirm these six things on a phone:
 Run `node scripts/serve-static.js --port 8123` and visit `http://127.0.0.1:8123/` to try the site over HTTP. Stop the server before running Playwright, which starts its own server on that port.
 
 - `npm run test:unit` runs the module, integration and market data tests in Node.js 24.
-- `node scripts/build-language-entrypoints.js --check` checks the English and Turkish pages. After editing `index.html`, regenerate both with `node scripts/build-language-entrypoints.js`.
+- `npm run record:howto -- --az` records the silent Azerbaijani walkthrough with its own captions and leaves the original video intact.
+- `node scripts/build-language-entrypoints.js --check` checks the Azerbaijani, English and Turkish pages. After editing `index.html`, `modules/language.mjs` or the initial labels in `data/content.json`, regenerate all three with `node scripts/build-language-entrypoints.js`.
 - `npm test` runs the Playwright tests in Chromium and WebKit.
 - `https://qarait.github.io/Baku-2036/preview/` is the review URL for the `preview` branch.
 - The live root is published from `main` only after the preview has been checked on a phone.
