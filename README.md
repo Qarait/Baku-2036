@@ -12,6 +12,12 @@ Search for a place or use **Browse all 16 areas**. The search results distinguis
 
 The navigation bar links to **Scenarios**, **Budget**, **Shortlist** and **Check price**. Choose **View on map** in the budget results to inspect an area. The shortlist compares three places per page and totals amounts across all pages. Saved places and amounts stay in the same browser.
 
+Buyer profiles suggest a budget and filter the results. **Save matches within budget** adds only the areas that meet the entry threshold. Clearing the profile restores the last budget you entered. Shortlist edits sync between tabs in the same browser when local storage is available.
+
+The map shows each event’s scenario year separately from the year you select. Starting the tour at 2036 replays the decade from 2026. **Skip map** moves keyboard focus to the details panel and preserves the shared link.
+
+Browsers without WebGL2 show an area directory. Search, area briefs and the financial tools still work. A shared pin keeps its coordinates, but the app withholds nearby prices until it can check the water layer.
+
 ## Market data and listing comparisons
 
 Prices in the atlas are undated editorial ranges in USD/m². The original figures have no recorded sample size or observation dates. The map and project review dates do not establish how recent these prices are. See [data sources and limitations](data/SOURCES.md).
@@ -31,6 +37,8 @@ Select a zone and open **What if the world changes?** to compare hypothetical US
 | Oversupply | −20% |
 | Crash | −40% |
 | Upside | The original `growthPct` in `data/zones.json` |
+
+The Cautious and Upside scenarios require a growth estimate for the property type being priced. Khirdalan–Masazir–Saray has an apartment price range and a land growth estimate. Its apartment comparison and rental cash flow remain available, but these scenarios omit its resale and profit projections.
 
 The model multiplies the full 2036 price by the oil, infrastructure and currency factors. Each starts at 1. Weaker oil uses 0.80, stronger oil 1.15, delays 0.72, cancellation 0.60 and a weaker manat 0.80. Shocks compound and can overlap in real life. The atlas rounds the total price change to the nearest 0.1 percentage point. The map interpolates the change linearly. The scenario panel also shows the equivalent compound annual rate.
 

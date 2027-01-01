@@ -8,6 +8,7 @@ The original atlas supplies the illustrative ranges and budget assumptions in `z
 | --- | --- |
 | `med` | Lower and upper editorial estimates in USD per m². The planner uses their arithmetic midpoint. There is no observed median sale price behind this calculation. |
 | `kind` | The range applies to an apartment (`apt`) or land (`land`). A plot and a finished home require separate comparisons. The planner converts land area to sot using 1 sot = 100 m². |
+| `growthKind` | Property type covered by `growthPct`. Defaults to `kind`. When they differ, the atlas withholds projections that depend on that growth figure. |
 | `mint` | An illustrative entry threshold in USD for budget filtering. It gives no assurance that a property or a plot of the estimated size is available at that price. |
 | `en.now`, `tr.now`, `entry` | Legacy summaries may mention a single price, a different range, another property type or an amount in AZN. They supply no independent price observations. Use `med` with `kind` for consistent comparisons. |
 | `en.yield`, `tr.yield`, `yieldBasis` | Legacy rental assumptions have no verified rent sample or observation period. The public app shows an illustrative yield only for apartments with an explicit gross basis. A resort rental example cannot establish a yield for bare land. The listing calculator takes a user-supplied annual gross yield. |
@@ -21,7 +22,7 @@ The separate research workflow uses synthetic fixtures to test validation and re
 ## Geography and project evidence
 
 - `admin-absheron.geojson` is the canonical filtered derivative of the official IDDA open-data GeoJSON “Regions of Azerbaijan”, created in April 2025 and updated in July 2025. It contains Baku city rayons plus Absheron, Khizi and Sumqayit context polygons. `admin-absheron-5dp.geojson` is a deterministic five-decimal coordinate derivative of that file used by the optimized preview map; it preserves feature order, properties, and closed polygon topology within a maximum 1.5 m coordinate displacement.
-- `metro.json` uses built station and route geometry retrieved from OpenStreetMap via Overpass on 2026-08-13. Planned extensions are explicitly labeled as the Baku 2036 scenario layer and should be verified against official project documents before a purchase.
+- `metro.json` uses built station and route geometry retrieved from OpenStreetMap via Overpass on 2026-08-13. Records marked as a depot or separate exit are excluded from passenger station counts, markers and nearest-station distances. Distances are straight-line measurements. Planned extensions are explicitly labeled as the Baku 2036 scenario layer and should be verified against official project documents before a purchase.
 - `places.json` is an offline gazetteer assembled from official Azerbaijan local-place points and OpenStreetMap place-name nodes retrieved on 2026-08-13, plus clearly labeled Baku 2036 atlas anchors. It is deliberately not a live geocoder.
 - `zones.json` and `content.json` are structured exports of the existing v1 atlas's zone briefs, due-diligence prompts, scenario labels, buyer profiles, and EN/TR interface copy. The export preserves the illustrative nature of the figures and does not alter the root v1 artifact.
 - The basemap is the existing local Absheron PMTiles asset. Its publisher attribution remains visible in the v2 interface.

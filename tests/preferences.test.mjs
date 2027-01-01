@@ -52,12 +52,12 @@ test('each application instance owns its mutable state', () => {
   assert.equal(second.tourStops.length, first.tourStops.length + 1);
 });
 
-test('saved lists, amounts and individual checklist items survive reopening storage', () => {
+test('saved lists, amounts and individual checklist items survive reopening storage', async () => {
   const values = new Map();
   const getStorage = () => ({ getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) });
   const first = createPreferences(getStorage);
-  first.saveShortlist({ whitecity: true });
-  first.saveAmounts({ whitecity: 125000 });
+  await first.saveShortlist({ whitecity: true });
+  await first.saveAmounts({ whitecity: 125000 });
   first.setChecked('whitecity', 0, true);
   const second = createPreferences(getStorage);
   assert.deepEqual(second.load(), { shortlist: { whitecity: true }, shortlistAmounts: { whitecity: 125000 } });
@@ -66,7 +66,22 @@ test('saved lists, amounts and individual checklist items survive reopening stor
   assert.equal(second.isChecked('bilgah', 0), false);
 });
 
-test('corrupt values and inaccessible storage leave the application usable', () => {
+test('independent tabs update only the changed places and never restore stale items', async () => {
+  const values = new Map();
+  const storage = () => ({ getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) });
+  const a = createPreferences(storage);
+  const b = createPreferences(storage);
+  await Promise.all([a.saveShortlist({ whitecity: true }), b.saveShortlist({ yasamal: true })]);
+  await Promise.all([a.saveAmounts({ whitecity: 0 }), b.saveAmounts({ yasamal: 21500 })]);
+  assert.deepEqual(a.load().shortlist, { whitecity: true, yasamal: true });
+  assert.deepEqual(b.load().shortlistAmounts, { whitecity: 0, yasamal: 21500 });
+  await b.saveShortlist({ whitecity: null });
+  await b.saveAmounts({ whitecity: null });
+  await a.saveShortlist({ sabail: true });
+  assert.deepEqual(b.load(), { shortlist: { yasamal: true, sabail: true }, shortlistAmounts: { yasamal: 21500 } });
+});
+
+test('corrupt values and inaccessible storage leave the application usable', async () => {
   const empty = { shortlist: {}, shortlistAmounts: {} };
   for (const value of ['{', '[]', 'false', 'null']) {
     assert.deepEqual(createPreferences(() => ({ getItem: () => value })).load(), empty);
@@ -74,7 +89,7 @@ test('corrupt values and inaccessible storage leave the application usable', () 
   const blocked = createPreferences(() => { throw new Error('Storage denied'); });
   assert.deepEqual(blocked.load(), empty);
   assert.equal(blocked.isChecked('central', 0), false);
-  assert.doesNotThrow(() => blocked.saveShortlist({ central: true }));
+  await blocked.saveShortlist({ central: true });
   assert.doesNotThrow(() => blocked.setChecked('central', 0, true));
   assert.equal(blocked.isChecked('central', 0), true);
   assert.deepEqual(blocked.load().shortlist, { central: true });

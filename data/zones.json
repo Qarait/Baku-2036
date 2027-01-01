@@ -945,6 +945,7 @@
       40.455
     ],
     "radius": 11,
+    "growthKind": "land",
     "growthPct": 130,
     "en": {
       "now": "$400–700/m² new-build",

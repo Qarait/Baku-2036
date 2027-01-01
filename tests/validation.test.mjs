@@ -7,8 +7,8 @@ import {
 } from '../modules/validation.mjs';
 
 const paths = [
-  'data/admin-absheron-5dp.geojson', 'data/metro.json', 'data/places.json',
-  'data/zones.json?rev=price-sources-1', 'data/content.json?rev=price-sources-1'
+  'data/admin-absheron-5dp.geojson', 'data/metro.json?rev=passenger-stops-1', 'data/places.json',
+  'data/zones.json?rev=property-types-1', 'data/content.json?rev=price-sources-1'
 ];
 const fixtures = Object.fromEntries(paths.map(path => [
   path, JSON.parse(readFileSync(new URL('../' + path, import.meta.url), 'utf8'))
@@ -84,6 +84,7 @@ test('zone validation checks IDs, evidence references and bilingual factors', ()
     [(a, b) => { b.id = ' ' + a.id + ' '; }, /duplicate id/],
     [(a, b) => { b.evidence[0].id = a.evidence[0].id; }, /duplicate evidence id/],
     [a => { a.coords = [49, NaN]; }, /invalid coordinates/],
+    [a => { a.growthKind = 'other'; }, /invalid growthKind/],
     [a => { a.scenarioFactors[0].role = 'invalid'; }, /invalid role/],
     [a => { a.scenarioFactors[0].evidenceIds = ['missing']; }, /unknown evidence/],
     [a => { a.scenarioFactors[0].tr = '  '; }, /no Turkish statement/]

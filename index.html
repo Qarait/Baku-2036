@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="vendor/maplibre-gl.css">
   <link rel="stylesheet" href="v3.css">
   <script src="vendor/pmtiles.js"></script>
-  <script type="module" src="v3.js?rev=modules-1"></script>
+  <script type="module" src="v3.js?rev=atlas-fixes-1"></script>
 </head>
 <body>
   <div id="app">
@@ -94,6 +94,10 @@
         </div>
         <button type="button" id="selectionJump" aria-controls="v2ZoneDrawer" hidden></button>
         <div class="map-status" id="mapStatus" role="status" aria-live="polite">Loading map data…</div>
+        <section id="mapFallback" aria-labelledby="directoryTitle" hidden>
+          <h2 id="directoryTitle"></h2>
+          <div id="areaDirectory"></div>
+        </section>
         <div id="cityStoryHost" class="city-story-host"></div>
       </div>
 

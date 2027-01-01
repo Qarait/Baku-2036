@@ -29,14 +29,24 @@ test('the brief, map layers and cash flows use the same scenario for every area'
     state.scenarios = { ...state.scenarios, market };
     const { investments, heat } = buildZoneLayers(state);
     assert.equal(investments.length, data.zones.length);
-    assert.equal(heat.length, data.zones.length);
+    const usesBaseline = ['guarded', 'upside'].includes(market);
+    assert.equal(heat.length, data.zones.length - (usesBaseline ? 1 : 0));
     for (const [i, zone] of data.zones.entries()) {
-      const { roundedGrowth } = scenarioBreakdown(zone, state.scenarios);
+      const result = scenarioBreakdown(zone, state.scenarios);
       const marker = investments[i].properties;
       assert.equal(marker.id, zone.id);
-      assert.equal(heat[i].properties.id, zone.id);
+      const overlay = heat.find(feature => feature.properties.id === zone.id);
+      if (usesBaseline && zone.id === 'khirdalan') {
+        assert.equal(result, null);
+        assert.equal(marker.growthPct, null);
+        assert.equal(marker.radius, zone.radius);
+        assert.equal(overlay, undefined);
+        assert.equal(format.scenarioProjection(zone), 'No apartment estimate');
+        continue;
+      }
+      const { roundedGrowth } = result;
       assert.equal(marker.growthPct, roundedGrowth);
-      assert.equal(heat[i].properties.growthPct, roundedGrowth);
+      assert.equal(overlay.properties.growthPct, roundedGrowth);
       assert.equal(marker.radius, Math.max(5, zone.radius * (1 + roundedGrowth / 100)));
       assert.ok(format.scenarioProjection(zone).startsWith(format.formatScenarioPercent(roundedGrowth, true)));
       const deal = evaluateDeal({ price: 100000, area: 50, growth: roundedGrowth, range: zone.med });

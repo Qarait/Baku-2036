@@ -3,7 +3,7 @@ import { distanceKm, metroStations } from './geography.mjs';
 // Total change over the decade, before applying any price shocks.
 // Only the upside and guarded cases use the original editorial percentages.
 export const MARKET_CASES = Object.freeze({
-  guarded: growth => growth / 4,
+  guarded: growth => growth === null ? null : growth / 4,
   flat: () => 0,
   downturn: () => -20,
   crash: () => -40,
@@ -20,6 +20,9 @@ const SCENARIO_ROUNDING_INCREMENT = 0.1;
 export function scenarioBaseGrowth(zone) {
   const growthPct = Number(zone?.growthPct);
   if (!Number.isFinite(growthPct)) throw new Error('Zone is missing numeric growthPct: ' + (zone?.id || 'unknown'));
+  // A land assumption cannot price an apartment (or vice versa). The fixed
+  // stress cases can still run because they do not use the editorial rate.
+  if (zone.growthKind && zone.growthKind !== zone.kind) return null;
   return growthPct;
 }
 
@@ -32,6 +35,7 @@ export function scenarioBreakdown(zone, scenarios = {}) {
   const baseGrowth = scenarioBaseGrowth(zone);
   const market = scenarioOption('market', scenarios.market);
   const startingGrowth = MARKET_CASES[market](baseGrowth);
+  if (startingGrowth === null) return null;
   const modifiers = {};
   // A weaker currency affects the whole USD sale price, including principal.
   let terminalValue = 100 + startingGrowth;
@@ -59,7 +63,7 @@ export function scenarioBreakdown(zone, scenarios = {}) {
 }
 
 export function scenarioGrowth(zone, scenarios) {
-  return scenarioBreakdown(zone, scenarios).roundedGrowth;
+  return scenarioBreakdown(zone, scenarios)?.roundedGrowth ?? null;
 }
 
 export function yearProgress(year) {

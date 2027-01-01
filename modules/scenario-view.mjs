@@ -1,5 +1,5 @@
 import { $, escapeHtml } from './format.mjs';
-import { MARKET_CASES, SCENARIO_MODIFIERS, scenarioBreakdown } from './simulation.mjs';
+import { MARKET_CASES, SCENARIO_MODIFIERS, scenarioBreakdown, scenarioGrowth } from './simulation.mjs';
 import { SCENARIO_ANIMATION_DURATION } from './display.mjs';
 
 export function createScenarioView(state, format, { reducedMotion, setScenario }) {
@@ -66,8 +66,9 @@ export function createScenarioView(state, format, { reducedMotion, setScenario }
     const results = Object.keys(MARKET_CASES)
       .map(market => ({
         market,
-        value: scenarioBreakdown(zone, { ...current, market }).roundedGrowth
+        value: scenarioGrowth(zone, { ...current, market })
       }))
+      .filter(row => row.value !== null)
       .sort((a, b) => a.value - b.value);
     const scale = Math.max(1, ...results.map(row => Math.abs(row.value)));
     const rows = results
@@ -132,14 +133,14 @@ export function createScenarioView(state, format, { reducedMotion, setScenario }
       state.scenarioAnimation && selectedZone && state.scenarioAnimation.zoneId === selectedZone.id
         ? state.scenarioAnimation
         : null;
-    const scenarioOutput = selectedZone
+    const scenarioOutput = breakdown
       ? scenarioName +
         ': ' +
         formatScenarioPercent(scenarioResult) +
         ' ' +
         (labels.scenarioOutput || 'illustrative growth sensitivity')
-      : labels.noData;
-    const scenarioOutputHtml = selectedZone
+      : selectedZone ? scenarioName + ' · ' + format.noGrowthLabel(selectedZone) : labels.noData;
+    const scenarioOutputHtml = breakdown
       ? '<span aria-hidden="true">' +
         escapeHtml(scenarioName) +
         ': <span id="scenarioResultValue" aria-hidden="true">' +
@@ -188,17 +189,20 @@ export function createScenarioView(state, format, { reducedMotion, setScenario }
         formatScenarioPercent(breakdown.startingGrowth, true) +
         '</strong></div>'
       : '';
-    const breakdownHtml = breakdown
-      ? '<div id="scenarioBreakdown" data-scenario-base="' +
-        breakdown.baseGrowth +
-        '" data-scenario-result="' +
-        breakdown.roundedGrowth +
-        '">' +
-        '<p><strong>' +
+    const baselineHtml = breakdown?.baseGrowth != null
+      ? '<p><strong>' +
         escapeHtml(labels.editorialBaseline || 'Editorial scenario baseline') +
         ':</strong> ' +
         formatScenarioPercent(breakdown.baseGrowth) +
-        '</p>' +
+        '</p>'
+      : '';
+    const breakdownHtml = breakdown
+      ? '<div id="scenarioBreakdown"' +
+        (baselineHtml ? ' data-scenario-base="' + breakdown.baseGrowth + '"' : '') +
+        ' data-scenario-result="' +
+        breakdown.roundedGrowth +
+        '">' +
+        baselineHtml +
         startingRow +
         '<div><strong>' +
         escapeHtml(labels.activeModifiers || 'Sensitivity modifiers') +
@@ -233,6 +237,7 @@ export function createScenarioView(state, format, { reducedMotion, setScenario }
       escapeHtml(content.sections.scenarios.whatThisMeans) +
       '</p>' +
       scenarioControls(ui, current) +
+      (selectedZone && !breakdown ? '<p class="tool-note">' + escapeHtml(format.noGrowthNote(selectedZone)) + '</p>' : '') +
       renderCaseComparison(selectedZone, current, ui) +
       '</div>' +
       '<div class="tool-card"><h3>' +

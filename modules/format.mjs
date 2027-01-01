@@ -22,6 +22,12 @@ const copy = {
     scenarioBaseline: 'Scenario baseline',
     pricesUndated: 'Prices undated',
     skip: 'Skip map',
+    mapUnavailable:
+      'The map needs WebGL2, which is unavailable in this browser. Search or select an area to explore prices and risks.',
+    directoryTitle: 'Explore areas',
+    directoryPrompt: 'Choose an area to see its prices, evidence and main risks.',
+    unverifiedPin: 'Location unverified. The map is needed to check for water before showing nearby prices.',
+    sharedPin: 'Shared pin',
     layers: 'Layers',
     rayons: 'District borders',
     areas: 'Investment spots',
@@ -84,6 +90,13 @@ const copy = {
     scenarioBaseline: 'Senaryo başlangıcı',
     pricesUndated: 'Fiyat tarihi bilinmiyor',
     skip: 'Haritay\u0131 ge\u00e7',
+    mapUnavailable:
+      'Harita için gereken WebGL2 bu tarayıcıda kullanılamıyor. Fiyatları ve riskleri incelemek için arama yapın veya bir bölge seçin.',
+    directoryTitle: 'Bölgeleri keşfedin',
+    directoryPrompt: 'Fiyatları, kaynakları ve başlıca riskleri görmek için bir bölge seçin.',
+    unverifiedPin:
+      'Konum doğrulanamadı. Yakındaki fiyatları göstermek için önce noktanın denizde olup olmadığı haritadan kontrol edilmelidir.',
+    sharedPin: 'Paylaşılan konum',
     layers: 'Katmanlar',
     rayons: 'İlçe sınırları',
     areas: 'Yatırım noktaları',
@@ -193,8 +206,31 @@ export function createFormatters(state) {
     return ui[keys[group][option]] || option;
   }
 
+  function noGrowthLabel(zone) {
+    if (zone.kind === 'apt') return state.lang === 'tr' ? 'Daire için tahmin yok' : 'No apartment estimate';
+    return state.lang === 'tr' ? 'Arsa için tahmin yok' : 'No land estimate';
+  }
+
+  function noGrowthNote(zone) {
+    if (state.lang === 'tr') {
+      const type = zone.growthKind === 'land' ? 'arsa' : 'daire';
+      return (
+        'Bu bölgedeki artış varsayımı yalnızca ' +
+        type +
+        ' için geçerli. Satış tutarını hesaplamak için Yatay, Arz fazlası veya Sert düşüş senaryosunu seçin.'
+      );
+    }
+    const type = zone.growthKind === 'land' ? 'land' : 'apartments';
+    return (
+      'The growth assumption here applies only to ' +
+      type +
+      '. Choose Flat, Oversupply or Crash in Scenarios to estimate a sale price.'
+    );
+  }
+
   function scenarioProjection(zone) {
     const growth = scenarioGrowth(zone, state.scenarios);
+    if (growth === null) return noGrowthLabel(zone);
     const original = state.scenarios.market === 'upside' && growth === scenarioBaseGrowth(zone);
     const qualifier = original ? (zone[state.lang] || zone.en).proj : '';
     return formatScenarioPercent(growth, true) + ' ' + (qualifier || (state.lang === 'tr' ? 'senaryo' : 'scenario'));
@@ -262,6 +298,8 @@ export function createFormatters(state) {
     evidenceStatusLabel,
     scenarioOptionLabel,
     scenarioProjection,
+    noGrowthLabel,
+    noGrowthNote,
     formatScenarioPercent,
     formatScenarioDelta,
     formatMoney,

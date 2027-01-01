@@ -70,6 +70,9 @@ export function dealCashFlows(price, growth, costs = {}) {
   const terms = { ...zeroCosts, ...costs };
   const upfront = price + terms.PurchaseCosts + terms.Renovation;
   const annualCash = price * (terms.Yield / 100) * (1 - terms.Vacancy / 100) - terms.Maintenance - terms.Taxes;
+  // Keep buyer-provided costs and rental income available without implicitly
+  // treating a missing sale assumption as zero growth.
+  if (growth === null) return { upfront, annualCash };
   const sale = price * (1 + growth / 100);
   const netSale = sale * (1 - terms.Discount / 100) * (1 - terms.SellingCosts / 100);
   const years = 2036 - 2026;

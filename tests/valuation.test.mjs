@@ -106,6 +106,13 @@ test('absent optional costs default to zero, and full vacancy still incurs annua
 
 const listing = { price: 2500, area: 100, growth: 0, range: land.med };
 
+test('a missing growth assumption leaves the price comparison and rental income available', () => {
+  const result = evaluateDeal({ price: 55000, area: 100, growth: null, range: [400, 700], costs: { Yield: 6 } });
+  assert.equal(result.verdict, 'within');
+  assert.equal(result.perM2, 550);
+  assert.deepEqual(result.flows, { upfront: 55000, annualCash: 3300 });
+});
+
 test('both range endpoints are inclusive and a missing range leaves cash flows available', () => {
   for (const [perM2, verdict] of [[14.99, 'below'], [15, 'within'], [35, 'within'], [35.01, 'above']]) {
     const result = evaluateDeal({ ...listing, price: perM2 * 100 });

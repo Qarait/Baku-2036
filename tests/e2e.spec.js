@@ -13,6 +13,13 @@ async function waitForMap(page) {
   await expect(page.locator('#mapStatus')).toHaveText(/Click a location|Coğrafyayı/, { timeout: 30000 });
 }
 
+async function clickCenteredPin(page) {
+  await page.waitForLoadState('networkidle');
+  const map = await page.locator('#v2Map').boundingBox();
+  const drawer = await page.locator('#v2ZoneDrawer').boundingBox();
+  await page.mouse.click((map.x + drawer.x) / 2, map.y + map.height / 2);
+}
+
 async function engage(page) {
   await page.locator('#langTr').focus();
   await expect(page.locator('body')).toHaveClass(/engaged/);
@@ -789,7 +796,7 @@ test('deal checker removes stale results when the listing or zone changes', asyn
   await page.locator('#dealArea').fill('70');
   await page.locator('#dealCheck').click();
   await expect(result).toContainText('$270,000');
-  await page.locator('#dealZone').selectOption('khirdalan');
+  await page.locator('#dealZone').selectOption('yasamal');
   await expect(result).toBeEmpty();
   await page.locator('#dealCheck').click();
   await expect(result).toContainText('$265,000');
@@ -1008,12 +1015,18 @@ test('flat and falling markets agree across the brief, calculator, shortlist, ma
   }
 });
 
-test('all 16 zones can lose value under adverse oil, infrastructure and currency assumptions', async ({ page }) => {
+test('adverse shocks reduce all supported projections and never manufacture missing ones', async ({ page }) => {
   await page.goto('./?cache=e2e-scenario-adverse&testHooks=1#y=2036&lang=en&market=guarded&oil=bad&infra=late&cur=weak');
   await waitForMap(page);
   const layers = await page.evaluate(() => window.__V3TestHooks.getLayerFeatures());
   expect(layers.investments).toHaveLength(16);
+  expect(layers.heat).toHaveLength(15);
   for (const zone of layers.investments) {
+    if (zone.id === 'khirdalan') {
+      expect(zone.scenarioGrowth).toBeNull();
+      expect(layers.heat.some(item => item.id === zone.id)).toBe(false);
+      continue;
+    }
     expect(zone.scenarioGrowth, zone.id).toBeLessThan(0);
     expect(zone.scenarioGrowth, zone.id).toBeGreaterThan(-100);
     expect(layers.heat.find(z => z.id === zone.id).growthPct).toBe(zone.scenarioGrowth);
@@ -1286,12 +1299,19 @@ test('city snapshot exposes the current project and evidence status totals', asy
 });
 
 test('selected city-event labels remain visible in English and Turkish', async ({ page }) => {
-  await page.goto('./?cache=e2e-city-event-label#y=2027&lang=en');
+  await page.goto('./?cache=e2e-city-event-label#pin=49.8282314,40.3937251&y=2026&lang=en');
   await waitForMap(page);
-  await page.evaluate(() => window.identifyLocation({ lng: 49.8282314, lat: 40.3937251 }, null, { includeNearbyEvent: true }));
+  await clickCenteredPin(page);
+  await expect(page.locator('#panelIntro')).toContainText('Map year 2026 · Planned for 2027');
   await expect(page.locator('#panelIntro')).toContainText('Metro B-4 station (Purple Line) opens');
+  await page.locator('#yearSelect').selectOption('2027');
+  await expect(page.locator('#panelIntro')).toContainText('Map year 2027 · Scenario year 2027');
+  await page.locator('#yearSelect').selectOption('2030');
   await page.locator('#langTr').evaluate(button => button.click());
+  await expect(page.locator('#panelIntro')).toContainText('Harita yılı 2030 · Senaryo yılı 2027');
   await expect(page.locator('#panelIntro')).toContainText('Metro B-4 istasyonu (Mor Hat) açılıyor');
+  await page.locator('#yearSelect').selectOption('2026');
+  await expect(page.locator('#panelIntro')).toContainText('Harita yılı 2026 · 2027 için planlandı');
 });
 
 test('metro story, station sources, and route labels stay consistent', async ({ page }) => {
@@ -1373,12 +1393,12 @@ test('nearest metro and year snapshots exclude future duplicate stations', async
 
   await page.getByRole('button', { name: '▶ Show me (1 minute)' }).click();
   const story = page.locator('#cityStory');
-  await expect(story).toHaveAttribute('data-built-stations', '30');
+  await expect(story).toHaveAttribute('data-built-stations', '27');
   await expect(story).toHaveAttribute('data-planned-stations', '5');
   await page.locator('#cityStoryFinish').click();
   await page.locator('#yearSelect').selectOption('2030');
   await page.getByRole('button', { name: '▶ Show me (1 minute)' }).click();
-  await expect(page.locator('#cityStory')).toHaveAttribute('data-built-stations', '33');
+  await expect(page.locator('#cityStory')).toHaveAttribute('data-built-stations', '30');
   await expect(page.locator('#cityStory')).toHaveAttribute('data-planned-stations', '2');
 });
 
@@ -1398,9 +1418,17 @@ test('nearest metro follows the year selector and timeline without reselecting t
 });
 
 test('buyer profile separates unaffordable matches from reachable planner results', async ({ page }) => {
-  await page.goto('./?cache=e2e-buyer-profile#z=lokbatan&lang=en');
+  await page.goto('./?cache=e2e-buyer-profile#z=whitecity&lang=en');
   await waitForMap(page);
+  await page.locator('[data-zone-star="whitecity"]').click();
+  await expect(page.locator('#savedCount')).toHaveText('1');
   await page.locator('#accordion-planner .accordion-summary').click();
+  await page.locator('#budgetRange').press('End');
+  for (const profile of ['patient', 'summer', 'rent', 'safe', '']) {
+    await page.locator('#profileSelect').selectOption(profile);
+    await expect(page.locator('#savedCount')).toHaveText('1');
+  }
+  await expect(page.locator('#budgetOutput')).toHaveText('$200,000');
   await page.locator('#profileSelect').selectOption('safe');
   await expect(page.locator('#budgetOutput')).toHaveText('$25,000');
   await expect(page.locator('#budgetRange')).toHaveValue('25000');
@@ -1411,13 +1439,19 @@ test('buyer profile separates unaffordable matches from reachable planner result
   await expect(page.locator('#plannerOutOfReach')).toContainText('Khojasan');
   await expect(page.locator('#plannerOutOfReach')).toContainText('$40,000');
   await expect(page.locator('#plannerResults')).not.toContainText('White City');
-  await expect(page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('baku2036-v2-shortlist') || '{}')).sort())).resolves.toEqual(['khirdalan', 'khojasan', 'lokbatan']);
-  await expect(page.locator('[data-zone-star="lokbatan"]')).toHaveText('Remove from shortlist');
+  await expect(page.locator('#savedCount')).toHaveText('1');
+  await page.locator('#saveProfileMatches').click();
+  await expect(page.locator('#saveProfileMatches')).toBeDisabled();
+  await expect(page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('baku2036-v2-shortlist') || '{}')).sort())).resolves.toEqual(['khirdalan', 'lokbatan', 'whitecity']);
+  await page.locator('#budgetRange').press('ArrowRight');
+  await page.locator('#profileSelect').selectOption('');
+  await expect(page.locator('#budgetRange')).toHaveValue('30000');
+  await expect(page.locator('#saveProfileMatches')).toBeHidden();
   await page.locator('#accordion-shortlist .accordion-summary').click();
   const comparison = page.locator('#shortlistComparison');
   await expect(comparison).toBeVisible();
   await expect(comparison.locator('.comparison-desktop .comparison-place')).toHaveCount(3);
-  for (const place of ['Lokbatan', 'Khirdalan', 'Khojasan']) {
+  for (const place of ['Lokbatan', 'Khirdalan', 'White City']) {
     await expect(comparison).toContainText(place);
   }
   const amount = comparison.locator('.comparison-desktop [data-shortlist-amount="lokbatan"]');
@@ -2226,4 +2260,168 @@ test('retry after a tile outage restores the selected area and keeps year change
   const after = await pin();
   expect(after.x).toBeCloseTo(before.x, 1);
   expect(after.y).toBeCloseTo(before.y, 1);
+});
+
+test('a saved water pin never acquires apartment prices on reload', async ({ page }) => {
+  await page.goto('./?cache=e2e-bay#pin=49.85,40.36&y=2026&lang=en&admin=0');
+  await waitForMap(page);
+  await clickCenteredPin(page);
+  await expect(page.locator('#rayonMetric')).toHaveText('That’s the sea');
+  const saved = page.url();
+  expect(saved).toContain('#pin=');
+  await page.reload();
+  await waitForMap(page);
+  await expect(page).toHaveURL(saved);
+  await expect(page.locator('#rayonMetric')).toHaveText('That’s the sea');
+  await expect(page.locator('#zoneMetric')).toHaveText('No nearby spot');
+  await expect(page.locator('#zoneBrief')).toBeHidden();
+  await expect(page.locator('#dealZone')).toHaveValue('');
+  await page.goto('./tr/?cache=e2e-bay-tr#pin=49.883,40.372');
+  await waitForMap(page);
+  await expect(page.locator('#zoneBrief')).toBeHidden();
+  await expect(page.locator('#dealZone')).toHaveValue('');
+});
+
+test('Khirdalan land growth is never applied to an apartment', async ({ page }) => {
+  await page.goto('./?cache=e2e-apt&testHooks=1#z=khirdalan&lang=en&market=upside&y=2036&heat=1');
+  await waitForMap(page);
+  await expect(page.locator('#zoneBrief')).not.toContainText('+130%');
+  await expect(page.locator('#zoneBrief')).toContainText('No apartment estimate');
+  const layers = await page.evaluate(() => window.__V3TestHooks.getLayerFeatures());
+  expect(layers.heat.some(item => item.id === 'khirdalan')).toBe(false);
+  expect(layers.investments.find(item => item.id === 'khirdalan').growthPct).toBeNull();
+  await page.locator('[data-zone-star="khirdalan"]').click();
+  await page.locator('[data-tool="shortlist"]').click();
+  await expect(page.locator('#shortlistComparison')).toContainText('No apartment estimate');
+  await page.locator('[data-tool="deal"]').click();
+  await page.locator('#dealPrice').fill('55000');
+  await page.locator('#dealArea').fill('100');
+  await page.locator('#dealCosts summary').click();
+  await page.locator('#dealYield').fill('6');
+  await page.locator('#dealCheck').click();
+  const result = page.locator('#dealResult');
+  await expect(result).toContainText('$550 / m²');
+  await expect(result).toContainText('within the illustrative range');
+  await expect(result).toContainText('land');
+  await expect(page.locator('#dealAnnualCash')).toHaveText('$3,300');
+  await expect(page.locator('#dealSale, #dealNetProfit, #dealRealProfit')).toHaveCount(0);
+  await page.locator('[data-tool="scenarios"]').click();
+  await expect(page.locator('#scenarioOutput')).toContainText('No apartment estimate');
+  await page.locator('#scenarioMarket').selectOption('flat');
+  await expect(page.locator('#dealSale')).toHaveText('$55,000');
+  await expect(page.locator('#scenarioResultValue')).toHaveText('0%');
+  await page.locator('#scenarioMarket').selectOption('guarded');
+  await expect(page.locator('#dealSale')).toHaveCount(0);
+  await expect(page.locator('#scenarioResultValue')).toHaveCount(0);
+  await page.locator('#langTr').click();
+  await expect(page.locator('#zoneBrief')).toContainText('Daire için tahmin yok');
+  await expect(result).toContainText('arsa');
+  await expect(result).not.toContainText(/NaN|null|undefined/);
+});
+
+test('shortlist changes from two open tabs preserve saved places, amounts and removals', async ({ page, context }) => {
+  const other = await context.newPage();
+  await page.goto('./?cache=e2e-saved-first#z=whitecity&lang=en');
+  await other.goto('./tr/?cache=e2e-saved-second#z=yasamal');
+  await Promise.all([waitForMap(page), waitForMap(other)]);
+  await Promise.all([page.locator('[data-zone-star="whitecity"]').click(), other.locator('[data-zone-star="yasamal"]').click()]);
+  for (const tab of [page, other]) {
+    await expect(tab.locator('#savedCount')).toHaveText('2');
+    await tab.locator('[data-tool="shortlist"]').click();
+  }
+  const amount = (tab, id) => tab.locator('.comparison-desktop [data-shortlist-amount="' + id + '"]');
+  await Promise.all([amount(page, 'whitecity').fill('321.25'), amount(other, 'yasamal').fill('500')]);
+  await expect(amount(page, 'yasamal')).toHaveValue('500');
+  await expect(amount(other, 'whitecity')).toHaveValue('321.25');
+  await expect(page.locator('#shortlistTotal')).toHaveText('$821.25');
+  await page.reload();
+  await waitForMap(page);
+  await expect(page.locator('#savedCount')).toHaveText('2');
+  await expect(page.locator('#shortlistTotal')).toHaveText('$821.25');
+  await other.locator('.comparison-desktop [data-shortlist-remove="whitecity"]').click();
+  await expect(page.locator('[data-zone-star="whitecity"]')).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('#savedCount')).toHaveText('1');
+  await expect(page.locator('#shortlistTotal')).toHaveText('$500');
+  await other.close();
+});
+
+test('Mohammadi nearest metro and station markers exclude depots and standalone exits', async ({ page }) => {
+  await page.goto('./?cache=e2e-passenger&testHooks=1#z=mohammadi&lang=en&y=2026');
+  await waitForMap(page);
+  await expect(page.locator('#stationMetric')).toHaveText('Azadlıq prospekti · 7.7 km');
+  const { stations, activeStations, story } = await page.evaluate(() => window.__V3TestHooks.getMetroFeatures());
+  expect(stations.map(s => s.label).join('|')).not.toMatch(/depo|çıxış/i);
+  expect(activeStations).toHaveLength(story.builtStations);
+  expect(activeStations.map(s => s.nameEn)).toEqual(expect.arrayContaining(['28 May', 'Dərnəgül']));
+  await page.locator('#langTr').click();
+  await expect(page.locator('#stationMetric')).toHaveText('Azadlıq prospekti · 7.7 km');
+});
+
+test('Skip map moves focus without replacing a shared view', async ({ page }) => {
+  await page.goto('./?cache=e2e-skip#z=whitecity&lang=tr&y=2035&heat=1&market=crash');
+  await waitForMap(page);
+  const before = page.url();
+  await page.locator('#skipMap').press('Enter');
+  await expect(page.locator('#v2ZoneDrawer')).toBeFocused();
+  await expect(page).toHaveURL(before);
+  await page.reload();
+  await waitForMap(page);
+  await expect(page.locator('#v2ZoneDrawer')).toHaveAttribute('data-zone-id', 'whitecity');
+  await expect(page.locator('#yearSelect')).toHaveValue('2035');
+  await expect(page).toHaveURL(before);
+});
+
+test('WebGL2 unavailable still allows browsing, search and price checks without pricing a raw pin', async ({ page }) => {
+  await page.addInitScript(() => {
+    const getContext = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+      return type === 'webgl2' ? null : getContext.call(this, type, ...args);
+    };
+  });
+  await page.goto('./?cache=e2e-no-webgl#pin=49.85,40.36&lang=en&y=2030');
+  const message = page.locator('#mapStatus');
+  await expect(message).toContainText('WebGL2');
+  await expect(message).toBeVisible();
+  await expect(page.locator('#mapToolbar')).toBeHidden();
+  await expect(page.locator('#dealZone')).toHaveValue('');
+  await expect(page.locator('#panelIntro')).toContainText('unverified');
+  await expect(page.locator('#mapFallback button')).toHaveCount(16);
+  await page.locator('#mapFallback [data-area="whitecity"]').click();
+  await expect(page.locator('#v2ZoneDrawer')).toHaveAttribute('data-zone-id', 'whitecity');
+  await expect(page.locator('#dealZone')).toHaveValue('whitecity');
+  await page.locator('#placeSearch').fill('Yasamal');
+  await page.locator('#searchResults [role=option]').first().click();
+  await expect(page.locator('#v2ZoneDrawer')).toHaveAttribute('data-zone-id', 'yasamal');
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.locator('#langTr').click();
+  await expect(message).toContainText('Harita');
+  await expect(page.locator('#mapFallback button')).toHaveCount(16);
+  await expect(page.locator('#yearSelect')).toHaveValue('2030');
+  await page.locator('[data-tool="deal"]').click();
+  await page.locator('#dealPrice').fill('200000');
+  await expect(page.locator('#dealZone')).toHaveValue('yasamal');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+});
+
+test('the map tour restarts from 2036 and ends with usable controls on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./?cache=e2e-tour-end#y=2036&lang=en');
+  await waitForMap(page);
+  await page.locator('#showMe').click();
+  await expect(page.locator('#cityStory')).toHaveAttribute('data-year', '2026');
+  for (const year of [2028, 2030, 2033, 2036]) {
+    await page.locator('#cityStorySkip').click();
+    await expect(page.locator('#cityStory')).toHaveAttribute('data-year', String(year));
+  }
+  await expect(page.locator('#cityStoryPause')).toBeHidden();
+  await expect(page.locator('#cityStorySkip')).toBeHidden();
+  await expect(page.locator('#cityStoryRestart')).toHaveText('Restart tour');
+  await page.locator('#langTr').click();
+  await expect(page.locator('#cityStoryRestart')).toHaveText('Turu yeniden başlat');
+  await page.locator('#cityStoryRestart').click();
+  await expect(page.locator('#yearSelect')).toHaveValue('2026');
+  await page.locator('#cityStoryPause').click();
+  await expect(page.locator('#cityStoryPause')).toHaveText('Devam et');
+  await page.locator('#cityStoryFinish').click();
+  await expect(page.locator('#cityStory')).toHaveCount(0);
 });

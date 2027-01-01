@@ -1,6 +1,6 @@
 import { $, escapeHtml } from './format.mjs';
 import { distanceKm, CENTRE, AIRPORT } from './geography.mjs';
-import { isCitywideMarketReport } from './simulation.mjs';
+import { isCitywideMarketReport, scenarioGrowth } from './simulation.mjs';
 
 export function createPanel(state, format, { preferences, toggleShortlist, showTool, isMobileViewport, updateMapKey }) {
   const {
@@ -167,7 +167,7 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
   function renderNextAction() {
     const host = $('nextAction');
     if (!host) return;
-    if (!state.ready) {
+    if (!state.ready || (state.mapUnavailable && !state.selected)) {
       host.hidden = true;
       return;
     }
@@ -180,12 +180,22 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
       ? ui.guidanceChooseText
       : state.selected.zone
         ? ui.guidanceSelectedText
-        : ui.outsideCoverage;
+        : state.mapUnavailable
+          ? ui.directoryPrompt
+          : ui.outsideCoverage;
   }
 
   function selectedCityEventLabel(event) {
     if (!event) return '';
-    return state.lang === 'tr' ? event.labelTr || event.label : event.labelEn || event.label;
+    const turkish = state.lang === 'tr';
+    const label = turkish ? event.labelTr || event.label : event.labelEn || event.label;
+    const schedule =
+      event.year > state.year
+        ? turkish
+          ? event.year + ' için planlandı'
+          : 'Planned for ' + event.year
+        : (turkish ? 'Senaryo yılı ' : 'Scenario year ') + event.year;
+    return schedule + ' · ' + label;
   }
 
   function formatDistance(value) {
@@ -255,7 +265,7 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
       '<p class="scenario-insight"><strong>' +
       escapeHtml(caseName) +
       ' · 2026–2036 USD</strong><br>' +
-      escapeHtml(labels.scenarioInsight) +
+      escapeHtml(scenarioGrowth(zone, state.scenarios) === null ? format.noGrowthNote(zone) : labels.scenarioInsight) +
       '</p>';
     const actions =
       '<div class="drawer-actions"><button type="button" class="drawer-action' +
@@ -372,8 +382,8 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
       (state.drawerCollapsed && isMobileViewport() ? compactHtml : detailHtml);
     host.querySelector('.brief-section')?.before(facts);
     host.hidden = false;
-    host.querySelector('[data-zone-star]')?.addEventListener('click', event => {
-      toggleShortlist(event.currentTarget.dataset.zoneStar);
+    host.querySelector('[data-zone-star]')?.addEventListener('click', async event => {
+      await toggleShortlist(event.currentTarget.dataset.zoneStar, !starred);
       host.querySelector('[data-zone-star]')?.focus({ preventScroll: true });
     });
     host
@@ -390,7 +400,12 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
     const u = tr();
     const turkish = state.lang === 'tr';
     $('panelKicker').textContent = state.selected ? u.kicker : turkish ? 'BAKÜ’YÜ KEŞFEDİN' : 'EXPLORE BAKU';
-    $('selectionJump').hidden = !state.selected;
+    $('selectionJump').hidden = !state.selected || state.mapUnavailable;
+    if (state.mapUnavailable) {
+      for (const button of $('areaDirectory').children) {
+        button.setAttribute('aria-pressed', String(state.selectedZone?.id === button.dataset.area));
+      }
+    }
     $('areaPicker').hidden = Boolean(state.selected) || !state.ready;
     updateMapKey();
     $('closeDetails').textContent = u.closeDetails;
@@ -417,10 +432,10 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
       $('panelContent').hidden = state.emptyPanelCollapsed;
       $('v2ZoneDrawer').classList.remove('is-collapsed');
       delete $('v2ZoneDrawer').dataset.zoneId;
-      $('panelTitle').textContent = u.emptyTitle;
+      $('panelTitle').textContent = state.mapUnavailable ? (turkish ? 'Bölge bilgileri' : 'Area details') : u.emptyTitle;
       $('panelIntro').hidden = false;
       $('panelNote').hidden = false;
-      $('panelIntro').textContent = u.emptyIntro;
+      $('panelIntro').textContent = state.mapUnavailable ? u.directoryPrompt : u.emptyIntro;
       if (state.ready) {
         const name = zone => (turkish ? zone.nameTr : zone.nameEn);
         const areas = [...state.zones].sort((a, b) => name(a).localeCompare(name(b), state.lang));
@@ -471,14 +486,21 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
       ? (state.lang === 'tr' ? station.nameTr : station.nameEn) + ' · ' + formatDistance(selected.station.distance)
       : u.noMetro;
     const placeName = selected.place && (state.lang === 'tr' ? selected.place.nameTr : selected.place.nameEn);
-    $('panelTitle').textContent = placeName || zoneName;
+    $('panelTitle').textContent = selected.unverifiedPin ? u.sharedPin : placeName || zoneName;
     $('selectionJump').textContent =
       (turkish ? 'Ayrıntılar · ' : 'View · ') + (placeName || (selectedZone ? zoneName : adminName));
     if (placeName && $('searchResults').hidden) $('placeSearch').value = placeName;
     const eventLabel = selectedCityEventLabel(selected.event);
-    $('panelIntro').textContent = [adminName, state.year, eventLabel].filter(Boolean).join(' · ');
+    const mapYear = eventLabel ? u.year + ' ' + state.year : state.year;
+    $('panelIntro').textContent = selected.unverifiedPin
+      ? u.unverifiedPin
+      : [adminName, mapYear, eventLabel].filter(Boolean).join(' · ');
     $('rayonMetric').textContent = adminName;
-    $('zoneMetric').textContent = selected.zone ? zoneName + ' · ' + formatDistance(selected.zone.distance) : u.noZone;
+    $('zoneMetric').textContent = selected.unverifiedPin
+      ? '—'
+      : selected.zone
+        ? zoneName + ' · ' + formatDistance(selected.zone.distance)
+        : u.noZone;
     $('stationMetric').textContent = stationName;
     $('centreMetric').textContent = formatDistance(distanceKm(selected.coords, CENTRE));
     $('airportMetric').textContent = formatDistance(distanceKm(selected.coords, AIRPORT));
@@ -488,7 +510,7 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
     $('clearSelection').hidden = false;
     const collapsed = state.drawerCollapsed;
     $('v2ZoneDrawer').classList.toggle('is-collapsed', collapsed);
-    $('panelIntro').hidden = collapsed;
+    $('panelIntro').hidden = collapsed && !selected.event;
     $('panelDetailsTitle').hidden = collapsed;
     $('panelGrid').hidden = collapsed;
     $('panelNote').hidden = collapsed;

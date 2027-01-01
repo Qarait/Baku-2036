@@ -31,7 +31,7 @@ export function createInterface(state, display, preferences, actions) {
     reducedMotion,
     setScenario: actions.setScenario
   });
-  const { renderPlanner, wirePlanner, updatePlannerResults } = createPlanner(state, format, actions);
+  const { renderPlanner, wirePlanner, updatePlannerResults, updateSaveMatches } = createPlanner(state, format, actions);
   const {
     startCityStory,
     pauseCityStory,
@@ -61,6 +61,25 @@ export function createInterface(state, display, preferences, actions) {
     host.hidden = false;
   }
 
+  function renderDirectory() {
+    const name = zone => (state.lang === 'tr' ? zone.nameTr : zone.nameEn);
+    const zones = [...state.zones].sort((a, b) => name(a).localeCompare(name(b), state.lang));
+    $('directoryTitle').textContent = tr().directoryTitle;
+    $('areaDirectory').replaceChildren(
+      ...zones.map(zone => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.area = zone.id;
+        button.setAttribute('aria-controls', 'v2ZoneDrawer');
+        const kind = document.createElement('small');
+        kind.textContent = format.comparisonPropertyType(zone);
+        button.append(kind, name(zone).replaceAll('·', ' · '));
+        button.addEventListener('click', () => selectZone(zone.id));
+        return button;
+      })
+    );
+  }
+
   let statusKey = 'loading';
   function setMapStatus(kind, key) {
     statusKey = key;
@@ -71,6 +90,15 @@ export function createInterface(state, display, preferences, actions) {
     host.dataset.status = kind;
     $('showMe').disabled = kind !== 'ready';
     host.textContent = message;
+    const directory = kind === 'unavailable';
+    $('mapShell').classList.toggle('has-directory', directory);
+    $('mapFallback').hidden = !directory;
+    $('showMe').hidden = directory;
+    if (directory) {
+      localizeNavigation();
+      $('skipMap').textContent = state.lang === 'tr' ? 'Bölge bilgilerine geç' : 'Skip to area details';
+      renderDirectory();
+    }
     if (!$('searchResults').hidden) renderSearchResults($('placeSearch').value);
     if (kind === 'error') {
       const retry = document.createElement('button');
@@ -145,7 +173,9 @@ export function createInterface(state, display, preferences, actions) {
       state.year +
       '</output><input id="timeYear" type="range" min="2026" max="2036" step="1" value="' +
       state.year +
-      '" aria-label="Timeline year"></div><div class="tool-actions"><button type="button" class="primary-action" id="timePlay">' +
+      '" aria-label="' +
+      (state.lang === 'tr' ? 'Zaman çizelgesi yılı' : 'Timeline year') +
+      '"></div><div class="tool-actions"><button type="button" class="primary-action" id="timePlay">' +
       escapeHtml(playLabel) +
       '</button><button type="button" class="secondary-action" id="zoneTourStart">' +
       escapeHtml(ui.tourBtn || '') +
@@ -239,6 +269,7 @@ export function createInterface(state, display, preferences, actions) {
     const names = turkish
       ? { map: 'Harita', scenarios: 'Senaryo', planner: 'Bütçe', shortlist: 'Liste', deal: 'Fiyat' }
       : { map: 'Map', scenarios: 'Scenarios', planner: 'Budget', shortlist: 'Shortlist', deal: 'Check price' };
+    if (state.mapUnavailable) names.map = turkish ? 'Bölgeler' : 'Areas';
     $('atlasNav').setAttribute('aria-label', turkish ? 'Harita ve araçlar' : 'Map and tools');
     $('atlasNav')
       .querySelectorAll('[data-tool]')
@@ -489,6 +520,10 @@ export function createInterface(state, display, preferences, actions) {
       }
     });
     $('selectionJump').addEventListener('click', revealSelection);
+    $('skipMap').addEventListener('click', event => {
+      event.preventDefault();
+      revealSelection();
+    });
     $('browseZones').addEventListener('change', event => selectZone(event.target.value));
     coarsePointer.addEventListener('change', syncMapGestures);
     mobileViewport.addEventListener('change', () => {
@@ -611,6 +646,7 @@ export function createInterface(state, display, preferences, actions) {
     renderLayer,
     renderShortlist,
     updatePlannerResults,
+    updateSaveMatches,
     showScenarioChange,
     renderLanguage,
     renderYear,

@@ -69,10 +69,33 @@ export function createPreferences(getStorage = () => globalThis.localStorage) {
     }
   }
 
+  // Only change the places touched by this action. Read inside the lock so
+  // even two tabs saving at once use the latest list, including removals.
+  async function patch(key, changes) {
+    const apply = () => {
+      const current = { ...read(key) };
+      for (const [id, value] of Object.entries(changes)) {
+        if (value === null) delete current[id];
+        else current[id] = value;
+      }
+      write(key, current);
+      return current;
+    };
+    try {
+      const locks = globalThis.navigator?.locks;
+      if (locks) return await locks.request(key, apply);
+    } catch {
+      // Some private contexts reject lock requests. Merge the latest values
+      // synchronously in that case, retaining the in-memory fallback above.
+    }
+    return apply();
+  }
+
   return {
     load: () => ({ shortlist: read(saved), shortlistAmounts: read(amounts) }),
-    saveShortlist: value => write(saved, value),
-    saveAmounts: value => write(amounts, value),
+    affectsShortlist: key => key === null || key === saved || key === amounts,
+    saveShortlist: changes => patch(saved, changes),
+    saveAmounts: changes => patch(amounts, changes),
     isChecked: (zone, index) => read(checklist(zone, index)).done === true,
     setChecked: (zone, index, done) => write(checklist(zone, index), { done })
   };
