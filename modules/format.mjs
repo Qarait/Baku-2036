@@ -33,6 +33,14 @@ export function createFormatters(state) {
     });
   }
 
+  function formatMonth(iso) {
+    const date = new Date(iso + '-01T00:00:00Z');
+    if (state.lang === 'az') return azMonths[date.getUTCMonth()] + ' ' + date.getUTCFullYear();
+    return date.toLocaleDateString(state.lang === 'tr' ? 'tr-TR' : 'en-GB', {
+      timeZone: 'UTC', month: 'long', year: 'numeric'
+    });
+  }
+
   function scenarioNumber(value) {
     return formatNumber(Math.abs(value), { maximumFractionDigits: 1 });
   }
@@ -152,8 +160,8 @@ export function createFormatters(state) {
     return formatUnitPrice(Math.round(Number(value) || 0));
   }
 
-  function formatUnitPrice(value) {
-    const price = formatNumber(value, { maximumFractionDigits: 2 });
+  function formatUnitPrice(value, minimumFractionDigits = 0) {
+    const price = formatNumber(value, { minimumFractionDigits, maximumFractionDigits: 2 });
     return state.lang === 'az' ? price + ' $' : '$' + price;
   }
 
@@ -161,7 +169,7 @@ export function createFormatters(state) {
     if (state.lang === 'az') {
       return bounds.map(value => formatNumber(value, { maximumFractionDigits: 2 })).join('–') + ' $ / m²';
     }
-    return bounds.map(formatUnitPrice).join('–') + ' / m²';
+    return bounds.map(value => formatUnitPrice(value)).join('–') + ' / m²';
   }
 
   function marketRange(zone) {
@@ -211,6 +219,7 @@ export function createFormatters(state) {
     formatScenarioDelta,
     formatNumber,
     formatDate,
+    formatMonth,
     priceRange,
     formatMoney,
     formatUnitPrice,

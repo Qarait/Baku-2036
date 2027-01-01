@@ -9,7 +9,7 @@ import {
   metroStations,
   isImportedMetroRecord
 } from './geography.mjs';
-import { budgetMatches } from './state.mjs';
+import { budgetMatches, hasPlannerFilters } from './state.mjs';
 import { scenarioGrowth, cityEventProperties, yearProgress } from './simulation.mjs';
 import { SCENARIO_ANIMATION_DURATION } from './display.mjs';
 
@@ -324,7 +324,7 @@ function createStyle() {
 // Both circle layers use the same zone order, current assumptions and rounding.
 // The initial overview is unfiltered until the user chooses a budget or profile.
 export function buildZoneLayers(state) {
-  const reachable = state.plannerBudget == null ? null : new Set(budgetMatches(state).reachable);
+  const reachable = hasPlannerFilters(state) ? new Set(budgetMatches(state).reachable) : null;
   const progress = yearProgress(state.year);
   const projections = state.zones.map(zone => scenarioGrowth(zone, state.scenarios));
   const available = projections.filter(Number.isFinite);

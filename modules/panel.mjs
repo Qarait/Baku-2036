@@ -1,5 +1,6 @@
 import { localizedField, localizedName } from './language.mjs';
 import { $, escapeHtml } from './format.mjs';
+import { districtPrices } from './price-evidence.mjs';
 import { distanceKm, CENTRE, AIRPORT } from './geography.mjs';
 import { isCitywideMarketReport, isProjectEntry, scenarioGrowth } from './simulation.mjs';
 
@@ -67,6 +68,25 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
       '</span></div>' +
       cards +
       '</div>'
+    );
+  }
+
+  function renderOfficialPlan(zone) {
+    const plan = zone.officialPlan;
+    const source = plan?.source;
+    if (plan?.planId !== 'baku-master-plan-2040' || !plan[state.lang] ||
+        !/^https:\/\/arxkom\.gov\.az\//.test(source?.url) || !Array.isArray(source.pages) ||
+        !source.pages.length || !source.pages.every(n => Number.isInteger(n) && n > 0 && n <= 226)) return '';
+    const pages = source.pages;
+    const consecutive = pages.length > 1 && pages.every((page, i) => page === pages[0] + i);
+    const reference = consecutive ? pages[0] + '–' + pages.at(-1) : pages.join(', ');
+    return (
+      '<section class="brief-section official-plan"><h4>' + tr().planTitle + '</h4>' +
+      '<p>' + escapeHtml(plan[state.lang]) + '</p><p>' +
+      escapeHtml(localizedField(plan, 'caution', state.lang)) + '</p>' +
+      '<div class="source-row"><span>' + tr().planPages + ' ' + reference + '</span>' +
+      '<a target="_blank" rel="noopener" href="' + escapeHtml(source.url) + '">' +
+      tr().openPlan + ' · ARXKOM</a></div></section>'
     );
   }
 
@@ -342,11 +362,13 @@ export function createPanel(state, format, { preferences, toggleShortlist, showT
       actions +
       marketContext() +
       scenarioInsight +
+      districtPrices(zone, state.lang, format) +
       '<div class="brief-section"><h4>' +
       escapeHtml(labels.whatHappening || 'What is happening?') +
       '</h4><div class="brief-projects">' +
       projectHtml +
       '</div></div>' +
+      renderOfficialPlan(zone) +
       notesHtml +
       renderLocalPlaces(zone) +
       renderEvidence(zone) +

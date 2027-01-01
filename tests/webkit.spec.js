@@ -243,3 +243,23 @@ test('WebKit can find a metro station on an Azerbaijani phone and reopen its lin
   await expect(page.locator('#panelTitle')).toHaveText('İçərişəhər');
   await expect(page.locator('#stationMetric')).toHaveText('İçərişəhər · 0 m');
 });
+
+test('phone calculator keeps Azerbaijani amounts and currencies on one line', async ({ page }) => {
+  await page.goto('./az/#z=bilgah');
+  await waitForMap(page);
+  await page.locator('[data-tool=deal]').click();
+  await page.locator('#dealPrice').fill('414000');
+  await page.locator('#dealArea').fill('230');
+  await page.locator('#dealCheck').click();
+  await expect(page.locator('#dealRealProfit')).toHaveText('155.250 $');
+  for (const width of [320, 360, 375, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    const rows = await page.locator('.deal-cashflows dd').evaluateAll(nodes => nodes.map(el => {
+      const r = document.createRange();
+      r.selectNodeContents(el);
+      return new Set([...r.getClientRects()].map(rect => Math.round(rect.top))).size;
+    }));
+    expect(rows).toEqual([1, 1, 1, 1, 1, 1]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+});

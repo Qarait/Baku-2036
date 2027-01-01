@@ -184,3 +184,18 @@ test('a fractional area at either price boundary stays inside without masking a 
     assert.equal(deal.needsValue, verdict === 'above');
   }
 });
+
+test('minimum size and property type constrain profiles and never turn bare land into a house', () => {
+  const areas = [apartment, land];
+  const group = (kind, minArea, budget) => plannerGroups(areas, budget, undefined, { kind, minArea });
+  assert.deepEqual(group('house', 60, 750000), { reachable: [], outOfReach: [], unknown: [] });
+  assert.deepEqual(group('land', 400, 10000).reachable, [land]);
+  assert.deepEqual(group('land', 400, 9999.99).outOfReach, [land]);
+  assert.deepEqual(group('apt', 125.25, 250500).reachable, [apartment]);
+  assert.deepEqual(group('apt', 125.25, 250499.99).reachable, []);
+  assert.equal(plannerEstimate(apartment, 250500, 125.25).size, 125.25);
+  assert.deepEqual(plannerEstimate(apartment, 250499.99, 125.25), { status: 'tooSmall', needed: 250500 });
+  assert.deepEqual(group('apt', 2, 20000).outOfReach, [apartment]);
+  assert.deepEqual(plannerGroups(areas, 400000, ['land'], { kind: 'apt' }).reachable, []);
+  assert.deepEqual(group('land', -1, 15000).reachable, []);
+});

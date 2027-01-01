@@ -47,6 +47,7 @@ export function createState(hash, fixedLanguage) {
     profile: null,
     plannerBudget: null,
     manualBudget: null,
+    plannerFilters: { kind: '', minArea: 0, exact: null },
     openAccordion: null,
     engaged: false,
     scenarioAnimation: null,
@@ -60,11 +61,17 @@ export function createState(hash, fixedLanguage) {
 
 export function budgetMatches(state) {
   const profile = state.data?.content[state.lang]?.profiles?.[state.profile];
-  return plannerGroups(state.zones, plannerBudgetValue(state), profile?.zones);
+  return plannerGroups(state.zones, plannerBudgetValue(state), profile?.zones, state.plannerFilters);
 }
 
 export function plannerBudgetValue(state) {
-  return Number(state.plannerBudget) || 50000;
+  return state.plannerFilters?.exact ?? state.plannerBudget ?? 50000;
+}
+
+export function hasPlannerFilters(state) {
+  const filters = state.plannerFilters;
+  return state.plannerBudget != null || !!filters &&
+    (filters.exact !== null || filters.minArea !== 0 || !!filters.kind);
 }
 
 export function resolveLocation(state, coords, hit = {}, options = {}) {

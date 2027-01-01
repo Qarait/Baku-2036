@@ -472,6 +472,9 @@ export function createInterface(state, display, preferences, actions) {
       tr().areaLegend
     );
     key('metroLegend', state.metro, tr().metroLegend);
+    // The timeline animates the circles. The price layer always compares the endpoints.
+    $('heatPeriod').hidden = !state.heat;
+    $('heatPeriod').textContent = tr().heatPeriod;
     key(
       'heatLegend',
       state.heat,

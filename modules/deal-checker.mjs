@@ -3,6 +3,7 @@ import { localizedName, languageIndex } from './language.mjs';
 import { $, escapeHtml } from './format.mjs';
 import { DEAL_COST_FIELDS, compareSample, evaluateDeal } from './valuation.mjs';
 import { scenarioGrowth } from './simulation.mjs';
+import { AZN_PER_USD, aznUnit, aznRange, districtPrices, rateNote } from './price-evidence.mjs';
 
 // Shift the decimal point before converting back to a number. In particular,
 // 2.3 sot must give the same 230 m² for a quote, an example and a unit switch.
@@ -209,6 +210,11 @@ export function createDealChecker(state, format) {
     const zone = state.zones.find(item => item.id === $('dealZone').value);
     const reference = $('dealReference');
     const comparison = $('buyerComparison');
+    const useMap = $('dealUseMap');
+    const mapZone = state.selectedZone;
+    useMap.hidden = !mapZone || mapZone.id === zone?.id;
+    useMap.textContent = useMap.hidden ? '' :
+      format.tr().useMapArea + ' · ' + localizedName(mapZone, state.lang);
     reference.hidden = !zone;
     comparison.hidden = !zone || !['apt', 'land'].includes(zone.kind);
     reference.innerHTML = zone
@@ -218,14 +224,17 @@ export function createDealChecker(state, format) {
         escapeHtml(marketRange(zone)) +
         '</strong> · ' +
         escapeHtml(comparisonPropertyType(zone)) +
-        marketContext()
+        (zone.med ? '<div class="converted-range">≈ ' +
+          aznRange(format, zone.med.map(price => price * AZN_PER_USD)) + '</div>' : '') +
+        marketContext() +
+        (districtPrices(zone, state.lang, format) || (zone.med ? rateNote(format) : ''))
       : '';
     comparison.innerHTML = '';
     if (comparison.hidden) return;
 
-    if (!samples.has(zone.id)) samples.set(zone.id, { basis: 'asking', asking: {}, sale: {} });
+    if (!samples.has(zone.id)) samples.set(zone.id, { basis: 'asking', currency: 'USD', asking: {}, sale: {} });
     const group = samples.get(zone.id);
-    const sample = group[group.basis];
+    const sample = group[group.basis][group.currency] ??= {};
     const basis = format.tr().sampleBasis;
     const help = format.tr().sampleHelp;
     const privacy = format.tr().samplePrivacy;
@@ -267,15 +276,23 @@ export function createDealChecker(state, format) {
       '" placeholder="YYYY-MM" autocomplete="off" value="' +
       escapeHtml(sample.month || '') +
       '"></label></div>' +
+      '<label>' + format.tr().sampleCurrency +
+      '<select id="sampleCurrency"><option>USD</option><option>AZN</option></select></label>' +
       '<fieldset><legend>' +
       format.tr().unitPrices +
-      ' (USD / m²)</legend><div class="sample-grid">' +
+      ' (' + group.currency + ' / m²)</legend><div class="sample-grid">' +
       fields +
       '</div></fieldset>' +
       '<div id="sampleSummary" role="status"></div><p>' +
       privacy +
       '</p>';
     localizeDecimals(comparison, state.lang);
+    $('sampleCurrency').value = group.currency;
+    $('sampleCurrency').addEventListener('change', event => {
+      group.currency = event.target.value;
+      renderDealReferences();
+      $('sampleCurrency').focus({ preventScroll: true });
+    });
     $('sampleBasis').value = group.basis;
     $('sampleBasis').addEventListener('change', event => {
       group.basis = event.target.value;
@@ -299,6 +316,7 @@ export function createDealChecker(state, format) {
     const summary = $('sampleSummary');
     if (!summary) return;
     const month = $('sampleMonth');
+    const inAZN = $('sampleCurrency').value === 'AZN';
     const inputs = Array.from($('buyerComparison').querySelectorAll('[data-unit-price]'));
     const prices = inputs
       .map(readDecimal)
@@ -308,11 +326,11 @@ export function createDealChecker(state, format) {
       prices,
       month: month.validity.valid ? month.value : '',
       maxMonth: month.max,
-      price: readDecimal($('dealPrice')).number,
+      price: readDecimal($('dealPrice')).number * (inAZN ? AZN_PER_USD : 1),
       area: squareMetres()
     });
     if (sample.error === 'price') {
-      summary.textContent = format.tr().samplePriceError;
+      summary.textContent = format.tr().samplePriceError.replace('__CURRENCY__', inAZN ? 'AZN' : 'USD');
       return;
     }
     if (sample.error === 'count') {
@@ -324,8 +342,16 @@ export function createDealChecker(state, format) {
       return;
     }
     const basis = $('sampleBasis').selectedOptions[0].textContent;
-    const context = [basis, month.value, sample.count + format.tr().examples].join(' · ');
-    const range = format.priceRange([sample.min, sample.max]);
+    const zone = state.zones.find(item => item.id === dealDraft.zoneId);
+    const context = [localizedName(zone, state.lang), basis, month.value, sample.count + format.tr().examples].join(' · ');
+    const bounds = [sample.min, sample.max];
+    const median = inAZN ? aznUnit(format, sample.median) : formatUnitPrice(sample.median);
+    const range = inAZN ? aznRange(format, bounds) : format.priceRange(bounds);
+    const converted = inAZN
+      ? formatUnitPrice(sample.median / AZN_PER_USD) + ' / m² · ' +
+        format.priceRange(bounds.map(n => n / AZN_PER_USD))
+      : aznUnit(format, sample.median * AZN_PER_USD) + ' / m² · ' +
+        aznRange(format, bounds.map(n => n * AZN_PER_USD));
     const difference = sample.differencePct === null ? null : formatScenarioPercent(sample.differencePct, true);
     const note = format.tr().sampleLimit;
     summary.innerHTML =
@@ -333,10 +359,10 @@ export function createDealChecker(state, format) {
       escapeHtml(context) +
       '</span><strong>' +
       format.tr().median +
-      formatUnitPrice(sample.median) +
+      median +
       ' / m²</strong><span>' +
       range +
-      '</span>' +
+      '</span><span>≈ ' + converted + '</span>' + rateNote(format) +
       (difference
         ? '<b>' + format.tr().medianDifference + difference + '</b>'
         : '') +
@@ -381,6 +407,7 @@ export function createDealChecker(state, format) {
       '<select id="dealZone">' +
       zoneOptions +
       '</select></label>' +
+      '<button type="button" class="secondary-action" id="dealUseMap" hidden></button>' +
       '<div id="dealReference"></div>' +
       '<label>' +
       escapeHtml(labels.price || ui.dPrice || 'Asking price (USD)') +
@@ -513,9 +540,10 @@ export function createDealChecker(state, format) {
         ? format.noGrowthLabel(zone) + '. ' + format.noGrowthNote(zone)
         : formatScenarioPercent(growth, true) + ' USD';
     output.innerHTML =
-      '<div class="year-story"><strong>' +
+      '<div class="year-story"><p class="listing-area">' + format.tr().listingArea + ' · ' +
+      escapeHtml(localizedName(zone, state.lang)) + '</p><strong>' +
       escapeHtml(formatUnitPrice(perM2) + ' / m²') +
-      '</strong>' +
+      '</strong><div class="converted-range">≈ ' + aznUnit(format, perM2 * AZN_PER_USD) + ' / m²</div>' +
       escapeHtml(verdict) +
       '<p id="dealScenario">' +
       escapeHtml(market) +
@@ -550,6 +578,13 @@ export function createDealChecker(state, format) {
       $('dealPrice').focus();
     });
     $('dealUnit').addEventListener('change', editDeal);
+    $('dealUseMap').addEventListener('click', () => {
+      if (!state.selectedZone) return;
+      const area = $('dealZone');
+      area.value = state.selectedZone.id;
+      area.dispatchEvent(new Event('change', { bubbles: true }));
+      area.focus({ preventScroll: true });
+    });
     $('dealZone')?.addEventListener('change', editDeal);
     $('dealPrice')?.addEventListener('input', editDeal);
     $('dealArea')?.addEventListener('input', editDeal);

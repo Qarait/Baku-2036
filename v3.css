@@ -191,6 +191,14 @@ button { cursor: pointer; }
 .zone-result strong span { display: block; margin-top: 3px; color: #106651; font-size: 11px; }
 .zone-result small { color: var(--muted); text-align: right; font-size: 12px; }
 .planner-unreachable { margin-top: 12px; padding-top: 12px; border-top: 1px solid #e1d8c6; }
+#accordion-planner .tool-card, #accordion-planner label, #accordion-planner .zone-result > * { min-width: 0; overflow-wrap: anywhere; }
+#budgetOutput { font-size: 20px; color: var(--navy); font-variant-numeric: tabular-nums; }
+#accordion-planner [aria-invalid="true"] { border-color: #ab3628; box-shadow: inset 3px 0 #ab3628; }
+#plannerNotice .tool-note { padding: 9px 11px; margin-bottom: 10px; }
+@media (max-width: 480px) {
+  #accordion-planner .zone-result { flex-direction: column; align-items: start; gap: 6px; }
+  #accordion-planner .zone-result small { text-align: left; }
+}
 .planner-unreachable h4 { margin: 0 0 7px; color: var(--muted); font-size: 11px; }
 .outcome-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 10px; }
 .outcome { display: grid; gap: 4px; padding: 10px; border-radius: 6px; background: #fffdf7; }
@@ -424,9 +432,30 @@ button { cursor: pointer; }
 .deal-cost-grid label { align-content: end; }
 .deal-cost-grid input[aria-invalid="true"] { border-color: #8c2727; box-shadow: inset 3px 0 #8c2727; }
 .deal-cashflows { margin: 12px 0; }
-.deal-cashflows div { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); }
+.deal-cashflows div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 3px 12px; padding: 7px 0; border-top: 1px solid var(--line); }
+.deal-cashflows dt { flex: 1 1 12rem; }
 .deal-cashflows div:nth-last-child(-n+2) { font-weight: 700; }
-.deal-cashflows dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.deal-cashflows dd { margin: 0; margin-inline-start: auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 480px) {
+  .deal-cashflows dt { flex-basis: 100%; }
+  .deal-cashflows dd { margin-inline-start: 0; color: var(--navy); font-size: 15px; }
+}
+.official-plan, .district-prices { border-radius: 7px; padding: 12px; margin-top: 12px; background: #edf4ef; color: var(--navy); }
+.source-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.source-row a, .exchange-rate a { color: #0b5e4b; font-weight: 700; text-underline-offset: 2px; }
+.official-plan p + p { margin-top: 6px; }
+.district-prices h4 { margin: 0; font-size: 14px; }
+.district-prices dl { margin: 8px 0; font-size: 12px; font-variant-numeric: tabular-nums; }
+.district-prices dl > div { display: flex; gap: 3px 8px; justify-content: space-between; flex-wrap: wrap; padding: 6px 0; border-block-start: 1px solid #cfddd5; }
+.district-prices dd { margin: 0; font-weight: 700; }
+.district-prices dd span { white-space: nowrap; font-weight: 400; }
+.district-prices p, .exchange-rate, .converted-range { font-size: 12px; line-height: 1.5; color: var(--muted); }
+.district-prices p { margin: 5px 0; }
+.exchange-rate { display: block; margin-top: 5px; font-size: 11px; }
+.exchange-rate a, .rate-value { white-space: nowrap; }
+.converted-range { margin-block: 2px 6px; font-variant-numeric: tabular-nums; }
+#dealUseMap { padding-block: 8px; margin-top: 8px; color: #0b5e4b; text-align: left; }
+#dealResult .listing-area { font-size: 13px; font-weight: 700; color: var(--navy); margin: 0 0 6px; }
 .market-context, #dealReference .market-context { margin: 6px 0 0; font-size: 11px; line-height: 1.45; color: var(--muted); }
 .market-context strong { color: var(--navy); }
 .brief-metric { min-width: 0; overflow-wrap: anywhere; }
@@ -533,6 +562,9 @@ button, select, summary, input, .zone-check { scroll-margin-block: 70px; }
 .layers-toggle[aria-expanded=true]::after { transform: translateY(2px) rotate(225deg); }
 .layer-menu { position: absolute; left: 0; top: calc(100% + 6px); width: min(320px, 100vw - 24px); max-height: 390px; overflow: auto; padding: 10px; background: #fffdf7; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 30px #17263836; }
 .layer-menu.open { display: grid; gap: 5px; grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+#heatPeriod { position: absolute; top: calc(max(16px, env(safe-area-inset-top, 0px)) + 60px); left: 16px; padding: 6px 10px; color: var(--navy); background: #fffdf7; box-shadow: 0 1px 5px #1726382b; border-radius: 6px; font-size: 12px; font-weight: 700; pointer-events: none; }
+#heatPeriod::before { content: ""; display: inline-block; width: 27px; height: 7px; margin-right: 7px; border-radius: 2px; background: linear-gradient(90deg,#b04c35,#96a1a2,#137b66); }
+.map-toolbar:has(.layer-menu.open) ~ #heatPeriod, .has-directory #heatPeriod { display: none; }
 .map-toolbar .layer-button { justify-content: start; gap: 7px; padding-inline: 8px; font-size: 12px; letter-spacing: normal; text-align: left; border: 1px solid var(--line); }
 .layer-button::before { content: ""; flex: none; width: 12px; height: 12px; border: 1px solid currentColor; border-radius: 3px; }
 .layer-button.active::before { content: "✓"; color: var(--navy); font-size: 11px; line-height: 12px; text-align: center; background: #fff; }

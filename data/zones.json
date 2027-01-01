@@ -231,7 +231,7 @@
       "source": {
         "sourceId": "arxkom.baku-master-plan-2040",
         "publisher": "ARXKOM",
-        "url": "https://arxkom.gov.az/storage/files/files/shares/qayidish/bash%20plan/659ab50a15eb5.pdf",
+        "url": "https://arxkom.gov.az/bakinin-bas-plani?plan=baki-seherinin-bas-plani-2040",
         "section": "Strategic projects: industrial-area regeneration and Hybrid Green Corridor",
         "pages": [
           211,
@@ -240,12 +240,12 @@
         ]
       },
       "checkedAt": "2026-08-25",
-      "en": "The official plan places White City in the wider central-Baku industrial-regeneration and green-corridor context; it is not a zone-specific price forecast.",
-      "tr": "Rəsmi plan Ağ Şəhəri mərkəzi Bakının sənaye ərazilərinin yenilənməsi və yaşıl dəhlizlər kontekstində göstərir; bu, zona üzrə qiymət proqnozu deyil.",
-      "cautionEn": "A plan context does not prove delivery, access or property-price growth.",
-      "cautionTr": "Plan konteksti icranı, əlçatanlığı və ya əmlak qiymət artımını sübut etmir.",
+      "en": "The plan links White City to the redevelopment of former industrial sites and green corridors in central Baku.",
+      "tr": "Plan, Ağ Şəhər’i Bakü merkezindeki eski sanayi alanlarının dönüşümü ve yeşil koridorların oluşturulması kapsamında ele alıyor.",
+      "cautionEn": "Access depends on the green corridor and its connections being built and opened to the public. Check which sections are complete.",
+      "cautionTr": "Yeşil koridorun ve bağlantı yollarının sağlayacağı fayda, ilgili etabın tamamlanmasına ve erişime açılmasına bağlı.",
       "az": "Bakının Baş Planında Ağ Şəhər mərkəzdəki sənaye sahələrinin yenilənməsi və yaşıl dəhlizlərin yaradılması çərçivəsində göstərilir.",
-      "cautionAz": "Planın mövcudluğu işlərin başa çatacağına, rahat gediş-gəlişə və ya əmlakın bahalaşacağına zəmanət vermir."
+      "cautionAz": "Yaşıl dəhlizdən istifadə imkanı onun və giriş yollarının inşasından asılıdır. Hansı hissələrin artıq istifadəyə verildiyini yoxlayın."
     },
     "nameAz": "Ağ Şəhər / Xətai",
     "az": {
@@ -476,7 +476,7 @@
       "source": {
         "sourceId": "arxkom.baku-master-plan-2040",
         "publisher": "ARXKOM",
-        "url": "https://arxkom.gov.az/storage/files/files/shares/qayidish/bash%20plan/659ab50a15eb5.pdf",
+        "url": "https://arxkom.gov.az/bakinin-bas-plani?plan=baki-seherinin-bas-plani-2040",
         "section": "Polycentric city and demography; no zone-specific assignment identified in the reviewed pages",
         "pages": [
           55
@@ -484,9 +484,9 @@
       },
       "checkedAt": "2026-08-25",
       "en": "No zone-specific role or project assignment was identified in the reviewed official plan pages for Yasamal.",
-      "tr": "Yasamal üçün nəzərdən keçirilmiş rəsmi plan səhifələrində zona üzrə ayrıca rol və ya layihə təyinatı müəyyən edilmədi.",
+      "tr": "İncelenen sayfalarda Yasamal için ayrı bir proje veya özel bir işlev tanımlanmıyor.",
       "cautionEn": "Absence of a zone-specific entry is not evidence that nothing can change locally.",
-      "cautionTr": "Zona üzrə ayrıca qeydin olmaması yerli dəyişikliklərin olmayacağına dəlil deyil.",
+      "cautionTr": "Bu durum bölgede hiçbir değişiklik olmayacağı anlamına gelmez.",
       "az": "Baş Planın nəzərdən keçirilən bölmələrində Yasamal üçün ayrıca layihə və ya xüsusi funksiya müəyyən edilməyib.",
       "cautionAz": "Ayrıca qeydin olmaması ərazidə dəyişiklik olmayacağı demək deyil."
     },
@@ -718,17 +718,17 @@
       "source": {
         "sourceId": "arxkom.baku-master-plan-2040",
         "publisher": "ARXKOM",
-        "url": "https://arxkom.gov.az/storage/files/files/shares/qayidish/bash%20plan/659ab50a15eb5.pdf",
+        "url": "https://arxkom.gov.az/bakinin-bas-plani?plan=baki-seherinin-bas-plani-2040",
         "section": "Strategic projects: regeneration of former industrial areas",
         "pages": [
           211
         ]
       },
       "checkedAt": "2026-08-25",
-      "en": "The plan identifies former industrial areas across Narimanov, Nizami and Khatai as a wider regeneration context; it does not establish a Narimanov-wide price increase.",
-      "tr": "Plan Nərimanov, Nizami və Xətai boyunca keçmiş sənaye ərazilərini daha geniş yenilənmə kontekstində göstərir; Nərimanov üzrə ümumi qiymət artımı müəyyən etmir.",
+      "en": "The plan identifies former industrial areas across Narimanov, Nizami and Khatai as a wider regeneration context.",
+      "tr": "Planda Nərimanov, Nizami ve Xətai’deki eski sanayi alanlarının dönüşümü birlikte ele alınıyor.",
       "cautionEn": "A nearby regeneration direction is not proof that every part of the district benefits equally.",
-      "cautionTr": "Yaxınlıqdakı yenilənmə istiqaməti rayonun hər hissəsinin eyni dərəcədə faydalanacağını sübut etmir.",
+      "cautionTr": "Dönüşümün etkisi mahallenin konumuna göre değişebilir.",
       "az": "Baş Planda Nərimanov, Nizami və Xətai rayonlarındakı keçmiş sənaye zonalarının yenilənməsinə birlikdə baxılır. Nərimanov üzrə qiymət artımı göstərilmir.",
       "cautionAz": "Yaxınlıqda yenidənqurma aparılması rayonun hər yerinə eyni dərəcədə fayda verməyə bilər."
     },
@@ -930,7 +930,7 @@
       "source": {
         "sourceId": "arxkom.baku-master-plan-2040",
         "publisher": "ARXKOM",
-        "url": "https://arxkom.gov.az/storage/files/files/shares/qayidish/bash%20plan/659ab50a15eb5.pdf",
+        "url": "https://arxkom.gov.az/bakinin-bas-plani?plan=baki-seherinin-bas-plani-2040",
         "section": "Central Planning District and special protection area",
         "pages": [
           75,
@@ -940,9 +940,9 @@
       },
       "checkedAt": "2026-08-25",
       "en": "Sabail sits within the central-Baku planning context, including a Central Planning District and a special protection area.",
-      "tr": "Səbail Mərkəzi Planlaşdırma Rayonu və xüsusi mühafizə zonası daxil olmaqla mərkəzi Bakı planlaşdırma kontekstində yerləşir.",
+      "tr": "Səbail merkezi planlama bölgesinde yer alıyor. İlçenin bir bölümünde özel koruma hükümleri geçerli.",
       "cautionEn": "Centrality and heritage controls can support demand but can also limit redevelopment options.",
-      "cautionTr": "Mərkəzilik və irs qaydaları tələbi dəstəkləyə bilər, lakin yenidənqurma imkanlarını məhdudlaşdıra da bilər.",
+      "cautionTr": "Tarihi doku talebi destekleyebilir. Koruma hükümleri ise yeni yapılaşmayı sınırlayabilir.",
       "az": "Baş Planda Səbailə Bakının mərkəzi, o cümlədən Mərkəzi Planlaşdırma Rayonu və xüsusi mühafizə zonası çərçivəsində baxılır.",
       "cautionAz": "Mərkəzdə yerləşmə və tarixi mühit tələbatı artıra bilər. Mühafizə qaydaları isə yenidənqurma imkanlarını məhdudlaşdıra bilər."
     },
@@ -1162,7 +1162,7 @@
       "source": {
         "sourceId": "arxkom.baku-master-plan-2040",
         "publisher": "ARXKOM",
-        "url": "https://arxkom.gov.az/storage/files/files/shares/qayidish/bash%20plan/659ab50a15eb5.pdf",
+        "url": "https://arxkom.gov.az/bakinin-bas-plani?plan=baki-seherinin-bas-plani-2040",
         "section": "Baku Green Park; first-phase open spaces and water-resource management",
         "pages": [
           213,
@@ -1171,9 +1171,9 @@
       },
       "checkedAt": "2026-08-25",
       "en": "The plan proposes a large public park and lake-restoration context around Khojasan, with open-space and water-management work listed among early priorities.",
-      "tr": "Plan Xocahəsən ətrafında böyük ictimai park və gölün bərpası kontekstini, açıq məkan və su ehtiyatlarının idarə edilməsini ilkin prioritetlər arasında göstərir.",
-      "cautionEn": "The proposal is a planning direction; the source does not establish a completed park or guaranteed local uplift.",
-      "cautionTr": "Təklif planlaşdırma istiqamətidir; mənbə tamamlanmış parkı və ya zəmanətli yerli artımı təsdiq etmir.",
+      "tr": "Xocəsən çevresinde büyük bir park kurulması ve gölün iyileştirilmesi öneriliyor. Açık alanların ve su kaynaklarının yönetimi ilk öncelikler arasında.",
+      "cautionEn": "The park is a proposal. Its completion and effect on prices remain uncertain.",
+      "cautionTr": "Park henüz öneri aşamasında. Tamamlanacağı veya fiyatları artıracağı kesin değil.",
       "az": "Baş Planda Xocəsən ətrafında böyük ictimai parkın salınması və gölün bərpası nəzərdə tutulur. Açıq məkanların və su ehtiyatlarının idarə edilməsi ilkin prioritetlərdəndir.",
       "cautionAz": "Park hələ təklif mərhələsindədir. Mənbə onun hazır olduğunu və ya yerli qiymətlərin mütləq artacağını təsdiqləmir."
     },
@@ -1393,7 +1393,7 @@
       "source": {
         "sourceId": "arxkom.baku-master-plan-2040",
         "publisher": "ARXKOM",
-        "url": "https://arxkom.gov.az/storage/files/files/shares/qayidish/bash%20plan/659ab50a15eb5.pdf",
+        "url": "https://arxkom.gov.az/bakinin-bas-plani?plan=baki-seherinin-bas-plani-2040",
         "section": "Polycentric city and demography; local centres",
         "pages": [
           55,
@@ -1402,9 +1402,9 @@
       },
       "checkedAt": "2026-08-25",
       "en": "Khirdalan is identified as a local centre and is marked as outside the administrative boundary of Baku in the plan centre hierarchy.",
-      "tr": "Xırdalan planın mərkəzlər iyerarxiyasında yerli mərkəz kimi göstərilir və Bakı inzibati sərhədlərindən kənarda qeyd olunur.",
+      "tr": "Xırdalan, Bakü’nün idari sınırları dışında bir yerel merkez olarak tanımlanıyor.",
       "cautionEn": "The plan regional role does not prove that a particular parcel has services, title or transport access.",
-      "cautionTr": "Planın regional rolu konkret parselin xidmət, çıxarış və ya nəqliyyat əlçatanlığını sübut etmir.",
+      "cautionTr": "Bir parselin tapusunu, altyapısını ve ulaşım bağlantılarını ayrıca kontrol edin.",
       "az": "Baş Planda Xırdalan Bakının inzibati sərhədlərindən kənarda yerləşən yerli mərkəz kimi göstərilir.",
       "cautionAz": "Bu status konkret sahənin çıxarışının, kommunal xətlərinin və ya nəqliyyata çıxışının olduğunu təsdiqləmir."
     },
@@ -1617,7 +1617,7 @@
       "source": {
         "sourceId": "arxkom.baku-master-plan-2040",
         "publisher": "ARXKOM",
-        "url": "https://arxkom.gov.az/storage/files/files/shares/qayidish/bash%20plan/659ab50a15eb5.pdf",
+        "url": "https://arxkom.gov.az/bakinin-bas-plani?plan=baki-seherinin-bas-plani-2040",
         "section": "Polycentric city and demography; regional centres",
         "pages": [
           55,
@@ -1626,9 +1626,9 @@
       },
       "checkedAt": "2026-08-25",
       "en": "Sumgayit is identified as a regional centre connected to central Baku by existing or planned transport infrastructure.",
-      "tr": "Sumqayıt mövcud və ya planlaşdırılan nəqliyyat infrastrukturu ilə mərkəzi Bakıya bağlanan regional mərkəz kimi göstərilir.",
+      "tr": "Sumqayıt, mevcut ve planlanan ulaşım hatlarıyla Bakü merkezine bağlanan bir bölgesel merkez.",
       "cautionEn": "A regional-centre designation does not prove the timing or local effect of every planned connection.",
-      "cautionTr": "Regional mərkəz statusu hər planlaşdırılan bağlantının vaxtını və yerli təsirini sübut etmir.",
+      "cautionTr": "Bu tanım tek tek ulaşım projelerinin takvimini veya yerel etkisini belirlemiyor.",
       "az": "Baş Planda Sumqayıt mövcud və planlaşdırılan nəqliyyat xətləri ilə Bakının mərkəzinə bağlanan regional mərkəz kimi göstərilir.",
       "cautionAz": "Bu status ayrı-ayrı nəqliyyat layihələrinin icra vaxtını və yerli təsirini müəyyən etmir."
     },
@@ -1834,7 +1834,7 @@
       "source": {
         "sourceId": "arxkom.baku-master-plan-2040",
         "publisher": "ARXKOM",
-        "url": "https://arxkom.gov.az/storage/files/files/shares/qayidish/bash%20plan/659ab50a15eb5.pdf",
+        "url": "https://arxkom.gov.az/bakinin-bas-plani?plan=baki-seherinin-bas-plani-2040",
         "section": "Polycentric city and demography; no zone-specific assignment identified in the reviewed pages",
         "pages": [
           55
@@ -1842,9 +1842,9 @@
       },
       "checkedAt": "2026-08-25",
       "en": "No zone-specific role or project assignment was identified in the reviewed official plan pages for Novkhani.",
-      "tr": "Novxanı üçün nəzərdən keçirilmiş rəsmi plan səhifələrində zona üzrə ayrıca rol və ya layihə təyinatı müəyyən edilmədi.",
+      "tr": "İncelenen sayfalarda Novxanı için ayrı bir proje veya özel bir işlev tanımlanmıyor.",
       "cautionEn": "Transport or private development evidence must be assessed separately from the citywide plan.",
-      "cautionTr": "Nəqliyyat və ya özəl inkişaf sübutları şəhər üzrə plandan ayrıca qiymətləndirilməlidir.",
+      "cautionTr": "Ulaşım ve özel sektör projelerini şehir planından ayrı değerlendirin.",
       "az": "Baş Planın nəzərdən keçirilən bölmələrində Novxanı üçün ayrıca layihə və ya xüsusi funksiya müəyyən edilməyib.",
       "cautionAz": "Nəqliyyat və özəl tikinti layihələri barədə məlumatları şəhərin Baş Planından ayrıca qiymətləndirmək lazımdır."
     },
@@ -2082,7 +2082,7 @@
       "source": {
         "sourceId": "arxkom.baku-master-plan-2040",
         "publisher": "ARXKOM",
-        "url": "https://arxkom.gov.az/storage/files/files/shares/qayidish/bash%20plan/659ab50a15eb5.pdf",
+        "url": "https://arxkom.gov.az/bakinin-bas-plani?plan=baki-seherinin-bas-plani-2040",
         "section": "Polycentric city and demography; no zone-specific assignment identified in the reviewed pages",
         "pages": [
           55
@@ -2090,9 +2090,9 @@
       },
       "checkedAt": "2026-08-25",
       "en": "No zone-specific role or project assignment was identified in the reviewed official plan pages for Bilgah.",
-      "tr": "Bilgəh üçün nəzərdən keçirilmiş rəsmi plan səhifələrində zona üzrə ayrıca rol və ya layihə təyinatı müəyyən edilmədi.",
+      "tr": "İncelenen sayfalarda Bilgəh için ayrı bir proje veya özel bir işlev tanımlanmıyor.",
       "cautionEn": "Private development claims must not be presented as official-plan commitments.",
-      "cautionTr": "Özəl inkişaf iddiaları rəsmi plan öhdəliyi kimi təqdim edilməməlidir.",
+      "cautionTr": "Özel şirketlerin duyuruları kamu taahhüdü sayılmaz.",
       "az": "Baş Planın nəzərdən keçirilən bölmələrində Bilgəh üçün ayrıca layihə və ya xüsusi funksiya müəyyən edilməyib.",
       "cautionAz": "Özəl şirkətin elan etdiyi planlar dövlətin rəsmi öhdəliyi kimi qəbul edilməməlidir."
     },
@@ -2317,7 +2317,7 @@
       "source": {
         "sourceId": "arxkom.baku-master-plan-2040",
         "publisher": "ARXKOM",
-        "url": "https://arxkom.gov.az/storage/files/files/shares/qayidish/bash%20plan/659ab50a15eb5.pdf",
+        "url": "https://arxkom.gov.az/bakinin-bas-plani?plan=baki-seherinin-bas-plani-2040",
         "section": "Polycentric city and demography; regional centres",
         "pages": [
           55,
@@ -2326,9 +2326,9 @@
       },
       "checkedAt": "2026-08-25",
       "en": "Mardakan is identified as a regional centre intended to provide more self-sufficient services and connect to central Baku through transport infrastructure.",
-      "tr": "Mərdəkan daha özünütəmin edən xidmətlər göstərməsi və nəqliyyat infrastrukturu ilə mərkəzi Bakıya bağlanması nəzərdə tutulan regional mərkəz kimi göstərilir.",
+      "tr": "Mərdəkan’ın günlük hizmetleri yerinde sunan ve Bakü merkezine ulaşım bağlantısı olan bir bölgesel merkez olarak gelişmesi öngörülüyor.",
       "cautionEn": "The centre designation is a long-range planning direction, not a guaranteed construction schedule or price signal.",
-      "cautionTr": "Mərkəz statusu uzunmüddətli planlaşdırma istiqamətidir, zəmanətli tikinti qrafiki və ya qiymət siqnalı deyil.",
+      "cautionTr": "Bu uzun vadeli hedef, inşaat takvimini veya fiyatların seyrini belirlemiyor.",
       "az": "Baş Plana görə, Mərdəkan sakinlərin gündəlik xidmətlərə ehtiyacını yerində ödəyən və Bakının mərkəzi ilə nəqliyyat əlaqəsi olan regional mərkəz kimi inkişaf etməlidir.",
       "cautionAz": "Bu, uzunmüddətli istiqamətdir. Tikintinin dəqiq vaxtı və qiymətlərin necə dəyişəcəyi buradan məlum olmur."
     },
@@ -2543,7 +2543,7 @@
       "source": {
         "sourceId": "arxkom.baku-master-plan-2040",
         "publisher": "ARXKOM",
-        "url": "https://arxkom.gov.az/storage/files/files/shares/qayidish/bash%20plan/659ab50a15eb5.pdf",
+        "url": "https://arxkom.gov.az/bakinin-bas-plani?plan=baki-seherinin-bas-plani-2040",
         "section": "Airport-area service development; first-phase development priorities",
         "pages": [
           65,
@@ -2552,9 +2552,9 @@
       },
       "checkedAt": "2026-08-25",
       "en": "The plan identifies new service-sector development near the international airport as an early development priority.",
-      "tr": "Plan beynəlxalq hava limanı yaxınlığında yeni xidmət sahələrinin inkişafını ilkin inkişaf prioriteti kimi göstərir.",
+      "tr": "Uluslararası havalimanı yakınında yeni hizmet alanları oluşturmak plandaki ilk önceliklerden biri.",
       "cautionEn": "A citywide airport-area priority does not establish the value or legal status of an individual property.",
-      "cautionTr": "Şəhər üzrə hava limanı prioriteti konkret mülkün dəyərini və hüquqi statusunu müəyyən etmir.",
+      "cautionTr": "Bu öncelik tek bir mülkün değerini veya hukuki durumunu belirlemiyor.",
       "az": "Baş Planda beynəlxalq hava limanı yaxınlığında yeni xidmət sahələrinin yaradılması ilkin prioritetlərdən biri kimi göstərilir.",
       "cautionAz": "Bu prioritet konkret əmlakın dəyərini və hüquqi statusunu müəyyən etmir."
     },
@@ -2780,7 +2780,7 @@
       "source": {
         "sourceId": "arxkom.baku-master-plan-2040",
         "publisher": "ARXKOM",
-        "url": "https://arxkom.gov.az/storage/files/files/shares/qayidish/bash%20plan/659ab50a15eb5.pdf",
+        "url": "https://arxkom.gov.az/bakinin-bas-plani?plan=baki-seherinin-bas-plani-2040",
         "section": "Polycentric city and demography; no zone-specific assignment identified in the reviewed pages",
         "pages": [
           55
@@ -2788,9 +2788,9 @@
       },
       "checkedAt": "2026-08-25",
       "en": "No zone-specific role or project assignment was identified in the reviewed official plan pages for Mohammadi.",
-      "tr": "Məhəmmədli üçün nəzərdən keçirilmiş rəsmi plan səhifələrində zona üzrə ayrıca rol və ya layihə təyinatı müəyyən edilmədi.",
+      "tr": "İncelenen sayfalarda Məhəmmədli için ayrı bir proje veya özel bir işlev tanımlanmıyor.",
       "cautionEn": "The road evidence for this place must be kept separate from official-plan claims.",
-      "cautionTr": "Bu yer üzrə yol sübutu rəsmi plan iddialarından ayrı saxlanılmalıdır.",
+      "cautionTr": "Yolun açılışını plandaki önerilerden ayrı değerlendirin.",
       "az": "Baş Planın nəzərdən keçirilən bölmələrində Məhəmmədli üçün ayrıca layihə və ya xüsusi funksiya müəyyən edilməyib.",
       "cautionAz": "Yolun açılması barədə məlumatı Baş Planda nəzərdə tutulan işlərdən ayrı qiymətləndirmək lazımdır."
     },
@@ -3001,7 +3001,7 @@
       "source": {
         "sourceId": "arxkom.baku-master-plan-2040",
         "publisher": "ARXKOM",
-        "url": "https://arxkom.gov.az/storage/files/files/shares/qayidish/bash%20plan/659ab50a15eb5.pdf",
+        "url": "https://arxkom.gov.az/bakinin-bas-plani?plan=baki-seherinin-bas-plani-2040",
         "section": "Polycentric city and demography; local centres",
         "pages": [
           55,
@@ -3010,9 +3010,9 @@
       },
       "checkedAt": "2026-08-25",
       "en": "Zigh/Hovsan is identified as a local-centre context at the edge of Central Baku, intended to be served by public transport and primary roads.",
-      "tr": "Zığ/Hövsan Mərkəzi Bakının kənarında ictimai nəqliyyat və əsas yollarla xidmət göstərilməsi nəzərdə tutulan yerli mərkəz kontekstidir.",
+      "tr": "Zığ ve Hövsan, toplu taşıma ve ana yollarla ulaşım sağlanması öngörülen bir yerel merkez olarak birlikte ele alınıyor.",
       "cautionEn": "The local-centre designation does not prove that planned transport or services are already available.",
-      "cautionTr": "Yerli mərkəz statusu planlaşdırılan nəqliyyatın və xidmətlərin artıq mövcud olduğunu sübut etmir.",
+      "cautionTr": "Bu tanım planlanan hizmetlerin bugün mevcut olduğu anlamına gelmez.",
       "az": "Baş Planda Zığ və Hövsana birlikdə yerli mərkəz kimi baxılır. Buraya ictimai nəqliyyatın və əsas avtomobil yollarının çəkilməsi nəzərdə tutulur.",
       "cautionAz": "Yerli mərkəz statusu planlaşdırılan xidmətlərin və nəqliyyatın artıq mövcud olması demək deyil."
     },
@@ -3218,7 +3218,7 @@
       "source": {
         "sourceId": "arxkom.baku-master-plan-2040",
         "publisher": "ARXKOM",
-        "url": "https://arxkom.gov.az/storage/files/files/shares/qayidish/bash%20plan/659ab50a15eb5.pdf",
+        "url": "https://arxkom.gov.az/bakinin-bas-plani?plan=baki-seherinin-bas-plani-2040",
         "section": "Zigh lake/open-space and water-resource management priority",
         "pages": [
           55,
@@ -3227,9 +3227,9 @@
       },
       "checkedAt": "2026-08-25",
       "en": "Zigh/Hovsan is included in the local-centre hierarchy and the first-phase list for open spaces and water-resource management around Zigh and Khojasan lakes.",
-      "tr": "Zığ/Hövsan yerli mərkəzlər iyerarxiyasına və Zığ və Xocahəsən gölləri ətrafında açıq məkanlar və su ehtiyatlarının idarə edilməsi üzrə ilkin mərhələ siyahısına daxildir.",
+      "tr": "Zığ ve Hövsan yerel merkezler arasında. Zığ ve Xocəsən gölleri çevresindeki açık alanların ve su kaynaklarının yönetimi ilk aşamada yer alıyor.",
       "cautionEn": "The first-phase listing is not proof that every listed project is funded, contracted or complete.",
-      "cautionTr": "İlkin mərhələ siyahısı sadalanan hər layihənin maliyyələşdiyini, müqavilələndiyini və ya tamamlandığını sübut etmir.",
+      "cautionTr": "İlk aşamada yer alan her projenin bütçesi veya sözleşmesi henüz kesinleşmiş olmayabilir.",
       "az": "Zığ və Hövsan yerli mərkəzlər sırasındadır. İlkin mərhələdə Zığ və Xocəsən gölləri ətrafında açıq məkanların və su ehtiyatlarının idarə edilməsi nəzərdə tutulur.",
       "cautionAz": "İlkin mərhələyə salınan hər layihə üzrə vəsait ayrıldığı, müqavilə bağlandığı və ya işin bitdiyi nəticəsinə gəlmək olmaz."
     },
@@ -3459,7 +3459,7 @@
       "source": {
         "sourceId": "arxkom.baku-master-plan-2040",
         "publisher": "ARXKOM",
-        "url": "https://arxkom.gov.az/storage/files/files/shares/qayidish/bash%20plan/659ab50a15eb5.pdf",
+        "url": "https://arxkom.gov.az/bakinin-bas-plani?plan=baki-seherinin-bas-plani-2040",
         "section": "Polycentric city and demography; local centres and Green Park context",
         "pages": [
           55,
@@ -3467,10 +3467,10 @@
         ]
       },
       "checkedAt": "2026-08-25",
-      "en": "Lokbatan is identified as a local centre; the plan also describes a possible long-term southward extension of the Khojasan green-park system toward Lokbatan and the Caspian.",
-      "tr": "Lökbatan yerli mərkəz kimi göstərilir; plan həmçinin Xocahəsən yaşıl park sisteminin uzunmüddətli perspektivdə Lökbatan və Xəzər istiqamətində genişlənə biləcəyini təsvir edir.",
+      "en": "The plan identifies Lokbatan as a local centre. It also considers extending the Khojasan park system south toward Lokbatan and the Caspian.",
+      "tr": "Lökbatan bir yerel merkez. Xocəsən çevresindeki parkların ileride Lökbatan ve Hazar Denizi yönüne genişlemesi de mümkün.",
       "cautionEn": "The possible extension is long-range and does not establish a delivered park boundary or property premium.",
-      "cautionTr": "Mümkün genişlənmə uzunmüddətlidir və salınmış park sərhədini və ya əmlak primini müəyyən etmir.",
+      "cautionTr": "Genişleme uzun vadeli bir olasılık. Parkın sınırları ve emlak fiyatlarına etkisi henüz belli değil.",
       "az": "Lökbatan yerli mərkəz kimi göstərilir. Gələcəkdə Xocəsən ətrafındakı parklar şəbəkəsinin Lökbatan və Xəzər dənizi istiqamətində genişləndirilməsi də mümkündür.",
       "cautionAz": "Bu, uzunmüddətli ehtimaldır. Parkın faktiki sərhədləri və əmlakın qiymətinə təsiri dəqiqləşməyib."
     },
@@ -3696,7 +3696,7 @@
       "source": {
         "sourceId": "arxkom.baku-master-plan-2040",
         "publisher": "ARXKOM",
-        "url": "https://arxkom.gov.az/storage/files/files/shares/qayidish/bash%20plan/659ab50a15eb5.pdf",
+        "url": "https://arxkom.gov.az/bakinin-bas-plani?plan=baki-seherinin-bas-plani-2040",
         "section": "Polycentric regional centre and Alat Free Economic Zone priority",
         "pages": [
           55,
@@ -3705,9 +3705,9 @@
       },
       "checkedAt": "2026-08-25",
       "en": "Alat is identified as a regional centre and is included in early priorities for the Free Economic Zone, new housing and coastal development.",
-      "tr": "Ələt regional mərkəz kimi göstərilir və Azad İqtisadi Zona, yeni yaşayış və sahilyanı inkişaf üzrə ilkin prioritetlərə daxildir.",
-      "cautionEn": "Economic-zone and housing plans depend on implementation, employment and supporting infrastructure; they are not direct price forecasts.",
-      "cautionTr": "İqtisadi zona və yaşayış planları icra, məşğulluq və dəstəkləyici infrastruktura bağlıdır; bunlar birbaşa qiymət proqnozu deyil.",
+      "tr": "Ələt bir bölgesel merkez. Serbest Ekonomi Bölgesi, yeni konutlar ve kıyı düzenlemeleri ilk öncelikler arasında.",
+      "cautionEn": "The economic zone and housing depend on delivery, jobs and supporting infrastructure. The plan makes no price forecast.",
+      "cautionTr": "Sonuçlar projelerin uygulanmasına, istihdama ve altyapıya bağlı. Plan fiyat tahmini sunmuyor.",
       "az": "Ələt regional mərkəz kimi göstərilir. Azad İqtisadi Zonanın, yeni yaşayış sahələrinin və sahilyanı ərazilərin inkişafı ilkin prioritetlər sırasındadır.",
       "cautionAz": "İqtisadi zona və yaşayış layihələri işlərin gedişindən, məşğulluqdan və infrastrukturdan asılıdır. Bu planlarla qiyməti proqnozlaşdırmaq olmaz."
     },
