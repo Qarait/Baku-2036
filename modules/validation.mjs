@@ -241,7 +241,7 @@ export async function loadData(fetcher = fetch) {
     'data/metro.json?rev=passenger-stops-1',
     'data/places.json?rev=settlement-2',
     'data/zones.json?rev=projects-2',
-    'data/content.json?rev=price-sources-1'
+    'data/content.json?rev=events-2'
   ];
   const [admin, metro, places, rawZones, content] = await Promise.all(
     paths.map(async path => {

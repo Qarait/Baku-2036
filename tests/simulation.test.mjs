@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  citySimulationSnapshot, nearestCityEvent, scenarioBreakdown, scenarioGrowth, yearProgress
+  citySimulationSnapshot, nearestCityEvent, scenarioBreakdown, scenarioGrowth, scenarioEvents, scenarioMetro, yearProgress
 } from '../modules/simulation.mjs';
 
 const load = name => JSON.parse(readFileSync(new URL(`../data/${name}.json`, import.meta.url), 'utf8'));
@@ -58,6 +58,27 @@ test('city snapshots count each station once and activate events, stations and r
   assert.deepEqual(snapshot(2030), [9, 2, 30, 2, 1, 3]);
   assert.deepEqual(snapshot(2036), [11, 0, 32, 0, 4, 0]);
   assert.deepEqual([2025, 2031, 2037].map(yearProgress), [0, 0.5, 1]);
+});
+
+test('transport changes leave existing stations and unrelated events intact in both languages', () => {
+  assert.equal(new Set(events.map(item => item.id)).size, events.length);
+  assert.ok(events.every(item => /^[a-z0-9-]+$/.test(item.id)));
+  assert.deepEqual(load('content').tr.events, events);
+  const late = scenarioMetro(metro, 'late');
+  const laterEvents = scenarioEvents(events, 'late');
+  assert.deepEqual(late.lines.map(item => item.builtYear), [2033, 2034, 2036, 2038]);
+  assert.equal(laterEvents.find(item => item.id === 'metro-b4').y, 2030);
+  assert.equal(laterEvents.find(item => item.id === 'airport-city').y, 2029);
+  assert.equal(citySimulationSnapshot({ metro: late }, laterEvents, 2030).builtStations, 28);
+  const cancelled = scenarioMetro(metro, 'cancelled');
+  const remaining = scenarioEvents(events, 'cancelled');
+  assert.equal(remaining.length, 5);
+  assert.ok(remaining.every(item => !item.transport));
+  assert.equal(cancelled.stations.length, 27);
+  assert.equal(cancelled.lines.length, 0);
+  assert.equal(citySimulationSnapshot({ metro: cancelled }, remaining, 2036).builtStations, 27);
+  assert.deepEqual(metro, load('metro'));
+  assert.deepEqual(events, load('content').en.events);
 });
 
 test('the closest city event changes phase in its own year and uses the selected language', () => {

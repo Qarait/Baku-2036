@@ -49,7 +49,7 @@ test('the brief, map layers and cash flows use the same scenario for every area'
       assert.equal(overlay.properties.growthPct, roundedGrowth);
       assert.equal(marker.radius, Math.max(5, zone.radius * (1 + roundedGrowth / 100)));
       assert.ok(format.scenarioProjection(zone).startsWith(format.formatScenarioPercent(roundedGrowth, true)));
-      const deal = evaluateDeal({ price: 100000, area: 50, growth: roundedGrowth, range: zone.med });
+      const deal = evaluateDeal({ price: 100000, startingValue: 100000, area: 50, growth: roundedGrowth, range: zone.med });
       assert.ok(Math.abs(deal.flows.netProfit - roundedGrowth * 1000) < 1e-6);
     }
   }
@@ -94,6 +94,24 @@ test('water always outranks overlapping rendered features and preserves the actu
   assert.equal(state.selected.admin, null);
   assert.ok(state.selected.station.distance > 0);
   assert.deepEqual(createState(viewHash(state)).hashPoint, coords);
+});
+
+test('only a matching event at a verified land pin can be restored', () => {
+  const state = atlas('#infra=late&y=2027');
+  const eventId = 'metro-b4';
+  const point = state.events.find(event => event.id === eventId).ll;
+  const resolve = (coords = point, hit = {}) => resolveLocation(state, coords, hit, { eventId });
+  state.selected = resolve();
+  assert.equal(state.selected.event.year, 2030);
+  assert.equal(createState(viewHash(state)).hashEvent, eventId);
+  assert.equal(resolve(point, { waterHit: true }).event, null);
+  assert.equal(resolve([49.845, 40.495]).event, null);
+  assert.equal(resolveLocation(state, point).event, null);
+  state.mapUnavailable = true;
+  assert.equal(resolve().event, null);
+  state.mapUnavailable = false;
+  state.scenarios.infra = 'cancelled';
+  assert.equal(resolve().event, null);
 });
 
 test('the Mohammadi anchor, its area and its namesake settlement share one location', () => {

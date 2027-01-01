@@ -16,6 +16,8 @@ Buyer profiles suggest a budget and filter the results. **Save matches within bu
 
 The map shows each event’s scenario year separately from the year you select. Starting the tour at 2036 replays the decade from 2026. **Skip map** moves keyboard focus to the details panel and preserves the shared link.
 
+Opening a shared link in the current tab or using Back and Forward restores the whole view. A selected event adds an `event` ID to its pin. The atlas restores the event only when it belongs to the current scenario and lies within 2 km of the pin. Ordinary pins stay independent of nearby events. When two tabs edit the same shortlist amount, the latest saved value applies when the field loses focus.
+
 Browsers without WebGL2 show an area directory. Search, area briefs and the financial tools still work. A shared pin keeps its coordinates, but the app withholds nearby prices until it can check the water layer.
 
 Water takes precedence when a marker overlaps the bay. Project totals describe the dated review shown in the tour. The atlas counts each project once across areas and lists buyer checks and market observations separately. Rent and cost assumptions stay with their selected area in the current tab. The calculator shows active assumptions even when the optional fields are closed.
@@ -46,7 +48,11 @@ The model multiplies the full 2036 price by the oil, infrastructure and currency
 
 For example, White City's 140% upside becomes 35% in the cautious case. Weaker oil, delays and a weaker manat then give `1.35 × 0.80 × 0.72 × 0.80 − 1 = −37.792%`, displayed as −37.8%.
 
+The **Metro & roads** setting also changes the map, nearest station, timeline and tour. **Years late** adds an illustrative three years to planned station, route and transport event dates. **Cancelled** removes those future projects from the simulation. Existing stations and the dated project register stay unchanged.
+
 **Check a real listing** assumes a cash purchase in 2026. The initial outlay includes purchase fees and renovation. Annual rent equals the price times gross yield, reduced for vacancy, maintenance and taxes. These cash flows stay constant in USD. The model deducts the quick-sale discount before applying selling fees in 2036. It reports nominal profit and the profit in 2026 dollars after discounting each year-end cash flow and sale proceeds by the entered inflation rate. Optional inputs default to zero. Enter your own estimates to account for these costs and risks.
+
+Enter an independent estimate of the property's total 2026 value in USD to project resale from that amount. The asking price still determines the purchase outlay and gross rent. Without an independent estimate, the model assumes the asking price equals the starting value. If the price per m² exceeds the area's illustrative range, the calculator requires a separate estimate before showing resale and profit. Buyer examples never set this value automatically.
 
 ## Application architecture
 

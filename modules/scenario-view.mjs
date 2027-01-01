@@ -139,7 +139,9 @@ export function createScenarioView(state, format, { reducedMotion, setScenario }
         formatScenarioPercent(scenarioResult) +
         ' ' +
         (labels.scenarioOutput || 'illustrative growth sensitivity')
-      : selectedZone ? scenarioName + ' · ' + format.noGrowthLabel(selectedZone) : labels.noData;
+      : selectedZone
+        ? scenarioName + ' · ' + format.noGrowthLabel(selectedZone)
+        : labels.noData;
     const scenarioOutputHtml = breakdown
       ? '<span aria-hidden="true">' +
         escapeHtml(scenarioName) +
@@ -189,13 +191,14 @@ export function createScenarioView(state, format, { reducedMotion, setScenario }
         formatScenarioPercent(breakdown.startingGrowth, true) +
         '</strong></div>'
       : '';
-    const baselineHtml = breakdown?.baseGrowth != null
-      ? '<p><strong>' +
-        escapeHtml(labels.editorialBaseline || 'Editorial scenario baseline') +
-        ':</strong> ' +
-        formatScenarioPercent(breakdown.baseGrowth) +
-        '</p>'
-      : '';
+    const baselineHtml =
+      breakdown?.baseGrowth != null
+        ? '<p><strong>' +
+          escapeHtml(labels.editorialBaseline || 'Editorial scenario baseline') +
+          ':</strong> ' +
+          formatScenarioPercent(breakdown.baseGrowth) +
+          '</p>'
+        : '';
     const breakdownHtml = breakdown
       ? '<div id="scenarioBreakdown"' +
         (baselineHtml ? ' data-scenario-base="' + breakdown.baseGrowth + '"' : '') +
@@ -237,7 +240,12 @@ export function createScenarioView(state, format, { reducedMotion, setScenario }
       escapeHtml(content.sections.scenarios.whatThisMeans) +
       '</p>' +
       scenarioControls(ui, current) +
-      (selectedZone && !breakdown ? '<p class="tool-note">' + escapeHtml(format.noGrowthNote(selectedZone)) + '</p>' : '') +
+      '<p id="transportSchedule" class="tool-note">' +
+      escapeHtml(format.transportSchedule()) +
+      '</p>' +
+      (selectedZone && !breakdown
+        ? '<p class="tool-note">' + escapeHtml(format.noGrowthNote(selectedZone)) + '</p>'
+        : '') +
       renderCaseComparison(selectedZone, current, ui) +
       '</div>' +
       '<div class="tool-card"><h3>' +

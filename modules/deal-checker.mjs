@@ -16,13 +16,14 @@ export function createDealChecker(state, format) {
 
   // A new map pick takes precedence over a manually chosen area. Other
   // redraws (including language and scenario changes) keep the listing.
-  const dealDraft = { selection: null, zoneId: '', price: '', area: '', costs: {}, checked: false };
+  const dealDraft = { selection: null, zoneId: '', price: '', area: '', value: '', costs: {}, checked: false };
   const costsByZone = new Map();
 
   function selectDealZone(zoneId) {
     if (zoneId === dealDraft.zoneId) return;
     costsByZone.set(dealDraft.zoneId, dealDraft.costs);
     dealDraft.zoneId = zoneId;
+    dealDraft.value = '';
     dealDraft.costs = costsByZone.get(zoneId) ?? {};
     dealDraft.checked = false;
   }
@@ -297,10 +298,8 @@ export function createDealChecker(state, format) {
     const ui = content.ui || {};
     if (dealDraft.selection !== state.selected) {
       dealDraft.selection = state.selected;
-      if (state.selected) {
-        selectDealZone(state.selectedZone?.id || '');
-        dealDraft.checked = false;
-      }
+      selectDealZone(state.selectedZone?.id || '');
+      dealDraft.checked = false;
     }
     const prompt =
       dealDraft.zoneId === '' ? '<option value="" selected disabled>' + escapeHtml(dealZonePrompt()) + '</option>' : '';
@@ -344,6 +343,15 @@ export function createDealChecker(state, format) {
       '" type="number" step="any" min="1" inputmode="decimal" placeholder="' +
       escapeHtml(labels.sizeExample || 'e.g. 70') +
       '"></label>' +
+      '<label>' +
+      (state.lang === 'tr' ? 'Bağımsız 2026 değer tahmini (toplam USD)' : 'Independent 2026 value (total USD)') +
+      '<input id="dealValue" type="number" min="0.01" step="any" inputmode="decimal" aria-describedby="dealValueHint" value="' +
+      escapeHtml(dealDraft.value) +
+      '"></label><p id="dealValueHint">' +
+      (state.lang === 'tr'
+        ? 'Satış tahmini bu değeri kullanır. Boş bırakırsanız ilan fiyatı kullanılır. Fiyat aralığın üzerindeyse ayrı bir değer gerekir.'
+        : 'Resale uses this value. Leave blank to use the asking price. Above the illustrative range, enter a separate value for resale and profit.') +
+      '</p>' +
       renderDealCosts() +
       '<div class="tool-actions"><button type="button" class="primary-action" id="dealCheck">' +
       escapeHtml(labels.check || ui.dGo || 'Check it') +
@@ -364,11 +372,13 @@ export function createDealChecker(state, format) {
     if (key) dealDraft.costs[key] = event.target.value;
     if (event.target.id === 'dealZone') {
       selectDealZone($('dealZone').value);
+      $('dealValue').value = dealDraft.value;
       for (const field of DEAL_COST_FIELDS) $('deal' + field.key).value = dealDraft.costs[field.key] ?? '0';
     }
     if (key || event.target.id === 'dealZone') updateCostSummary();
     dealDraft.price = $('dealPrice').value;
     dealDraft.area = $('dealArea').value;
+    dealDraft.value = $('dealValue').value;
     dealDraft.checked = false;
     $('dealResult').textContent = '';
     if (event.target.id === 'dealZone') renderDealReferences();
@@ -388,10 +398,19 @@ export function createDealChecker(state, format) {
       costs[key] = field.validity.valid ? Number(field.value) : NaN;
     }
     const growth = zone ? scenarioGrowth(zone, state.scenarios) : null;
-    const result = zone && evaluateDeal({ price, area, growth, range: zone.med, costs });
+    const field = $('dealValue');
+    const startingValue = !field.validity.valid ? NaN : field.value === '' ? null : field.valueAsNumber;
+    const result = zone && evaluateDeal({ price, area, growth, range: zone.med, costs, startingValue });
     if (!zone || result.error === 'input') {
       const message = zone ? ui.dNeed || 'Please fill in the price and the size.' : dealZonePrompt();
       output.innerHTML = '<p class="inline-warning">' + escapeHtml(message) + '</p>';
+      return;
+    }
+    if (result.error === 'startingValue') {
+      field.focus();
+      const warning =
+        state.lang === 'tr' ? 'Geçerli bir pozitif değer girin.' : 'Enter a valid positive starting value.';
+      output.innerHTML = '<p class="inline-warning">' + warning + '</p>';
       return;
     }
     if (result.error === 'cost') {
@@ -416,9 +435,22 @@ export function createDealChecker(state, format) {
     const { perM2, flows } = result;
     const verdict = { below: ui.dGood, within: ui.dFair, above: ui.dHigh }[result.verdict] ?? marketRange(zone);
     const market = scenarioOptionLabel(ui, 'market', state.scenarios.market);
-    const projection = growth === null
-      ? format.noGrowthLabel(zone) + '. ' + format.noGrowthNote(zone)
-      : formatScenarioPercent(growth, true) + ' USD';
+    const turkish = state.lang === 'tr';
+    const basis = result.needsValue
+      ? turkish
+        ? 'İlan fiyatı aralığın üzerinde. Satış ve kâr tahmini için bağımsız bir 2026 değeri girin.'
+        : 'The asking price is above the range. Enter an independent 2026 value to estimate resale and profit.'
+      : startingValue !== null
+        ? (turkish ? 'Satış hesabında kullanılan bağımsız değer ' : 'Resale uses your independent value of ') +
+          formatUnitPrice(startingValue) +
+          '.'
+        : turkish
+          ? 'Satış hesabında ilan fiyatının 2026 değerine eşit olduğu varsayılır.'
+          : 'Resale assumes the asking price equals the 2026 market value.';
+    const projection =
+      growth === null
+        ? format.noGrowthLabel(zone) + '. ' + format.noGrowthNote(zone)
+        : formatScenarioPercent(growth, true) + ' USD';
     output.innerHTML =
       '<div class="year-story"><strong>' +
       escapeHtml(formatUnitPrice(perM2) + ' / m²') +
@@ -429,6 +461,7 @@ export function createDealChecker(state, format) {
       ' · 2026–2036 · ' +
       escapeHtml(projection) +
       '</p>' +
+      (growth === null ? '' : '<p id="dealBasis">' + escapeHtml(basis) + '</p>') +
       renderDealCashFlows(flows, result.costs) +
       '</div>';
   }
@@ -437,6 +470,7 @@ export function createDealChecker(state, format) {
     $('dealZone')?.addEventListener('change', editDeal);
     $('dealPrice')?.addEventListener('input', editDeal);
     $('dealArea')?.addEventListener('input', editDeal);
+    $('dealValue')?.addEventListener('input', editDeal);
     $('dealCosts')?.addEventListener('input', editDeal);
     $('dealCheck')?.addEventListener('click', checkDeal);
     updateCostSummary();

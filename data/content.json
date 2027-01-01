@@ -402,6 +402,7 @@
     },
     "events": [
       {
+        "id": "beyukshor-pirshagi",
         "ll": [
           49.85,
           40.47
@@ -411,6 +412,8 @@
         "tr": "Böyükşor–Pirşağı yolu — BİTTİ. Məhəmmədli yakınında doğrulanmış ulaşım katalizörü; değer etkisi yatırım hipotezidir."
       },
       {
+        "id": "metro-b4",
+        "transport": true,
         "ll": [
           49.8282314,
           40.3937251
@@ -420,6 +423,7 @@
         "tr": "Metro B-4 istasyonu (Mor Hat) açılıyor"
       },
       {
+        "id": "khojasan-terminus",
         "ll": [
           49.756,
           40.421
@@ -429,6 +433,8 @@
         "tr": "Xocəsən deposu ve son durak tamamlanıyor"
       },
       {
+        "id": "metro-28-may",
+        "transport": true,
         "ll": [
           49.852,
           40.386
@@ -438,6 +444,8 @@
         "tr": "28 May hat ayrışması — daha iyi Kırmızı/Yeşil servis"
       },
       {
+        "id": "sumgayit-road",
+        "transport": true,
         "ll": [
           49.72,
           40.5
@@ -447,6 +455,7 @@
         "tr": "Yeni Bakü–Sumgayıt ana yolu"
       },
       {
+        "id": "airport-city",
         "ll": [
           49.965,
           40.455
@@ -456,6 +465,8 @@
         "tr": "Sabunçu \"havalimanı şehri\" şekilleniyor"
       },
       {
+        "id": "sumgayit-rail",
+        "transport": true,
         "ll": [
           49.716,
           40.535
@@ -465,6 +476,8 @@
         "tr": "Bakü–Sumgayıt demiryolu çiftlendi — daha hızlı ulaşım"
       },
       {
+        "id": "metro-y14-y17",
+        "transport": true,
         "ll": [
           49.885,
           40.379
@@ -474,6 +487,7 @@
         "tr": "Metro Y14–Y17 açıldı — White City bağlandı"
       },
       {
+        "id": "zikh-logistics",
         "ll": [
           49.99,
           40.36
@@ -483,6 +497,7 @@
         "tr": "Lojistik işleri Zığ üzerinden doğuya kayıyor"
       },
       {
+        "id": "hovsan-centre",
         "ll": [
           50.04,
           40.382
@@ -492,6 +507,8 @@
         "tr": "Hovsan alt merkez altyapısı geliyor"
       },
       {
+        "id": "circular-north",
+        "transport": true,
         "ll": [
           49.93,
           40.43
@@ -890,6 +907,7 @@
     },
     "events": [
       {
+        "id": "beyukshor-pirshagi",
         "ll": [
           49.85,
           40.47
@@ -899,6 +917,8 @@
         "tr": "Böyükşor–Pirşağı yolu — BİTTİ. Məhəmmədli yakınında doğrulanmış ulaşım katalizörü; değer etkisi yatırım hipotezidir."
       },
       {
+        "id": "metro-b4",
+        "transport": true,
         "ll": [
           49.8282314,
           40.3937251
@@ -908,6 +928,7 @@
         "tr": "Metro B-4 istasyonu (Mor Hat) açılıyor"
       },
       {
+        "id": "khojasan-terminus",
         "ll": [
           49.756,
           40.421
@@ -917,6 +938,8 @@
         "tr": "Xocəsən deposu ve son durak tamamlanıyor"
       },
       {
+        "id": "metro-28-may",
+        "transport": true,
         "ll": [
           49.852,
           40.386
@@ -926,6 +949,8 @@
         "tr": "28 May hat ayrışması — daha iyi Kırmızı/Yeşil servis"
       },
       {
+        "id": "sumgayit-road",
+        "transport": true,
         "ll": [
           49.72,
           40.5
@@ -935,6 +960,7 @@
         "tr": "Yeni Bakü–Sumgayıt ana yolu"
       },
       {
+        "id": "airport-city",
         "ll": [
           49.965,
           40.455
@@ -944,6 +970,8 @@
         "tr": "Sabunçu \"havalimanı şehri\" şekilleniyor"
       },
       {
+        "id": "sumgayit-rail",
+        "transport": true,
         "ll": [
           49.716,
           40.535
@@ -953,6 +981,8 @@
         "tr": "Bakü–Sumgayıt demiryolu çiftlendi — daha hızlı ulaşım"
       },
       {
+        "id": "metro-y14-y17",
+        "transport": true,
         "ll": [
           49.885,
           40.379
@@ -962,6 +992,7 @@
         "tr": "Metro Y14–Y17 açıldı — White City bağlandı"
       },
       {
+        "id": "zikh-logistics",
         "ll": [
           49.99,
           40.36
@@ -971,6 +1002,7 @@
         "tr": "Lojistik işleri Zığ üzerinden doğuya kayıyor"
       },
       {
+        "id": "hovsan-centre",
         "ll": [
           50.04,
           40.382
@@ -980,6 +1012,8 @@
         "tr": "Hovsan alt merkez altyapısı geliyor"
       },
       {
+        "id": "circular-north",
+        "transport": true,
         "ll": [
           49.93,
           40.43

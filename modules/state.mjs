@@ -1,7 +1,14 @@
 import { readHash } from './preferences.mjs';
-import { distanceKm, findAdministrativeProperties, nearestStation, nearestZone, metroStations } from './geography.mjs';
+import {
+  distanceKm,
+  findAdministrativeProperties,
+  nearestStation,
+  nearestZone,
+  activeMetroStations,
+  NEARBY_ZONE_KM
+} from './geography.mjs';
 import { plannerGroups } from './valuation.mjs';
-import { nearestCityEvent } from './simulation.mjs';
+import { cityEventProperties, nearestCityEvent, scenarioEvents, scenarioMetro } from './simulation.mjs';
 
 // The loaded dataset is the only owner of the hydrated areas.
 export function createState(hash, fixedLanguage) {
@@ -15,7 +22,10 @@ export function createState(hash, fixedLanguage) {
       return this.data?.zones ?? [];
     },
     get events() {
-      return this.data?.content[this.lang]?.events ?? [];
+      return scenarioEvents(this.data?.content?.[this.lang]?.events ?? [], this.scenarios.infra);
+    },
+    get metroNetwork() {
+      return scenarioMetro(this.data?.metro, this.scenarios.infra);
     },
     get selectedZone() {
       return this.selected?.zone?.zone ?? null;
@@ -53,7 +63,7 @@ export function resolveLocation(state, coords, hit = {}, options = {}) {
   // At overview zoom a marker can cover a large part of the bay. A click
   // on water is a pin, never a selection of the marker or district below it.
   const waterHit = Boolean(hit.waterHit);
-  const { zoneId, stationId, event, admin } = waterHit ? {} : hit;
+  const { zoneId, stationId, admin } = waterHit ? {} : hit;
   const explicitZone = zoneId ? state.zones.find(zone => zone.id === zoneId) : options.zone;
   // A raw coordinate needs a water check. Curated areas and gazetteer entries
   // have known locations and remain usable in the text-only directory.
@@ -63,8 +73,20 @@ export function resolveLocation(state, coords, hit = {}, options = {}) {
     : waterHit || unverifiedPin
       ? null
       : nearestZone(coords, state.zones);
-  const stations = state.data.metro.stations;
-  const station = stationId ? metroStations(stations).find(item => item.id === stationId) : null;
+  const stations = state.metroNetwork.stations;
+  const station = stationId ? activeMetroStations(stations, state.year).find(item => item.id === stationId) : null;
+  // Only an explicitly selected event belongs to a shared pin. Look it up
+  // again so that a new timetable cannot leave a stale event on the map.
+  let event = null;
+  if (!waterHit && !unverifiedPin) {
+    const id = options.eventId ?? hit.event?.id;
+    const match = id && state.events.find(item => item.id === id);
+    if (match && (!options.eventId || distanceKm(coords, match.ll) <= NEARBY_ZONE_KM)) {
+      event = cityEventProperties(match, state.year, state.lang);
+    } else if (options.includeNearbyEvent) {
+      event = nearestCityEvent(coords, state.events, state.year, state.lang);
+    }
+  }
   return {
     coords,
     place: options.place,
@@ -74,6 +96,6 @@ export function resolveLocation(state, coords, hit = {}, options = {}) {
     zone,
     admin: admin || (waterHit || unverifiedPin ? null : findAdministrativeProperties(coords, state.data.admin)),
     station: station ? { station, distance: 0 } : nearestStation(coords, stations, state.year),
-    event: event || (options.includeNearbyEvent ? nearestCityEvent(coords, state.events, state.year, state.lang) : null)
+    event
   };
 }

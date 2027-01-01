@@ -55,7 +55,7 @@ export function createPlayback(state, format, { reducedMotion, selectZone, setYe
     const years = cityCheckpointYears();
     if (!years.length) return '';
     const checkpointYear = years[Math.max(0, cityStoryCheckpointIndex(year))];
-    return atlasCopy().simulation?.checkpoints?.[String(checkpointYear)] || '';
+    return format.timelineText(checkpointYear, atlasCopy().simulation?.checkpoints?.[String(checkpointYear)] || '');
   }
 
   function cityStoryProjectSummaryText(snapshot) {
@@ -93,7 +93,11 @@ export function createPlayback(state, format, { reducedMotion, selectZone, setYe
       return;
     }
     const controls = atlasCopy().simulation?.controls || {};
-    const snapshot = citySimulationSnapshot(state.data, state.events, state.year);
+    const snapshot = citySimulationSnapshot(
+      { zones: state.zones, metro: state.metroNetwork },
+      state.events,
+      state.year
+    );
     const focused = host.contains(document.activeElement) ? document.activeElement.id : null;
     const last = state.cityStory.index === cityCheckpointYears().length - 1;
     const playback = last

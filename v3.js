@@ -4,6 +4,7 @@ import { createPreferences, readHash, viewHash } from './modules/preferences.mjs
 import { distanceKm, distanceRing, nearestStation, activeMetroStations } from './modules/geography.mjs';
 import {
   SCENARIO_DEFAULTS,
+  cityEventProperties,
   scenarioOption,
   scenarioBreakdown,
   scenarioGrowth,
@@ -107,7 +108,8 @@ function setYear(year) {
   const value = Number(year);
   if (!Number.isInteger(value) || value < 2026 || value > 2036) return;
   state.year = value;
-  if (state.selected) state.selected.station = nearestStation(state.selected.coords, state.data.metro.stations, value);
+  if (state.selected)
+    state.selected.station = nearestStation(state.selected.coords, state.metroNetwork.stations, value);
   ui.renderYear();
   refresh({ layers: true, tools: false });
 }
@@ -140,6 +142,14 @@ function setScenario(key, value) {
         }
       : null;
   state.scenarios = next;
+  if (key === 'infra') {
+    if (state.selected) {
+      state.selected.station = nearestStation(state.selected.coords, state.metroNetwork.stations, state.year);
+      const event = state.events.find(item => item.id === state.selected.event?.id);
+      state.selected.event = event ? cityEventProperties(event, state.year, state.lang) : null;
+    }
+    ui.renderYear();
+  }
   refresh({ layers: true });
   ui.showScenarioChange(key);
 }
@@ -195,6 +205,7 @@ async function activateMap() {
   if ((!map.loaded && !state.mapUnavailable) || !state.data || state.ready) return;
   const place = state.data.places.find(item => item.id === state.hashPlace);
   const point = state.hashPoint;
+  const eventId = state.hashEvent;
   const zone = state.zones.find(item => item.id === state.hashZone);
   const pinHit = point && !place ? await map.restorePin(point) : null;
   if ((!map.loaded && !state.mapUnavailable) || point !== state.hashPoint || state.ready) return;
@@ -204,16 +215,36 @@ async function activateMap() {
   else ui.setMapStatus('ready', 'ready');
   ui.renderYear();
   map.updateLayers();
-  state.hashPlace = state.hashPoint = state.hashZone = null;
+  state.hashPlace = state.hashPoint = state.hashZone = state.hashEvent = null;
   if (place) ui.choosePlace(place, false);
-  else if (point) identifyLocation({ lng: point[0], lat: point[1] }, null, { pinHit });
+  else if (point) identifyLocation({ lng: point[0], lat: point[1] }, null, { pinHit, eventId });
   else if (zone) selectZone(zone.id, false);
   else {
-    ui.renderPanel();
+    refresh({ selection: true });
     map.showAllZones();
-    updateHash();
   }
 }
+
+// Reuse the initial link resolver for pasted fragments and Back/Forward.
+// Our own replaceState calls do not dispatch hashchange.
+window.addEventListener('hashchange', () => {
+  ui.stopTimeMachine();
+  if (state.cityStory.active) ui.finishCityStory();
+  if (state.tourReturnFocusId) ui.finishTour();
+  Object.assign(state, readHash(location.hash, fixedLanguage));
+  state.selected = null;
+  state.scenarioAnimation = null;
+  state.ready = false;
+  map.syncMapGestures();
+  ui.renderLanguage();
+  ui.resetDrawer();
+  ui.renderYear();
+  if (state.dataError || !state.data || (!map.loaded && !state.mapUnavailable)) return;
+  ui.setMapStatus('loading', 'loading');
+  map.updateSelectionGeometry();
+  ui.renderPanel();
+  activateMap();
+});
 
 let loadAttempt = 0;
 async function boot() {
@@ -267,11 +298,11 @@ if (new URLSearchParams(location.search).get('testHooks') === '1') {
     getLayerFeatures: map.inspectLayers,
     getMetroFeatures: (year = state.year) => ({
       stations: map.metroStationFeatures(year).map(feature => feature.properties),
-      activeStations: activeMetroStations(state.data.metro.stations, year).map(
+      activeStations: activeMetroStations(state.metroNetwork.stations, year).map(
         ({ id, nameEn, builtYear, source, line, color }) => ({ id, nameEn, builtYear, source, line, color })
       ),
       lines: map.metroLineFeatures(year).map(feature => feature.properties),
-      story: citySimulationSnapshot(state.data, state.events, year)
+      story: citySimulationSnapshot({ zones: state.zones, metro: state.metroNetwork }, state.events, year)
     }),
     getScenarioBreakdown(zoneId, scenarios) {
       const zone = state.zones.find(item => item.id === zoneId);

@@ -393,7 +393,7 @@ export function createMapRenderer(state, display, { onLoaded, onFailure, onClick
   }
 
   function metroLineFeatures(year = state.year) {
-    return (state.data?.metro.lines || []).map(line =>
+    return (state.metroNetwork?.lines || []).map(line =>
       lineFeature(line.coordinates, {
         id: line.id,
         line: line.line,
@@ -406,7 +406,7 @@ export function createMapRenderer(state, display, { onLoaded, onFailure, onClick
   }
 
   function metroStationFeatures(year = state.year) {
-    return metroStations(state.data.metro.stations).map(station =>
+    return metroStations(state.metroNetwork.stations).map(station =>
       pointFeature(station.coords, {
         id: station.id,
         label: state.lang === 'tr' ? station.nameTr : station.nameEn,

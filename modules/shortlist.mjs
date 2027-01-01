@@ -132,7 +132,14 @@ export function createShortlist(state, format, { preferences, toggleShortlist })
     if (totalOnly && $('shortlistTotal')) {
       body.querySelectorAll('[data-shortlist-amount]').forEach(input => {
         const value = state.shortlistAmounts[input.dataset.shortlistAmount] ?? '';
-        if (input !== document.activeElement && input.value !== String(value)) input.value = value;
+        if (input.value === String(value)) return;
+        if (input !== document.activeElement) input.value = value;
+        else if (input.validity.valid && (input.value === '' || input.valueAsNumber !== value)) {
+          // A tab can keep its focused input while another tab edits the same
+          // amount. Preserve a live edit only until the user leaves the field.
+          input.dataset.reconcile = 'true';
+          if (!document.hasFocus()) reconcileAmount(input);
+        }
       });
       $('shortlistTotal').textContent = formatUnitPrice(total);
       return;
@@ -210,7 +217,7 @@ export function createShortlist(state, format, { preferences, toggleShortlist })
       escapeHtml(content.labels.total) +
       ' <output id="shortlistTotal">' +
       formatUnitPrice(total) +
-      '</output></strong></p>';
+      '</output></strong></p><p id="shortlistUpdate" class="tool-note" role="status" hidden></p>';
     const pager =
       pageCount > 1
         ? '<div class="shortlist-pages">' +
@@ -253,12 +260,31 @@ export function createShortlist(state, format, { preferences, toggleShortlist })
       '</div></div>';
   }
 
+  function reconcileAmount(input) {
+    if (!input.dataset.reconcile) return;
+    delete input.dataset.reconcile;
+    const id = input.dataset.shortlistAmount;
+    const value = state.shortlistAmounts[id] ?? '';
+    if (input.value === String(value)) return;
+    input.value = value;
+    const notice = $('shortlistUpdate');
+    const zone = state.zones.find(item => item.id === id);
+    notice.textContent =
+      state.lang === 'tr'
+        ? zone.nameTr + ' için diğer sekmede kaydedilen son tutar gösteriliyor.'
+        : 'Showing the latest amount saved in another tab for ' + zone.nameEn + '.';
+    notice.hidden = false;
+  }
+
   function wireShortlist() {
     const shortlist = $('accordion-shortlist-body');
+    shortlist?.addEventListener('focusout', event => reconcileAmount(event.target));
     shortlist?.addEventListener('input', async event => {
       const input = event.target;
       const zoneId = input.dataset.shortlistAmount;
       if (!zoneId || !input.validity.valid) return;
+      delete input.dataset.reconcile;
+      $('shortlistUpdate').hidden = true;
       const value = input.value === '' ? null : input.valueAsNumber;
       state.shortlistAmounts = await preferences.saveAmounts({ [zoneId]: value });
       renderShortlist(true);

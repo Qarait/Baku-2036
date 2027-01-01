@@ -1,5 +1,5 @@
 import { NEARBY_ZONE_KM } from './geography.mjs';
-import { scenarioGrowth, scenarioBaseGrowth } from './simulation.mjs';
+import { scenarioGrowth, scenarioBaseGrowth, TRANSPORT_DELAY_YEARS } from './simulation.mjs';
 
 export const $ = id => document.getElementById(id);
 export function escapeHtml(value) {
@@ -160,6 +160,35 @@ export function createFormatters(state) {
     return state.data?.content?.[state.lang] || { ui: copy[state.lang], labels: {} };
   }
 
+  function transportSchedule() {
+    const turkish = state.lang === 'tr';
+    if (state.scenarios.infra === 'late') {
+      return turkish
+        ? `Bu senaryoda planlanan ulaşım projeleri ${TRANSPORT_DELAY_YEARS} yıl gecikiyor.`
+        : `This scenario delays planned transport openings by ${TRANSPORT_DELAY_YEARS} years.`;
+    }
+    if (state.scenarios.infra === 'cancelled') {
+      return turkish
+        ? 'Bu senaryoda planlanan istasyonlar, hatlar ve ulaşım projeleri hariç tutulur.'
+        : 'This scenario excludes planned stations, routes and transport events.';
+    }
+    return turkish
+      ? 'Planlanan ulaşım projeleri atlas takvimini izler.'
+      : 'Planned transport follows the atlas timetable.';
+  }
+
+  function timelineText(year, original) {
+    if (state.scenarios.infra === 'on') return original;
+    const events = state.events.filter(event => event.y === year);
+    if (
+      !events.some(event => event.transport) &&
+      !atlasCopy().events?.some(event => event.transport && event.y === year)
+    ) {
+      return original;
+    }
+    return [transportSchedule(), ...events.map(event => event[state.lang])].join(' · ');
+  }
+
   function statusLabel(status) {
     const labels = atlasCopy().labels || {};
     if (status === 'done') return labels.built || 'Built / underway';
@@ -294,6 +323,8 @@ export function createFormatters(state) {
   return {
     tr,
     atlasCopy,
+    transportSchedule,
+    timelineText,
     statusLabel,
     evidenceStatusLabel,
     scenarioOptionLabel,

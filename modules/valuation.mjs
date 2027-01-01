@@ -66,14 +66,14 @@ const zeroCosts = Object.fromEntries(DEAL_COST_FIELDS.map(({ key }) => [key, 0])
 
 // Growth is the cumulative percentage over 2026–2036. Annual rents and costs
 // stay flat in nominal dollars. Sale proceeds arrive with the last year's rent.
-export function dealCashFlows(price, growth, costs = {}) {
+export function dealCashFlows(price, growth, costs = {}, startingValue = price) {
   const terms = { ...zeroCosts, ...costs };
   const upfront = price + terms.PurchaseCosts + terms.Renovation;
   const annualCash = price * (terms.Yield / 100) * (1 - terms.Vacancy / 100) - terms.Maintenance - terms.Taxes;
   // Keep buyer-provided costs and rental income available without implicitly
   // treating a missing sale assumption as zero growth.
   if (growth === null) return { upfront, annualCash };
-  const sale = price * (1 + growth / 100);
+  const sale = startingValue * (1 + growth / 100);
   const netSale = sale * (1 - terms.Discount / 100) * (1 - terms.SellingCosts / 100);
   const years = 2036 - 2026;
   const netProfit = netSale + years * annualCash - upfront;
@@ -85,10 +85,11 @@ export function dealCashFlows(price, growth, costs = {}) {
   return { upfront, annualCash, sale, netSale, netProfit, realProfit };
 }
 
-// A missing editorial range suppresses only the price comparison. The buyer's
-// own asking price and the selected scenario still determine the cash flows.
-export function evaluateDeal({ price, area, growth, range, costs = {} }) {
+// A missing editorial range suppresses only the price comparison. The buyer
+// can still provide a separate starting value for the resale projection.
+export function evaluateDeal({ price, area, growth, range, costs = {}, startingValue = null }) {
   if (!Number.isFinite(price) || price <= 0 || !Number.isFinite(area) || area <= 0) return { error: 'input' };
+  if (startingValue !== null && !validPrice(startingValue)) return { error: 'startingValue' };
   const amounts = {};
   for (const { key, max } of DEAL_COST_FIELDS) {
     const amount = costs[key] ?? 0;
@@ -97,12 +98,14 @@ export function evaluateDeal({ price, area, growth, range, costs = {} }) {
     }
     amounts[key] = amount;
   }
-  const flows = dealCashFlows(price, growth, amounts);
   const perM2 = price / area;
+  let verdict = null;
+  if (range) verdict = perM2 < range[0] ? 'below' : perM2 > range[1] ? 'above' : 'within';
+  // An above-range offer alone cannot justify the same premium at resale.
+  const needsValue = growth !== null && verdict === 'above' && startingValue === null;
+  const flows = dealCashFlows(price, needsValue ? null : growth, amounts, startingValue ?? price);
   if (![perM2, ...Object.values(flows)].every(value => Math.abs(value) <= Number.MAX_SAFE_INTEGER)) {
     return { error: 'overflow' };
   }
-  let verdict = null;
-  if (range) verdict = perM2 < range[0] ? 'below' : perM2 > range[1] ? 'above' : 'within';
-  return { perM2, verdict, flows, costs: amounts };
+  return { perM2, verdict, flows, costs: amounts, needsValue };
 }
